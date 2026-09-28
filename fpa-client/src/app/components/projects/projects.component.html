@@ -1,6 +1,49 @@
-<p>projects works!</p>
+<section class="projects" aria-labelledby="projects-title">
+	<header class="projects__header">
+		<div>
+			<h1 id="projects-title" i18n="@@projectsTitle">Projects</h1>
+			<p i18n="@@projectsDescription">Manage your Function Point Analysis projects.</p>
+		</div>
+	</header>
 
-<button mat-raised-button routerLink="/boundaries">
-    <mat-icon>select_all</mat-icon>
-    Boudaries
-</button>
+	@if (loading()) {
+		<p class="projects__status" role="status" i18n="@@loadingProjects">Loading projects…</p>
+	} @else if (error()) {
+		<div class="projects__status" role="alert">
+			<p i18n="@@projectsLoadError">Could not load projects. Please try again.</p>
+			<button mat-button type="button" (click)="changePage({ pageIndex: pageIndex(), pageSize: pageSize(), length: totalRecords() })" i18n="@@retry">Retry</button>
+		</div>
+	} @else if (projects().length === 0) {
+		<p class="projects__status" i18n="@@noProjects">No projects yet. Create a project to get started.</p>
+	} @else {
+		<div class="projects__table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col" i18n="@@projectName">Project</th>
+						<th scope="col" i18n="@@projectDescription">Description</th>
+						<th scope="col" i18n="@@projectCreated">Created</th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (project of projects(); track project.project) {
+						<tr>
+							<th scope="row">{{ project.name }}</th>
+							<td>{{ project.description || '—' }}</td>
+							<td>{{ project.time | date: 'mediumDate' }}</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+		<mat-paginator
+			[length]="totalRecords()"
+			[pageIndex]="pageIndex()"
+			[pageSize]="pageSize()"
+			[pageSizeOptions]="[5, 10, 25, 50]"
+			(page)="changePage($event)"
+			aria-label="Project pages"
+			i18n-aria-label="@@projectPagesLabel">
+		</mat-paginator>
+	}
+</section>

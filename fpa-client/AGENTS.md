@@ -42,10 +42,12 @@ Run `npm run i18n` to update `src/locale/messages.xlf`, then update the correspo
 
 Validate client changes with the production build and relevant Jasmine/Karma tests. Add tests as adjacent `*.spec.ts` files; generators currently skip tests. No coverage threshold is configured. For affected UI flows, check English and Portuguese rendering, routing, and authentication against the active services. Use disposable development data for checks that write records.
 
+Use the authorized local test account to validate login and authenticated UI flows against the active Docker Compose services: username `user`, password `fpa-pass`.
+
 ## Commit & Pull Request Guidelines
 
 Use descriptive commit subjects in English or Portuguese; history has no fixed prefix convention. PRs should explain changes, link relevant issues, report validation, and include UI screenshots. Include lockfile updates with dependency changes.
 
 ## Security & Configuration
 
-Keep credentials and tokens out of commits. Preserve existing authentication and tenant handling. Treat bundled development credentials as local-only.
+Keep private credentials and tokens out of commits. The documented test account is for local development only. Preserve existing authentication and tenant handling.

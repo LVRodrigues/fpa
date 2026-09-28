@@ -1,4 +1,5 @@
 import { PassedInitialConfig } from 'angular-auth-oidc-client';
+import { environment } from '../environments/environment';
 
 export const authConfig: PassedInitialConfig = {
 	config: {
@@ -11,6 +12,6 @@ export const authConfig: PassedInitialConfig = {
 		silentRenew: true,
 		useRefreshToken: true,
 		renewTimeBeforeTokenExpiresInSeconds: 30,
-		secureRoutes: ['http://localhost:8080', 'http://localhost:5000'],
+		secureRoutes: ['http://localhost:8080', environment.apiBaseUrl],
 	}
 };

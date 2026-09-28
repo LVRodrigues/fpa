@@ -339,6 +339,23 @@
           <context context-type="linenumber">121,123</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="projectsTitle" datatype="html"><source>Projects</source><target>Projetos</target></trans-unit>
+      <trans-unit id="projectsDescription" datatype="html"><source>Manage your Function Point Analysis projects.</source><target>Gerencie seus projetos de Análise de Pontos de Função.</target></trans-unit>
+      <trans-unit id="loadingProjects" datatype="html"><source>Loading projects…</source><target>Carregando projetos…</target></trans-unit>
+      <trans-unit id="projectsLoadError" datatype="html"><source>Could not load projects. Please try again.</source><target>Não foi possível carregar os projetos. Tente novamente.</target></trans-unit>
+      <trans-unit id="retry" datatype="html"><source>Retry</source><target>Tentar novamente</target></trans-unit>
+      <trans-unit id="noProjects" datatype="html"><source>No projects yet. Create a project to get started.</source><target>Nenhum projeto cadastrado. Crie um projeto para começar.</target></trans-unit>
+      <trans-unit id="projectName" datatype="html"><source>Project</source><target>Projeto</target></trans-unit>
+      <trans-unit id="projectDescription" datatype="html"><source>Description</source><target>Descrição</target></trans-unit>
+      <trans-unit id="projectCreated" datatype="html"><source>Created</source><target>Data de criação</target></trans-unit>
+      <trans-unit id="projectPagesLabel" datatype="html"><source>Project pages</source><target>Páginas de projetos</target></trans-unit>
+      <trans-unit id="rowsPerPage" datatype="html"><source>Rows per page:</source><target>Linhas por página:</target></trans-unit>
+      <trans-unit id="nextPage" datatype="html"><source>Next page</source><target>Próxima página</target></trans-unit>
+      <trans-unit id="previousPage" datatype="html"><source>Previous page</source><target>Página anterior</target></trans-unit>
+      <trans-unit id="firstPage" datatype="html"><source>First page</source><target>Primeira página</target></trans-unit>
+      <trans-unit id="lastPage" datatype="html"><source>Last page</source><target>Última página</target></trans-unit>
+      <trans-unit id="zeroOfTotal" datatype="html"><source>0 of <x id="total" equiv-text="{{total}}"/> records</source><target>0 de <x id="total" equiv-text="{{total}}"/> registros</target></trans-unit>
+      <trans-unit id="rangeOfTotal" datatype="html"><source><x id="start" equiv-text="{{start}}"/>–<x id="end" equiv-text="{{end}}"/> of <x id="total" equiv-text="{{total}}"/> records</source><target><x id="start" equiv-text="{{start}}"/>–<x id="end" equiv-text="{{end}}"/> de <x id="total" equiv-text="{{total}}"/> registros</target></trans-unit>
     </body>
   </file>
 </xliff>
