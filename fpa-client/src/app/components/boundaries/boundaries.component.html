@@ -83,10 +83,12 @@
 							@for (boundary of boundaries(); track boundary.frontier) {
 								<tr role="row">
 									<th role="rowheader" scope="row">
-										<div class="boundaries__name">
+										<a class="boundaries__name boundaries__link" [routerLink]="['/projects', project()?.project, 'boundaries', boundary.frontier, 'functions']"
+											matTooltip="View boundary functions" i18n-matTooltip="@@viewBoundaryFunctions">
 											<mat-icon>select_all</mat-icon>
 											<span>{{ boundary.name }}</span>
-										</div>
+											<mat-icon class="boundaries__open-icon">chevron_right</mat-icon>
+										</a>
 									</th>
 									<td role="cell">{{ boundary.description || '—' }}</td>
 									<td role="cell" class="boundaries__actions">

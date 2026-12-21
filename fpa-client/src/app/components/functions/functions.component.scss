@@ -1,3 +1,49 @@
-:host {
-  display: block;
+@use '../../../styles/resource-list' as list;
+
+@include list.resource-list('functions');
+
+.functions__back {
+	margin-bottom: 16px;
+}
+
+.functions__heading {
+	min-width: 0;
+}
+
+.functions__context {
+	color: var(--mat-sys-on-surface-variant);
+	font-size: 0.875rem;
+	margin: 0 0 6px;
+	overflow-wrap: anywhere;
+}
+
+.functions__search {
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	margin-bottom: 16px;
+	max-width: none;
+
+	.functions__name-filter { flex: 1 1 240px; }
+	.functions__type-filter { flex: 0 1 280px; min-width: 180px; }
+}
+
+.functions__type-code {
+	color: var(--mat-sys-primary);
+	display: block;
+	font-weight: 600;
+}
+
+.functions__references {
+	white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+	.functions__search {
+		.functions__name-filter, .functions__type-filter { flex: 1 1 100%; }
+	}
+
+	.functions__type-code {
+		display: inline;
+		margin-right: 6px;
+	}
 }

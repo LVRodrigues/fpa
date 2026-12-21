@@ -17,6 +17,8 @@ export class BreadcrumbService {
 	private step: WritableSignal<Step> = signal(Step.NONE);
 	private selectedProjectId = signal<string | null>(null);
 	readonly projectId = this.selectedProjectId.asReadonly();
+	private selectedBoundaryId = signal<string | null>(null);
+	readonly boundaryId = this.selectedBoundaryId.asReadonly();
 
 	constructor(
 		private router: Router
@@ -31,6 +33,7 @@ export class BreadcrumbService {
 						route = route.firstChild;
 					}
 					this.selectedProjectId.set(route.snapshot.paramMap.get('projectId'));
+					this.selectedBoundaryId.set(route.snapshot.paramMap.get('boundaryId'));
 					if (route.snapshot.data['step']) {
 						step = route.snapshot.data['step'];
 					}

@@ -65,6 +65,10 @@
           <context context-type="linenumber">28,30</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
           <context context-type="linenumber">17,19</context>
         </context-group>
@@ -96,6 +100,18 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
           <context context-type="linenumber">59,60</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">119,120</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">49,51</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">58,59</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
@@ -148,6 +164,22 @@
           <context context-type="linenumber">22,23</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">31,32</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">67,68</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">97,98</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">76,77</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
           <context context-type="linenumber">22,23</context>
         </context-group>
@@ -163,15 +195,26 @@
           <context context-type="linenumber">79,81</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">78,80</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
           <context context-type="linenumber">56,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="viewBoundaryFunctions" datatype="html">
+        <source>View boundary functions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
+          <context context-type="linenumber">87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editBoundary" datatype="html">
         <source>Edit boundary</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">96</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.html</context>
@@ -182,7 +225,7 @@
         <source>Delete boundary</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">99</context>
+          <context context-type="linenumber">101</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-delete-dialog/boundary-delete-dialog.component.html</context>
@@ -193,7 +236,7 @@
         <source>Boundary pages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">118,119</context>
+          <context context-type="linenumber">120,121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectNotFound" datatype="html">
@@ -275,6 +318,14 @@
           <context context-type="linenumber">32,33</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">145,146</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
           <context context-type="linenumber">11,12</context>
         </context-group>
@@ -288,6 +339,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-delete-dialog/boundary-delete-dialog.component.html</context>
           <context context-type="linenumber">14,16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">17,19</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
@@ -330,6 +385,14 @@
           <context context-type="linenumber">64</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">188</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.ts</context>
           <context context-type="linenumber">40</context>
         </context-group>
@@ -359,6 +422,18 @@
           <context context-type="linenumber">17,19</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">63,65</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">93,95</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
           <context context-type="linenumber">17,19</context>
         </context-group>
@@ -370,6 +445,10 @@
           <context context-type="linenumber">35,36</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">148,149</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
           <context context-type="linenumber">35,36</context>
         </context-group>
@@ -379,6 +458,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.html</context>
           <context context-type="linenumber">37,39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">150,152</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
@@ -404,6 +487,450 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.ts</context>
           <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deleteFunction" datatype="html">
+        <source>Delete function</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">1,3</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="confirmDeleteFunction" datatype="html">
+        <source>Delete <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ data.record.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>? This action cannot be undone.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deleteDataFunctionReferences" datatype="html">
+        <source>Logical records, data elements and references to this function in transactional functions will also be removed.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">6,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deleteProjectAction" datatype="html">
+        <source>Delete</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">19,22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
+          <context context-type="linenumber">16,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionDeleteConstraints" datatype="html">
+        <source>This function has related records and cannot be deleted.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.ts</context>
+          <context context-type="linenumber">43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionNotFound" datatype="html">
+        <source>This function no longer exists.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.ts</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">186</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionDeleteError" datatype="html">
+        <source>Could not delete the function. Please try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.ts</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editFunction" datatype="html">
+        <source>Edit function</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="addFunction" datatype="html">
+        <source>Add function</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">5,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">14,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionType" datatype="html">
+        <source>Function type</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">27,28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">75,76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionName" datatype="html">
+        <source>Function name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="requiredResourceName" datatype="html">
+        <source>Enter a name.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">61,62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">91,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="logicalRecords" datatype="html">
+        <source>Referenced logical records (RLR)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="addLogicalRecord" datatype="html">
+        <source>Add record</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">40,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noLogicalRecords" datatype="html">
+        <source>No logical records added.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">44,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="duplicateLogicalRecords" datatype="html">
+        <source>Logical record names must be unique within this function.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="logicalRecordNumber" datatype="html">
+        <source>Record <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">52,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removeLogicalRecord" datatype="html">
+        <source>Remove record</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="logicalRecordName" datatype="html">
+        <source>Record name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">58,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dataElements" datatype="html">
+        <source>Data element references (DER)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">73,74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="addDataElement" datatype="html">
+        <source>Add element</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">75,77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noDataElements" datatype="html">
+        <source>No data elements added.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">79,81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="duplicateDataElements" datatype="html">
+        <source>Data element names must be unique within this record.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">82,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dataElementName" datatype="html">
+        <source>Element name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">88,89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="removeDataElement" datatype="html">
+        <source>Remove element</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="logicalFileReferences" datatype="html">
+        <source>Referenced logical files (ALR)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">112,113</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="selectedReferences" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ form.controls.alrs.value.length }}"/> selected</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">113,114</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loadingDataFunctions" datatype="html">
+        <source>Loading data functions…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">116,117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dataFunctionsLoadError" datatype="html">
+        <source>Could not load data functions.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">118,119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noDataFunctions" datatype="html">
+        <source>No data functions are available in this boundary.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">121,123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="searchDataFunctions" datatype="html">
+        <source>Search data functions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">124,125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noMatchingDataFunctions" datatype="html">
+        <source>No data functions match your search.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">133,137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="createFunction" datatype="html">
+        <source>Create function</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">152,155</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionSaveConflict" datatype="html">
+        <source>A function or reference with this name already exists.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">184</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionSaveError" datatype="html">
+        <source>Could not save the function. Please try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">190</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="backToBoundaries" datatype="html">
+        <source>Back to boundaries</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionsTitle" datatype="html">
+        <source>Functions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/menu/menu.component.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="allFunctionTypes" datatype="html">
+        <source>All types</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="clearFunctionFilters" datatype="html">
+        <source>Clear filters</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">37,42</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">64,66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loadingSelectedBoundary" datatype="html">
+        <source>Loading boundary…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loadingFunctions" datatype="html">
+        <source>Loading functions…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">54,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionsLoadError" datatype="html">
+        <source>Could not load functions. Please try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">57,58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noMatchingFunctions" datatype="html">
+        <source>No functions match your filters.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">63,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noFunctions" datatype="html">
+        <source>No functions in this boundary yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">66,69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="menuFunction" datatype="html">
+        <source>Function</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">74,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionReferences" datatype="html">
+        <source>References</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">77,78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionPagesLabel" datatype="html">
+        <source>Function pages</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="selectedBoundaryNotFound" datatype="html">
+        <source>This project or boundary no longer exists.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">108</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="selectedBoundaryLoadError" datatype="html">
+        <source>Could not load the selected boundary. Please try again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="dataFunctionReferenceSummary" datatype="html">
+        <source><x id="records" equiv-text="records"/> RLR · <x id="elements" equiv-text="elements"/> DER</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">146</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="transactionFunctionReferenceSummary" datatype="html">
+        <source><x id="references" equiv-text="record.alrs.length"/> ALR</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">148</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editFunctionNamed" datatype="html">
+        <source>Edit <x id="name" equiv-text="record.name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">152</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deleteFunctionNamed" datatype="html">
+        <source>Delete <x id="name" equiv-text="record.name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionUpdated" datatype="html">
+        <source>Function updated.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">172</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionCreated" datatype="html">
+        <source>Function created.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">172</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionDeleted" datatype="html">
+        <source>Function deleted.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="welcome" datatype="html">
@@ -694,13 +1221,6 @@
           <context context-type="linenumber">3,5</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="menuFunction" datatype="html">
-        <source>Function</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/menu/menu.component.html</context>
-          <context context-type="linenumber">29,31</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="deleteProject" datatype="html">
         <source>Delete project</source>
         <context-group purpose="location">
@@ -717,13 +1237,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
           <context context-type="linenumber">4,5</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="deleteProjectAction" datatype="html">
-        <source>Delete</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
-          <context context-type="linenumber">16,19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectDeleteConstraints" datatype="html">
@@ -894,6 +1407,41 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.ts</context>
           <context context-type="linenumber">103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionALI" datatype="html">
+        <source>Internal Logical File</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionAIE" datatype="html">
+        <source>External Interface File</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionEE" datatype="html">
+        <source>External Input</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionCE" datatype="html">
+        <source>External Inquiry</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionSE" datatype="html">
+        <source>External Output</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="rowsPerPage" datatype="html">

@@ -1,0 +1,156 @@
+<h2 mat-dialog-title>
+	@if (record) {
+		<span i18n="@@editFunction">Edit function</span>
+	} @else {
+		<span i18n="@@addFunction">Add function</span>
+	}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+	<mat-dialog-content class="function-form" [attr.aria-busy]="saving()">
+		<mat-form-field appearance="outline" subscriptSizing="dynamic">
+			<mat-label i18n="@@functionType">Function type</mat-label>
+			<mat-select formControlName="type">
+				@for (option of types; track option.type) {
+					<mat-option [value]="option.type">{{ option.type }} — {{ option.label }}</mat-option>
+				}
+			</mat-select>
+		</mat-form-field>
+
+		<mat-form-field appearance="outline" subscriptSizing="dynamic">
+			<mat-label i18n="@@functionName">Function name</mat-label>
+			<input matInput formControlName="name" maxlength="255" required>
+			@if (form.controls.name.hasError('required') || form.controls.name.hasError('pattern')) {
+				<mat-error i18n="@@requiredResourceName">Enter a name.</mat-error>
+			} @else if (form.controls.name.hasError('maxlength')) {
+				<mat-error i18n="@@projectNameMaxLength">Use no more than 255 characters.</mat-error>
+			}
+		</mat-form-field>
+
+		<mat-form-field appearance="outline" subscriptSizing="dynamic">
+			<mat-label i18n="@@projectDescription">Description</mat-label>
+			<textarea matInput formControlName="description" rows="2"></textarea>
+		</mat-form-field>
+
+		@if (dataType()) {
+			<section class="function-form__section" formArrayName="rlrs" aria-labelledby="records-title">
+				<div class="function-form__section-header">
+					<h3 id="records-title" i18n="@@logicalRecords">Referenced logical records (RLR)</h3>
+					<button mat-stroked-button type="button" (click)="addRecord()" [disabled]="saving()">
+						<mat-icon>add</mat-icon><span i18n="@@addLogicalRecord">Add record</span>
+					</button>
+				</div>
+				@if (form.controls.rlrs.length === 0) {
+					<p class="function-form__muted" i18n="@@noLogicalRecords">No logical records added.</p>
+				}
+				@if (form.controls.rlrs.hasError('duplicateNames')) {
+					<p class="function-form__error" role="alert" i18n="@@duplicateLogicalRecords">Logical record names must be unique within this function.</p>
+				}
+				@for (logicalRecord of form.controls.rlrs.controls; track logicalRecord; let i = $index) {
+					<section class="function-form__record" [formGroupName]="i">
+						<div class="function-form__section-header">
+							<h4 i18n="@@logicalRecordNumber">Record {{ i + 1 }}</h4>
+							<button mat-icon-button type="button" (click)="removeRecord(i)" [disabled]="saving()"
+								aria-label="Remove record" i18n-aria-label="@@removeLogicalRecord"><mat-icon>delete_outline</mat-icon></button>
+						</div>
+						<div class="function-form__fields">
+							<mat-form-field appearance="outline" subscriptSizing="dynamic">
+								<mat-label i18n="@@logicalRecordName">Record name</mat-label>
+								<input matInput formControlName="name" maxlength="255" required>
+								@if (logicalRecord.controls.name.hasError('required') || logicalRecord.controls.name.hasError('pattern')) {
+									<mat-error i18n="@@requiredResourceName">Enter a name.</mat-error>
+								} @else if (logicalRecord.controls.name.hasError('maxlength')) {
+									<mat-error i18n="@@projectNameMaxLength">Use no more than 255 characters.</mat-error>
+								}
+							</mat-form-field>
+							<mat-form-field appearance="outline" subscriptSizing="dynamic">
+								<mat-label i18n="@@projectDescription">Description</mat-label>
+								<textarea matInput formControlName="description" rows="1"></textarea>
+							</mat-form-field>
+						</div>
+						<div formArrayName="ders" class="function-form__elements">
+							<div class="function-form__section-header">
+								<h4 i18n="@@dataElements">Data element references (DER)</h4>
+								<button mat-stroked-button type="button" (click)="addElement(logicalRecord)" [disabled]="saving()">
+									<mat-icon>add</mat-icon><span i18n="@@addDataElement">Add element</span>
+								</button>
+							</div>
+							@if (logicalRecord.controls.ders.length === 0) {
+								<p class="function-form__muted" i18n="@@noDataElements">No data elements added.</p>
+							}
+							@if (logicalRecord.controls.ders.hasError('duplicateNames')) {
+								<p class="function-form__error" role="alert" i18n="@@duplicateDataElements">Data element names must be unique within this record.</p>
+							}
+							@for (element of logicalRecord.controls.ders.controls; track element; let j = $index) {
+								<div class="function-form__element" [formGroupName]="j">
+									<div class="function-form__fields">
+										<mat-form-field appearance="outline" subscriptSizing="dynamic">
+											<mat-label i18n="@@dataElementName">Element name</mat-label>
+											<input matInput formControlName="name" maxlength="255" required>
+											@if (element.controls.name.hasError('required') || element.controls.name.hasError('pattern')) {
+												<mat-error i18n="@@requiredResourceName">Enter a name.</mat-error>
+											} @else if (element.controls.name.hasError('maxlength')) {
+												<mat-error i18n="@@projectNameMaxLength">Use no more than 255 characters.</mat-error>
+											}
+										</mat-form-field>
+										<mat-form-field appearance="outline" subscriptSizing="dynamic">
+											<mat-label i18n="@@projectDescription">Description</mat-label>
+											<textarea matInput formControlName="description" rows="1"></textarea>
+										</mat-form-field>
+									</div>
+									<button mat-icon-button type="button" (click)="removeElement(logicalRecord, j)" [disabled]="saving()"
+										aria-label="Remove element" i18n-aria-label="@@removeDataElement"><mat-icon>delete_outline</mat-icon></button>
+								</div>
+							}
+						</div>
+					</section>
+				}
+			</section>
+		} @else {
+			<section class="function-form__section" aria-labelledby="references-title">
+				<div class="function-form__section-header">
+					<h3 id="references-title" i18n="@@logicalFileReferences">Referenced logical files (ALR)</h3>
+					<span class="function-form__muted" i18n="@@selectedReferences">{{ form.controls.alrs.value.length }} selected</span>
+				</div>
+				@if (referencesLoading()) {
+					<p role="status" i18n="@@loadingDataFunctions">Loading data functions…</p>
+				} @else if (referencesError()) {
+					<p class="function-form__error" role="alert" i18n="@@dataFunctionsLoadError">Could not load data functions.</p>
+					<button mat-stroked-button type="button" (click)="loadReferences()" i18n="@@retry">Retry</button>
+				} @else if (references().length === 0) {
+					<p class="function-form__muted" i18n="@@noDataFunctions">No data functions are available in this boundary.</p>
+				} @else {
+					<mat-form-field appearance="outline" subscriptSizing="dynamic" class="function-form__reference-search">
+						<mat-label i18n="@@searchDataFunctions">Search data functions</mat-label>
+						<mat-icon matIconPrefix>search</mat-icon>
+						<input matInput #referenceInput [value]="referenceSearch()" (input)="referenceSearch.set(referenceInput.value)">
+					</mat-form-field>
+					<div class="function-form__references">
+						@for (reference of filteredReferences(); track reference.id) {
+							<mat-checkbox [checked]="form.controls.alrs.value.includes(reference.id)" [disabled]="saving()"
+								(change)="toggleReference(reference.id, $event.checked)">{{ reference.type }} — {{ reference.name }}</mat-checkbox>
+						} @empty {
+							<p class="function-form__muted" i18n="@@noMatchingDataFunctions">No data functions match your search.</p>
+						}
+					</div>
+				}
+			</section>
+		}
+		@if (error()) {
+			<p class="function-form__error" role="alert">{{ error() }}</p>
+		}
+	</mat-dialog-content>
+
+	<mat-dialog-actions align="end">
+		<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
+		<button mat-flat-button type="submit" [disabled]="saving() || (!dataType() && !referencesLoaded())">
+			@if (saving()) {
+				<span i18n="@@projectSaving">Saving…</span>
+			} @else if (record) {
+				<span i18n="@@saveProjectChanges">Save changes</span>
+			} @else {
+				<span i18n="@@createFunction">Create function</span>
+			}
+		</button>
+	</mat-dialog-actions>
+</form>

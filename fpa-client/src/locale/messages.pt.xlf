@@ -415,6 +415,66 @@
       <trans-unit id="boundarySaveError" datatype="html"><source>Could not save the boundary. Please try again.</source><target>Não foi possível salvar a fronteira. Tente novamente.</target></trans-unit>
       <trans-unit id="viewProjectBoundaries" datatype="html"><source>View project boundaries</source><target>Acessar fronteiras do projeto</target></trans-unit>
       <trans-unit id="singleRecord" datatype="html"><source>1 of 1 record</source><target>1 de 1 registro</target></trans-unit>
+      <trans-unit id="viewBoundaryFunctions" datatype="html"><source>View boundary functions</source><target>Acessar funções da fronteira</target></trans-unit>
+      <trans-unit id="deleteFunction" datatype="html"><source>Delete function</source><target>Excluir função</target></trans-unit>
+      <trans-unit id="confirmDeleteFunction" datatype="html"><source>Delete <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ data.record.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>? This action cannot be undone.</source><target>Excluir <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ data.record.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>? Esta ação não pode ser desfeita.</target></trans-unit>
+      <trans-unit id="deleteDataFunctionReferences" datatype="html"><source>Logical records, data elements and references to this function in transactional functions will also be removed.</source><target>Os registros lógicos, os dados elementares e as referências a esta função nas funções transacionais também serão removidos.</target></trans-unit>
+      <trans-unit id="functionDeleteConstraints" datatype="html"><source>This function has related records and cannot be deleted.</source><target>Esta função possui registros relacionados e não pode ser excluída.</target></trans-unit>
+      <trans-unit id="functionNotFound" datatype="html"><source>This function no longer exists.</source><target>Esta função não existe mais.</target></trans-unit>
+      <trans-unit id="functionDeleteError" datatype="html"><source>Could not delete the function. Please try again.</source><target>Não foi possível excluir a função. Tente novamente.</target></trans-unit>
+      <trans-unit id="editFunction" datatype="html"><source>Edit function</source><target>Editar função</target></trans-unit>
+      <trans-unit id="addFunction" datatype="html"><source>Add function</source><target>Adicionar função</target></trans-unit>
+      <trans-unit id="functionType" datatype="html"><source>Function type</source><target>Tipo de função</target></trans-unit>
+      <trans-unit id="functionName" datatype="html"><source>Function name</source><target>Nome da função</target></trans-unit>
+      <trans-unit id="requiredResourceName" datatype="html"><source>Enter a name.</source><target>Informe um nome.</target></trans-unit>
+      <trans-unit id="logicalRecords" datatype="html"><source>Referenced logical records (RLR)</source><target>Registros lógicos referenciados (RLR)</target></trans-unit>
+      <trans-unit id="addLogicalRecord" datatype="html"><source>Add record</source><target>Adicionar registro</target></trans-unit>
+      <trans-unit id="noLogicalRecords" datatype="html"><source>No logical records added.</source><target>Nenhum registro lógico adicionado.</target></trans-unit>
+      <trans-unit id="duplicateLogicalRecords" datatype="html"><source>Logical record names must be unique within this function.</source><target>Os nomes dos registros lógicos devem ser únicos nesta função.</target></trans-unit>
+      <trans-unit id="logicalRecordNumber" datatype="html"><source>Record <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></source><target>Registro <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></target></trans-unit>
+      <trans-unit id="removeLogicalRecord" datatype="html"><source>Remove record</source><target>Remover registro</target></trans-unit>
+      <trans-unit id="logicalRecordName" datatype="html"><source>Record name</source><target>Nome do registro</target></trans-unit>
+      <trans-unit id="dataElements" datatype="html"><source>Data element references (DER)</source><target>Dados elementares referenciados (DER)</target></trans-unit>
+      <trans-unit id="addDataElement" datatype="html"><source>Add element</source><target>Adicionar dado elementar</target></trans-unit>
+      <trans-unit id="noDataElements" datatype="html"><source>No data elements added.</source><target>Nenhum dado elementar adicionado.</target></trans-unit>
+      <trans-unit id="duplicateDataElements" datatype="html"><source>Data element names must be unique within this record.</source><target>Os nomes dos dados elementares devem ser únicos neste registro.</target></trans-unit>
+      <trans-unit id="dataElementName" datatype="html"><source>Element name</source><target>Nome do dado elementar</target></trans-unit>
+      <trans-unit id="removeDataElement" datatype="html"><source>Remove element</source><target>Remover dado elementar</target></trans-unit>
+      <trans-unit id="logicalFileReferences" datatype="html"><source>Referenced logical files (ALR)</source><target>Arquivos lógicos referenciados (ALR)</target></trans-unit>
+      <trans-unit id="selectedReferences" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ form.controls.alrs.value.length }}"/> selected</source><target>Total selecionado: <x id="INTERPOLATION" equiv-text="{{ form.controls.alrs.value.length }}"/></target></trans-unit>
+      <trans-unit id="loadingDataFunctions" datatype="html"><source>Loading data functions…</source><target>Carregando funções de dados…</target></trans-unit>
+      <trans-unit id="dataFunctionsLoadError" datatype="html"><source>Could not load data functions.</source><target>Não foi possível carregar as funções de dados.</target></trans-unit>
+      <trans-unit id="noDataFunctions" datatype="html"><source>No data functions are available in this boundary.</source><target>Nenhuma função de dados disponível nesta fronteira.</target></trans-unit>
+      <trans-unit id="searchDataFunctions" datatype="html"><source>Search data functions</source><target>Pesquisar funções de dados</target></trans-unit>
+      <trans-unit id="noMatchingDataFunctions" datatype="html"><source>No data functions match your search.</source><target>Nenhuma função de dados corresponde à pesquisa.</target></trans-unit>
+      <trans-unit id="createFunction" datatype="html"><source>Create function</source><target>Criar função</target></trans-unit>
+      <trans-unit id="functionSaveConflict" datatype="html"><source>A function or reference with this name already exists.</source><target>Já existe uma função ou referência com esse nome.</target></trans-unit>
+      <trans-unit id="functionSaveError" datatype="html"><source>Could not save the function. Please try again.</source><target>Não foi possível salvar a função. Tente novamente.</target></trans-unit>
+      <trans-unit id="backToBoundaries" datatype="html"><source>Back to boundaries</source><target>Voltar às fronteiras</target></trans-unit>
+      <trans-unit id="functionsTitle" datatype="html"><source>Functions</source><target>Funções</target></trans-unit>
+      <trans-unit id="allFunctionTypes" datatype="html"><source>All types</source><target>Todos os tipos</target></trans-unit>
+      <trans-unit id="clearFunctionFilters" datatype="html"><source>Clear filters</source><target>Limpar filtros</target></trans-unit>
+      <trans-unit id="loadingSelectedBoundary" datatype="html"><source>Loading boundary…</source><target>Carregando fronteira…</target></trans-unit>
+      <trans-unit id="loadingFunctions" datatype="html"><source>Loading functions…</source><target>Carregando funções…</target></trans-unit>
+      <trans-unit id="functionsLoadError" datatype="html"><source>Could not load functions. Please try again.</source><target>Não foi possível carregar as funções. Tente novamente.</target></trans-unit>
+      <trans-unit id="noMatchingFunctions" datatype="html"><source>No functions match your filters.</source><target>Nenhuma função corresponde aos filtros.</target></trans-unit>
+      <trans-unit id="noFunctions" datatype="html"><source>No functions in this boundary yet.</source><target>Nenhuma função cadastrada nesta fronteira.</target></trans-unit>
+      <trans-unit id="functionReferences" datatype="html"><source>References</source><target>Referências</target></trans-unit>
+      <trans-unit id="functionPagesLabel" datatype="html"><source>Function pages</source><target>Páginas de funções</target></trans-unit>
+      <trans-unit id="selectedBoundaryNotFound" datatype="html"><source>This project or boundary no longer exists.</source><target>Este projeto ou fronteira não existe mais.</target></trans-unit>
+      <trans-unit id="selectedBoundaryLoadError" datatype="html"><source>Could not load the selected boundary. Please try again.</source><target>Não foi possível carregar a fronteira selecionada. Tente novamente.</target></trans-unit>
+      <trans-unit id="dataFunctionReferenceSummary" datatype="html"><source><x id="records" equiv-text="records"/> RLR · <x id="elements" equiv-text="elements"/> DER</source><target><x id="records" equiv-text="records"/> RLR · <x id="elements" equiv-text="elements"/> DER</target></trans-unit>
+      <trans-unit id="transactionFunctionReferenceSummary" datatype="html"><source><x id="references" equiv-text="record.alrs.length"/> ALR</source><target><x id="references" equiv-text="record.alrs.length"/> ALR</target></trans-unit>
+      <trans-unit id="editFunctionNamed" datatype="html"><source>Edit <x id="name" equiv-text="record.name"/></source><target>Editar <x id="name" equiv-text="record.name"/></target></trans-unit>
+      <trans-unit id="deleteFunctionNamed" datatype="html"><source>Delete <x id="name" equiv-text="record.name"/></source><target>Excluir <x id="name" equiv-text="record.name"/></target></trans-unit>
+      <trans-unit id="functionUpdated" datatype="html"><source>Function updated.</source><target>Função atualizada.</target></trans-unit>
+      <trans-unit id="functionCreated" datatype="html"><source>Function created.</source><target>Função criada.</target></trans-unit>
+      <trans-unit id="functionDeleted" datatype="html"><source>Function deleted.</source><target>Função excluída.</target></trans-unit>
+      <trans-unit id="functionALI" datatype="html"><source>Internal Logical File</source><target>Arquivo Lógico Interno</target></trans-unit>
+      <trans-unit id="functionAIE" datatype="html"><source>External Interface File</source><target>Arquivo de Interface Externa</target></trans-unit>
+      <trans-unit id="functionEE" datatype="html"><source>External Input</source><target>Entrada Externa</target></trans-unit>
+      <trans-unit id="functionCE" datatype="html"><source>External Inquiry</source><target>Consulta Externa</target></trans-unit>
+      <trans-unit id="functionSE" datatype="html"><source>External Output</source><target>Saída Externa</target></trans-unit>
     </body>
   </file>
 </xliff>

@@ -45,6 +45,8 @@ export class MenuComponent {
     }
 
     navigateToFunction() {
-        this.router.navigate(['/functions']);
+        const projectId = this.breadcrumb.projectId();
+        const boundaryId = this.breadcrumb.boundaryId();
+        this.router.navigate(projectId && boundaryId ? ['/projects', projectId, 'boundaries', boundaryId, 'functions'] : ['/projects']);
     }
 }

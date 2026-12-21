@@ -29,6 +29,10 @@ export class BoundariesService {
 		return this.http.get<Page<Boundary>>(this.url(projectId), { params });
 	}
 
+	get(projectId: string, boundaryId: string) {
+		return this.http.get<Boundary>(`${this.url(projectId)}/${encodeURIComponent(boundaryId)}`);
+	}
+
 	create(projectId: string, boundary: BoundaryInput) {
 		return this.http.post<Boundary>(this.url(projectId), boundary);
 	}
