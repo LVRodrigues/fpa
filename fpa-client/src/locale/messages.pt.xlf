@@ -11,7 +11,7 @@
         </context-group>
         <note priority="1" from="description">Application Title</note>
       </trans-unit>
-      <trans-unit id="7874641980921552433" datatype="html">
+      <trans-unit id="welcome" datatype="html">
         <source>Welcome <x id="INTERPOLATION" equiv-text="{{ username() }}"/></source>
         <target>Bem-vindo <x id="INTERPOLATION" equiv-text="{{ username() }}"/></target>
         <context-group purpose="location">
@@ -20,7 +20,7 @@
         </context-group>
         <note priority="1" from="description">Welcome user mesage</note>
       </trans-unit>
-      <trans-unit id="2949848596707725099" datatype="html">
+      <trans-unit id="signout" datatype="html">
         <source>Sign out</source>
         <target>Sair</target>
         <context-group purpose="location">
@@ -29,7 +29,7 @@
         </context-group>
         <note priority="1" from="description">Sign out Button</note>
       </trans-unit>
-      <trans-unit id="5207635742003539443" datatype="html">
+      <trans-unit id="signin" datatype="html">
         <source>Sign in</source>
         <target>Entrar</target>
         <context-group purpose="location">
@@ -339,6 +339,31 @@
           <context context-type="linenumber">121,123</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="menuHome" datatype="html"><source>Home</source><target>Início</target></trans-unit>
+      <trans-unit id="menuBoundary" datatype="html"><source>Boundary</source><target>Fronteira</target></trans-unit>
+      <trans-unit id="menuFunction" datatype="html"><source>Function</source><target>Função</target></trans-unit>
+      <trans-unit id="menuAddProject" datatype="html"><source>Add Project</source><target>Adicionar projeto</target></trans-unit>
+      <trans-unit id="menuAddBoundary" datatype="html"><source>Add Boundary</source><target>Adicionar fronteira</target></trans-unit>
+      <trans-unit id="projectsTitle" datatype="html"><source>Projects</source><target>Projetos</target></trans-unit>
+      <trans-unit id="searchProjectName" datatype="html"><source>Project name</source><target>Nome do projeto</target></trans-unit>
+      <trans-unit id="clearProjectSearch" datatype="html"><source>Clear search</source><target>Limpar pesquisa</target></trans-unit>
+      <trans-unit id="searchProjects" datatype="html"><source>Search</source><target>Pesquisar</target></trans-unit>
+      <trans-unit id="loadingProjects" datatype="html"><source>Loading projects…</source><target>Carregando projetos…</target></trans-unit>
+      <trans-unit id="projectsLoadError" datatype="html"><source>Could not load projects. Please try again.</source><target>Não foi possível carregar os projetos. Tente novamente.</target></trans-unit>
+      <trans-unit id="retry" datatype="html"><source>Retry</source><target>Tentar novamente</target></trans-unit>
+      <trans-unit id="noMatchingProjects" datatype="html"><source>No projects match your search.</source><target>Nenhum projeto corresponde à pesquisa.</target></trans-unit>
+      <trans-unit id="noProjects" datatype="html"><source>No projects yet.</source><target>Nenhum projeto cadastrado.</target></trans-unit>
+      <trans-unit id="projectName" datatype="html"><source>Project</source><target>Projeto</target></trans-unit>
+      <trans-unit id="projectDescription" datatype="html"><source>Description</source><target>Descrição</target></trans-unit>
+      <trans-unit id="projectCreated" datatype="html"><source>Created</source><target>Data de criação</target></trans-unit>
+      <trans-unit id="projectPagesLabel" datatype="html"><source>Project pages</source><target>Páginas de projetos</target></trans-unit>
+      <trans-unit id="rowsPerPage" datatype="html"><source>Rows per page:</source><target>Linhas por página:</target></trans-unit>
+      <trans-unit id="nextPage" datatype="html"><source>Next page</source><target>Próxima página</target></trans-unit>
+      <trans-unit id="previousPage" datatype="html"><source>Previous page</source><target>Página anterior</target></trans-unit>
+      <trans-unit id="firstPage" datatype="html"><source>First page</source><target>Primeira página</target></trans-unit>
+      <trans-unit id="lastPage" datatype="html"><source>Last page</source><target>Última página</target></trans-unit>
+      <trans-unit id="zeroOfTotal" datatype="html"><source>0 of <x id="total" equiv-text="length"/> records</source><target>0 de <x id="total" equiv-text="length"/> registros</target></trans-unit>
+      <trans-unit id="rangeOfTotal" datatype="html"><source><x id="start" equiv-text="start"/>–<x id="end" equiv-text="end"/> of <x id="total" equiv-text="length"/> records</source><target><x id="start" equiv-text="start"/>–<x id="end" equiv-text="end"/> de <x id="total" equiv-text="length"/> registros</target></trans-unit>
     </body>
   </file>
 </xliff>

@@ -2,8 +2,10 @@ import packageJson from '../../package.json';
 
 export const environment = {
     version: packageJson.version,
-    production: false,
+    production: true,
     release: '2025-01-28T08:47:33-03:00',
+
+    apiBaseUrl: 'http://localhost:5000/api',
 
     keycloak: {
         url: 'http://localhost:8080',

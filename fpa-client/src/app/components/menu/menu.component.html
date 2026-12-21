@@ -3,14 +3,14 @@
     <div class="container">
         <button mat-raised-button (click)="navigateToHome()">
             <mat-icon>home</mat-icon>
-            Home
+            <span i18n="@@menuHome">Home</span>
         </button>
 
         @if (showProject()) {
         <mat-icon>arrow_forward_ios</mat-icon>
         <button mat-raised-button (click)="navigateToProject()">
             <mat-icon>folder</mat-icon>
-            Project
+            <span i18n="@@projectName">Project</span>
         </button>
         }
 
@@ -18,7 +18,7 @@
         <mat-icon>arrow_forward_ios</mat-icon>
         <button mat-raised-button (click)="navigateToBoundary()">
             <mat-icon>select_all</mat-icon>
-            Boundary
+            <span i18n="@@menuBoundary">Boundary</span>
         </button>
         }
 
@@ -26,7 +26,7 @@
         <mat-icon>arrow_forward_ios</mat-icon>
         <button mat-raised-button (click)="navigateToFunction()">
             <mat-icon>functions</mat-icon>
-            Function
+            <span i18n="@@menuFunction">Function</span>
         </button>
         }
     </div>
@@ -36,19 +36,19 @@
     @if (!showProject()) {
     <button mat-raised-button (click)="navigateToProject()">
         <mat-icon>folder</mat-icon>
-        Projects
+        <span i18n="@@projectsTitle">Projects</span>
     </button>
     }
     @if (showProject() && !showBoundary()) {
     <button mat-raised-button (click)="navigateToProject()">
         <mat-icon>create_new_folder</mat-icon>
-        Add Project
+        <span i18n="@@menuAddProject">Add Project</span>
     </button>
     }
     @if (showBoundary() && !showFunction()) {
     <button mat-raised-button (click)="navigateToBoundary()">
         <mat-icon>add_to_photos</mat-icon>
-        Add Boundary
+        <span i18n="@@menuAddBoundary">Add Boundary</span>
     </button>
     }
 

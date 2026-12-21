@@ -92,10 +92,9 @@ Project Management using Function Points Analysis.
 
 # Cross-Origin Resource Sharing
 
-This API features Cross-Origin Resource Sharing (CORS) implemented in 
-compliance with W3C spec. And that allows cross-domain communication from 
-the browser. All responses have a wildcard same-origin which makes them 
-completely public and accessible to everyone, including any code on any site.
+Cross-Origin Resource Sharing (CORS) permits browser requests from the origins
+configured in `cors_origins`. Preflight requests require no access token.
+Actual API requests continue to require a valid access token.
 
 # Authentication
 

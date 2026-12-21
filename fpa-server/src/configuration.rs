@@ -1,6 +1,6 @@
 use std::{error::Error, path::Path, str::FromStr};
 
-use axum::http::uri::Scheme;
+use axum::http::{uri::Scheme, HeaderValue};
 use config::{Config, File};
 use log::info;
 
@@ -35,6 +35,7 @@ pub struct Configuration {
     pub authority: String,
     pub port: u16,
     pub jwks: Vec<JwksConfiguration>,
+    pub cors_origins: Vec<HeaderValue>,
     pub database: ConfigurationDatabase,
     pub empiricals: Empiricals,
 }
@@ -52,11 +53,17 @@ pub fn prepare() -> Result<Configuration, Box<dyn Error + Send + Sync>> {
         .build()?;
 
     let scheme: String = settings.get("scheme")?;
+    let cors_origins = settings
+        .get::<Vec<String>>("cors_origins")?
+        .iter()
+        .map(|origin| HeaderValue::from_str(origin))
+        .collect::<Result<Vec<_>, _>>()?;
     let configuration = Configuration {
         scheme: Scheme::from_str(scheme.as_str())?,
         authority: settings.get("authority")?,
         port: settings.get("port")?,
         jwks: settings.get("jwks")?,
+        cors_origins,
         database: ConfigurationDatabase {
             engine: settings.get("database.engine")?,
             server: settings.get("database.server")?,

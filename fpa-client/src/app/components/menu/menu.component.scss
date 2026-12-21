@@ -7,6 +7,12 @@
 		// background-color: var(----mat-sys-outline);
 		// color: var(--mat-sys-on-outline);
 		gap: 5px;
+
+		@media (max-width: 600px) {
+			height: auto;
+			min-height: 56px;
+			padding-block: 8px;
+		}
 	}
 
 	.container {
