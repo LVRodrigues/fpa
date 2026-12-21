@@ -7,10 +7,13 @@ pub mod projects;
 use std::{sync::Arc, time::Duration};
 
 use axum::{
-    extract::State, http::StatusCode, middleware, response::IntoResponse, routing::get, Router,
+    extract::State,
+    http::{header, Method, StatusCode},
+    middleware, response::IntoResponse, routing::get, Router,
 };
 use log::trace;
 use sea_orm::{ConnectOptions, Database, DatabaseConnection};
+use tower_http::cors::CorsLayer;
 
 use crate::{
     auth, configuration::Configuration, ctx::Context, error::Error, mapper::response_mapper,
@@ -45,6 +48,11 @@ async fn prepare_connection(config: &Configuration) -> Result<DatabaseConnection
 pub async fn router(config: Configuration) -> Result<Router, Error> {
     trace!("Preparing database connection...");
     let connection = prepare_connection(&config).await?;
+    let cors = CorsLayer::new()
+        .allow_origin(config.cors_origins.clone())
+        .allow_methods([Method::GET, Method::POST, Method::PUT, Method::DELETE])
+        .allow_headers([header::AUTHORIZATION, header::CONTENT_TYPE])
+        .expose_headers([header::LOCATION]);
     trace!("Preparing application state...");
     let state = Arc::new(AppState::new(config, connection));
     trace!("Creating router...");
@@ -94,6 +102,7 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
                 auth::user_register,
             ))
             .route_layer(middleware::from_fn_with_state(state.clone(), auth::require))
+            .layer(cors)
             .with_state(state),
     ))
 }

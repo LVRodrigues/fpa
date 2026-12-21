@@ -5,7 +5,17 @@ jwks:
     url: http://oauth-2:8080/realms/tenant-01/protocol/openid-connect/certs
   - issuer: http://oauth-2:8080/realms/tenant-02
     url: http://oauth-2:8080/realms/tenant-02/protocol/openid-connect/certs
-  
+  - issuer: http://localhost:8080/realms/default
+    url: http://oauth-2:8080/realms/default/protocol/openid-connect/certs
+  - issuer: http://localhost:8080/realms/tenant-01
+    url: http://oauth-2:8080/realms/tenant-01/protocol/openid-connect/certs
+  - issuer: http://localhost:8080/realms/tenant-02
+    url: http://oauth-2:8080/realms/tenant-02/protocol/openid-connect/certs
+
+cors_origins:
+  - http://localhost
+  - http://localhost:4200
+
 database:
   engine: postgres
   server: database

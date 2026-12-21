@@ -50,7 +50,9 @@
 				"bpruitt-goddard.mermaid-markdown-syntax-highlighting",
 				"mtxr.sqltools",
 				"mtxr.sqltools-driver-pg",
-				"fill-labs.dependi"
+				"fill-labs.dependi",
+				"rust-lang.rust-analyzer",
+				"vadimcn.vscode-lldb"
 			]
 		}
 	},

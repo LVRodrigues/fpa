@@ -4,8 +4,8 @@ import { environment } from '../environments/environment';
 export const authConfig: PassedInitialConfig = {
 	config: {
 		authority: 'http://localhost:8080/realms/default', 
-		redirectUrl: window.location.origin,
-		postLogoutRedirectUri: window.location.origin,
+		redirectUrl: document.baseURI,
+		postLogoutRedirectUri: document.baseURI,
 		clientId: 'fpa-client',
 		scope: 'openid profile offline_access ', // + your scopes
 		responseType: 'code',
