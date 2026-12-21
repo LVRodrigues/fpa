@@ -4,6 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { provideRouter } from '@angular/router';
 import { Subject } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ProjectsComponent } from './projects.component';
@@ -39,7 +40,7 @@ describe('ProjectsComponent', () => {
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
 			imports: [ProjectsComponent],
-			providers: [provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations()],
+			providers: [provideHttpClient(), provideHttpClientTesting(), provideNoopAnimations(), provideRouter([])],
 		}).compileComponents();
 		http = TestBed.inject(HttpTestingController);
 		fixture = TestBed.createComponent(ProjectsComponent);
@@ -55,6 +56,7 @@ describe('ProjectsComponent', () => {
 		const rows = fixture.nativeElement.querySelectorAll('tbody tr');
 		expect(rows.length).toBe(2);
 		expect(rows[0].textContent).toContain('Inventory');
+		expect(rows[0].querySelector('a').getAttribute('href')).toBe('/projects/project-a/boundaries');
 		expect(rows[0].textContent).toContain('Stock control');
 		expect(rows[1].textContent).toContain('—');
 		expect(component.totalRecords()).toBe(100);

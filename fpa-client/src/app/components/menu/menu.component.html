@@ -10,7 +10,7 @@
         <mat-icon>arrow_forward_ios</mat-icon>
         <button mat-raised-button (click)="navigateToProject()">
             <mat-icon>folder</mat-icon>
-            <span i18n="@@projectName">Project</span>
+            <span i18n="@@projectsTitle">Projects</span>
         </button>
         }
 
@@ -18,7 +18,7 @@
         <mat-icon>arrow_forward_ios</mat-icon>
         <button mat-raised-button (click)="navigateToBoundary()">
             <mat-icon>select_all</mat-icon>
-            <span i18n="@@menuBoundary">Boundary</span>
+            <span i18n="@@boundariesTitle">Boundaries</span>
         </button>
         }
 
@@ -37,12 +37,6 @@
     <button mat-raised-button (click)="navigateToProject()">
         <mat-icon>folder</mat-icon>
         <span i18n="@@projectsTitle">Projects</span>
-    </button>
-    }
-    @if (showBoundary() && !showFunction()) {
-    <button mat-raised-button (click)="navigateToBoundary()">
-        <mat-icon>add_to_photos</mat-icon>
-        <span i18n="@@menuAddBoundary">Add Boundary</span>
     </button>
     }
 

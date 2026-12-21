@@ -15,6 +15,8 @@ export enum Step {
 export class BreadcrumbService {
 
 	private step: WritableSignal<Step> = signal(Step.NONE);
+	private selectedProjectId = signal<string | null>(null);
+	readonly projectId = this.selectedProjectId.asReadonly();
 
 	constructor(
 		private router: Router
@@ -28,6 +30,7 @@ export class BreadcrumbService {
 					while (route!.firstChild) {
 						route = route.firstChild;
 					}
+					this.selectedProjectId.set(route.snapshot.paramMap.get('projectId'));
 					if (route.snapshot.data['step']) {
 						step = route.snapshot.data['step'];
 					}

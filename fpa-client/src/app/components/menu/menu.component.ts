@@ -40,7 +40,8 @@ export class MenuComponent {
     }
 
     navigateToBoundary() {
-        this.router.navigate(['/boundaries']);
+        const projectId = this.breadcrumb.projectId();
+        this.router.navigate(projectId ? ['/projects', projectId, 'boundaries'] : ['/projects']);
     }
 
     navigateToFunction() {

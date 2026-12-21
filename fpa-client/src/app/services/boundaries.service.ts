@@ -1,0 +1,43 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { Page } from './page';
+
+export interface BoundaryInput {
+	name: string;
+	description: string | null;
+}
+
+export interface Boundary extends BoundaryInput {
+	frontier: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class BoundariesService {
+	private readonly http = inject(HttpClient);
+	private readonly projectsUrl = `${environment.apiBaseUrl}/projects`;
+
+	private url(projectId: string): string {
+		return `${this.projectsUrl}/${encodeURIComponent(projectId)}/frontiers`;
+	}
+
+	list(projectId: string, page: number, size: number, name: string) {
+		let params = new HttpParams().set('page', page).set('size', size);
+		if (name) {
+			params = params.set('name', name);
+		}
+		return this.http.get<Page<Boundary>>(this.url(projectId), { params });
+	}
+
+	create(projectId: string, boundary: BoundaryInput) {
+		return this.http.post<Boundary>(this.url(projectId), boundary);
+	}
+
+	update(projectId: string, boundaryId: string, boundary: BoundaryInput) {
+		return this.http.put<Boundary>(`${this.url(projectId)}/${encodeURIComponent(boundaryId)}`, boundary);
+	}
+
+	remove(projectId: string, boundaryId: string) {
+		return this.http.delete<void>(`${this.url(projectId)}/${encodeURIComponent(boundaryId)}`);
+	}
+}

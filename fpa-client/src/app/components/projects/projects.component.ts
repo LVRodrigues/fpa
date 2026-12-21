@@ -10,33 +10,17 @@ import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/materi
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Project, ProjectsService } from '../../services/projects.service';
+import { createPaginatorIntl } from '../../services/paginator-intl';
 import { ProjectFormDialogComponent } from './project-form-dialog/project-form-dialog.component';
 import { ProjectDeleteDialogComponent } from './project-delete-dialog/project-delete-dialog.component';
-
-function createPaginatorIntl(): MatPaginatorIntl {
-	const intl = new MatPaginatorIntl();
-	intl.itemsPerPageLabel = $localize`:@@rowsPerPage:Rows per page:`;
-	intl.nextPageLabel = $localize`:@@nextPage:Next page`;
-	intl.previousPageLabel = $localize`:@@previousPage:Previous page`;
-	intl.firstPageLabel = $localize`:@@firstPage:First page`;
-	intl.lastPageLabel = $localize`:@@lastPage:Last page`;
-	intl.getRangeLabel = (page, pageSize, length) => {
-		if (length === 0 || pageSize === 0) {
-			return $localize`:@@zeroOfTotal:0 of ${length}:total: records`;
-		}
-		const start = page * pageSize + 1;
-		const end = Math.min(start + pageSize - 1, length);
-		return $localize`:@@rangeOfTotal:${start}:start:–${end}:end: of ${length}:total: records`;
-	};
-	return intl;
-}
 
 @Component({
 	selector: 'app-projects',
 	imports: [DatePipe, MatButtonModule, MatDialogModule, MatFormFieldModule, MatIconModule, MatInputModule,
-		MatPaginatorModule, MatProgressBarModule, MatSnackBarModule, MatTooltipModule],
+		MatPaginatorModule, MatProgressBarModule, MatSnackBarModule, MatTooltipModule, RouterLink],
 	providers: [{ provide: MatPaginatorIntl, useFactory: createPaginatorIntl }],
 	templateUrl: './projects.component.html',
 	styleUrl: './projects.component.scss',

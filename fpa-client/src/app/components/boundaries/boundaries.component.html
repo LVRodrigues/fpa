@@ -1,6 +1,123 @@
-<p>boundaries works!</p>
+<section class="boundaries" aria-labelledby="boundaries-title">
+	<a mat-button class="boundaries__back" routerLink="/projects">
+		<mat-icon>arrow_back</mat-icon>
+		<span i18n="@@backToProjects">Back to projects</span>
+	</a>
 
-<button mat-raised-button routerLink="/functions">
-    <mat-icon>functions</mat-icon>
-    Functions
-</button>
+	<header class="boundaries__header">
+		<div class="boundaries__heading">
+			@if (project(); as selected) {
+				<p class="boundaries__project">{{ selected.name }}</p>
+			}
+			<h1 id="boundaries-title" i18n="@@boundariesTitle">Boundaries</h1>
+		</div>
+
+		@if (project()) {
+			<form class="boundaries__search" (submit)="$event.preventDefault(); search()">
+				<mat-form-field appearance="outline" subscriptSizing="dynamic">
+					<mat-label i18n="@@searchBoundaryName">Boundary name</mat-label>
+					<mat-icon matIconPrefix>search</mat-icon>
+					<input matInput #searchInput [value]="searchTerm()" (input)="searchTerm.set(searchInput.value)">
+					@if (searchTerm() || filter()) {
+						<button mat-icon-button matIconSuffix type="button" (click)="clearSearch()"
+							aria-label="Clear search" i18n-aria-label="@@clearProjectSearch">
+							<mat-icon>close</mat-icon>
+						</button>
+					}
+				</mat-form-field>
+				<button mat-flat-button type="submit" i18n="@@searchProjects">Search</button>
+			</form>
+			<button mat-flat-button class="boundaries__add" type="button" (click)="openBoundaryForm()">
+				<mat-icon>add</mat-icon>
+				<span i18n="@@menuAddBoundary">Add Boundary</span>
+			</button>
+		}
+	</header>
+
+	<div class="boundaries__panel" [attr.aria-busy]="projectLoading() || loading()">
+		@if (projectLoading()) {
+			<mat-progress-bar mode="indeterminate" aria-hidden="true"></mat-progress-bar>
+			<div class="boundaries__status" role="status">
+				<p i18n="@@loadingSelectedProject">Loading project…</p>
+			</div>
+		} @else if (projectError()) {
+			<div class="boundaries__status" role="alert">
+				<mat-icon>error_outline</mat-icon>
+				<p>{{ projectError() }}</p>
+				<button mat-stroked-button type="button" (click)="loadProject()" i18n="@@retry">Retry</button>
+			</div>
+		} @else {
+			@if (loading()) {
+				<mat-progress-bar mode="indeterminate" aria-hidden="true"></mat-progress-bar>
+				<div class="boundaries__status" role="status">
+					<p i18n="@@loadingBoundaries">Loading boundaries…</p>
+				</div>
+			} @else if (error()) {
+				<div class="boundaries__status" role="alert">
+					<mat-icon>error_outline</mat-icon>
+					<p i18n="@@boundariesLoadError">Could not load boundaries. Please try again.</p>
+					<button mat-stroked-button type="button" (click)="retry()" i18n="@@retry">Retry</button>
+				</div>
+			} @else if (boundaries().length === 0) {
+				<div class="boundaries__status" role="status">
+					@if (filter()) {
+						<mat-icon>search_off</mat-icon>
+						<p i18n="@@noMatchingBoundaries">No boundaries match your search.</p>
+						<button mat-stroked-button type="button" (click)="clearSearch()" i18n="@@clearProjectSearch">Clear search</button>
+					} @else {
+						<mat-icon>select_all</mat-icon>
+						<p i18n="@@noBoundaries">No boundaries in this project yet.</p>
+					}
+				</div>
+			} @else {
+				<div class="boundaries__table-wrap">
+					<table role="table" aria-labelledby="boundaries-title">
+						<thead role="rowgroup">
+							<tr role="row">
+								<th role="columnheader" scope="col" i18n="@@menuBoundary">Boundary</th>
+								<th role="columnheader" scope="col" i18n="@@projectDescription">Description</th>
+								<th role="columnheader" scope="col" class="boundaries__actions" i18n="@@projectActions">Actions</th>
+							</tr>
+						</thead>
+						<tbody role="rowgroup">
+							@for (boundary of boundaries(); track boundary.frontier) {
+								<tr role="row">
+									<th role="rowheader" scope="row">
+										<div class="boundaries__name">
+											<mat-icon>select_all</mat-icon>
+											<span>{{ boundary.name }}</span>
+										</div>
+									</th>
+									<td role="cell">{{ boundary.description || '—' }}</td>
+									<td role="cell" class="boundaries__actions">
+										<button mat-icon-button type="button" (click)="openBoundaryForm(boundary)"
+											matTooltip="Edit boundary" i18n-matTooltip="@@editBoundary"
+											[attr.aria-label]="editLabel(boundary)">
+											<mat-icon>edit</mat-icon>
+										</button>
+										<button mat-icon-button class="boundaries__delete" type="button" (click)="confirmDelete(boundary)"
+											matTooltip="Delete boundary" i18n-matTooltip="@@deleteBoundary"
+											[attr.aria-label]="deleteLabel(boundary)">
+											<mat-icon>delete_outline</mat-icon>
+										</button>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+			}
+			<mat-paginator
+				[length]="totalRecords()"
+				[pageIndex]="pageIndex()"
+				[pageSize]="pageSize()"
+				[pageSizeOptions]="[5, 10, 25, 50]"
+				[showFirstLastButtons]="true"
+				[disabled]="loading() || error()"
+				(page)="changePage($event)"
+				aria-label="Boundary pages"
+				i18n-aria-label="@@boundaryPagesLabel">
+			</mat-paginator>
+		}
+	</div>
+</section>

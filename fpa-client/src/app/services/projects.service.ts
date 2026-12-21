@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
+import { Page } from './page';
 
 export interface ProjectInput {
 	name: string;
@@ -12,13 +13,7 @@ export interface Project extends ProjectInput {
 	time: string;
 }
 
-export interface ProjectPage {
-	pages: number;
-	index: number;
-	size: number;
-	records: number;
-	items: Project[];
-}
+export type ProjectPage = Page<Project>;
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
@@ -31,6 +26,10 @@ export class ProjectsService {
 			params = params.set('name', name);
 		}
 		return this.http.get<ProjectPage>(this.url, { params });
+	}
+
+	get(id: string) {
+		return this.http.get<Project>(`${this.url}/${encodeURIComponent(id)}`);
 	}
 
 	create(project: ProjectInput) {

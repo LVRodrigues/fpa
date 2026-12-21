@@ -110,6 +110,17 @@ async fn update(token: &String, project: &Uuid, data: &Data) -> Result<()> {
     assert_eq!(json.name, FRONTIER_NAME);
     assert_eq!(json.description.unwrap(), FRONTIER_DESCRIPTION);
 
+    let response = reqwest::Client::new()
+        .get(format!("{}/{}/frontiers/{}", URL, project, data.frontier))
+        .bearer_auth(token)
+        .send()
+        .await?;
+    assert_eq!(response.status(), StatusCode::OK);
+
+    let persisted = response.json::<Data>().await?;
+    assert_eq!(persisted.name, FRONTIER_NAME);
+    assert_eq!(persisted.description.unwrap(), FRONTIER_DESCRIPTION);
+
     Ok(())
 }
 

@@ -387,6 +387,34 @@
       <trans-unit id="projectUpdated" datatype="html"><source>Project updated.</source><target>Projeto atualizado.</target></trans-unit>
       <trans-unit id="projectCreatedSuccessfully" datatype="html"><source>Project created.</source><target>Projeto criado.</target></trans-unit>
       <trans-unit id="projectDeleted" datatype="html"><source>Project deleted.</source><target>Projeto excluído.</target></trans-unit>
+      <trans-unit id="backToProjects" datatype="html"><source>Back to projects</source><target>Voltar aos projetos</target></trans-unit>
+      <trans-unit id="boundariesTitle" datatype="html"><source>Boundaries</source><target>Fronteiras</target></trans-unit>
+      <trans-unit id="searchBoundaryName" datatype="html"><source>Boundary name</source><target>Nome da fronteira</target></trans-unit>
+      <trans-unit id="loadingSelectedProject" datatype="html"><source>Loading project…</source><target>Carregando projeto…</target></trans-unit>
+      <trans-unit id="loadingBoundaries" datatype="html"><source>Loading boundaries…</source><target>Carregando fronteiras…</target></trans-unit>
+      <trans-unit id="boundariesLoadError" datatype="html"><source>Could not load boundaries. Please try again.</source><target>Não foi possível carregar as fronteiras. Tente novamente.</target></trans-unit>
+      <trans-unit id="noMatchingBoundaries" datatype="html"><source>No boundaries match your search.</source><target>Nenhuma fronteira corresponde à pesquisa.</target></trans-unit>
+      <trans-unit id="noBoundaries" datatype="html"><source>No boundaries in this project yet.</source><target>Nenhuma fronteira cadastrada neste projeto.</target></trans-unit>
+      <trans-unit id="editBoundary" datatype="html"><source>Edit boundary</source><target>Editar fronteira</target></trans-unit>
+      <trans-unit id="deleteBoundary" datatype="html"><source>Delete boundary</source><target>Excluir fronteira</target></trans-unit>
+      <trans-unit id="boundaryPagesLabel" datatype="html"><source>Boundary pages</source><target>Páginas de fronteiras</target></trans-unit>
+      <trans-unit id="selectedProjectLoadError" datatype="html"><source>Could not load the selected project. Please try again.</source><target>Não foi possível carregar o projeto selecionado. Tente novamente.</target></trans-unit>
+      <trans-unit id="editBoundaryNamed" datatype="html"><source>Edit <x id="name" equiv-text="boundary.name"/></source><target>Editar <x id="name" equiv-text="boundary.name"/></target></trans-unit>
+      <trans-unit id="deleteBoundaryNamed" datatype="html"><source>Delete <x id="name" equiv-text="boundary.name"/></source><target>Excluir <x id="name" equiv-text="boundary.name"/></target></trans-unit>
+      <trans-unit id="boundaryUpdated" datatype="html"><source>Boundary updated.</source><target>Fronteira atualizada.</target></trans-unit>
+      <trans-unit id="boundaryCreated" datatype="html"><source>Boundary created.</source><target>Fronteira criada.</target></trans-unit>
+      <trans-unit id="boundaryDeleted" datatype="html"><source>Boundary deleted.</source><target>Fronteira excluída.</target></trans-unit>
+      <trans-unit id="confirmDeleteBoundary" datatype="html"><source>Delete <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ boundary.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>? This action cannot be undone.</source><target>Excluir <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ boundary.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>? Esta ação não pode ser desfeita.</target></trans-unit>
+      <trans-unit id="deleteBoundaryAction" datatype="html"><source>Delete</source><target>Excluir</target></trans-unit>
+      <trans-unit id="boundaryDeleteConstraints" datatype="html"><source>This boundary has related records and cannot be deleted.</source><target>Esta fronteira possui registros relacionados e não pode ser excluída.</target></trans-unit>
+      <trans-unit id="boundaryNotFound" datatype="html"><source>This boundary no longer exists.</source><target>Esta fronteira não existe mais.</target></trans-unit>
+      <trans-unit id="boundaryDeleteError" datatype="html"><source>Could not delete the boundary. Please try again.</source><target>Não foi possível excluir a fronteira. Tente novamente.</target></trans-unit>
+      <trans-unit id="boundaryNameRequired" datatype="html"><source>Enter the boundary name.</source><target>Informe o nome da fronteira.</target></trans-unit>
+      <trans-unit id="createBoundary" datatype="html"><source>Create boundary</source><target>Criar fronteira</target></trans-unit>
+      <trans-unit id="boundaryNameDuplicated" datatype="html"><source>A boundary with this name already exists in this project.</source><target>Já existe uma fronteira com esse nome neste projeto.</target></trans-unit>
+      <trans-unit id="boundarySaveError" datatype="html"><source>Could not save the boundary. Please try again.</source><target>Não foi possível salvar a fronteira. Tente novamente.</target></trans-unit>
+      <trans-unit id="viewProjectBoundaries" datatype="html"><source>View project boundaries</source><target>Acessar fronteiras do projeto</target></trans-unit>
+      <trans-unit id="singleRecord" datatype="html"><source>1 of 1 record</source><target>1 de 1 registro</target></trans-unit>
     </body>
   </file>
 </xliff>

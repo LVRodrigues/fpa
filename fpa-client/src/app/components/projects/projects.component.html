@@ -60,10 +60,12 @@
 						@for (project of projects(); track project.project) {
 							<tr role="row">
 								<th role="rowheader" scope="row">
-									<div class="projects__name">
+									<a class="projects__name projects__link" [routerLink]="['/projects', project.project, 'boundaries']"
+										matTooltip="View project boundaries" i18n-matTooltip="@@viewProjectBoundaries">
 										<mat-icon>folder</mat-icon>
 										<span>{{ project.name }}</span>
-									</div>
+										<mat-icon class="projects__open-icon">chevron_right</mat-icon>
+									</a>
 								</th>
 								<td role="cell">{{ project.description || '—' }}</td>
 								<td role="cell" class="projects__date">

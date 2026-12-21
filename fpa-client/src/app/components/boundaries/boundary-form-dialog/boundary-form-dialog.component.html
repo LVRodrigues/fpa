@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>
+	@if (boundary) {
+		<span i18n="@@editBoundary">Edit boundary</span>
+	} @else {
+		<span i18n="@@menuAddBoundary">Add Boundary</span>
+	}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+	<mat-dialog-content class="boundary-form" [attr.aria-busy]="saving()">
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@searchBoundaryName">Boundary name</mat-label>
+			<input matInput formControlName="name" maxlength="255" required [readonly]="saving()">
+			@if (form.controls.name.hasError('required') || form.controls.name.hasError('pattern')) {
+				<mat-error i18n="@@boundaryNameRequired">Enter the boundary name.</mat-error>
+			} @else if (form.controls.name.hasError('maxlength')) {
+				<mat-error i18n="@@projectNameMaxLength">Use no more than 255 characters.</mat-error>
+			}
+		</mat-form-field>
+
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@projectDescription">Description</mat-label>
+			<textarea matInput formControlName="description" rows="4" [readonly]="saving()"></textarea>
+		</mat-form-field>
+
+		@if (error()) {
+			<p class="boundary-form__error" role="alert">{{ error() }}</p>
+		}
+	</mat-dialog-content>
+
+	<mat-dialog-actions align="end">
+		<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
+		<button mat-flat-button type="submit" [disabled]="saving()">
+			@if (saving()) {
+				<span i18n="@@projectSaving">Saving…</span>
+			} @else if (boundary) {
+				<span i18n="@@saveProjectChanges">Save changes</span>
+			} @else {
+				<span i18n="@@createBoundary">Create boundary</span>
+			}
+		</button>
+	</mat-dialog-actions>
+</form>

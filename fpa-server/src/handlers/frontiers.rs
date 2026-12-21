@@ -347,6 +347,11 @@ pub async fn update(
         }
     };
 
+    match db.commit().await {
+        Ok(it) => it,
+        Err(_) => return Err(Error::DatabaseTransaction),
+    };
+
     trace!("::: {:?}", data);
     Ok((StatusCode::OK, Json(data)))
 }
