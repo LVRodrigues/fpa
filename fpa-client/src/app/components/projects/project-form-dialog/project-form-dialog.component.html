@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>
+	@if (project) {
+		<span i18n="@@editProject">Edit project</span>
+	} @else {
+		<span i18n="@@menuAddProject">Add Project</span>
+	}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+	<mat-dialog-content class="project-form" [attr.aria-busy]="saving()">
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@searchProjectName">Project name</mat-label>
+			<input matInput formControlName="name" maxlength="255" required [readonly]="saving()">
+			@if (form.controls.name.hasError('required') || form.controls.name.hasError('pattern')) {
+				<mat-error i18n="@@projectNameRequired">Enter the project name.</mat-error>
+			} @else if (form.controls.name.hasError('maxlength')) {
+				<mat-error i18n="@@projectNameMaxLength">Use no more than 255 characters.</mat-error>
+			}
+		</mat-form-field>
+
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@projectDescription">Description</mat-label>
+			<textarea matInput formControlName="description" rows="4" [readonly]="saving()"></textarea>
+		</mat-form-field>
+
+		@if (error()) {
+			<p class="project-form__error" role="alert">{{ error() }}</p>
+		}
+	</mat-dialog-content>
+
+	<mat-dialog-actions align="end">
+		<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
+		<button mat-flat-button type="submit" [disabled]="saving()">
+			@if (saving()) {
+				<span i18n="@@projectSaving">Saving…</span>
+			} @else if (project) {
+				<span i18n="@@saveProjectChanges">Save changes</span>
+			} @else {
+				<span i18n="@@createProject">Create project</span>
+			}
+		</button>
+	</mat-dialog-actions>
+</form>

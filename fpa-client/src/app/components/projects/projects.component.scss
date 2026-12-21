@@ -39,6 +39,10 @@
 	}
 }
 
+.projects__add {
+	white-space: nowrap;
+}
+
 .projects__panel {
 	background: var(--mat-sys-surface-container-lowest);
 	border: 1px solid var(--mat-sys-outline-variant);
@@ -97,6 +101,16 @@ tbody td {
 	width: 16%;
 }
 
+.projects__actions {
+	text-align: right;
+	white-space: nowrap;
+	width: 1%;
+}
+
+.projects__delete {
+	color: var(--mat-sys-error);
+}
+
 .projects__mobile-label {
 	display: none;
 }
@@ -129,14 +143,14 @@ mat-paginator {
 
 @media (max-width: 600px) {
 	.projects__header {
-		align-items: flex-start;
-		flex-direction: column;
+		align-items: center;
 		margin-bottom: 16px;
 	}
 
 	.projects__search {
-		flex: auto;
+		flex: 1 1 100%;
 		max-width: none;
+		order: 1;
 		width: 100%;
 	}
 
@@ -181,6 +195,12 @@ mat-paginator {
 	.projects__date {
 		font-size: 0.75rem;
 		white-space: normal;
+	}
+
+	.projects__actions {
+		margin-left: 0;
+		margin-top: 4px;
+		width: auto;
 	}
 
 	.projects__mobile-label {

@@ -16,6 +16,10 @@
 			</mat-form-field>
 			<button mat-flat-button type="submit" i18n="@@searchProjects">Search</button>
 		</form>
+		<button mat-flat-button class="projects__add" type="button" (click)="openProjectForm()">
+			<mat-icon>add</mat-icon>
+			<span i18n="@@menuAddProject">Add Project</span>
+		</button>
 	</header>
 
 	<div class="projects__panel" [attr.aria-busy]="loading()">
@@ -49,6 +53,7 @@
 							<th role="columnheader" scope="col" i18n="@@projectName">Project</th>
 							<th role="columnheader" scope="col" i18n="@@projectDescription">Description</th>
 							<th role="columnheader" scope="col" i18n="@@projectCreated">Created</th>
+							<th role="columnheader" scope="col" class="projects__actions" i18n="@@projectActions">Actions</th>
 						</tr>
 					</thead>
 					<tbody role="rowgroup">
@@ -64,6 +69,18 @@
 								<td role="cell" class="projects__date">
 									<span class="projects__mobile-label" aria-hidden="true" i18n="@@projectCreated">Created</span>
 									<time [attr.datetime]="project.time">{{ project.time | date: 'mediumDate' }}</time>
+								</td>
+								<td role="cell" class="projects__actions">
+									<button mat-icon-button type="button" (click)="openProjectForm(project)"
+										matTooltip="Edit project" i18n-matTooltip="@@editProject"
+										[attr.aria-label]="editLabel(project)">
+										<mat-icon>edit</mat-icon>
+									</button>
+									<button mat-icon-button class="projects__delete" type="button" (click)="confirmDelete(project)"
+										matTooltip="Delete project" i18n-matTooltip="@@deleteProject"
+										[attr.aria-label]="deleteLabel(project)">
+										<mat-icon>delete_outline</mat-icon>
+									</button>
 								</td>
 							</tr>
 						}

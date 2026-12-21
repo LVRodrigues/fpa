@@ -364,6 +364,29 @@
       <trans-unit id="lastPage" datatype="html"><source>Last page</source><target>Última página</target></trans-unit>
       <trans-unit id="zeroOfTotal" datatype="html"><source>0 of <x id="total" equiv-text="length"/> records</source><target>0 de <x id="total" equiv-text="length"/> registros</target></trans-unit>
       <trans-unit id="rangeOfTotal" datatype="html"><source><x id="start" equiv-text="start"/>–<x id="end" equiv-text="end"/> of <x id="total" equiv-text="length"/> records</source><target><x id="start" equiv-text="start"/>–<x id="end" equiv-text="end"/> de <x id="total" equiv-text="length"/> registros</target></trans-unit>
+      <trans-unit id="deleteProject" datatype="html"><source>Delete project</source><target>Excluir projeto</target></trans-unit>
+      <trans-unit id="confirmDeleteProject" datatype="html"><source>Delete <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ project.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>? This action cannot be undone.</source><target>Excluir <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ project.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>? Esta ação não pode ser desfeita.</target></trans-unit>
+      <trans-unit id="cancel" datatype="html"><source>Cancel</source><target>Cancelar</target></trans-unit>
+      <trans-unit id="projectDeleting" datatype="html"><source>Deleting…</source><target>Excluindo…</target></trans-unit>
+      <trans-unit id="deleteProjectAction" datatype="html"><source>Delete</source><target>Excluir</target></trans-unit>
+      <trans-unit id="projectDeleteConstraints" datatype="html"><source>This project has related records and cannot be deleted.</source><target>Este projeto possui registros relacionados e não pode ser excluído.</target></trans-unit>
+      <trans-unit id="projectNotFound" datatype="html"><source>This project no longer exists.</source><target>Este projeto não existe mais.</target></trans-unit>
+      <trans-unit id="projectSessionExpired" datatype="html"><source>Your session has expired. Sign in again.</source><target>Sua sessão expirou. Entre novamente.</target></trans-unit>
+      <trans-unit id="projectDeleteError" datatype="html"><source>Could not delete the project. Please try again.</source><target>Não foi possível excluir o projeto. Tente novamente.</target></trans-unit>
+      <trans-unit id="editProject" datatype="html"><source>Edit project</source><target>Editar projeto</target></trans-unit>
+      <trans-unit id="projectNameRequired" datatype="html"><source>Enter the project name.</source><target>Informe o nome do projeto.</target></trans-unit>
+      <trans-unit id="projectNameMaxLength" datatype="html"><source>Use no more than 255 characters.</source><target>Use no máximo 255 caracteres.</target></trans-unit>
+      <trans-unit id="projectSaving" datatype="html"><source>Saving…</source><target>Salvando…</target></trans-unit>
+      <trans-unit id="saveProjectChanges" datatype="html"><source>Save changes</source><target>Salvar alterações</target></trans-unit>
+      <trans-unit id="createProject" datatype="html"><source>Create project</source><target>Criar projeto</target></trans-unit>
+      <trans-unit id="projectNameDuplicated" datatype="html"><source>A project with this name already exists.</source><target>Já existe um projeto com esse nome.</target></trans-unit>
+      <trans-unit id="projectSaveError" datatype="html"><source>Could not save the project. Please try again.</source><target>Não foi possível salvar o projeto. Tente novamente.</target></trans-unit>
+      <trans-unit id="projectActions" datatype="html"><source>Actions</source><target>Ações</target></trans-unit>
+      <trans-unit id="editProjectNamed" datatype="html"><source>Edit <x id="name" equiv-text="project.name"/></source><target>Editar <x id="name" equiv-text="project.name"/></target></trans-unit>
+      <trans-unit id="deleteProjectNamed" datatype="html"><source>Delete <x id="name" equiv-text="project.name"/></source><target>Excluir <x id="name" equiv-text="project.name"/></target></trans-unit>
+      <trans-unit id="projectUpdated" datatype="html"><source>Project updated.</source><target>Projeto atualizado.</target></trans-unit>
+      <trans-unit id="projectCreatedSuccessfully" datatype="html"><source>Project created.</source><target>Projeto criado.</target></trans-unit>
+      <trans-unit id="projectDeleted" datatype="html"><source>Project deleted.</source><target>Projeto excluído.</target></trans-unit>
     </body>
   </file>
 </xliff>

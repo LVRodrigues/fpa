@@ -1,9 +1,14 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting, TestRequest } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { provideNoopAnimations } from '@angular/platform-browser/animations';
+import { Subject } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ProjectsComponent } from './projects.component';
+import { ProjectFormDialogComponent } from './project-form-dialog/project-form-dialog.component';
+import { ProjectDeleteDialogComponent } from './project-delete-dialog/project-delete-dialog.component';
 
 const projects = [
 	{ project: 'project-a', name: 'Inventory', description: 'Stock control', time: '2026-01-15T12:00:00Z' },
@@ -117,5 +122,63 @@ describe('ProjectsComponent', () => {
 		request(10).flush({ pages: 2, index: 10, size: 0, records: 15, items: [] });
 		respond(request(2), 2, 15);
 		expect(component.pageIndex()).toBe(1);
+	});
+
+	it('opens the create form and refreshes the list after a successful save', () => {
+		respond(request());
+		const closed = new Subject<boolean>();
+		const open = spyOn(fixture.debugElement.injector.get(MatDialog), 'open').and.returnValue({
+			afterClosed: () => closed.asObservable(),
+		} as MatDialogRef<unknown, boolean>);
+		const notice = spyOn(fixture.debugElement.injector.get(MatSnackBar), 'open');
+		fixture.nativeElement.querySelector('.projects__add').click();
+		expect(open).toHaveBeenCalledWith(ProjectFormDialogComponent, jasmine.objectContaining({ data: null }));
+		closed.next(true);
+		respond(request(), 1, 101);
+		expect(notice).toHaveBeenCalled();
+		expect(component.totalRecords()).toBe(101);
+	});
+
+	it('opens edit for the selected project and preserves search and pagination after success', () => {
+		respond(request());
+		component.searchTerm.set('Inventory');
+		component.search();
+		respond(request(1, 10, 'Inventory'), 1, 15);
+		component.changePage({ pageIndex: 1, pageSize: 10, length: 15 });
+		respond(request(2, 10, 'Inventory'), 2, 15);
+		const closed = new Subject<boolean>();
+		const open = spyOn(fixture.debugElement.injector.get(MatDialog), 'open').and.returnValue({
+			afterClosed: () => closed.asObservable(),
+		} as MatDialogRef<unknown, boolean>);
+		spyOn(fixture.debugElement.injector.get(MatSnackBar), 'open');
+		fixture.nativeElement.querySelector('[aria-label="Edit Inventory"]').click();
+		expect(open).toHaveBeenCalledWith(ProjectFormDialogComponent, jasmine.objectContaining({ data: projects[0] }));
+		closed.next(true);
+		respond(request(2, 10, 'Inventory'), 2, 15);
+		expect(component.pageIndex()).toBe(1);
+	});
+
+	it('does not refresh after cancelling deletion and corrects pagination after deleting', () => {
+		respond(request());
+		component.changePage({ pageIndex: 9, pageSize: 10, length: 100 });
+		respond(request(10), 10);
+		const closed = new Subject<boolean>();
+		const open = spyOn(fixture.debugElement.injector.get(MatDialog), 'open').and.returnValue({
+			afterClosed: () => closed.asObservable(),
+		} as MatDialogRef<unknown, boolean>);
+		spyOn(fixture.debugElement.injector.get(MatSnackBar), 'open');
+		fixture.nativeElement.querySelector('[aria-label="Delete Inventory"]').click();
+		expect(open).toHaveBeenCalledWith(ProjectDeleteDialogComponent, jasmine.objectContaining({ data: projects[0] }));
+		closed.next(false);
+		closed.complete();
+		http.expectNone((req) => req.url === `${environment.apiBaseUrl}/projects`);
+
+		const confirmed = new Subject<boolean>();
+		open.and.returnValue({ afterClosed: () => confirmed.asObservable() } as MatDialogRef<unknown, boolean>);
+		fixture.nativeElement.querySelector('[aria-label="Delete Inventory"]').click();
+		confirmed.next(true);
+		request(10).flush({ pages: 9, index: 10, size: 0, records: 90, items: [] });
+		respond(request(9), 9, 90);
+		expect(component.pageIndex()).toBe(8);
 	});
 });

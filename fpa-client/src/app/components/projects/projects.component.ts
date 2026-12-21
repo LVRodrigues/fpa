@@ -1,30 +1,19 @@
 import { DatePipe } from '@angular/common';
-import { HttpClient, HttpParams } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Subscription } from 'rxjs';
-import { environment } from '../../../environments/environment';
-
-interface Project {
-	project: string;
-	name: string;
-	description: string | null;
-	time: string;
-}
-
-interface ProjectPage {
-	pages: number;
-	index: number;
-	size: number;
-	records: number;
-	items: Project[];
-}
+import { Project, ProjectsService } from '../../services/projects.service';
+import { ProjectFormDialogComponent } from './project-form-dialog/project-form-dialog.component';
+import { ProjectDeleteDialogComponent } from './project-delete-dialog/project-delete-dialog.component';
 
 function createPaginatorIntl(): MatPaginatorIntl {
 	const intl = new MatPaginatorIntl();
@@ -46,14 +35,17 @@ function createPaginatorIntl(): MatPaginatorIntl {
 
 @Component({
 	selector: 'app-projects',
-	imports: [DatePipe, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatPaginatorModule, MatProgressBarModule],
+	imports: [DatePipe, MatButtonModule, MatDialogModule, MatFormFieldModule, MatIconModule, MatInputModule,
+		MatPaginatorModule, MatProgressBarModule, MatSnackBarModule, MatTooltipModule],
 	providers: [{ provide: MatPaginatorIntl, useFactory: createPaginatorIntl }],
 	templateUrl: './projects.component.html',
 	styleUrl: './projects.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsComponent implements OnInit {
-	private readonly http = inject(HttpClient);
+	private readonly service = inject(ProjectsService);
+	private readonly dialog = inject(MatDialog);
+	private readonly snackBar = inject(MatSnackBar);
 	private readonly destroyRef = inject(DestroyRef);
 	private request?: Subscription;
 	readonly projects = signal<Project[]>([]);
@@ -91,6 +83,45 @@ export class ProjectsComponent implements OnInit {
 		this.loadPage(this.pageIndex(), this.pageSize());
 	}
 
+	editLabel(project: Project): string {
+		return $localize`:@@editProjectNamed:Edit ${project.name}:name:`;
+	}
+
+	deleteLabel(project: Project): string {
+		return $localize`:@@deleteProjectNamed:Delete ${project.name}:name:`;
+	}
+
+	openProjectForm(project: Project | null = null): void {
+		const dialog = this.dialog.open<ProjectFormDialogComponent, Project | null, boolean>(ProjectFormDialogComponent, {
+			data: project,
+			width: '480px',
+			maxWidth: 'calc(100vw - 32px)',
+		});
+		dialog.afterClosed().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((saved) => {
+			if (saved) {
+				const message = project
+					? $localize`:@@projectUpdated:Project updated.`
+					: $localize`:@@projectCreatedSuccessfully:Project created.`;
+				this.snackBar.open(message, undefined, { duration: 4000 });
+				this.retry();
+			}
+		});
+	}
+
+	confirmDelete(project: Project): void {
+		const dialog = this.dialog.open<ProjectDeleteDialogComponent, Project, boolean>(ProjectDeleteDialogComponent, {
+			data: project,
+			width: '440px',
+			maxWidth: 'calc(100vw - 32px)',
+		});
+		dialog.afterClosed().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((deleted) => {
+			if (deleted) {
+				this.snackBar.open($localize`:@@projectDeleted:Project deleted.`, undefined, { duration: 4000 });
+				this.retry();
+			}
+		});
+	}
+
 	private loadPage(pageIndex: number, size: number): void {
 		this.request?.unsubscribe();
 		this.pageIndex.set(pageIndex);
@@ -98,13 +129,7 @@ export class ProjectsComponent implements OnInit {
 		this.loading.set(true);
 		this.error.set(false);
 
-		let params = new HttpParams().set('page', pageIndex + 1).set('size', size);
-		const name = this.filter();
-		if (name) {
-			params = params.set('name', name);
-		}
-
-		this.request = this.http.get<ProjectPage>(`${environment.apiBaseUrl}/projects`, { params }).pipe(
+		this.request = this.service.list(pageIndex + 1, size, this.filter()).pipe(
 			takeUntilDestroyed(this.destroyRef),
 		).subscribe({
 			next: (result) => {

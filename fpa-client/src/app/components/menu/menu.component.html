@@ -39,12 +39,6 @@
         <span i18n="@@projectsTitle">Projects</span>
     </button>
     }
-    @if (showProject() && !showBoundary()) {
-    <button mat-raised-button (click)="navigateToProject()">
-        <mat-icon>create_new_folder</mat-icon>
-        <span i18n="@@menuAddProject">Add Project</span>
-    </button>
-    }
     @if (showBoundary() && !showFunction()) {
     <button mat-raised-button (click)="navigateToBoundary()">
         <mat-icon>add_to_photos</mat-icon>
