@@ -1,8 +1,14 @@
 import { DatePipe } from '@angular/common';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { Subscription } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 interface Project {
@@ -40,7 +46,7 @@ function createPaginatorIntl(): MatPaginatorIntl {
 
 @Component({
 	selector: 'app-projects',
-	imports: [DatePipe, MatButtonModule, MatPaginatorModule],
+	imports: [DatePipe, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatPaginatorModule, MatProgressBarModule],
 	providers: [{ provide: MatPaginatorIntl, useFactory: createPaginatorIntl }],
 	templateUrl: './projects.component.html',
 	styleUrl: './projects.component.scss',
@@ -48,32 +54,68 @@ function createPaginatorIntl(): MatPaginatorIntl {
 })
 export class ProjectsComponent implements OnInit {
 	private readonly http = inject(HttpClient);
+	private readonly destroyRef = inject(DestroyRef);
+	private request?: Subscription;
 	readonly projects = signal<Project[]>([]);
 	readonly totalRecords = signal(0);
 	readonly pageIndex = signal(0);
 	readonly pageSize = signal(10);
+	readonly searchTerm = signal('');
+	readonly filter = signal('');
 	readonly loading = signal(false);
 	readonly error = signal(false);
 
 	ngOnInit(): void {
-		this.loadPage(1, this.pageSize());
+		this.loadPage(0, this.pageSize());
+	}
+
+	search(): void {
+		const name = this.searchTerm().trim();
+		this.searchTerm.set(name);
+		this.filter.set(name);
+		this.totalRecords.set(0);
+		this.projects.set([]);
+		this.loadPage(0, this.pageSize());
+	}
+
+	clearSearch(): void {
+		this.searchTerm.set('');
+		this.search();
 	}
 
 	changePage(event: PageEvent): void {
-		this.pageSize.set(event.pageSize);
-		this.loadPage(event.pageIndex + 1, event.pageSize);
+		this.loadPage(event.pageIndex, event.pageSize);
 	}
 
-	private loadPage(page: number, size: number): void {
-		const params = new HttpParams().set('page', page).set('size', size);
+	retry(): void {
+		this.loadPage(this.pageIndex(), this.pageSize());
+	}
+
+	private loadPage(pageIndex: number, size: number): void {
+		this.request?.unsubscribe();
+		this.pageIndex.set(pageIndex);
+		this.pageSize.set(size);
 		this.loading.set(true);
 		this.error.set(false);
 
-		this.http.get<ProjectPage>(`${environment.apiBaseUrl}/projects`, { params }).subscribe({
+		let params = new HttpParams().set('page', pageIndex + 1).set('size', size);
+		const name = this.filter();
+		if (name) {
+			params = params.set('name', name);
+		}
+
+		this.request = this.http.get<ProjectPage>(`${environment.apiBaseUrl}/projects`, { params }).pipe(
+			takeUntilDestroyed(this.destroyRef),
+		).subscribe({
 			next: (result) => {
+				const lastPageIndex = Math.max(0, Math.ceil(result.records / size) - 1);
+				if (result.records > 0 && pageIndex > lastPageIndex) {
+					this.loadPage(lastPageIndex, size);
+					return;
+				}
 				this.projects.set(result.items);
 				this.totalRecords.set(result.records);
-				this.pageIndex.set(result.index - 1);
+				this.pageIndex.set(result.records === 0 ? 0 : result.index - 1);
 				this.loading.set(false);
 			},
 			error: () => {
