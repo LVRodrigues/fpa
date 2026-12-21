@@ -23,6 +23,13 @@
 			<textarea matInput formControlName="description" rows="4" [readonly]="saving()"></textarea>
 		</mat-form-field>
 
+		<fieldset class="boundary-form__adjustments">
+			<legend i18n="@@boundaryCalculationFactors">Calculation factors</legend>
+			<mat-checkbox formControlName="use_adjustment_factors" i18n="@@useAdjustmentFactors">Use methodological adjustment factors</mat-checkbox>
+			<mat-checkbox formControlName="use_empirical_factors" i18n="@@useEmpiricalFactors">Use empirical factors</mat-checkbox>
+			<p i18n="@@boundaryFactorsHelp">Set the individual values in the boundary adjustment factors dialog. Disabling a group preserves its values.</p>
+		</fieldset>
+
 		@if (error()) {
 			<p class="boundary-form__error" role="alert">{{ error() }}</p>
 		}

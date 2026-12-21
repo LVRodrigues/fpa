@@ -133,6 +133,10 @@ pub struct FrontierParam {
     pub name: String,
     /// Description for the Frontier.
     pub description: Option<String>,
+    /// Apply methodological adjustment factors. Omission preserves the setting on update.
+    pub use_adjustment_factors: Option<bool>,
+    /// Apply empirical factors. Omission preserves the setting on update.
+    pub use_empirical_factors: Option<bool>,
 }
 
 /// Create a new Frontier for a selected Project.
@@ -172,6 +176,8 @@ pub async fn create(
         frontier: Set(Uuid::now_v7()),
         name: Set(params.name.to_owned()),
         description: Set(params.description.to_owned()),
+        use_adjustment_factors: Set(params.use_adjustment_factors.unwrap_or(false)),
+        use_empirical_factors: Set(params.use_empirical_factors.unwrap_or(false)),
     };
     let frontier = match frontier.insert(&db).await {
         Ok(v) => v,
@@ -334,6 +340,12 @@ pub async fn update(
     let mut data: ActiveModel = data.into();
     data.name = Set(params.name);
     data.description = Set(params.description);
+    if let Some(value) = params.use_adjustment_factors {
+        data.use_adjustment_factors = Set(value);
+    }
+    if let Some(value) = params.use_empirical_factors {
+        data.use_empirical_factors = Set(value);
+    }
 
     let data: Model = match data.update(&db).await {
         Ok(v) => v,

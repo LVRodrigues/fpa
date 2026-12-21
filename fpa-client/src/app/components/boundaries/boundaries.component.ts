@@ -145,6 +145,27 @@ export class BoundariesComponent implements OnInit {
 		});
 	}
 
+	async openAdjustments(boundary: Boundary): Promise<void> {
+		const project = this.project();
+		if (!project) {
+			return;
+		}
+		const { AdjustmentsDialogComponent } = await import('./adjustments-dialog/adjustments-dialog.component');
+		if (this.project()?.project !== project.project) {
+			return;
+		}
+		const dialog = this.dialog.open(AdjustmentsDialogComponent, {
+			data: { project, boundary },
+			width: '820px',
+			maxWidth: 'calc(100vw - 32px)',
+		});
+		dialog.afterClosed().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(saved => {
+			if (saved) {
+				this.snackBar.open($localize`:@@adjustmentsSaved:Adjustment factors saved.`, undefined, { duration: 4000 });
+			}
+		});
+	}
+
 	confirmDelete(boundary: Boundary): void {
 		const project = this.project();
 		if (!project) {

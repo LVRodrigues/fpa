@@ -6,6 +6,8 @@ import { Page } from './page';
 export interface BoundaryInput {
 	name: string;
 	description: string | null;
+	use_adjustment_factors?: boolean;
+	use_empirical_factors?: boolean;
 }
 
 export interface Boundary extends BoundaryInput {

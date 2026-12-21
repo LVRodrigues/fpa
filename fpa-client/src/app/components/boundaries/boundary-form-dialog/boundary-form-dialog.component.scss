@@ -9,3 +9,19 @@
 	color: var(--mat-sys-error);
 	margin: 0;
 }
+
+.boundary-form__adjustments {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--mat-sys-outline-variant);
+	border-radius: 8px;
+	padding: 8px 12px;
+	margin: 0;
+	min-width: 0;
+
+	p {
+		margin: 4px 0;
+		font-size: 0.875rem;
+		color: var(--mat-sys-on-surface-variant);
+	}
+}

@@ -475,6 +475,48 @@
       <trans-unit id="functionEE" datatype="html"><source>External Input</source><target>Entrada Externa</target></trans-unit>
       <trans-unit id="functionCE" datatype="html"><source>External Inquiry</source><target>Consulta Externa</target></trans-unit>
       <trans-unit id="functionSE" datatype="html"><source>External Output</source><target>Saída Externa</target></trans-unit>
+      <trans-unit id="adjustBoundaryFactors" datatype="html"><source>Boundary adjustment factors</source><target>Fatores de ajuste da fronteira</target></trans-unit>
+      <trans-unit id="adjustmentsLoadError" datatype="html"><source>Could not load the factors.</source><target>Não foi possível carregar os fatores.</target></trans-unit>
+      <trans-unit id="methodologicalFactors" datatype="html"><source>Methodological adjustment factors</source><target>Fatores de ajuste metodológicos</target></trans-unit>
+      <trans-unit id="factorsEnabled" datatype="html"><source>Enabled</source><target>Ativados</target></trans-unit>
+      <trans-unit id="factorsDisabled" datatype="html"><source>Disabled</source><target>Desativados</target></trans-unit>
+      <trans-unit id="totalInfluence" datatype="html"><source>Total influence</source><target>Grau de influência total</target></trans-unit>
+      <trans-unit id="adjustmentMultiplier" datatype="html"><source>Applied adjustment multiplier</source><target>Multiplicador de ajuste aplicado</target></trans-unit>
+      <trans-unit id="enableFactorsInBoundary" datatype="html"><source>Enable this group in the boundary settings to apply it to calculations.</source><target>Ative este grupo nas configurações da fronteira para aplicá-lo aos cálculos.</target></trans-unit>
+      <trans-unit id="empiricalFactors" datatype="html"><source>Empirical factors</source><target>Fatores empíricos</target></trans-unit>
+      <trans-unit id="productivityUnit" datatype="html"><source>Productivity range (1–50)</source><target>Faixa de produtividade (1–50)</target></trans-unit>
+      <trans-unit id="adjustmentsSaveError" datatype="html"><source>Some changes could not be saved. Successfully saved values are retained; retry to save the remaining changes.</source><target>Algumas alterações não puderam ser salvas. Os valores já salvos foram mantidos. Tente novamente para salvar as alterações restantes.</target></trans-unit>
+      <trans-unit id="boundaryAdjustmentFactors" datatype="html"><source>Adjustment factors</source><target>Fatores de ajuste</target></trans-unit>
+      <trans-unit id="adjustmentsSaved" datatype="html"><source>Adjustment factors saved.</source><target>Fatores de ajuste salvos.</target></trans-unit>
+      <trans-unit id="boundaryCalculationFactors" datatype="html"><source>Calculation factors</source><target>Fatores de cálculo</target></trans-unit>
+      <trans-unit id="useAdjustmentFactors" datatype="html"><source>Use methodological adjustment factors</source><target>Usar fatores de ajuste metodológicos</target></trans-unit>
+      <trans-unit id="useEmpiricalFactors" datatype="html"><source>Use empirical factors</source><target>Usar fatores empíricos</target></trans-unit>
+      <trans-unit id="boundaryFactorsHelp" datatype="html"><source>Set the individual values in the boundary adjustment factors dialog. Disabling a group preserves its values.</source><target>Defina os valores individuais no diálogo de fatores de ajuste da fronteira. Desativar um grupo preserva seus valores.</target></trans-unit>
+      <trans-unit id="factorDataCommunications" datatype="html"><source>Data communications</source><target>Comunicação de dados</target></trans-unit>
+      <trans-unit id="factorDistributedDataProcessing" datatype="html"><source>Distributed data processing</source><target>Processamento distribuído de dados</target></trans-unit>
+      <trans-unit id="factorPerformance" datatype="html"><source>Performance</source><target>Desempenho</target></trans-unit>
+      <trans-unit id="factorHeavilyUsedConfiguration" datatype="html"><source>Heavily used configuration</source><target>Configuração intensamente utilizada</target></trans-unit>
+      <trans-unit id="factorTransactionRate" datatype="html"><source>Transaction rate</source><target>Taxa de transações</target></trans-unit>
+      <trans-unit id="factorOnlineDataEntry" datatype="html"><source>Online data entry</source><target>Entrada de dados on-line</target></trans-unit>
+      <trans-unit id="factorEndUserEfficiency" datatype="html"><source>End-user efficiency</source><target>Eficiência do usuário final</target></trans-unit>
+      <trans-unit id="factorOnlineUpdate" datatype="html"><source>Online update</source><target>Atualização on-line</target></trans-unit>
+      <trans-unit id="factorComplexProcessing" datatype="html"><source>Complex processing</source><target>Processamento complexo</target></trans-unit>
+      <trans-unit id="factorReusability" datatype="html"><source>Reusability</source><target>Reusabilidade</target></trans-unit>
+      <trans-unit id="factorInstallationEase" datatype="html"><source>Installation ease</source><target>Facilidade de instalação</target></trans-unit>
+      <trans-unit id="factorOperationalEase" datatype="html"><source>Operational ease</source><target>Facilidade operacional</target></trans-unit>
+      <trans-unit id="factorMultipleSites" datatype="html"><source>Multiple sites</source><target>Múltiplos locais</target></trans-unit>
+      <trans-unit id="factorFacilitateChange" datatype="html"><source>Facilitate change</source><target>Facilidade de mudanças</target></trans-unit>
+      <trans-unit id="empiricalProductivity" datatype="html"><source>Productivity</source><target>Produtividade</target></trans-unit>
+      <trans-unit id="empiricalCoordination" datatype="html"><source>Coordination</source><target>Coordenação</target></trans-unit>
+      <trans-unit id="empiricalDeployment" datatype="html"><source>Deployment</source><target>Implantação</target></trans-unit>
+      <trans-unit id="empiricalPlanning" datatype="html"><source>Planning</source><target>Planejamento</target></trans-unit>
+      <trans-unit id="empiricalTesting" datatype="html"><source>Testing</source><target>Testes</target></trans-unit>
+      <trans-unit id="influenceAbsent" datatype="html"><source>Absent</source><target>Ausente</target></trans-unit>
+      <trans-unit id="influenceMinimum" datatype="html"><source>Minimum</source><target>Mínima</target></trans-unit>
+      <trans-unit id="influenceModerate" datatype="html"><source>Moderate</source><target>Moderada</target></trans-unit>
+      <trans-unit id="influenceAverage" datatype="html"><source>Average</source><target>Média</target></trans-unit>
+      <trans-unit id="influenceSignificant" datatype="html"><source>Significant</source><target>Significativa</target></trans-unit>
+      <trans-unit id="influenceStrong" datatype="html"><source>Strong</source><target>Forte</target></trans-unit>
     </body>
   </file>
 </xliff>

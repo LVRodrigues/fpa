@@ -9,7 +9,7 @@ import { BoundaryFormDialogComponent } from './boundary-form-dialog.component';
 
 const projectId = 'project-a';
 const url = `${environment.apiBaseUrl}/projects/${projectId}/frontiers`;
-const boundary: Boundary = { frontier: 'boundary-a', name: 'Warehouse', description: 'Storage' };
+const boundary: Boundary = { frontier: 'boundary-a', name: 'Warehouse', description: 'Storage', use_adjustment_factors: true, use_empirical_factors: false };
 
 describe('BoundaryFormDialogComponent', () => {
 	let dialog: { close: jasmine.Spy; disableClose: boolean };
@@ -39,12 +39,12 @@ describe('BoundaryFormDialogComponent', () => {
 		component.save();
 		expect(component.form.invalid).toBeTrue();
 		http.expectNone(url);
-		component.form.setValue({ name: '  Warehouse  ', description: '' });
+		component.form.setValue({ name: '  Warehouse  ', description: '', use_adjustment_factors: true, use_empirical_factors: true });
 		component.save();
 		component.save();
 		const request = http.expectOne(url);
 		expect(request.request.method).toBe('POST');
-		expect(request.request.body).toEqual({ name: 'Warehouse', description: null });
+		expect(request.request.body).toEqual({ name: 'Warehouse', description: null, use_adjustment_factors: true, use_empirical_factors: true });
 		request.flush(boundary, { status: 201, statusText: 'Created' });
 		expect(dialog.close).toHaveBeenCalledOnceWith(true);
 	});
@@ -52,12 +52,14 @@ describe('BoundaryFormDialogComponent', () => {
 	it('pre-fills and updates the scoped boundary', () => {
 		const component = setup(boundary);
 		const http = TestBed.inject(HttpTestingController);
-		expect(component.form.getRawValue()).toEqual({ name: 'Warehouse', description: 'Storage' });
+		expect(component.form.getRawValue()).toEqual({ name: 'Warehouse', description: 'Storage', use_adjustment_factors: true, use_empirical_factors: false });
 		component.form.controls.name.setValue('Updated');
+		component.form.controls.use_adjustment_factors.setValue(false);
+		component.form.controls.use_empirical_factors.setValue(true);
 		component.save();
 		const request = http.expectOne(`${url}/${boundary.frontier}`);
 		expect(request.request.method).toBe('PUT');
-		expect(request.request.body).toEqual({ name: 'Updated', description: 'Storage' });
+		expect(request.request.body).toEqual({ name: 'Updated', description: 'Storage', use_adjustment_factors: false, use_empirical_factors: true });
 		request.flush({ ...boundary, name: 'Updated' });
 		expect(dialog.close).toHaveBeenCalledOnceWith(true);
 	});
@@ -65,11 +67,11 @@ describe('BoundaryFormDialogComponent', () => {
 	it('keeps the data and dialog open on a duplicate name', () => {
 		const component = setup(null);
 		const http = TestBed.inject(HttpTestingController);
-		component.form.setValue({ name: 'Warehouse', description: 'Storage' });
+		component.form.setValue({ name: 'Warehouse', description: 'Storage', use_adjustment_factors: false, use_empirical_factors: false });
 		component.save();
 		http.expectOne(url).flush({}, { status: 409, statusText: 'Conflict' });
 		expect(component.error()).toContain('already exists in this project');
-		expect(component.form.getRawValue()).toEqual({ name: 'Warehouse', description: 'Storage' });
+		expect(component.form.getRawValue()).toEqual({ name: 'Warehouse', description: 'Storage', use_adjustment_factors: false, use_empirical_factors: false });
 		expect(dialog.close).not.toHaveBeenCalled();
 		expect(component.saving()).toBeFalse();
 	});

@@ -16,6 +16,8 @@ COPY \
     setup/009-functions.sql \
     setup/010-roles.sql \
     setup/011-populate.sql \
+    setup/012-project-adjustments.sql \
+    setup/013-frontier-adjustments.sql \
     setup/999-desenv.sql \
     /docker-entrypoint-initdb.d/
 

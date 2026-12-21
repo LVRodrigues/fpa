@@ -92,6 +92,11 @@
 									</th>
 									<td role="cell">{{ boundary.description || '—' }}</td>
 									<td role="cell" class="boundaries__actions">
+										<button mat-icon-button type="button" (click)="openAdjustments(boundary)"
+											matTooltip="Adjustment factors" i18n-matTooltip="@@boundaryAdjustmentFactors"
+											aria-label="Adjustment factors" i18n-aria-label="@@boundaryAdjustmentFactors">
+											<mat-icon>tune</mat-icon>
+										</button>
 										<button mat-icon-button type="button" (click)="openBoundaryForm(boundary)"
 											matTooltip="Edit boundary" i18n-matTooltip="@@editBoundary"
 											[attr.aria-label]="editLabel(boundary)">

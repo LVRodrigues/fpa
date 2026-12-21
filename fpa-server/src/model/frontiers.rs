@@ -24,6 +24,10 @@ pub struct Model {
     /// Description for the Frontier.
     #[sea_orm(column_type = "Text", nullable)]
     pub description: Option<String>,
+    /// Apply methodological adjustment factors.
+    pub use_adjustment_factors: bool,
+    /// Apply empirical factors.
+    pub use_empirical_factors: bool,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
