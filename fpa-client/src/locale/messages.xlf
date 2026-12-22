@@ -32,11 +32,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">50,52</context>
+          <context context-type="linenumber">53,55</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">62,63</context>
+          <context context-type="linenumber">65,66</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
@@ -48,11 +48,15 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">52,54</context>
+          <context context-type="linenumber">55,57</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">61,62</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">17,18</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
@@ -248,7 +252,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">69,71</context>
+          <context context-type="linenumber">72,74</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
@@ -267,37 +271,48 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">38,39</context>
+          <context context-type="linenumber">41,42</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
           <context context-type="linenumber">17,19</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="viewCalculations" datatype="html">
-        <source>View calculations</source>
+      <trans-unit id="viewProjectGraph" datatype="html">
+        <source>View graph</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
           <context context-type="linenumber">31,33</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">98</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">98</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
           <context context-type="linenumber">14,16</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="viewCalculations" datatype="html">
+        <source>View calculations</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
+          <context context-type="linenumber">34,36</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="menuAddBoundary" datatype="html">
         <source>Add Boundary</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">35,38</context>
+          <context context-type="linenumber">38,41</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.html</context>
@@ -308,53 +323,57 @@
         <source>Loading project…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">44,46</context>
+          <context context-type="linenumber">47,49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadingBoundaries" datatype="html">
         <source>Loading boundaries…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">56,58</context>
+          <context context-type="linenumber">59,61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="boundariesLoadError" datatype="html">
         <source>Could not load boundaries. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">61,62</context>
+          <context context-type="linenumber">64,65</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noMatchingBoundaries" datatype="html">
         <source>No boundaries match your search.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">68,69</context>
+          <context context-type="linenumber">71,72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noBoundaries" datatype="html">
         <source>No boundaries in this project yet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">72,75</context>
+          <context context-type="linenumber">75,78</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
           <context context-type="linenumber">71,74</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="menuBoundary" datatype="html">
         <source>Boundary</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">80,81</context>
+          <context context-type="linenumber">83,84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectDescription" datatype="html">
         <source>Description</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">81,82</context>
+          <context context-type="linenumber">84,85</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.html</context>
@@ -378,7 +397,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">79,80</context>
+          <context context-type="linenumber">82,83</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
@@ -393,11 +412,11 @@
         <source>Actions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">82,84</context>
+          <context context-type="linenumber">85,87</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">83,85</context>
+          <context context-type="linenumber">86,88</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
@@ -408,25 +427,29 @@
         <source>View boundary functions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">90</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="boundaryAdjustmentFactors" datatype="html">
         <source>Adjustment factors</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">102</context>
+          <context context-type="linenumber">105</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editBoundary" datatype="html">
         <source>Edit boundary</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">110</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.html</context>
@@ -437,7 +460,7 @@
         <source>Delete boundary</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">112</context>
+          <context context-type="linenumber">115</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-delete-dialog/boundary-delete-dialog.component.html</context>
@@ -448,7 +471,7 @@
         <source>Boundary pages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
-          <context context-type="linenumber">131,132</context>
+          <context context-type="linenumber">134,135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectNotFound" datatype="html">
@@ -841,7 +864,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">77,78</context>
+          <context context-type="linenumber">80,81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionType" datatype="html">
@@ -856,11 +879,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">30,31</context>
+          <context context-type="linenumber">33,34</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">78,79</context>
+          <context context-type="linenumber">81,82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="complexityTitle" datatype="html">
@@ -871,7 +894,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">81,82</context>
+          <context context-type="linenumber">84,85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionPoints" datatype="html">
@@ -882,7 +905,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">82,83</context>
+          <context context-type="linenumber">85,86</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noFunctions" datatype="html">
@@ -893,7 +916,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">69,72</context>
+          <context context-type="linenumber">72,75</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">59,61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closeCalculations" datatype="html">
@@ -911,7 +938,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">98</context>
+          <context context-type="linenumber">101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="confirmDeleteFunction" datatype="html">
@@ -972,7 +999,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">97</context>
+          <context context-type="linenumber">100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addFunction" datatype="html">
@@ -983,7 +1010,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">17,20</context>
+          <context context-type="linenumber">20,23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionName" datatype="html">
@@ -994,7 +1021,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">25,26</context>
+          <context context-type="linenumber">28,29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requiredResourceName" datatype="html">
@@ -1290,6 +1317,10 @@
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
           <context context-type="linenumber">3,5</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">3,5</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="functionsTitle" datatype="html">
         <source>Functions</source>
@@ -1306,60 +1337,60 @@
         <source>All types</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">32,33</context>
+          <context context-type="linenumber">35,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="clearFunctionFilters" datatype="html">
         <source>Clear filters</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">40,45</context>
+          <context context-type="linenumber">43,48</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">67,69</context>
+          <context context-type="linenumber">70,72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadingSelectedBoundary" datatype="html">
         <source>Loading boundary…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">48,49</context>
+          <context context-type="linenumber">51,52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadingFunctions" datatype="html">
         <source>Loading functions…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">57,58</context>
+          <context context-type="linenumber">60,61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionsLoadError" datatype="html">
         <source>Could not load functions. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">60,61</context>
+          <context context-type="linenumber">63,64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noMatchingFunctions" datatype="html">
         <source>No functions match your filters.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">66,67</context>
+          <context context-type="linenumber">69,70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionReferences" datatype="html">
         <source>References</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">80,81</context>
+          <context context-type="linenumber">83,84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionPagesLabel" datatype="html">
         <source>Function pages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">108</context>
+          <context context-type="linenumber">111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selectedBoundaryNotFound" datatype="html">
@@ -1715,6 +1746,146 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
           <context context-type="linenumber">3,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projectGraphTitle" datatype="html">
+        <source>Project relationship graph</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">8,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphLoading" datatype="html">
+        <source>Loading project relationships…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphLoadError" datatype="html">
+        <source>Could not load the project graph.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphBoundaryFilter" datatype="html">
+        <source>Boundary</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphAllBoundaries" datatype="html">
+        <source>All boundaries</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphZoom" datatype="html">
+        <source>Graph zoom</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphZoomOut" datatype="html">
+        <source>Zoom out</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphResetZoom" datatype="html">
+        <source>Reset zoom</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphZoomIn" datatype="html">
+        <source>Zoom in</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphTransactionLegend" datatype="html">
+        <source>Transaction (EE/CE/SE)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphDataLegend" datatype="html">
+        <source>Data file (ALI/AIE)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphReferenceLegend" datatype="html">
+        <source>ALR reference</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">40,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphCrossBoundaryLegend" datatype="html">
+        <source>Cross-boundary reference</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">41,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphViewportLabel" datatype="html">
+        <source>Scrollable project graph</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphTransactionsLane" datatype="html">
+        <source>Transactional functions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">56,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphDataLane" datatype="html">
+        <source>Data functions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">57,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphClearSelection" datatype="html">
+        <source>Clear selection</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphRelatedFunctions" datatype="html">
+        <source>Related functions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">94,95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphNoReferences" datatype="html">
+        <source>No recorded ALR references.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">99,100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphHint" datatype="html">
+        <source>Select a function to highlight its links and view its details.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">108,111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="deleteProject" datatype="html">
@@ -2162,6 +2333,13 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/paginator-intl.ts</context>
           <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphExternalData" datatype="html">
+        <source>Referenced data outside the project</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/project-graph.service.ts</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
     </body>

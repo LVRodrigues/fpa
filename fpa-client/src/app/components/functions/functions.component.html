@@ -10,6 +10,9 @@
 			<h1 id="functions-title" i18n="@@functionsTitle">Functions</h1>
 		</div>
 		@if (boundary()) {
+			<a mat-stroked-button [routerLink]="['/projects', projectId(), 'graph']" [queryParams]="{ boundary: boundary()?.frontier }">
+				<mat-icon>account_tree</mat-icon><span i18n="@@viewProjectGraph">View graph</span>
+			</a>
 			<button mat-stroked-button type="button" (click)="openCalculations()">
 				<mat-icon>calculate</mat-icon><span i18n="@@viewCalculations">View calculations</span>
 			</button>

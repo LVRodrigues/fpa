@@ -1,0 +1,110 @@
+<section class="project-graph" aria-labelledby="graph-title">
+	<a mat-button [routerLink]="['/projects', projectId(), 'boundaries']">
+		<mat-icon>arrow_back</mat-icon><span i18n="@@backToBoundaries">Back to boundaries</span>
+	</a>
+	<header class="heading">
+		<div>
+			@if (project()) { <p class="context">{{ project()?.name }}</p> }
+			<h1 id="graph-title" i18n="@@projectGraphTitle">Project relationship graph</h1>
+		</div>
+	</header>
+
+	@if (loading()) {
+		<mat-progress-bar mode="indeterminate"></mat-progress-bar>
+		<p role="status" i18n="@@graphLoading">Loading project relationships…</p>
+	} @else if (error()) {
+		<p role="alert" i18n="@@graphLoadError">Could not load the project graph.</p>
+		<button mat-stroked-button type="button" (click)="retry()" i18n="@@retry">Retry</button>
+	} @else if (graph().groups.length === 0) {
+		<p i18n="@@noBoundaries">No boundaries in this project yet.</p>
+	} @else {
+		<div class="toolbar">
+			<label class="filter">
+				<span i18n="@@graphBoundaryFilter">Boundary</span>
+				<select (change)="setBoundary($any($event.target).value)">
+					<option value="" [selected]="boundaryFilter() === ''" i18n="@@graphAllBoundaries">All boundaries</option>
+					@for (group of boundaries(); track group.id) {
+						<option [value]="group.id" [selected]="group.id === boundaryFilter()">{{ group.name }}</option>
+					}
+				</select>
+			</label>
+			<div class="zoom" aria-label="Graph zoom" i18n-aria-label="@@graphZoom">
+				<button mat-icon-button (click)="changeZoom(-25)" [disabled]="zoom() <= 50" aria-label="Zoom out" i18n-aria-label="@@graphZoomOut"><mat-icon>remove</mat-icon></button>
+				<button mat-button (click)="zoom.set(100)" aria-label="Reset zoom" i18n-aria-label="@@graphResetZoom">{{ zoom() }}%</button>
+				<button mat-icon-button (click)="changeZoom(25)" [disabled]="zoom() >= 200" aria-label="Zoom in" i18n-aria-label="@@graphZoomIn"><mat-icon>add</mat-icon></button>
+			</div>
+		</div>
+		<div class="legend">
+			<span><i class="swatch transaction"></i><span i18n="@@graphTransactionLegend">Transaction (EE/CE/SE)</span></span>
+			<span><i class="swatch data"></i><span i18n="@@graphDataLegend">Data file (ALI/AIE)</span></span>
+			<span><i class="line"></i><span i18n="@@graphReferenceLegend">ALR reference</span></span>
+			<span><i class="line cross"></i><span i18n="@@graphCrossBoundaryLegend">Cross-boundary reference</span></span>
+		</div>
+		<div class="workspace" [class.has-selection]="selected()">
+			<div class="graph-viewport" tabindex="0" aria-label="Scrollable project graph" i18n-aria-label="@@graphViewportLabel">
+				<svg role="group" [attr.aria-label]="project()?.name" [attr.width]="layout().width * zoom() / 100"
+					[attr.height]="layout().height * zoom() / 100" [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height">
+					<defs>
+						<marker id="graph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="arrow"/></marker>
+						<marker id="graph-cross-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="cross-arrow"/></marker>
+					</defs>
+					@for (group of layout().groups; track group.id) {
+						<g class="group" [class.external]="group.id === null">
+							<rect [attr.x]="layout().groupX" [attr.y]="group.y" [attr.width]="layout().groupWidth" [attr.height]="group.height" rx="12"/>
+							<text [attr.x]="layout().groupX + 18" [attr.y]="group.y + 26" class="group-title">{{ shortLabel(group.name, 86) }}<title>{{ group.name }}</title></text>
+							@if (group.nodes.length) {
+								<text x="42" [attr.y]="group.y + 54" class="lane-label" i18n="@@graphTransactionsLane">Transactional functions</text>
+								<text x="578" [attr.y]="group.y + 54" class="lane-label" i18n="@@graphDataLane">Data functions</text>
+							} @else {
+								<text x="42" [attr.y]="group.y + 87" class="lane-label" i18n="@@noFunctions">No functions in this boundary yet.</text>
+							}
+						</g>
+					}
+					@for (edge of layout().edges; track edge.source + ':' + edge.target) {
+						<path class="reference" [class.cross-reference]="edge.crossBoundary"
+							[class.dimmed]="selectedId() && edge.source !== selectedId() && edge.target !== selectedId()"
+							[class.highlighted]="edge.source === selectedId() || edge.target === selectedId()"
+							[attr.d]="edge.path" [attr.marker-end]="edge.crossBoundary ? 'url(#graph-cross-arrow)' : 'url(#graph-arrow)'"/>
+					}
+					@for (group of layout().groups; track group.id) {
+						@for (node of group.nodes; track node.record.id) {
+							<g class="node" [class.data-node]="isDataFunction(node.record)" [class.transaction-node]="!isDataFunction(node.record)"
+								[class.selected]="node.record.id === selectedId()" [class.dimmed]="selectedId() && !activeNodes().has(node.record.id)"
+								role="button" tabindex="0" [attr.aria-label]="node.record.type + ' — ' + node.record.name"
+								[attr.aria-pressed]="node.record.id === selectedId()"
+								(click)="selectNode(node.record.id)" (keydown.enter)="selectNode(node.record.id)" (keydown.space)="$event.preventDefault(); selectNode(node.record.id)">
+								<title>{{ node.record.type }} — {{ node.record.name }}</title>
+								<rect [attr.x]="node.x" [attr.y]="node.y" [attr.width]="nodeWidth" [attr.height]="nodeHeight" rx="8"/>
+								<text [attr.x]="node.x + 12" [attr.y]="node.y + 20" class="node-type">{{ node.record.type }}</text>
+								<text [attr.x]="node.x + 12" [attr.y]="node.y + 40" class="node-name">{{ shortLabel(node.record.name, 30) }}</text>
+							</g>
+						}
+					}
+				</svg>
+			</div>
+			@if (selected(); as node) {
+				<aside class="details" aria-labelledby="graph-details-title">
+					<div class="details-header">
+						<span class="type">{{ node.record.type }}</span>
+						<button mat-icon-button (click)="selectedId.set(null)" aria-label="Clear selection" i18n-aria-label="@@graphClearSelection"><mat-icon>close</mat-icon></button>
+					</div>
+					<h2 id="graph-details-title">{{ node.record.name }}</h2>
+					<p class="context">{{ typeLabel(node) }} · {{ boundaryName(node) }}</p>
+					@if (node.record.description) { <p>{{ node.record.description }}</p> }
+					<h3 i18n="@@graphRelatedFunctions">Related functions</h3>
+					@for (other of related(); track other.record.id) {
+						<button type="button" class="related" (click)="selectNode(other.record.id)">
+							<strong>{{ other.record.type }} — {{ other.record.name }}</strong><span>{{ boundaryName(other) }}</span>
+						</button>
+					} @empty { <p class="context" i18n="@@graphNoReferences">No recorded ALR references.</p> }
+					@if (node.boundaryId) {
+						<a mat-stroked-button [routerLink]="['/projects', projectId(), 'boundaries', node.boundaryId, 'functions']">
+							<span i18n="@@viewBoundaryFunctions">View boundary functions</span><mat-icon>arrow_forward</mat-icon>
+						</a>
+					}
+				</aside>
+			}
+		</div>
+		<p class="context graph-hint" i18n="@@graphHint">Select a function to highlight its links and view its details.</p>
+	}
+</section>

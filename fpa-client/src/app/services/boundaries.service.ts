@@ -1,5 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { EMPTY, expand, reduce } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Page } from './page';
 
@@ -29,6 +30,13 @@ export class BoundariesService {
 			params = params.set('name', name);
 		}
 		return this.http.get<Page<Boundary>>(this.url(projectId), { params });
+	}
+
+	all(projectId: string) {
+		return this.list(projectId, 1, 50, '').pipe(
+			expand(page => page.index < page.pages ? this.list(projectId, page.index + 1, 50, '') : EMPTY),
+			reduce((items, page) => items.concat(page.items), [] as Boundary[]),
+		);
 	}
 
 	get(projectId: string, boundaryId: string) {

@@ -11,6 +11,7 @@ export const routes: Routes = [
     { path: 'home', component: HomeComponent, data: { step: Step.NONE, title: 'Start' } },
     { path: 'projects', component: ProjectsComponent, data: { step: Step.PROJECT, title: 'Project' }, canActivate: [isAuthenticated] },
     { path: 'projects/:projectId/boundaries', component: BoundariesComponent, data: { step: Step.BOUNDARY, title: 'Boundary' }, canActivate: [isAuthenticated] },
+    { path: 'projects/:projectId/graph', loadComponent: () => import('./components/project-graph/project-graph.component').then(m => m.ProjectGraphComponent), data: { step: Step.BOUNDARY, title: 'Graph' }, canActivate: [isAuthenticated] },
     { path: 'boundaries', redirectTo: 'projects', pathMatch: 'full' },
     { path: 'projects/:projectId/boundaries/:boundaryId/functions', loadComponent: () => import('./components/functions/functions.component').then(m => m.FunctionsComponent), data: { step: Step.FUNCTION, title: 'Function' }, canActivate: [isAuthenticated] },
     { path: 'functions', redirectTo: 'projects', pathMatch: 'full' },

@@ -551,6 +551,28 @@
       <trans-unit id="transactionDerSaveError" datatype="html"><source>Check the selected and specific DERs; the referenced fields must still exist.</source><target>Verifique os DER selecionados e específicos. Os campos referenciados precisam existir.</target></trans-unit>
       <trans-unit id="transactionDerTotal" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ derTotal() }}"/> DER</source><target><x id="INTERPOLATION" equiv-text="{{ derTotal() }}"/> DER</target></trans-unit>
       <trans-unit id="legacyDerCountHelp" datatype="html"><source>Previously recorded count: <x id="INTERPOLATION" equiv-text="{{ legacyDerCount }}"/> DER. Identify the individual elements to replace it with an automatic count.</source><target>Contagem registrada anteriormente: <x id="INTERPOLATION" equiv-text="{{ legacyDerCount }}"/> DER. Identifique os elementos individuais para substituí-la pela contagem automática.</target></trans-unit>
+      <trans-unit id="viewProjectGraph" datatype="html"><source>View graph</source><target>Visualizar grafo</target></trans-unit>
+      <trans-unit id="projectGraphTitle" datatype="html"><source>Project relationship graph</source><target>Grafo de relacionamentos do projeto</target></trans-unit>
+      <trans-unit id="graphLoading" datatype="html"><source>Loading project relationships…</source><target>Carregando relacionamentos do projeto…</target></trans-unit>
+      <trans-unit id="graphLoadError" datatype="html"><source>Could not load the project graph.</source><target>Não foi possível carregar o grafo do projeto.</target></trans-unit>
+      <trans-unit id="graphBoundaryFilter" datatype="html"><source>Boundary</source><target>Fronteira</target></trans-unit>
+      <trans-unit id="graphAllBoundaries" datatype="html"><source>All boundaries</source><target>Todas as fronteiras</target></trans-unit>
+      <trans-unit id="graphZoom" datatype="html"><source>Graph zoom</source><target>Zoom do grafo</target></trans-unit>
+      <trans-unit id="graphZoomOut" datatype="html"><source>Zoom out</source><target>Diminuir zoom</target></trans-unit>
+      <trans-unit id="graphResetZoom" datatype="html"><source>Reset zoom</source><target>Restaurar zoom</target></trans-unit>
+      <trans-unit id="graphZoomIn" datatype="html"><source>Zoom in</source><target>Aumentar zoom</target></trans-unit>
+      <trans-unit id="graphTransactionLegend" datatype="html"><source>Transaction (EE/CE/SE)</source><target>Função transacional (EE/CE/SE)</target></trans-unit>
+      <trans-unit id="graphDataLegend" datatype="html"><source>Data file (ALI/AIE)</source><target>Arquivo lógico (ALI/AIE)</target></trans-unit>
+      <trans-unit id="graphReferenceLegend" datatype="html"><source>ALR reference</source><target>Referência ALR</target></trans-unit>
+      <trans-unit id="graphCrossBoundaryLegend" datatype="html"><source>Cross-boundary reference</source><target>Referência entre fronteiras</target></trans-unit>
+      <trans-unit id="graphViewportLabel" datatype="html"><source>Scrollable project graph</source><target>Grafo do projeto com rolagem</target></trans-unit>
+      <trans-unit id="graphTransactionsLane" datatype="html"><source>Transactional functions</source><target>Funções transacionais</target></trans-unit>
+      <trans-unit id="graphDataLane" datatype="html"><source>Data functions</source><target>Funções de dados</target></trans-unit>
+      <trans-unit id="graphClearSelection" datatype="html"><source>Clear selection</source><target>Limpar seleção</target></trans-unit>
+      <trans-unit id="graphRelatedFunctions" datatype="html"><source>Related functions</source><target>Funções relacionadas</target></trans-unit>
+      <trans-unit id="graphNoReferences" datatype="html"><source>No recorded ALR references.</source><target>Nenhuma referência ALR registrada.</target></trans-unit>
+      <trans-unit id="graphHint" datatype="html"><source>Select a function to highlight its links and view its details.</source><target>Selecione uma função para destacar suas ligações e visualizar seus detalhes.</target></trans-unit>
+      <trans-unit id="graphExternalData" datatype="html"><source>Referenced data outside the project</source><target>Dados referenciados fora do projeto</target></trans-unit>
     </body>
   </file>
 </xliff>

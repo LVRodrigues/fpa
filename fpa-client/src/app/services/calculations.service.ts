@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { EMPTY, concatMap, expand, forkJoin, from, map, of, reduce, toArray } from 'rxjs';
+import { concatMap, forkJoin, from, map, of, toArray } from 'rxjs';
 import { AdjustmentsService } from './adjustments.service';
 import { BoundariesService, Boundary } from './boundaries.service';
 import { FunctionsService } from './functions.service';
@@ -21,9 +21,7 @@ export class CalculationsService {
 	}
 
 	project(projectId: string) {
-		return this.boundaries.list(projectId, 1, 50, '').pipe(
-			expand(page => page.index < page.pages ? this.boundaries.list(projectId, page.index + 1, 50, '') : EMPTY),
-			reduce((items, page) => items.concat(page.items), [] as Boundary[]),
+		return this.boundaries.all(projectId).pipe(
 			concatMap(boundaries => from(boundaries).pipe(concatMap(boundary => this.boundary(projectId, boundary)), toArray())),
 		);
 	}
