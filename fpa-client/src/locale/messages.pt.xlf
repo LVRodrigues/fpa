@@ -573,6 +573,16 @@
       <trans-unit id="graphNoReferences" datatype="html"><source>No recorded ALR references.</source><target>Nenhuma referência ALR registrada.</target></trans-unit>
       <trans-unit id="graphHint" datatype="html"><source>Select a function to highlight its links and view its details.</source><target>Selecione uma função para destacar suas ligações e visualizar seus detalhes.</target></trans-unit>
       <trans-unit id="graphExternalData" datatype="html"><source>Referenced data outside the project</source><target>Dados referenciados fora do projeto</target></trans-unit>
+      <trans-unit id="effortDevelopment" datatype="html"><source>Development (base)</source><target>Desenvolvimento (base)</target></trans-unit>
+      <trans-unit id="effortChartsTitle" datatype="html"><source>Effort analysis</source><target>Análise de esforço</target></trans-unit>
+      <trans-unit id="effortChartNoEstimate" datatype="html"><source>No effort estimate is available for this selection.</source><target>Nenhuma estimativa de esforço está disponível para esta seleção.</target></trans-unit>
+      <trans-unit id="effortDistribution" datatype="html"><source>Effort distribution</source><target>Distribuição do esforço</target></trans-unit>
+      <trans-unit id="effortHours" datatype="html"><source>hours</source><target>horas</target></trans-unit>
+      <trans-unit id="effortByActivity" datatype="html"><source>Hours by activity</source><target>Horas por atividade</target></trans-unit>
+      <trans-unit id="effortBoundaryComparison" datatype="html"><source>Effort by boundary</source><target>Esforço por fronteira</target></trans-unit>
+      <trans-unit id="effortEstimatePending" datatype="html"><source>Pending estimate</source><target>Estimativa pendente</target></trans-unit>
+      <trans-unit id="effortEstimateDisabled" datatype="html"><source>Effort disabled</source><target>Esforço desativado</target></trans-unit>
+      <trans-unit id="effortChartCoverage" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ breakdown().estimated }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ scope().length }}"/> boundaries have an estimate. <x id="INTERPOLATION_2" equiv-text="{{ breakdown().pending }}"/> pending and <x id="INTERPOLATION_3" equiv-text="{{ breakdown().disabled }}"/> disabled.</source><target>Estimativas disponíveis em <x id="INTERPOLATION" equiv-text="{{ breakdown().estimated }}"/> de <x id="INTERPOLATION_1" equiv-text="{{ scope().length }}"/> fronteiras. Pendências (<x id="INTERPOLATION_2" equiv-text="{{ breakdown().pending }}"/>) e desativações (<x id="INTERPOLATION_3" equiv-text="{{ breakdown().disabled }}"/>).</target></trans-unit>
     </body>
   </file>
 </xliff>

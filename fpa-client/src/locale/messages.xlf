@@ -111,7 +111,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">31</context>
+          <context context-type="linenumber">32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="enableFactorsInBoundary" datatype="html">
@@ -355,7 +355,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">71,74</context>
+          <context context-type="linenumber">72,75</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
@@ -731,7 +731,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="adjustedPoints" datatype="html">
@@ -742,7 +742,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="estimatedEffort" datatype="html">
@@ -753,7 +753,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="calculationIncomplete" datatype="html">
@@ -774,35 +774,35 @@
         <source>Complete the methodological factors to calculate adjusted points.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">37,39</context>
+          <context context-type="linenumber">38,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="effortBreakdown" datatype="html">
         <source>Effort breakdown</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">41,42</context>
+          <context context-type="linenumber">42,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="productivityHoursPerPoint" datatype="html">
         <source>Productivity (hours/FP)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">43,44</context>
+          <context context-type="linenumber">44,45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="baseEffort" datatype="html">
         <source>Base effort (hours)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="empiricalPlanning" datatype="html">
         <source>Planning</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">46</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/adjustments.service.ts</context>
@@ -813,7 +813,7 @@
         <source>Coordination</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">47</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/adjustments.service.ts</context>
@@ -824,7 +824,7 @@
         <source>Testing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">48</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/adjustments.service.ts</context>
@@ -835,7 +835,7 @@
         <source>Deployment</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">49</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/adjustments.service.ts</context>
@@ -846,21 +846,21 @@
         <source>Complete the empirical factors to estimate effort.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">52,54</context>
+          <context context-type="linenumber">53,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionMeasurements" datatype="html">
         <source>Function measurements</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">55,56</context>
+          <context context-type="linenumber">56,57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="menuFunction" datatype="html">
         <source>Function</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">59</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
@@ -871,7 +871,7 @@
         <source>Function type</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">59</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
@@ -890,7 +890,7 @@
         <source>Complexity</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">59</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
@@ -901,7 +901,7 @@
         <source>Function points</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">58,59</context>
+          <context context-type="linenumber">59,60</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
@@ -912,7 +912,7 @@
         <source>No functions in this boundary yet.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">63,65</context>
+          <context context-type="linenumber">64,66</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
@@ -927,7 +927,99 @@
         <source>Close</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">76,78</context>
+          <context context-type="linenumber">77,79</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortDevelopment" datatype="html">
+        <source>Development (base)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-chart-data.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortChartsTitle" datatype="html">
+        <source>Effort analysis</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphBoundaryFilter" datatype="html">
+        <source>Boundary</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="graphAllBoundaries" datatype="html">
+        <source>All boundaries</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortChartCoverage" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ breakdown().estimated }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ scope().length }}"/> boundaries have an estimate. <x id="INTERPOLATION_2" equiv-text="{{ breakdown().pending }}"/> pending and <x id="INTERPOLATION_3" equiv-text="{{ breakdown().disabled }}"/> disabled.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortChartNoEstimate" datatype="html">
+        <source>No effort estimate is available for this selection.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortDistribution" datatype="html">
+        <source>Effort distribution</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortHours" datatype="html">
+        <source>hours</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortByActivity" datatype="html">
+        <source>Hours by activity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">44,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortBoundaryComparison" datatype="html">
+        <source>Effort by boundary</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">61,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortEstimatePending" datatype="html">
+        <source>Pending estimate</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">85,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="effortEstimateDisabled" datatype="html">
+        <source>Effort disabled</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/effort-charts/effort-charts.component.html</context>
+          <context context-type="linenumber">87,90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="deleteFunction" datatype="html">
@@ -1767,20 +1859,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
           <context context-type="linenumber">16,17</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="graphBoundaryFilter" datatype="html">
-        <source>Boundary</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
-          <context context-type="linenumber">23,24</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="graphAllBoundaries" datatype="html">
-        <source>All boundaries</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
-          <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="graphZoom" datatype="html">

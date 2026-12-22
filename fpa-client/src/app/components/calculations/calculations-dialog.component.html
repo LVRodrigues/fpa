@@ -22,6 +22,9 @@
 		@if (!data.boundary) {
 			<p class="context" i18n="@@effortCoverage">Effort enabled in {{ summary().effortBoundaries }} of {{ measurements().length }} boundaries.</p>
 		}
+		@if (measurements().length) {
+			<app-effort-charts [measurements]="measurements()" [projectView]="!data.boundary"></app-effort-charts>
+		}
 		@for (result of measurements(); track result.boundary.frontier) {
 			<section class="result">
 				@if (!data.boundary) {

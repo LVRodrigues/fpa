@@ -9,6 +9,7 @@ import { Boundary } from '../../services/boundaries.service';
 import { CalculationsService } from '../../services/calculations.service';
 import { BoundaryMeasurement, complexityLabels, consolidateBoundaries } from '../../services/function-points';
 import { Project } from '../../services/projects.service';
+import { EffortChartsComponent } from './effort-charts/effort-charts.component';
 
 export interface CalculationsDialogData {
 	project: Project;
@@ -17,7 +18,7 @@ export interface CalculationsDialogData {
 
 @Component({
 	selector: 'app-calculations-dialog',
-	imports: [DecimalPipe, MatButtonModule, MatDialogModule, MatProgressBarModule],
+	imports: [DecimalPipe, MatButtonModule, MatDialogModule, MatProgressBarModule, EffortChartsComponent],
 	templateUrl: './calculations-dialog.component.html',
 	styleUrl: './calculations-dialog.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
