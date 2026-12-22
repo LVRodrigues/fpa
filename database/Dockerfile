@@ -18,6 +18,8 @@ COPY \
     setup/011-populate.sql \
     setup/012-project-adjustments.sql \
     setup/013-frontier-adjustments.sql \
+    setup/014-transaction-der-count.sql \
+    setup/015-transaction-der-details.sql \
     setup/999-desenv.sql \
     /docker-entrypoint-initdb.d/
 

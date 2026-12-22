@@ -10,6 +10,9 @@
 			<h1 id="functions-title" i18n="@@functionsTitle">Functions</h1>
 		</div>
 		@if (boundary()) {
+			<button mat-stroked-button type="button" (click)="openCalculations()">
+				<mat-icon>calculate</mat-icon><span i18n="@@viewCalculations">View calculations</span>
+			</button>
 			<button mat-flat-button class="functions__add" type="button" (click)="openFunctionForm()">
 				<mat-icon>add</mat-icon><span i18n="@@addFunction">Add function</span>
 			</button>
@@ -75,16 +78,21 @@
 								<th role="columnheader" scope="col" i18n="@@functionType">Function type</th>
 								<th role="columnheader" scope="col" i18n="@@projectDescription">Description</th>
 								<th role="columnheader" scope="col" i18n="@@functionReferences">References</th>
+								<th role="columnheader" scope="col" i18n="@@complexityTitle">Complexity</th>
+								<th role="columnheader" scope="col" i18n="@@functionPoints">Function points</th>
 								<th role="columnheader" scope="col" class="functions__actions" i18n="@@projectActions">Actions</th>
 							</tr>
 						</thead>
 						<tbody role="rowgroup">
 							@for (record of functions(); track record.id) {
+								@let measured = measure(record);
 								<tr role="row">
 									<th role="rowheader" scope="row"><div class="functions__name"><mat-icon>functions</mat-icon><span>{{ record.name }}</span></div></th>
 									<td role="cell" class="functions__type"><span class="functions__type-code">{{ record.type }}</span><span>{{ typeLabel(record.type) }}</span></td>
 									<td role="cell">{{ record.description || '—' }}</td>
-									<td role="cell" class="functions__references">{{ referenceSummary(record) }}</td>
+									<td role="cell" class="functions__references">{{ referenceSummary(record) }}@if (record.type !== 'ALI' && record.type !== 'AIE') { · {{ measured.derCount ?? '—' }} DER }</td>
+									<td role="cell">{{ measured.complexity ? complexityLabels[measured.complexity] : '—' }}</td>
+									<td role="cell">{{ measured.points ?? '—' }}</td>
 									<td role="cell" class="functions__actions">
 										<button mat-icon-button type="button" (click)="openFunctionForm(record)" matTooltip="Edit function" i18n-matTooltip="@@editFunction" [attr.aria-label]="editLabel(record)"><mat-icon>edit</mat-icon></button>
 										<button mat-icon-button type="button" class="functions__delete" (click)="confirmDelete(record)" matTooltip="Delete function" i18n-matTooltip="@@deleteFunction" [attr.aria-label]="deleteLabel(record)"><mat-icon>delete_outline</mat-icon></button>

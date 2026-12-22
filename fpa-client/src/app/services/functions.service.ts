@@ -27,7 +27,20 @@ interface DataFunctionBody extends FunctionFields {
 
 type DataFunctionWire = { ALI: DataFunctionBody } | { AIE: DataFunctionBody };
 
+export interface ReferencedDER {
+	function: string;
+	rlr: string;
+	name: string;
+}
+
+export interface TransactionDERs {
+	selected: ReferencedDER[];
+	specific: DataElement[];
+}
+
 interface TransactionFunctionBody extends FunctionFields {
+	der_count?: number | null;
+	der_details?: TransactionDERs | null;
 	alrs: DataFunctionWire[];
 }
 
@@ -39,13 +52,15 @@ export interface DataFunction extends DataFunctionBody {
 
 export interface TransactionFunction extends FunctionFields {
 	type: TransactionFunctionType;
+	der_count?: number | null;
+	der_details?: TransactionDERs | null;
 	alrs: DataFunction[];
 }
 
 export type FunctionRecord = DataFunction | TransactionFunction;
 
 export type FunctionInput = (DataElement & { type: DataFunctionType; rlrs: LogicalRecord[] })
-	| (DataElement & { type: TransactionFunctionType; alrs: { id: string }[] });
+	| (DataElement & { type: TransactionFunctionType; der_count?: number | null; der_details?: TransactionDERs; alrs: { id: string }[] });
 
 export const FUNCTION_TYPES: { type: FunctionType; label: string }[] = [
 	{ type: 'ALI', label: $localize`:@@functionALI:Internal Logical File` },
@@ -98,14 +113,18 @@ export class FunctionsService {
 		);
 	}
 
-	dataFunctions(projectId: string, boundaryId: string) {
-		const load = (type: DataFunctionType) => this.list(projectId, boundaryId, 1, 50, '', type).pipe(
+	all(projectId: string, boundaryId: string, type: FunctionType | '' = '') {
+		return this.list(projectId, boundaryId, 1, 50, '', type).pipe(
 			expand(page => page.index < page.pages
 				? this.list(projectId, boundaryId, page.index + 1, 50, '', type)
 				: EMPTY),
-			reduce((items, page) => items.concat(page.items.filter(isDataFunction)), [] as DataFunction[]),
+			reduce((items, page) => items.concat(page.items), [] as FunctionRecord[]),
 		);
-		return forkJoin([load('ALI'), load('AIE')]).pipe(map(([ali, aie]) => [...ali, ...aie]));
+	}
+
+	dataFunctions(projectId: string, boundaryId: string) {
+		return forkJoin([this.all(projectId, boundaryId, 'ALI'), this.all(projectId, boundaryId, 'AIE')])
+			.pipe(map(([ali, aie]) => [...ali, ...aie].filter(isDataFunction)));
 	}
 
 	create(projectId: string, boundaryId: string, input: FunctionInput) {

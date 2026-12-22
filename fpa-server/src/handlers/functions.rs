@@ -1,4 +1,4 @@
-use std::sync::Arc;
+use std::{collections::HashSet, sync::Arc};
 
 use axum::{
     extract::{Path, Query, State},
@@ -114,6 +114,21 @@ pub struct ALR {
     pub id: Uuid,
 }
 
+/// Selection of a DER from a referenced data function.
+#[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
+pub struct ReferencedDER {
+    pub function: Uuid,
+    pub rlr: String,
+    pub name: String,
+}
+
+/// Detailed DER measurement. A missing value identifies a legacy count.
+#[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
+pub struct TransactionDERs {
+    pub selected: Vec<ReferencedDER>,
+    pub specific: Vec<DER>,
+}
+
 /// External Input Function.
 #[derive(Debug, Serialize, Deserialize, ToSchema)]
 pub struct FunctionEE {
@@ -125,6 +140,10 @@ pub struct FunctionEE {
     pub description: Option<String>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<FunctionData>,
+    /// Number of distinct data elements crossing the application boundary.
+    pub der_count: Option<i32>,
+    /// Individual DERs used by the transaction.
+    pub der_details: Option<TransactionDERs>,
 }
 
 /// External Input Function for create or update data.
@@ -136,6 +155,10 @@ pub struct FunctionEEParam {
     pub description: Option<String>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<ALR>,
+    /// Number of distinct data elements crossing the application boundary.
+    pub der_count: Option<i32>,
+    /// Individual DERs used by the transaction.
+    pub der_details: Option<TransactionDERs>,
 }
 
 /// External Inquiry Function.
@@ -149,6 +172,10 @@ pub struct FunctionCE {
     pub description: Option<String>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<FunctionData>,
+    /// Number of distinct data elements crossing the application boundary.
+    pub der_count: Option<i32>,
+    /// Individual DERs used by the transaction.
+    pub der_details: Option<TransactionDERs>,
 }
 
 /// External Inquiry Function for create or update data.
@@ -160,6 +187,10 @@ pub struct FunctionCEParam {
     pub description: Option<String>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<ALR>,
+    /// Number of distinct data elements crossing the application boundary.
+    pub der_count: Option<i32>,
+    /// Individual DERs used by the transaction.
+    pub der_details: Option<TransactionDERs>,
 }
 
 /// External Output Function.
@@ -173,6 +204,10 @@ pub struct FunctionSE {
     pub description: Option<String>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<FunctionData>,
+    /// Number of distinct data elements crossing the application boundary.
+    pub der_count: Option<i32>,
+    /// Individual DERs used by the transaction.
+    pub der_details: Option<TransactionDERs>,
 }
 
 /// External Output Function for create or update data.
@@ -184,6 +219,10 @@ pub struct FunctionSEParam {
     pub description: Option<String>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<ALR>,
+    /// Number of distinct data elements crossing the application boundary.
+    pub der_count: Option<i32>,
+    /// Individual DERs used by the transaction.
+    pub der_details: Option<TransactionDERs>,
 }
 
 /// Type of the Function.
@@ -397,24 +436,47 @@ async fn translate(func: Model, db: &DatabaseTransaction) -> Result<Function, Er
             description: func.description,
             rlrs: load_rlrs(func.function, &db).await?,
         }),
-        FunctionType::EE => Function::EE(FunctionEE {
-            id: func.function,
-            name: func.name,
-            description: func.description,
-            alrs: load_arls(func.function, &db).await?,
-        }),
-        FunctionType::CE => Function::CE(FunctionCE {
-            id: func.function,
-            name: func.name,
-            description: func.description,
-            alrs: load_arls(func.function, &db).await?,
-        }),
-        FunctionType::SE => Function::SE(FunctionSE {
-            id: func.function,
-            name: func.name,
-            description: func.description,
-            alrs: load_arls(func.function, &db).await?,
-        }),
+        FunctionType::EE | FunctionType::CE | FunctionType::SE => {
+            let alrs = load_arls(func.function, db).await?;
+            let der_details: Option<TransactionDERs> = func
+                .der_details
+                .map(serde_json::from_value)
+                .transpose()
+                .map_err(|_| Error::DerDetailsInvalid)?;
+            // References can be renamed or removed independently. Retain the saved
+            // detail for correction, but do not report a count for stale selections.
+            let der_count = match &der_details {
+                Some(details) => count_transaction_ders(details, &alrs).ok(),
+                None => func.der_count,
+            };
+            match func.r#type {
+                FunctionType::EE => Function::EE(FunctionEE {
+                    id: func.function,
+                    name: func.name,
+                    description: func.description,
+                    alrs,
+                    der_count,
+                    der_details,
+                }),
+                FunctionType::CE => Function::CE(FunctionCE {
+                    id: func.function,
+                    name: func.name,
+                    description: func.description,
+                    alrs,
+                    der_count,
+                    der_details,
+                }),
+                FunctionType::SE => Function::SE(FunctionSE {
+                    id: func.function,
+                    name: func.name,
+                    description: func.description,
+                    alrs,
+                    der_count,
+                    der_details,
+                }),
+                _ => return Err(Error::NotFunctionTransaction),
+            }
+        }
     };
 
     Ok(result)
@@ -590,24 +652,43 @@ async fn insert_function_transaction(
         ..Default::default()
     };
 
-    let mut alrs = Vec::<ALR>::new();
+    let alrs;
+    let der_details;
     match data {
         FunctionParam::EE(data) => {
             function.r#type = Set(FunctionType::EE);
             function.name = Set(data.name.to_owned());
             function.description = Set(data.description.to_owned());
+            der_details = data.der_details;
+            function.der_count = Set(if der_details.is_none() {
+                validate_der_count(data.der_count)?
+            } else {
+                None
+            });
             alrs = data.alrs;
         }
         FunctionParam::CE(data) => {
             function.r#type = Set(FunctionType::CE);
             function.name = Set(data.name.to_owned());
             function.description = Set(data.description.to_owned());
+            der_details = data.der_details;
+            function.der_count = Set(if der_details.is_none() {
+                validate_der_count(data.der_count)?
+            } else {
+                None
+            });
             alrs = data.alrs;
         }
         FunctionParam::SE(data) => {
             function.r#type = Set(FunctionType::SE);
             function.name = Set(data.name.to_owned());
             function.description = Set(data.description.to_owned());
+            der_details = data.der_details;
+            function.der_count = Set(if der_details.is_none() {
+                validate_der_count(data.der_count)?
+            } else {
+                None
+            });
             alrs = data.alrs;
         }
         _ => return Err(Error::NotFunctionTransaction),
@@ -623,29 +704,9 @@ async fn insert_function_transaction(
         item.insert(db).await?;
     }
 
-    let result = match function.r#type {
-        FunctionType::EE => Function::EE(FunctionEE {
-            id: function.function,
-            name: function.name,
-            description: function.description,
-            alrs: load_arls(function.function, &db).await?,
-        }),
-        FunctionType::CE => Function::CE(FunctionCE {
-            id: function.function,
-            name: function.name,
-            description: function.description,
-            alrs: load_arls(function.function, &db).await?,
-        }),
-        FunctionType::SE => Function::SE(FunctionSE {
-            id: function.function,
-            name: function.name,
-            description: function.description,
-            alrs: load_arls(function.function, &db).await?,
-        }),
-        _ => return Err(Error::FunctionCreate),
-    };
-
-    Ok((function.function, result))
+    let function = store_transaction_ders(function, der_details, db).await?;
+    let id = function.function;
+    Ok((id, translate(function.into(), db).await?))
 }
 
 async fn insert_function_data(
@@ -786,22 +847,46 @@ pub async fn update(
             if data.r#type != FunctionType::EE {
                 return Err(Error::FunctionTypeUpdateError);
             }
-            update_function_transaction(function, value.name, value.description, value.alrs, &db)
-                .await?
+            update_function_transaction(
+                function,
+                value.name,
+                value.description,
+                value.der_count,
+                value.der_details,
+                value.alrs,
+                &db,
+            )
+            .await?
         }
         FunctionParam::CE(value) => {
             if data.r#type != FunctionType::CE {
                 return Err(Error::FunctionTypeUpdateError);
             }
-            update_function_transaction(function, value.name, value.description, value.alrs, &db)
-                .await?
+            update_function_transaction(
+                function,
+                value.name,
+                value.description,
+                value.der_count,
+                value.der_details,
+                value.alrs,
+                &db,
+            )
+            .await?
         }
         FunctionParam::SE(value) => {
             if data.r#type != FunctionType::SE {
                 return Err(Error::FunctionTypeUpdateError);
             }
-            update_function_transaction(function, value.name, value.description, value.alrs, &db)
-                .await?
+            update_function_transaction(
+                function,
+                value.name,
+                value.description,
+                value.der_count,
+                value.der_details,
+                value.alrs,
+                &db,
+            )
+            .await?
         }
     };
 
@@ -884,6 +969,8 @@ async fn update_function_transaction(
     function: Uuid,
     name: String,
     description: Option<String>,
+    der_count: Option<i32>,
+    der_details: Option<TransactionDERs>,
     alrs: Vec<ALR>,
     db: &DatabaseTransaction,
 ) -> Result<Function, Error> {
@@ -898,6 +985,13 @@ async fn update_function_transaction(
     let mut data: functions_transactions::ActiveModel = data.into();
     data.name = Set(name);
     data.description = Set(description);
+    // Old clients may update a transaction without sending its detailed measurement.
+    // Once details are recorded, their derived count is the only authoritative value.
+    if der_details.is_none() && data.der_details.as_ref().is_none() {
+        if let Some(count) = validate_der_count(der_count)? {
+            data.der_count = Set(Some(count));
+        }
+    }
 
     let data: functions_transactions::Model = match data.update(db).await {
         Ok(v) => v,
@@ -922,6 +1016,7 @@ async fn update_function_transaction(
         item.insert(db).await?;
     }
 
+    let data = store_transaction_ders(data, der_details, db).await?;
     let data = translate(data.into(), db).await?;
     Ok(data)
 }
@@ -1028,4 +1123,60 @@ mod tests {
         assert!(parse("size=0").is_err());
         assert!(parse("size=51").is_err());
     }
+}
+
+fn validate_der_count(count: Option<i32>) -> Result<Option<i32>, Error> {
+    if count.is_some_and(|value| value < 1) {
+        return Err(Error::DerCountInvalid);
+    }
+    Ok(count)
+}
+
+fn count_transaction_ders(details: &TransactionDERs, alrs: &[FunctionData]) -> Result<i32, Error> {
+    let mut selected = HashSet::new();
+    for der in &details.selected {
+        let exists = alrs.iter().any(|file| {
+            let (id, rlrs) = match file {
+                FunctionData::ALI(file) => (file.id, &file.rlrs),
+                FunctionData::AIE(file) => (file.id, &file.rlrs),
+            };
+            id == der.function
+                && rlrs.iter().any(|rlr| {
+                    rlr.name == der.rlr && rlr.ders.iter().any(|element| element.name == der.name)
+                })
+        });
+        if !exists {
+            return Err(Error::DerDetailsInvalid);
+        }
+        selected.insert((der.function, der.name.trim().to_lowercase()));
+    }
+    let mut specific = HashSet::new();
+    for der in &details.specific {
+        let name = der.name.trim();
+        if name.is_empty() || name.chars().count() > 255 || !specific.insert(name.to_lowercase()) {
+            return Err(Error::DerDetailsInvalid);
+        }
+    }
+    let count =
+        i32::try_from(selected.len() + specific.len()).map_err(|_| Error::DerDetailsInvalid)?;
+    validate_der_count(Some(count))?;
+    Ok(count)
+}
+
+async fn store_transaction_ders(
+    function: functions_transactions::Model,
+    details: Option<TransactionDERs>,
+    db: &DatabaseTransaction,
+) -> Result<functions_transactions::Model, Error> {
+    let Some(details) = details else {
+        return Ok(function);
+    };
+    let alrs = load_arls(function.function, db).await?;
+    let count = count_transaction_ders(&details, &alrs)?;
+    let mut data: functions_transactions::ActiveModel = function.into();
+    data.der_count = Set(Some(count));
+    data.der_details = Set(Some(
+        serde_json::to_value(details).map_err(|_| Error::DerDetailsInvalid)?,
+    ));
+    Ok(data.update(db).await?)
 }

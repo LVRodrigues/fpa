@@ -82,3 +82,52 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+.function-form__der-total {
+	background: var(--mat-sys-primary-container);
+	color: var(--mat-sys-on-primary-container);
+	border-radius: 16px;
+	padding: 6px 12px;
+	white-space: nowrap;
+}
+
+.function-form__der-file {
+	border: 1px solid var(--mat-sys-outline-variant);
+	border-radius: 8px;
+	padding: 8px 12px;
+	margin: 8px 0;
+
+	summary {
+		cursor: pointer;
+		font-weight: 500;
+		overflow-wrap: anywhere;
+	}
+}
+
+.function-form__der-record {
+	display: flex;
+	flex-direction: column;
+	padding: 8px 0 0;
+
+	h4 {
+		font-size: 0.875rem;
+		margin: 0 0 4px;
+	}
+}
+
+.function-form__specific-header { margin-top: 16px; }
+
+.function-form__notice {
+	background: var(--mat-sys-tertiary-container);
+	color: var(--mat-sys-on-tertiary-container);
+	padding: 8px 12px;
+	border-radius: 8px;
+	font-size: 0.875rem;
+}
+
+.function-form__stale-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}

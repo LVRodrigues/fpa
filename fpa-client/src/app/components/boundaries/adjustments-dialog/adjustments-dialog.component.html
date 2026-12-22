@@ -61,7 +61,7 @@
 							<input matSliderThumb [value]="empirical.value" (valueChange)="changeEmpirical(empirical, $event)" [attr.aria-label]="empiricalLabels[empirical.empirical]">
 						</mat-slider>
 						@if (empirical.empirical === 'Productivity') {
-							<span class="hint" i18n="@@productivityUnit">Productivity range (1–50)</span>
+							<span class="hint" i18n="@@productivityUnit">Productivity (hours/FP, 1–50)</span>
 						}
 					</div>
 				}

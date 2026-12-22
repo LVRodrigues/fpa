@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormArray, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -9,7 +9,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { DataElement, DataFunction, FUNCTION_TYPES, FunctionInput, FunctionRecord, FunctionsService, FunctionType, isDataFunction, LogicalRecord } from '../../../services/functions.service';
+import { DataElement, DataFunction, FUNCTION_TYPES, FunctionInput, FunctionRecord, FunctionsService, FunctionType, isDataFunction, LogicalRecord, ReferencedDER } from '../../../services/functions.service';
 
 export interface FunctionFormDialogData {
 	projectId: string;
@@ -31,6 +31,15 @@ function descriptionControl(value: string | null = null) {
 function uniqueNames(control: AbstractControl): ValidationErrors | null {
 	const names = (control as FormArray<ElementForm | RecordForm>).controls.map(item => item.controls.name.value.trim()).filter(Boolean);
 	return new Set(names).size === names.length ? null : { duplicateNames: true };
+}
+
+function uniqueSpecificNames(control: AbstractControl): ValidationErrors | null {
+	const names = (control as FormArray<ElementForm>).controls.map(item => item.controls.name.value.trim().toLowerCase()).filter(Boolean);
+	return new Set(names).size === names.length ? null : { duplicateNames: true };
+}
+
+function derKey(der: ReferencedDER): string {
+	return JSON.stringify([der.function, der.rlr, der.name]);
 }
 
 function elementForm(element?: DataElement): ElementForm {
@@ -58,6 +67,9 @@ export class FunctionFormDialogComponent {
 	private readonly destroyRef = inject(DestroyRef);
 	readonly data = inject<FunctionFormDialogData>(MAT_DIALOG_DATA);
 	readonly record = this.data.record;
+	private readonly transaction = this.record && !isDataFunction(this.record) ? this.record : null;
+	readonly legacyDerCount = this.transaction && !this.transaction.der_details ? this.transaction.der_count ?? null : null;
+	readonly derError = signal(false);
 	readonly types = FUNCTION_TYPES;
 	readonly type = signal<FunctionType>(this.record?.type ?? 'ALI');
 	readonly dataType = computed(() => this.type() === 'ALI' || this.type() === 'AIE');
@@ -77,7 +89,28 @@ export class FunctionFormDialogComponent {
 		name: nameControl(this.record?.name),
 		description: descriptionControl(this.record?.description),
 		rlrs: new FormArray<RecordForm>(this.record && isDataFunction(this.record) ? this.record.rlrs.map(recordForm) : [], { validators: uniqueNames }),
+		selectedDers: new FormControl<ReferencedDER[]>(this.transaction?.der_details?.selected ?? [], { nonNullable: true }),
+		specificDers: new FormArray<ElementForm>(this.transaction?.der_details?.specific.map(elementForm) ?? [], { validators: uniqueSpecificNames }),
 		alrs: new FormControl<string[]>(this.record && !isDataFunction(this.record) ? this.record.alrs.map(reference => reference.id) : [], { nonNullable: true }),
+	});
+	private readonly formChanges = toSignal(this.form.valueChanges, { initialValue: this.form.value });
+	readonly selectedFiles = computed(() => {
+		this.formChanges();
+		return this.references().filter(file => this.form.controls.alrs.value.includes(file.id));
+	});
+	readonly staleDers = computed(() => {
+		this.formChanges();
+		const available = new Set(this.selectedFiles().flatMap(file => file.rlrs.flatMap(rlr =>
+			rlr.ders.map(der => derKey({ function: file.id, rlr: rlr.name, name: der.name })))));
+		return this.form.controls.selectedDers.value.filter(der => !available.has(derKey(der)));
+	});
+	readonly derTotal = computed(() => {
+		this.formChanges();
+		const stale = new Set(this.staleDers().map(derKey));
+		const selected = new Set(this.form.controls.selectedDers.value.filter(der => !stale.has(derKey(der)))
+			.map(der => JSON.stringify([der.function, der.name.trim().toLowerCase()])));
+		const specific = new Set(this.form.controls.specificDers.controls.map(item => item.controls.name.value.trim().toLowerCase()).filter(Boolean));
+		return selected.size + specific.size;
 	});
 
 	constructor() {
@@ -93,9 +126,13 @@ export class FunctionFormDialogComponent {
 		if (this.dataType()) {
 			this.form.controls.rlrs.enable({ emitEvent: false });
 			this.form.controls.alrs.disable({ emitEvent: false });
+			this.form.controls.selectedDers.disable({ emitEvent: false });
+			this.form.controls.specificDers.disable({ emitEvent: false });
 		} else {
 			this.form.controls.rlrs.disable({ emitEvent: false });
 			this.form.controls.alrs.enable({ emitEvent: false });
+			this.form.controls.selectedDers.enable({ emitEvent: false });
+			this.form.controls.specificDers.enable({ emitEvent: false });
 			if (!this.referencesLoaded() && !this.referencesLoading()) {
 				this.loadReferences();
 			}
@@ -144,9 +181,31 @@ export class FunctionFormDialogComponent {
 			ids.add(id);
 		} else {
 			ids.delete(id);
+			this.form.controls.selectedDers.setValue(this.form.controls.selectedDers.value.filter(der => der.function !== id));
 		}
 		control.setValue([...ids]);
 		control.markAsDirty();
+	}
+
+	isDerSelected(file: string, rlr: string, name: string): boolean {
+		const key = derKey({ function: file, rlr, name });
+		return this.form.controls.selectedDers.value.some(der => derKey(der) === key);
+	}
+
+	toggleDer(file: string, rlr: string, name: string, checked: boolean): void {
+		const der = { function: file, rlr, name };
+		const control = this.form.controls.selectedDers;
+		const remaining = control.value.filter(item => derKey(item) !== derKey(der));
+		control.setValue(checked ? [...remaining, der] : remaining);
+		control.markAsDirty();
+	}
+
+	addSpecificDer(): void {
+		this.form.controls.specificDers.push(elementForm());
+	}
+
+	removeSpecificDer(index: number): void {
+		this.form.controls.specificDers.removeAt(index);
 	}
 
 	private normalizedElement(element: { name: string; description: string }): DataElement {
@@ -157,15 +216,16 @@ export class FunctionFormDialogComponent {
 		if (this.saving() || (!this.dataType() && !this.referencesLoaded())) {
 			return;
 		}
-		if (this.form.invalid) {
+		this.derError.set(!this.dataType() && (this.derTotal() < 1 || this.staleDers().length > 0));
+		if (this.form.invalid || this.derError()) {
 			this.form.markAllAsTouched();
 			return;
 		}
-		const { type, name, description, rlrs, alrs } = this.form.getRawValue();
+		const { type, name, description, rlrs, alrs, selectedDers, specificDers } = this.form.getRawValue();
 		const fields = this.normalizedElement({ name, description });
 		const input: FunctionInput = type === 'ALI' || type === 'AIE'
 			? { ...fields, type, rlrs: rlrs.map(record => ({ ...this.normalizedElement(record), ders: record.ders.map(element => this.normalizedElement(element)) })) }
-			: { ...fields, type, alrs: alrs.map(id => ({ id })) };
+			: { ...fields, type, alrs: alrs.map(id => ({ id })), der_details: { selected: selectedDers, specific: specificDers.map(element => this.normalizedElement(element)) } };
 		this.error.set('');
 		this.saving.set(true);
 		this.form.disable({ emitEvent: false });
@@ -184,6 +244,8 @@ export class FunctionFormDialogComponent {
 					this.error.set($localize`:@@functionSaveConflict:A function or reference with this name already exists.`);
 				} else if (response.status === 404) {
 					this.error.set($localize`:@@functionNotFound:This function no longer exists.`);
+				} else if (response.status === 406) {
+					this.error.set($localize`:@@transactionDerSaveError:Check the selected and specific DERs; the referenced fields must still exist.`);
 				} else if (response.status === 401) {
 					this.error.set($localize`:@@projectSessionExpired:Your session has expired. Sign in again.`);
 				} else {

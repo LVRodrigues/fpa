@@ -166,6 +166,14 @@ export class BoundariesComponent implements OnInit {
 		});
 	}
 
+	async openCalculations(boundary?: Boundary): Promise<void> {
+		const project = this.project();
+		if (!project) return;
+		const { CalculationsDialogComponent } = await import('../calculations/calculations-dialog.component');
+		if (this.project()?.project !== project.project) return;
+		this.dialog.open(CalculationsDialogComponent, { data: { project, boundary }, width: '960px', maxWidth: 'calc(100vw - 32px)' });
+	}
+
 	confirmDelete(boundary: Boundary): void {
 		const project = this.project();
 		if (!project) {

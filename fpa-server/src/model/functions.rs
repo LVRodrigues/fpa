@@ -14,6 +14,8 @@ pub struct Model {
     pub name: String,
     #[sea_orm(column_type = "Text", nullable)]
     pub description: Option<String>,
+    pub der_count: Option<i32>,
+    pub der_details: Option<Json>,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
@@ -58,6 +60,8 @@ impl Into<Model> for functions_datas::Model {
             tenant: self.tenant,
             name: self.name,
             description: self.description,
+            der_count: None,
+            der_details: None,
             r#type: self.r#type,
         }
     }
@@ -71,6 +75,8 @@ impl Into<Model> for functions_transactions::Model {
             tenant: self.tenant,
             name: self.name,
             description: self.description,
+            der_count: self.der_count,
+            der_details: self.der_details,
             r#type: self.r#type,
         }
     }

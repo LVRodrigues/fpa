@@ -484,7 +484,7 @@
       <trans-unit id="adjustmentMultiplier" datatype="html"><source>Applied adjustment multiplier</source><target>Multiplicador de ajuste aplicado</target></trans-unit>
       <trans-unit id="enableFactorsInBoundary" datatype="html"><source>Enable this group in the boundary settings to apply it to calculations.</source><target>Ative este grupo nas configurações da fronteira para aplicá-lo aos cálculos.</target></trans-unit>
       <trans-unit id="empiricalFactors" datatype="html"><source>Empirical factors</source><target>Fatores empíricos</target></trans-unit>
-      <trans-unit id="productivityUnit" datatype="html"><source>Productivity range (1–50)</source><target>Faixa de produtividade (1–50)</target></trans-unit>
+      <trans-unit id="productivityUnit" datatype="html"><source>Productivity (hours/FP, 1–50)</source><target>Produtividade (horas/PF, 1–50)</target></trans-unit>
       <trans-unit id="adjustmentsSaveError" datatype="html"><source>Some changes could not be saved. Successfully saved values are retained; retry to save the remaining changes.</source><target>Algumas alterações não puderam ser salvas. Os valores já salvos foram mantidos. Tente novamente para salvar as alterações restantes.</target></trans-unit>
       <trans-unit id="boundaryAdjustmentFactors" datatype="html"><source>Adjustment factors</source><target>Fatores de ajuste</target></trans-unit>
       <trans-unit id="adjustmentsSaved" datatype="html"><source>Adjustment factors saved.</source><target>Fatores de ajuste salvos.</target></trans-unit>
@@ -517,6 +517,40 @@
       <trans-unit id="influenceAverage" datatype="html"><source>Average</source><target>Média</target></trans-unit>
       <trans-unit id="influenceSignificant" datatype="html"><source>Significant</source><target>Significativa</target></trans-unit>
       <trans-unit id="influenceStrong" datatype="html"><source>Strong</source><target>Forte</target></trans-unit>
+      <trans-unit id="viewCalculations" datatype="html"><source>View calculations</source><target>Visualizar cálculos</target></trans-unit>
+      <trans-unit id="calculationsTitle" datatype="html"><source>Function point calculations</source><target>Cálculos de pontos de função</target></trans-unit>
+      <trans-unit id="calculationsLoading" datatype="html"><source>Calculating all functions…</source><target>Calculando todas as funções…</target></trans-unit>
+      <trans-unit id="calculationsError" datatype="html"><source>Could not load the data for calculation.</source><target>Não foi possível carregar os dados para o cálculo.</target></trans-unit>
+      <trans-unit id="unadjustedPoints" datatype="html"><source>Unadjusted function points</source><target>Pontos de função não ajustados</target></trans-unit>
+      <trans-unit id="adjustedPoints" datatype="html"><source>Adjusted function points</source><target>Pontos de função ajustados</target></trans-unit>
+      <trans-unit id="estimatedEffort" datatype="html"><source>Estimated effort (hours)</source><target>Esforço estimado (horas)</target></trans-unit>
+      <trans-unit id="missingAdjustmentFactors" datatype="html"><source>Complete the methodological factors to calculate adjusted points.</source><target>Complete os fatores metodológicos para calcular os pontos ajustados.</target></trans-unit>
+      <trans-unit id="effortBreakdown" datatype="html"><source>Effort breakdown</source><target>Detalhamento do esforço</target></trans-unit>
+      <trans-unit id="productivityHoursPerPoint" datatype="html"><source>Productivity (hours/FP)</source><target>Produtividade (horas/PF)</target></trans-unit>
+      <trans-unit id="baseEffort" datatype="html"><source>Base effort (hours)</source><target>Esforço-base (horas)</target></trans-unit>
+      <trans-unit id="missingEmpiricalFactors" datatype="html"><source>Complete the empirical factors to estimate effort.</source><target>Complete os fatores empíricos para estimar o esforço.</target></trans-unit>
+      <trans-unit id="functionMeasurements" datatype="html"><source>Function measurements</source><target>Medições das funções</target></trans-unit>
+      <trans-unit id="complexityTitle" datatype="html"><source>Complexity</source><target>Complexidade</target></trans-unit>
+      <trans-unit id="functionPoints" datatype="html"><source>Function points</source><target>Pontos de função</target></trans-unit>
+      <trans-unit id="closeCalculations" datatype="html"><source>Close</source><target>Fechar</target></trans-unit>
+      <trans-unit id="complexityLow" datatype="html"><source>Low</source><target>Baixa</target></trans-unit>
+      <trans-unit id="complexityAverage" datatype="html"><source>Average</source><target>Média</target></trans-unit>
+      <trans-unit id="complexityHigh" datatype="html"><source>High</source><target>Alta</target></trans-unit>
+      <trans-unit id="calculationIncomplete" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ summary().incomplete }}"/> functions need DER or RLR information. <x id="INTERPOLATION_1" equiv-text="{{ summary().countedPoints }}"/> function points have been counted so far.</source><target><x id="INTERPOLATION" equiv-text="{{ summary().incomplete }}"/> funções precisam de informações de DER ou RLR. <x id="INTERPOLATION_1" equiv-text="{{ summary().countedPoints }}"/> pontos de função já foram contabilizados.</target></trans-unit>
+      <trans-unit id="effortCoverage" datatype="html"><source>Effort enabled in <x id="INTERPOLATION" equiv-text="{{ summary().effortBoundaries }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ measurements().length }}"/> boundaries.</source><target>Esforço ativado em <x id="INTERPOLATION" equiv-text="{{ summary().effortBoundaries }}"/> de <x id="INTERPOLATION_1" equiv-text="{{ measurements().length }}"/> fronteiras.</target></trans-unit>
+      <trans-unit id="transactionDers" datatype="html"><source>Transaction data elements (DER)</source><target>Dados elementares da transação (DER)</target></trans-unit>
+      <trans-unit id="transactionDerSelectionHelp" datatype="html"><source>Select only the distinct elements that cross the application boundary during this transaction.</source><target>Selecione apenas os dados elementares distintos que atravessam a fronteira da aplicação durante esta transação.</target></trans-unit>
+      <trans-unit id="staleDerHelp" datatype="html"><source>Some previously selected elements no longer exist in the referenced files. Remove them and select their replacements before saving.</source><target>Alguns elementos selecionados anteriormente não existem mais nos arquivos referenciados. Remova-os e selecione os substitutos antes de salvar.</target></trans-unit>
+      <trans-unit id="noReferencedDers" datatype="html"><source>No data elements are available in this file.</source><target>Este arquivo não possui dados elementares disponíveis.</target></trans-unit>
+      <trans-unit id="selectFileForDers" datatype="html"><source>Select a referenced logical file above to see its DERs.</source><target>Selecione um arquivo lógico referenciado acima para visualizar seus DER.</target></trans-unit>
+      <trans-unit id="specificTransactionDers" datatype="html"><source>Specific transaction DERs</source><target>DER específicos da transação</target></trans-unit>
+      <trans-unit id="addSpecificDer" datatype="html"><source>Add specific DER</source><target>Adicionar DER específico</target></trans-unit>
+      <trans-unit id="specificDerHelp" datatype="html"><source>Include additional inputs, calculated outputs, control actions or response messages according to the counting rules.</source><target>Inclua entradas adicionais, saídas calculadas, ações de controle ou mensagens de resposta de acordo com as regras de contagem.</target></trans-unit>
+      <trans-unit id="duplicateSpecificDers" datatype="html"><source>Specific DER names must be unique.</source><target>Os nomes dos DER específicos devem ser únicos.</target></trans-unit>
+      <trans-unit id="transactionDerRequired" datatype="html"><source>Select or add at least one DER.</source><target>Selecione ou adicione pelo menos um DER.</target></trans-unit>
+      <trans-unit id="transactionDerSaveError" datatype="html"><source>Check the selected and specific DERs; the referenced fields must still exist.</source><target>Verifique os DER selecionados e específicos. Os campos referenciados precisam existir.</target></trans-unit>
+      <trans-unit id="transactionDerTotal" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ derTotal() }}"/> DER</source><target><x id="INTERPOLATION" equiv-text="{{ derTotal() }}"/> DER</target></trans-unit>
+      <trans-unit id="legacyDerCountHelp" datatype="html"><source>Previously recorded count: <x id="INTERPOLATION" equiv-text="{{ legacyDerCount }}"/> DER. Identify the individual elements to replace it with an automatic count.</source><target>Contagem registrada anteriormente: <x id="INTERPOLATION" equiv-text="{{ legacyDerCount }}"/> DER. Identifique os elementos individuais para substituí-la pela contagem automática.</target></trans-unit>
     </body>
   </file>
 </xliff>

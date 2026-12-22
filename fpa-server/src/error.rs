@@ -38,6 +38,8 @@ pub enum Error {
     FrontierConstraints,
     NotFunctionData,
     NotFunctionTransaction,
+    DerCountInvalid,
+    DerDetailsInvalid,
     FunctionCreate,
     FunctionTypeUpdateError,
     FunctionNameDuplicated,
@@ -141,6 +143,24 @@ impl IntoResponse for Error {
                     time: Utc::now(),
                     error: "NOT_ACCEPTABLE",
                     message: "Productivity must have a value between 1 and 50.",
+                },
+            ),
+            Error::DerDetailsInvalid => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: Utc::now(),
+                    error: "NOT_ACCEPTABLE",
+                    message: "The selected DERs must belong to referenced files and specific DER names must be unique and valid.",
+                },
+            ),
+            Error::DerCountInvalid => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: Utc::now(),
+                    error: "NOT_ACCEPTABLE",
+                    message: "The transaction DER count must be a positive integer.",
                 },
             ),
             Error::EmpiricalInvalid => (

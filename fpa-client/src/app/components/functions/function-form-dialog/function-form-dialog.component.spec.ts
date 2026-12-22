@@ -65,7 +65,7 @@ describe('FunctionFormDialogComponent', () => {
 		update.flush({ ALI: { ...dataFunction, name: 'Updated' } });
 	});
 
-	it('loads reference options, retains pre-existing references, and submits only selected IDs', () => {
+	it('loads reference options and submits selected and specific DERs without a manual count', () => {
 		const component = setup({ type: 'EE', id: 'transaction-a', name: 'Register', description: null, alrs: [dataFunction] });
 		const http = TestBed.inject(HttpTestingController);
 		http.expectOne(req => req.url === url && req.params.get('type') === 'ALI').flush({ pages: 0, index: 1, records: 0, size: 0, items: [] });
@@ -73,8 +73,53 @@ describe('FunctionFormDialogComponent', () => {
 		expect(component.references().map(item => item.id)).toEqual(['data-a', 'data-b']);
 		component.toggleReference('data-b', true);
 		component.save();
+		expect(component.derError()).toBeTrue();
+		http.expectNone(`${url}/transaction-a`);
+		component.toggleDer('data-a', 'Record', 'Field', true);
+		component.toggleDer('data-b', 'Record', 'Field', true);
+		component.addSpecificDer();
+		component.form.controls.specificDers.at(0).controls.name.setValue('Confirmation');
+		expect(component.derTotal()).toBe(3);
+		component.save();
 		const update = http.expectOne(`${url}/transaction-a`);
-		expect(update.request.body).toEqual({ EE: { name: 'Register', description: null, alrs: [{ id: 'data-a' }, { id: 'data-b' }] } });
-		update.flush({ EE: { id: 'transaction-a', name: 'Register', description: null, alrs: [{ ALI: dataFunction }] } });
+		expect(update.request.body).toEqual({ EE: { name: 'Register', description: null, alrs: [{ id: 'data-a' }, { id: 'data-b' }], der_details: { selected: [{ function: 'data-a', rlr: 'Record', name: 'Field' }, { function: 'data-b', rlr: 'Record', name: 'Field' }], specific: [{ name: 'Confirmation', description: null }] } } });
+		update.flush({ EE: { id: 'transaction-a', name: 'Register', description: null, der_count: 3, alrs: [{ ALI: dataFunction }], der_details: update.request.body.EE.der_details } });
 	});
+	it('restores saved DER selections, counts repeated attributes once per file and removes selections when the ALR is removed', () => {
+		const file = { ...dataFunction, rlrs: [...dataFunction.rlrs, { name: 'Other record', description: null, ders: [{ name: 'Field', description: null }] }] };
+		const selected = [{ function: 'data-a', rlr: 'Record', name: 'Field' }, { function: 'data-a', rlr: 'Other record', name: 'Field' }];
+		const component = setup({ type: 'SE', id: 'transaction-a', name: 'Report', description: null, alrs: [file], der_count: 2,
+			der_details: { selected, specific: [{ name: 'Calculated total', description: null }] } });
+		const http = TestBed.inject(HttpTestingController);
+		http.expectOne(req => req.url === url && req.params.get('type') === 'ALI').flush({ pages: 1, index: 1, items: [{ ALI: file }] });
+		http.expectOne(req => req.url === url && req.params.get('type') === 'AIE').flush({ pages: 0, index: 1, items: [] });
+		expect(component.derTotal()).toBe(2);
+		expect(component.isDerSelected('data-a', 'Other record', 'Field')).toBeTrue();
+		component.toggleReference('data-a', false);
+		expect(component.form.controls.selectedDers.value).toEqual([]);
+		expect(component.derTotal()).toBe(1);
+		component.save();
+		const update = http.expectOne(`${url}/transaction-a`);
+		expect(update.request.body.SE.der_details).toEqual({ selected: [], specific: [{ name: 'Calculated total', description: null }] });
+		update.flush({ SE: { id: 'transaction-a', name: 'Report', description: null, alrs: [], der_count: 1, der_details: update.request.body.SE.der_details } });
+	});
+
+	it('keeps the legacy count visible, blocks stale selections and duplicate specific DERs', () => {
+		const component = setup({ type: 'CE', id: 'transaction-a', name: 'Query', description: null, alrs: [dataFunction], der_count: null,
+			der_details: { selected: [{ function: 'data-a', rlr: 'Record', name: 'Renamed' }], specific: [{ name: 'Message', description: null }] } });
+		const http = TestBed.inject(HttpTestingController);
+		http.expectOne(req => req.url === url && req.params.get('type') === 'ALI').flush({ pages: 1, index: 1, items: [{ ALI: dataFunction }] });
+		http.expectOne(req => req.url === url && req.params.get('type') === 'AIE').flush({ pages: 0, index: 1, items: [] });
+		expect(component.staleDers().length).toBe(1);
+		component.save();
+		http.expectNone(`${url}/transaction-a`);
+		component.toggleDer('data-a', 'Record', 'Renamed', false);
+		component.addSpecificDer();
+		component.form.controls.specificDers.at(1).controls.name.setValue(' message ');
+		expect(component.form.controls.specificDers.hasError('duplicateNames')).toBeTrue();
+		component.save();
+		http.expectNone(`${url}/transaction-a`);
+		expect(component.derTotal()).toBe(1);
+	});
+
 });

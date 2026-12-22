@@ -27,6 +27,9 @@
 				</mat-form-field>
 				<button mat-flat-button type="submit" i18n="@@searchProjects">Search</button>
 			</form>
+			<button mat-stroked-button type="button" (click)="openCalculations()">
+				<mat-icon>calculate</mat-icon><span i18n="@@viewCalculations">View calculations</span>
+			</button>
 			<button mat-flat-button class="boundaries__add" type="button" (click)="openBoundaryForm()">
 				<mat-icon>add</mat-icon>
 				<span i18n="@@menuAddBoundary">Add Boundary</span>
@@ -92,6 +95,9 @@
 									</th>
 									<td role="cell">{{ boundary.description || '—' }}</td>
 									<td role="cell" class="boundaries__actions">
+										<button mat-icon-button type="button" (click)="openCalculations(boundary)" matTooltip="View calculations" i18n-matTooltip="@@viewCalculations" aria-label="View calculations" i18n-aria-label="@@viewCalculations">
+											<mat-icon>calculate</mat-icon>
+										</button>
 										<button mat-icon-button type="button" (click)="openAdjustments(boundary)"
 											matTooltip="Adjustment factors" i18n-matTooltip="@@boundaryAdjustmentFactors"
 											aria-label="Adjustment factors" i18n-aria-label="@@boundaryAdjustmentFactors">

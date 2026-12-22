@@ -1,0 +1,77 @@
+<h2 mat-dialog-title i18n="@@calculationsTitle">Function point calculations</h2>
+<mat-dialog-content [attr.aria-busy]="loading()">
+	<p class="context">{{ data.project.name }}@if (data.boundary) { / {{ data.boundary.name }} }</p>
+	@if (loading()) {
+		<mat-progress-bar mode="indeterminate"></mat-progress-bar>
+		<p role="status" i18n="@@calculationsLoading">Calculating all functions…</p>
+	} @else if (error()) {
+		<p role="alert" i18n="@@calculationsError">Could not load the data for calculation.</p>
+		<button mat-stroked-button (click)="load()" i18n="@@retry">Retry</button>
+	} @else {
+		<div class="summary">
+			<div><span i18n="@@unadjustedPoints">Unadjusted function points</span><strong>{{ summary().unadjusted === null ? '—' : (summary().unadjusted | number:'1.0-0') }}</strong></div>
+			@if (data.boundary && measurements()[0]; as measured) {
+				<div><span i18n="@@adjustmentMultiplier">Applied adjustment multiplier</span><strong>{{ measured.multiplier === null ? '—' : (measured.multiplier | number:'1.2-2') }}</strong></div>
+			}
+			<div><span i18n="@@adjustedPoints">Adjusted function points</span><strong>{{ summary().adjusted === null ? '—' : (summary().adjusted | number:'1.0-2') }}</strong></div>
+			<div><span i18n="@@estimatedEffort">Estimated effort (hours)</span><strong>{{ summary().effort === null ? '—' : (summary().effort | number:'1.0-2') }}</strong></div>
+		</div>
+		@if (summary().incomplete > 0) {
+			<p class="notice" role="status" i18n="@@calculationIncomplete">{{ summary().incomplete }} functions need DER or RLR information. {{ summary().countedPoints }} function points have been counted so far.</p>
+		}
+		@if (!data.boundary) {
+			<p class="context" i18n="@@effortCoverage">Effort enabled in {{ summary().effortBoundaries }} of {{ measurements().length }} boundaries.</p>
+		}
+		@for (result of measurements(); track result.boundary.frontier) {
+			<section class="result">
+				@if (!data.boundary) {
+					<h3>{{ result.boundary.name }}</h3>
+					<div class="metrics">
+						<div><span i18n="@@unadjustedPoints">Unadjusted function points</span><b>{{ result.unadjusted ?? '—' }}</b></div>
+						<div><span i18n="@@adjustmentMultiplier">Applied adjustment multiplier</span><b>{{ result.multiplier === null ? '—' : (result.multiplier | number:'1.2-2') }}</b></div>
+						<div><span i18n="@@adjustedPoints">Adjusted function points</span><b>{{ result.adjusted === null ? '—' : (result.adjusted | number:'1.0-2') }}</b></div>
+						<div><span i18n="@@estimatedEffort">Estimated effort (hours)</span><b>{{ result.effort === null ? '—' : (result.effort.total | number:'1.0-2') }}</b></div>
+					</div>
+				}
+				@if (result.multiplier === null) {
+					<p class="notice" i18n="@@missingAdjustmentFactors">Complete the methodological factors to calculate adjusted points.</p>
+				}
+				@if (result.effort; as effort) {
+					<details>
+						<summary i18n="@@effortBreakdown">Effort breakdown</summary>
+						<dl class="effort">
+							<dt i18n="@@productivityHoursPerPoint">Productivity (hours/FP)</dt><dd>{{ effort.productivity }}</dd>
+							<dt i18n="@@baseEffort">Base effort (hours)</dt><dd>{{ effort.base | number:'1.0-2' }}</dd>
+							<dt i18n="@@empiricalPlanning">Planning</dt><dd>{{ effort.planning | number:'1.0-2' }}</dd>
+							<dt i18n="@@empiricalCoordination">Coordination</dt><dd>{{ effort.coordination | number:'1.0-2' }}</dd>
+							<dt i18n="@@empiricalTesting">Testing</dt><dd>{{ effort.testing | number:'1.0-2' }}</dd>
+							<dt i18n="@@empiricalDeployment">Deployment</dt><dd>{{ effort.deployment | number:'1.0-2' }}</dd>
+						</dl>
+					</details>
+				} @else if (result.boundary.use_empirical_factors && result.adjusted !== null) {
+					<p class="notice" i18n="@@missingEmpiricalFactors">Complete the empirical factors to estimate effort.</p>
+				}
+				<details [open]="!!data.boundary">
+					<summary i18n="@@functionMeasurements">Function measurements</summary>
+					<div class="table-scroll">
+						<table>
+							<thead><tr><th i18n="@@menuFunction">Function</th><th i18n="@@functionType">Function type</th><th>DER</th><th>RLR / ALR</th><th i18n="@@complexityTitle">Complexity</th><th i18n="@@functionPoints">Function points</th></tr></thead>
+							<tbody>
+								@for (item of result.functions; track item.function.id) {
+									<tr><td>{{ item.function.name }}</td><td>{{ item.function.type }}</td><td>{{ item.derCount ?? '—' }}</td><td>{{ item.referenceCount }}</td><td>{{ item.complexity ? complexityLabels[item.complexity] : '—' }}</td><td>{{ item.points ?? '—' }}</td></tr>
+								} @empty {
+									<tr><td colspan="6" i18n="@@noFunctions">No functions in this boundary yet.</td></tr>
+								}
+							</tbody>
+						</table>
+					</div>
+				</details>
+			</section>
+		} @empty {
+			<p i18n="@@noBoundaries">No boundaries in this project yet.</p>
+		}
+	}
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+	<button mat-button mat-dialog-close i18n="@@closeCalculations">Close</button>
+</mat-dialog-actions>

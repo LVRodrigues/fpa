@@ -15,6 +15,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { distinctUntilChanged, forkJoin, map, Subscription } from 'rxjs';
 import { Boundary, BoundariesService } from '../../services/boundaries.service';
 import { FunctionRecord, FunctionsService, FunctionType, FUNCTION_TYPES, isDataFunction } from '../../services/functions.service';
+import { complexityLabels, measureFunction } from '../../services/function-points';
 import { Project, ProjectsService } from '../../services/projects.service';
 import { createPaginatorIntl } from '../../services/paginator-intl';
 import { FunctionFormDialogComponent, FunctionFormDialogData } from './function-form-dialog/function-form-dialog.component';
@@ -56,6 +57,8 @@ export class FunctionsComponent implements OnInit {
 	readonly loading = signal(false);
 	readonly error = signal(false);
 	readonly types = FUNCTION_TYPES;
+	readonly complexityLabels = complexityLabels;
+	readonly measure = measureFunction;
 
 	ngOnInit(): void {
 		this.route.paramMap.pipe(
@@ -142,7 +145,7 @@ export class FunctionsComponent implements OnInit {
 	referenceSummary(record: FunctionRecord): string {
 		if (isDataFunction(record)) {
 			const records = record.rlrs.length;
-			const elements = record.rlrs.reduce((count, item) => count + item.ders.length, 0);
+			const elements = measureFunction(record).derCount ?? 0;
 			return $localize`:@@dataFunctionReferenceSummary:${records}:records: RLR · ${elements}:elements: DER`;
 		}
 		return $localize`:@@transactionFunctionReferenceSummary:${record.alrs.length}:references: ALR`;
@@ -154,6 +157,15 @@ export class FunctionsComponent implements OnInit {
 
 	deleteLabel(record: FunctionRecord): string {
 		return $localize`:@@deleteFunctionNamed:Delete ${record.name}:name:`;
+	}
+
+	async openCalculations(): Promise<void> {
+		const project = this.project();
+		const boundary = this.boundary();
+		if (!project || !boundary) return;
+		const { CalculationsDialogComponent } = await import('../calculations/calculations-dialog.component');
+		if (this.project()?.project !== project.project || this.boundary()?.frontier !== boundary.frontier) return;
+		this.dialog.open(CalculationsDialogComponent, { data: { project, boundary }, width: '960px', maxWidth: 'calc(100vw - 32px)' });
 	}
 
 	openFunctionForm(record: FunctionRecord | null = null): void {

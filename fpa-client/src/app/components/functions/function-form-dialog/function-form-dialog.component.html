@@ -135,6 +135,85 @@
 					</div>
 				}
 			</section>
+
+			<section class="function-form__section" aria-labelledby="transaction-ders-title">
+				<div class="function-form__section-header">
+					<h3 id="transaction-ders-title" i18n="@@transactionDers">Transaction data elements (DER)</h3>
+					<strong class="function-form__der-total" aria-live="polite" i18n="@@transactionDerTotal">{{ derTotal() }} DER</strong>
+				</div>
+				<p class="function-form__muted" i18n="@@transactionDerSelectionHelp">Select only the distinct elements that cross the application boundary during this transaction.</p>
+				@if (legacyDerCount !== null) {
+					<p class="function-form__notice" i18n="@@legacyDerCountHelp">Previously recorded count: {{ legacyDerCount }} DER. Identify the individual elements to replace it with an automatic count.</p>
+				}
+				@if (referencesLoaded()) {
+					@if (staleDers().length) {
+						<div class="function-form__notice" role="alert">
+							<p i18n="@@staleDerHelp">Some previously selected elements no longer exist in the referenced files. Remove them and select their replacements before saving.</p>
+							@for (der of staleDers(); track der) {
+								<div class="function-form__stale-row">
+									<span>{{ der.rlr }} / {{ der.name }}</span>
+									<button mat-icon-button type="button" (click)="toggleDer(der.function, der.rlr, der.name, false)" [disabled]="saving()"
+										aria-label="Remove element" i18n-aria-label="@@removeDataElement"><mat-icon>delete_outline</mat-icon></button>
+								</div>
+							}
+						</div>
+					}
+					@for (file of selectedFiles(); track file.id) {
+						<details class="function-form__der-file" open>
+							<summary>{{ file.type }} — {{ file.name }}</summary>
+							@for (rlr of file.rlrs; track rlr.name) {
+								<div class="function-form__der-record">
+									<h4>{{ rlr.name }}</h4>
+									@for (der of rlr.ders; track der.name) {
+										<mat-checkbox [checked]="isDerSelected(file.id, rlr.name, der.name)" [disabled]="saving()"
+											(change)="toggleDer(file.id, rlr.name, der.name, $event.checked)">{{ der.name }}</mat-checkbox>
+									} @empty {
+										<p class="function-form__muted" i18n="@@noDataElements">No data elements added.</p>
+									}
+								</div>
+							} @empty {
+								<p class="function-form__muted" i18n="@@noReferencedDers">No data elements are available in this file.</p>
+							}
+						</details>
+					} @empty {
+						<p class="function-form__muted" i18n="@@selectFileForDers">Select a referenced logical file above to see its DERs.</p>
+					}
+				}
+				<div class="function-form__section-header function-form__specific-header">
+					<h4 i18n="@@specificTransactionDers">Specific transaction DERs</h4>
+					<button mat-stroked-button type="button" (click)="addSpecificDer()" [disabled]="saving()">
+						<mat-icon>add</mat-icon><span i18n="@@addSpecificDer">Add specific DER</span>
+					</button>
+				</div>
+				<p class="function-form__muted" i18n="@@specificDerHelp">Include additional inputs, calculated outputs, control actions or response messages according to the counting rules.</p>
+				<div formArrayName="specificDers">
+					@if (form.controls.specificDers.hasError('duplicateNames')) {
+						<p class="function-form__error" role="alert" i18n="@@duplicateSpecificDers">Specific DER names must be unique.</p>
+					}
+					@for (element of form.controls.specificDers.controls; track element; let i = $index) {
+						<div class="function-form__element" [formGroupName]="i">
+							<div class="function-form__fields">
+								<mat-form-field appearance="outline" subscriptSizing="dynamic">
+									<mat-label i18n="@@dataElementName">Element name</mat-label>
+									<input matInput formControlName="name" maxlength="255" required>
+									@if (element.controls.name.hasError('required') || element.controls.name.hasError('pattern')) {
+										<mat-error i18n="@@requiredResourceName">Enter a name.</mat-error>
+									}
+								</mat-form-field>
+								<mat-form-field appearance="outline" subscriptSizing="dynamic">
+									<mat-label i18n="@@projectDescription">Description</mat-label>
+									<textarea matInput formControlName="description" rows="1"></textarea>
+								</mat-form-field>
+							</div>
+							<button mat-icon-button type="button" (click)="removeSpecificDer(i)" [disabled]="saving()"
+								aria-label="Remove element" i18n-aria-label="@@removeDataElement"><mat-icon>delete_outline</mat-icon></button>
+						</div>
+					}
+				</div>
+				@if (derError() && derTotal() < 1) {
+					<p class="function-form__error" role="alert" i18n="@@transactionDerRequired">Select or add at least one DER.</p>
+				}
+			</section>
 		}
 		@if (error()) {
 			<p class="function-form__error" role="alert">{{ error() }}</p>
