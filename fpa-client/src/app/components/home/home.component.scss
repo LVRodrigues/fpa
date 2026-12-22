@@ -16,4 +16,19 @@
 	.infos {
 		flex: 1 1 0;
 	}
+
+	.weights {
+		border-collapse: collapse;
+		margin: 8px 0 16px;
+
+		th, td {
+			padding: 4px 12px;
+			border-bottom: 1px solid var(--mat-sys-outline-variant);
+			text-align: center;
+		}
+
+		th:first-child {
+			text-align: left;
+		}
+	}
 }

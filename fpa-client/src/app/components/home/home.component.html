@@ -2,6 +2,7 @@
     <article class="diagram">
         <img i18n-src="@@homeDiagramSource" src="blocks-diagram-en.dio.svg"
             i18n-alt="@@homeDiagramAlt" alt="Function Point Analysis diagram"/>
+        <p i18n="@@homeDiagramDescription">A project can contain several application boundaries, each with its own functions and optional adjustment and effort factors.</p>
     </article>
 
     <article class="infos">
@@ -10,97 +11,96 @@
         </header>
 
         <p i18n="@@fpa-intro">
-            Function Point Analysis (FPA) is a software measurement technique that quantifies the functionality
-            provided to the end user based on a requirements specification. It is used to estimate the size, effort,
-            and cost of software development. Here is an overview of the method:
+            Function Point Analysis (FPA) measures the functional size of software from the user's requirements, independently of implementation technology. It provides a basis for estimating effort, cost and schedule. The IFPUG functional sizing method is standardized in ISO/IEC 20926:2009.
         </p>
 
         <h3 i18n="@@fpa-steps">Steps of Function Point Analysis</h3>
 
         <ol>
-            <li i18n="@@steps1">Identification of System Boundaries:</li>
-            <ul>
-                <li i18n="@@step1-desc">Define the boundaries of the system to be measured. The boundary separates the system from the
-                    external environment.</li>
-            </ul>
-            <li i18n="@@step2">Counting Data Functions:</li>
-            <ul>
-                <li i18n="@@step2-ilf"><b>Internal Logical Files (ILF)</b>: Sets of data or information that are maintained within the
-                    system.</li>
-                <li i18n="@@step2-eif"><b>External Interface Files (EIF)</b>: Sets of data or information that are maintained outside
-                    the system but are used by the system.</li>
-            </ul>
-            <li i18n="@@step3">Counting Transactional Functions:</li>
-            <ul>
-                <li i18n="@@step3-ei"><b>External Inputs (EI)</b>: Processes that receive data or information from the user.</li>
-                <li i18n="@@step3-eo"><b>External Outputs (EO)</b>: Processes that send data or information to the user.</li>
-                <li i18n="@@step3-eq"><b>External Inquiries (EQ)</b>: Processes that involve querying data or information by the user.
-                </li>
-            </ul>
-            <li i18n="@@step4">Assigning Weights to Functions</li>
-            <ul>
-                <li i18n="@@step4-desc">Each type of function (ILF, EIF, EI, EO, EQ) is assigned a weight based on complexity (Low,
-                    Medium, High).</li>
-            </ul>
-            <li i18n="@@step5">Calculating Unadjusted Function Points (UFP)</li>
-            <ul>
-                <li i18n="@@step5-desc">Multiply the quantity of each type of function by its respective weight and sum the results.
-                </li>
-                <li i18n="@@step5-note"><i>This step is performed automatically by the system.</i></li>
-            </ul>
-            <li i18n="@@step6">Adjusting Function Points</li>
-            <ul>
-                <li i18n="@@step6-desc">Apply adjustment factors based on general characteristics of the system, such as performance,
-                    security, etc. This results in the Adjusted Function Points (AFP).</li>
-                <li i18n="@@step6-note"><i>The adjustments are recalculated automatically by the system.</i></li>
-            </ul>
+            <li>
+                <b i18n="@@steps1">Define the purpose, scope and application boundaries.</b>
+                <p i18n="@@step1-desc">Identify the type of count (application, development or enhancement), the functions included in the scope and each application boundary from the user's business perspective. The calculator totals the functions registered in each boundary. Specific rules for development and enhancement counts, including conversion, additions, changes and deletions, require separate analysis.</p>
+            </li>
+            <li>
+                <b i18n="@@step2">Identify data functions.</b>
+                <ul>
+                    <li i18n="@@step2-ilf"><b>Internal Logical File (ILF)</b>: a user-recognizable logical group of related data or control information maintained by the application being measured.</li>
+                    <li i18n="@@step2-eif"><b>External Interface File (EIF)</b>: a user-recognizable logical group of related data or control information referenced by the application and maintained by another application.</li>
+                </ul>
+                <p i18n="@@homeDataDetails">Register the logical record groups (RLR/RET) and distinct user-recognizable data elements (DER/DET) in each data function.</p>
+            </li>
+            <li>
+                <b i18n="@@step3">Identify transactional functions.</b>
+                <ul>
+                    <li i18n="@@step3-ei"><b>External Input (EI)</b>: an elementary process that receives data or control information from outside the boundary, primarily to maintain an ILF or change the application's behavior.</li>
+                    <li i18n="@@step3-eo"><b>External Output (EO)</b>: an elementary process that presents information outside the boundary and includes additional processing, such as calculating or deriving data, maintaining an ILF or changing application behavior.</li>
+                    <li i18n="@@step3-eq"><b>External Inquiry (EQ)</b>: an elementary process that retrieves and presents existing information without deriving data, performing calculations, maintaining an ILF or changing application behavior.</li>
+                </ul>
+                <p i18n="@@homeTransactionDetails">For each transaction, identify the logical files read or maintained (ALR/FTR) and the distinct data elements that cross the boundary. Select the applicable elements from referenced files and add transaction-specific elements as needed.</p>
+                <p i18n="@@homeAnalystResponsibility">The analyst is responsible for identifying unique elementary processes, classifying functions and avoiding duplicate counting of the same logical information.</p>
+            </li>
+            <li>
+                <b i18n="@@step4">Determine complexity and function point weights.</b>
+                <p i18n="@@step4-desc">The calculator applies the IFPUG complexity matrices using RLR and DER for data functions, and ALR and DER for transactions. Each function is rated low, average or high.</p>
+                <table class="weights">
+                    <thead>
+                        <tr>
+                            <th scope="col" i18n="@@homeWeightType">Type</th>
+                            <th scope="col" i18n="@@complexityLow">Low</th>
+                            <th scope="col" i18n="@@complexityAverage">Average</th>
+                            <th scope="col" i18n="@@complexityHigh">High</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row" i18n="@@homeWeightIlf">ILF</th><td>7</td><td>10</td><td>15</td></tr>
+                        <tr><th scope="row" i18n="@@homeWeightEif">EIF</th><td>5</td><td>7</td><td>10</td></tr>
+                        <tr><th scope="row" i18n="@@homeWeightEi">EI</th><td>3</td><td>4</td><td>6</td></tr>
+                        <tr><th scope="row" i18n="@@homeWeightEo">EO</th><td>4</td><td>5</td><td>7</td></tr>
+                        <tr><th scope="row" i18n="@@homeWeightEq">EQ</th><td>3</td><td>4</td><td>6</td></tr>
+                    </tbody>
+                </table>
+            </li>
+            <li>
+                <b i18n="@@step5">Calculate unadjusted function points (UFP).</b>
+                <p i18n="@@step5-desc">Sum the weights of all measured functions in the scope. This is the functional size according to ISO/IEC 20926. The calculator consolidates the totals of the project boundaries.</p>
+                <p i18n="@@step5-note"><i>When required data is missing, the calculator shows the counted points and flags the unavailable final total.</i></p>
+            </li>
         </ol>
 
-        <h2 i18n="@@formula">Formula</h2>
-
+        <h2 i18n="@@step6">Optional value adjustment</h2>
+        <p i18n="@@step6-desc">The current IFPUG functional sizing standard uses unadjusted points. For historical or contractual purposes, the calculator also supports the legacy value adjustment factor (VAF), which can be enabled separately for each boundary.</p>
         <blockquote>
-            <b i18n="@@afp-formula">AFP = UFP x [0.65 + (0.01 x Σ(Adjustment Factors))]</b>
-
-            <p i18n="@@formula-desc">Where:</p>
-
+            <b i18n="@@afp-formula">AFP = UFP × [0.65 + (0.01 × TDI)]</b>
             <ul>
-                <li i18n="@@afp"><b>AFP (Adjusted Function Points)</b>: final value that represents the adjusted
-                    measure of the software's functionality, taking into account various complexity factors.</li>
-                <li i18n="@@ufp"><b>UFP (Unadjusted Function Points)</b>: initial measure of the software's
-                    functionality, calculated based on the number and complexity of data and transactional functions
-                    without any adjustments.</li>
-                <li i18n="@@adjustment-factors"><b>Σ(Adjustment Factors)</b>: the sum of all adjustment factors that account for various
-                    characteristics of the system, such as performance, security, and other attributes that affect
-                    its complexity.</li>
-                <li i18n="@@constant-factor"><b>0.65</b>: constant factor that represents a baseline level of complexity for the
-                    software system.</li>
-                <li i18n="@@conversion-factor"><b>0.01</b>: a conversion factor that converts the adjustment factors from percentage
-                    points to a decimal form.</li>
+                <li i18n="@@afp"><b>AFP</b>: adjusted function points.</li>
+                <li i18n="@@ufp"><b>UFP</b>: unadjusted function points.</li>
+                <li i18n="@@adjustment-factors"><b>TDI</b>: total degree of influence of the 14 general system characteristics. Each is rated from 0 to 5, giving a total from 0 to 70.</li>
             </ul>
         </blockquote>
+        <p i18n="@@formula-explanation">The adjustment multiplier ranges from 0.65 to 1.35. When adjustment is disabled, the calculator uses a multiplier of 1 and adjusted points equal unadjusted points. When enabled, all 14 factors are required.</p>
+        <p i18n="@@homeSnap">IFPUG provides SNAP as a complementary method for measuring non-functional requirements, with its own sizing rules.</p>
 
-        <p i18n="@@formula-explanation">
-            The formula for calculating Adjusted Function Points (AFP) takes into account the Unadjusted Function
-            Points (UFP) and adjusts them based on various factors that affect the system's complexity and
-            performance. The constant factor 0.65 represents a baseline level of complexity, while the sum of the
-            adjustment factors, multiplied by 0.01, accounts for additional complexities. This adjustment ensures
-            that the final AFP value accurately reflects the overall functionality and complexity of the software
-            system.
-        </p>
+        <h2 i18n="@@homeEffortTitle">Optional effort estimation</h2>
+        <p i18n="@@homeEffortIntro">The calculator uses a configurable empirical model for each boundary, based on productivity in hours per function point and additional percentages for planning, coordination, testing and deployment.</p>
+        <blockquote>
+            <p i18n="@@homeBaseEffortFormula"><b>Base effort</b> = points used in the calculation × productivity</p>
+            <p i18n="@@homeTotalEffortFormula"><b>Total effort</b> = base effort × (1 + sum of the additional percentages / 100)</p>
+        </blockquote>
+        <p i18n="@@homeEffortDetails">The points used are adjusted points when adjustment is enabled, otherwise unadjusted points. Effort is measured in hours, and depends on the empirical rates supplied. At project level, the calculator sums estimates for boundaries with effort estimation enabled once all of those estimates are available.</p>
 
         <h2 i18n="@@benefits">Benefits of FPA</h2>
-
         <ul>
-            <li i18n="@@benefit1"><b>Accurate Estimates</b>: Helps provide more accurate estimates of effort and cost.</li>
-            <li i18n="@@benefit2"><b>Project Comparison</b>: Allows comparison of different software projects.</li>
-            <li i18n="@@benefit3"><b>Productivity Measurement</b>: Facilitates the measurement of the development team's productivity.
-            </li>
-            <li i18n="@@benefit4"><b>Resource Planning</b>: Helps plan resources and schedules for software projects.</li>
+            <li i18n="@@benefit1"><b>Estimation support</b>: provides a quantitative basis for effort and cost estimates.</li>
+            <li i18n="@@benefit2"><b>Project comparison</b>: supports comparisons using consistent counting scopes and criteria.</li>
+            <li i18n="@@benefit3"><b>Productivity measurement</b>: enables analysis of effort per function point.</li>
+            <li i18n="@@benefit4"><b>Resource planning</b>: supports scheduling and allocation using calibrated productivity.</li>
         </ul>
-
-        <p i18n="@@fpa-summary">
-            Function Point Analysis is a standardized and widely used technique in the software industry to measure
-            the functionality and complexity of software systems.
-        </p>
+        <h2 i18n="@@homeReferences">Methodological references</h2>
+        <ul>
+            <li><a href="https://ifpug.org/ifpug-standards/fpa" target="_blank" rel="noopener noreferrer" i18n="@@homeReferenceIfpug">IFPUG — Function Point Analysis and Counting Practices Manual (CPM)</a></li>
+            <li><a href="https://www.iso.org/standard/51717.html" target="_blank" rel="noopener noreferrer" i18n="@@homeReferenceIso">ISO/IEC 20926:2009 — Functional size measurement method</a></li>
+            <li><a href="https://ifpug.org/event/vaf-or-not-vaf-that-is-the-question" target="_blank" rel="noopener noreferrer" i18n="@@homeReferenceVaf">IFPUG — Historical value adjustment factor</a></li>
+            <li><a href="https://ifpug.org/ifpug-standards/snap" target="_blank" rel="noopener noreferrer" i18n="@@homeReferenceSnap">IFPUG — Non-functional measurement (SNAP)</a></li>
+        </ul>
     </article>
 </section>

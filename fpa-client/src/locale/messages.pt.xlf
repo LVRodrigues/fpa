@@ -48,13 +48,12 @@
         <note priority="1" from="description">Introduction of FPA title</note>
       </trans-unit>
       <trans-unit id="fpa-intro" datatype="html">
-        <source> Function Point Analysis (FPA) is a software measurement technique that quantifies the functionality provided to the end user based on a requirements specification. It is used to estimate the size, effort, and cost of software development. Here is an overview of the method: </source>
-        <target> A Análise de Pontos de Função (FPA) é uma técnica de medição de software que quantifica a funcionalidade fornecida ao usuário final com base em uma especificação de requisitos. É usada para estimar o tamanho, esforço e custo do desenvolvimento de software. Aqui está uma visão geral do método: </target>
+        <source> Function Point Analysis (FPA) measures the functional size of software from the user&apos;s requirements, independently of implementation technology. It provides a basis for estimating effort, cost and schedule. The IFPUG functional sizing method is standardized in ISO/IEC 20926:2009. </source>
+        <target>A Análise de Pontos de Função (APF) mede o tamanho funcional do software a partir dos requisitos do usuário, independentemente da tecnologia de implementação. Serve de base para estimativas de esforço, custo e prazo. O método de medição funcional do IFPUG é padronizado pela ISO/IEC 20926:2009.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">32,34</context>
+          <context context-type="linenumber">14,15</context>
         </context-group>
-        <note priority="1" from="description">Introduction of FPA</note>
       </trans-unit>
       <trans-unit id="fpa-steps" datatype="html">
         <source>Steps of Function Point Analysis</source>
@@ -66,277 +65,211 @@
         <note priority="1" from="description">Steps for FPA</note>
       </trans-unit>
       <trans-unit id="steps1" datatype="html">
-        <source>Identification of System Boundaries:</source>
-        <target>Identificação das Fronteiras do Sistema:</target>
+        <source>Define the purpose, scope and application boundaries.</source>
+        <target>Definir o propósito, o escopo e as fronteiras da aplicação.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">40,42</context>
+          <context context-type="linenumber">21,22</context>
         </context-group>
-        <note priority="1" from="description">Steps - boundaries</note>
       </trans-unit>
       <trans-unit id="step1-desc" datatype="html">
-        <source>Define the boundaries of the system to be measured. The boundary separates the system from the external environment.</source>
-        <target>Defina as fronteiras do sistema a ser medido. A fronteira separa o sistema do ambiente externo.</target>
+        <source>Identify the type of count (application, development or enhancement), the functions included in the scope and each application boundary from the user&apos;s business perspective. The calculator totals the functions registered in each boundary. Specific rules for development and enhancement counts, including conversion, additions, changes and deletions, require separate analysis.</source>
+        <target>Identifique o tipo de contagem (aplicação, desenvolvimento ou melhoria), as funções incluídas no escopo e cada fronteira de aplicação sob a perspectiva de negócio do usuário. A calculadora totaliza as funções cadastradas em cada fronteira. As regras específicas das contagens de desenvolvimento e melhoria, incluindo conversão, inclusão, alteração e exclusão de funções, exigem análise à parte.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">42,44</context>
+          <context context-type="linenumber">22,24</context>
         </context-group>
-        <note priority="1" from="description">Steps - boundaries description</note>
       </trans-unit>
       <trans-unit id="step2" datatype="html">
-        <source>Counting Data Functions:</source>
-        <target>Contagem de Funções de Dados:</target>
+        <source>Identify data functions.</source>
+        <target>Identificar funções de dados.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">45,47</context>
+          <context context-type="linenumber">25,26</context>
         </context-group>
-        <note priority="1" from="description">Steps - Counting Data Functions</note>
       </trans-unit>
       <trans-unit id="step2-ilf" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Internal Logical Files (ILF)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Sets of data or information that are maintained within the system.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Arquivos Lógicos Internos (ALI)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Conjuntos de dados ou informações que são mantidos dentro do sistema.</target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Internal Logical File (ILF)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: a user-recognizable logical group of related data or control information maintained by the application being measured.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Arquivo Lógico Interno (ALI)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: grupo lógico de dados relacionados ou informações de controle, reconhecido pelo usuário e mantido pela aplicação que está sendo medida.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">47,48</context>
+          <context context-type="linenumber">27,28</context>
         </context-group>
-        <note priority="1" from="description">Steps - counting ILF</note>
       </trans-unit>
       <trans-unit id="step2-eif" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Interface Files (EIF)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Sets of data or information that are maintained outside the system but are used by the system.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Arquivos de Interface Externa (AIE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Conjuntos de dados ou informações que são mantidos fora do sistema, mas são usados pelo sistema.</target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Interface File (EIF)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: a user-recognizable logical group of related data or control information referenced by the application and maintained by another application.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Arquivo de Interface Externa (AIE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: grupo lógico de dados relacionados ou informações de controle, reconhecido pelo usuário, referenciado pela aplicação e mantido por outra aplicação.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">49,50</context>
+          <context context-type="linenumber">28,29</context>
         </context-group>
-        <note priority="1" from="description">Steps - counting EIF</note>
       </trans-unit>
       <trans-unit id="step3" datatype="html">
-        <source>Counting Transactional Functions:</source>
-        <target>Contagem de Funções Transacionais:</target>
+        <source>Identify transactional functions.</source>
+        <target>Identificar funções transacionais.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">52,54</context>
+          <context context-type="linenumber">33,34</context>
         </context-group>
-        <note priority="1" from="description">Steps - Couning Transactional Functions</note>
       </trans-unit>
       <trans-unit id="step3-ei" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Inputs (EI)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processes that receive data or information from the user.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Entradas Externas (EE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processos que recebem dados ou informações do usuário.</target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Input (EI)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: an elementary process that receives data or control information from outside the boundary, primarily to maintain an ILF or change the application&apos;s behavior.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Entrada Externa (EE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: processo elementar que recebe dados ou informações de controle de fora da fronteira, com o objetivo principal de manter um ALI ou alterar o comportamento da aplicação.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">54,55</context>
+          <context context-type="linenumber">35,36</context>
         </context-group>
-        <note priority="1" from="description">Steps - counting EI</note>
       </trans-unit>
       <trans-unit id="step3-eo" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Outputs (EO)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processes that send data or information to the user.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Saídas Externas (SE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processos que enviam dados ou informações ao usuário.</target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Output (EO)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: an elementary process that presents information outside the boundary and includes additional processing, such as calculating or deriving data, maintaining an ILF or changing application behavior.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Saída Externa (SE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: processo elementar que apresenta informações fora da fronteira e envolve processamento adicional, como realizar cálculos, gerar dados derivados, manter um ALI ou alterar o comportamento da aplicação.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">55,56</context>
+          <context context-type="linenumber">36,37</context>
         </context-group>
-        <note priority="1" from="description">Steps - counting EO</note>
       </trans-unit>
       <trans-unit id="step3-eq" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Inquiries (EQ)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processes that involve querying data or information by the user. </source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Consultas Externas (CE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processos que envolvem a consulta de dados ou informações pelo usuário. </target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Inquiry (EQ)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: an elementary process that retrieves and presents existing information without deriving data, performing calculations, maintaining an ILF or changing application behavior.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Consulta Externa (CE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: processo elementar que recupera e apresenta informações existentes sem gerar dados derivados, realizar cálculos, manter um ALI ou alterar o comportamento da aplicação.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">56,57</context>
+          <context context-type="linenumber">37,38</context>
         </context-group>
-        <note priority="1" from="description">Steps - counting EQ</note>
       </trans-unit>
       <trans-unit id="step4" datatype="html">
-        <source>Assigning Weights to Functions</source>
-        <target>Atribuição de Pesos às Funções</target>
+        <source>Determine complexity and function point weights.</source>
+        <target>Determinar a complexidade e os pesos em pontos de função.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">59,61</context>
+          <context context-type="linenumber">43,44</context>
         </context-group>
-        <note priority="1" from="description">Steps - Assigning Weigts to Functions</note>
       </trans-unit>
       <trans-unit id="step4-desc" datatype="html">
-        <source>Each type of function (ILF, EIF, EI, EO, EQ) is assigned a weight based on complexity (Low, Medium, High).</source>
-        <target>A cada tipo de função (ALI, AIE, EE, SE, CE) é atribuído um peso com base na complexidade (Baixa, Média, Alta).</target>
+        <source>The calculator applies the IFPUG complexity matrices using RLR and DER for data functions, and ALR and DER for transactions. Each function is rated low, average or high.</source>
+        <target>A calculadora aplica as matrizes de complexidade do IFPUG utilizando RLR e DER para funções de dados e ALR e DER para transações. Cada função é classificada como de complexidade baixa, média ou alta.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">61,64</context>
+          <context context-type="linenumber">44,45</context>
         </context-group>
-        <note priority="1" from="description">Steps - Assigning Weigts to Functions description</note>
       </trans-unit>
       <trans-unit id="step5" datatype="html">
-        <source>Calculating Unadjusted Function Points (UFP)</source>
-        <target>Calculando Pontos de Função Não Ajustados (UFP)</target>
+        <source>Calculate unadjusted function points (UFP).</source>
+        <target>Calcular os pontos de função não ajustados (PFNA).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">64,66</context>
+          <context context-type="linenumber">64,65</context>
         </context-group>
-        <note priority="1" from="description">Steps - Calculating UFP</note>
       </trans-unit>
       <trans-unit id="step5-desc" datatype="html">
-        <source>Multiply the quantity of each type of function by its respective weight and sum the results. </source>
-        <target>Multiplique a quantidade de cada tipo de função pelo seu respectivo peso e some os resultados. </target>
+        <source>Sum the weights of all measured functions in the scope. This is the functional size according to ISO/IEC 20926. The calculator consolidates the totals of the project boundaries.</source>
+        <target>Some os pesos de todas as funções medidas no escopo. Esse é o tamanho funcional conforme a ISO/IEC 20926. A calculadora consolida os totais das fronteiras do projeto.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">66,68</context>
+          <context context-type="linenumber">65,66</context>
         </context-group>
-        <note priority="1" from="description">Steps - Calculating UFP description</note>
       </trans-unit>
       <trans-unit id="step5-note" datatype="html">
-        <source><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>This step is performed automatically by the system.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></source>
-        <target><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>Esta etapa é realizada automaticamente pelo sistema.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></target>
+        <source><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>When required data is missing, the calculator shows the counted points and flags the unavailable final total.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></source>
+        <target><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>Quando faltam dados necessários, a calculadora exibe os pontos já contabilizados e sinaliza que o total definitivo está indisponível.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">68,69</context>
+          <context context-type="linenumber">66,67</context>
         </context-group>
-        <note priority="1" from="description">Steps - Calculating UFP note</note>
       </trans-unit>
       <trans-unit id="step6" datatype="html">
-        <source>Adjusting Function Points</source>
-        <target>Ajustando Pontos de Função</target>
+        <source>Optional value adjustment</source>
+        <target>Ajuste opcional do tamanho</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">70,72</context>
+          <context context-type="linenumber">70,71</context>
         </context-group>
-        <note priority="1" from="description">Step - Adjusting Function Points</note>
       </trans-unit>
       <trans-unit id="step6-desc" datatype="html">
-        <source>Apply adjustment factors based on general characteristics of the system, such as performance, security, etc. This results in the Adjusted Function Points (AFP).</source>
-        <target>Aplicar fatores de ajuste com base nas características gerais do sistema, como desempenho, segurança, etc. Isso resulta nos Pontos de Função Ajustados (AFP).</target>
+        <source>The current IFPUG functional sizing standard uses unadjusted points. For historical or contractual purposes, the calculator also supports the legacy value adjustment factor (VAF), which can be enabled separately for each boundary.</source>
+        <target>O padrão atual de medição funcional do IFPUG utiliza os pontos não ajustados. Para fins históricos ou contratuais, a calculadora também disponibiliza o fator de ajuste (FA) tradicional, que pode ser ativado separadamente em cada fronteira.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">72,74</context>
+          <context context-type="linenumber">71,72</context>
         </context-group>
-        <note priority="1" from="description">Step - Adjusting Function Points description</note>
-      </trans-unit>
-      <trans-unit id="step6-note" datatype="html">
-        <source><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>The adjustments are recalculated automatically by the system.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></source>
-        <target><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>Os ajustes são recalculados automaticamente pelo sistema.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">74,75</context>
-        </context-group>
-        <note priority="1" from="description">Step - Adjusting Function Points note</note>
-      </trans-unit>
-      <trans-unit id="formula" datatype="html">
-        <source>Formula</source>
-        <target>Fórmula</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">78,80</context>
-        </context-group>
-        <note priority="1" from="description">Formula</note>
       </trans-unit>
       <trans-unit id="afp-formula" datatype="html">
-        <source>AFP = UFP x [0.65 + (0.01 x Σ(Adjustment Factors))]</source>
-        <target>AFP = UFP x [0.65 + (0.01 x Σ(Fatores de Ajuste))]</target>
+        <source>AFP = UFP × [0.65 + (0.01 × TDI)]</source>
+        <target>PFA = PFNA × [0,65 + (0,01 × GIT)]</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">81,83</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formula-desc" datatype="html">
-        <source>Where:</source>
-        <target>Onde:</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">83,86</context>
+          <context context-type="linenumber">73,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="afp" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>AFP (Adjusted Function Points)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: final value that represents the adjusted measure of the software&apos;s functionality, taking into account various complexity factors.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>AFP (Pontos de Função Ajustados)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: valor final que representa a medida ajustada da funcionalidade do software, levando em consideração vários fatores de complexidade.</target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>AFP<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: adjusted function points.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>PFA<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: pontos de função ajustados.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">86,87</context>
+          <context context-type="linenumber">75,76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ufp" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>UFP (Unadjusted Function Points)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: initial measure of the software&apos;s functionality, calculated based on the number and complexity of data and transactional functions without any adjustments.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>UFP (Pontos de Função Não Ajustados)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: medida inicial da funcionalidade do software, calculada com base no número e na complexidade das funções de dados e transacionais sem quaisquer ajustes.</target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>UFP<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: unadjusted function points.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>PFNA<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: pontos de função não ajustados.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">88,90</context>
+          <context context-type="linenumber">76,77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="adjustment-factors" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Σ(Adjustment Factors)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: the sum of all adjustment factors that account for various characteristics of the system, such as performance, security, and other attributes that affect its complexity.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Σ(Fatores de Ajuste)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: a soma de todos os fatores de ajuste que levam em consideração várias características do sistema, como desempenho, segurança e outros atributos que afetam sua complexidade.</target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>TDI<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: total degree of influence of the 14 general system characteristics. Each is rated from 0 to 5, giving a total from 0 to 70.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>GIT<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: grau de influência total das 14 características gerais do sistema. Cada uma recebe um valor de 0 a 5, resultando em um total de 0 a 70.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">77,78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="formula-explanation" datatype="html">
+        <source>The adjustment multiplier ranges from 0.65 to 1.35. When adjustment is disabled, the calculator uses a multiplier of 1 and adjusted points equal unadjusted points. When enabled, all 14 factors are required.</source>
+        <target>O multiplicador de ajuste varia de 0,65 a 1,35. Quando o ajuste está desativado, a calculadora utiliza o multiplicador 1 e os pontos ajustados são iguais aos não ajustados. Para aplicar o ajuste, as 14 características devem estar preenchidas.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">80,81</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="benefits" datatype="html">
+        <source>Benefits of FPA</source>
+        <target>Benefícios da APF</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">91,93</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="constant-factor" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>0.65<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: constant factor that represents a baseline level of complexity for the software system.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>0.65<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: fator constante que representa um nível básico de complexidade para o sistema de software.</target>
+      <trans-unit id="benefit1" datatype="html">
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Estimation support<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: provides a quantitative basis for effort and cost estimates.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Apoio à estimativa<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: fornece base quantitativa para estimativas de esforço e custo.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">93,94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="benefit2" datatype="html">
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Project comparison<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: supports comparisons using consistent counting scopes and criteria.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Comparação de projetos<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: permite comparar projetos com escopos e critérios de contagem consistentes.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">94,95</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="conversion-factor" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>0.01<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: a conversion factor that converts the adjustment factors from percentage points to a decimal form.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>0.01<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: um fator de conversão que converte os fatores de ajuste de pontos percentuais para uma forma decimal.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">96,97</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="formula-explanation" datatype="html">
-        <source> The formula for calculating Adjusted Function Points (AFP) takes into account the Unadjusted Function Points (UFP) and adjusts them based on various factors that affect the system&apos;s complexity and performance. The constant factor 0.65 represents a baseline level of complexity, while the sum of the adjustment factors, multiplied by 0.01, accounts for additional complexities. This adjustment ensures that the final AFP value accurately reflects the overall functionality and complexity of the software system. </source>
-        <target> A fórmula para calcular os Pontos de Função Ajustados (AFP) leva em consideração os Pontos de Função Não Ajustados (UFP) e os ajusta com base em vários fatores que afetam a complexidade e o desempenho do sistema. O fator constante 0.65 representa um nível básico de complexidade, enquanto a soma dos fatores de ajuste, multiplicada por 0.01, leva em consideração complexidades adicionais. Este ajuste garante que o valor final do AFP reflita com precisão a funcionalidade geral e a complexidade do sistema de software. </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">102,106</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="benefits" datatype="html">
-        <source>Benefits of FPA</source>
-        <target>Benefícios da FPA</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">110,113</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="benefit1" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Accurate Estimates<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Helps provide more accurate estimates of effort and cost.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Estimativas Precisas<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Ajuda a fornecer estimativas mais precisas de esforço e custo.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">113,114</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="benefit2" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Project Comparison<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Allows comparison of different software projects.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Comparação de Projetos<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Permite a comparação de diferentes projetos de software.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">114,115</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="benefit3" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Productivity Measurement<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Facilitates the measurement of the development team&apos;s productivity. </source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Medição de Produtividade<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Facilita a medição da produtividade da equipe de desenvolvimento. </target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Productivity measurement<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: enables analysis of effort per function point.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Medição da produtividade<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: permite analisar o esforço por ponto de função.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">115,117</context>
+          <context context-type="linenumber">95,96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="benefit4" datatype="html">
-        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Resource Planning<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Helps plan resources and schedules for software projects.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Planejamento de Recursos<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Ajuda a planejar recursos e cronogramas para projetos de software.</target>
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Resource planning<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: supports scheduling and allocation using calibrated productivity.</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Planejamento de recursos<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: apoia o planejamento de prazos e a alocação de recursos com produtividade calibrada.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">117,118</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="fpa-summary" datatype="html">
-        <source> Function Point Analysis is a standardized and widely used technique in the software industry to measure the functionality and complexity of software systems. </source>
-        <target> A Análise de Pontos de Função é uma técnica padronizada e amplamente utilizada na indústria de software para medir a funcionalidade e complexidade dos sistemas de software. </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
-          <context context-type="linenumber">121,123</context>
+          <context context-type="linenumber">96,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="menuHome" datatype="html"><source>Home</source><target>Início</target></trans-unit>
@@ -603,6 +536,174 @@
       <trans-unit id="appLogoAlt" datatype="html"><source>Application logo</source><target>Logotipo do sistema</target></trans-unit>
       <trans-unit id="companyLogoAlt" datatype="html"><source>Code Solver logo</source><target>Logotipo da Code Solver</target></trans-unit>
       <trans-unit id="accessDenied" datatype="html"><source>Access denied.</source><target>Acesso negado.</target></trans-unit>
+      <trans-unit id="homeDiagramDescription" datatype="html">
+        <source>A project can contain several application boundaries, each with its own functions and optional adjustment and effort factors.</source>
+        <target>Um projeto pode conter várias fronteiras de aplicação, cada uma com suas próprias funções e fatores opcionais de ajuste e de esforço.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">5,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeDataDetails" datatype="html">
+        <source>Register the logical record groups (RLR/RET) and distinct user-recognizable data elements (DER/DET) in each data function.</source>
+        <target>Cadastre os registros lógicos (RLR) e os dados elementares distintos (DER), reconhecidos pelo usuário, em cada função de dados.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">30,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeTransactionDetails" datatype="html">
+        <source>For each transaction, identify the logical files read or maintained (ALR/FTR) and the distinct data elements that cross the boundary. Select the applicable elements from referenced files and add transaction-specific elements as needed.</source>
+        <target>Para cada transação, identifique os arquivos lógicos lidos ou mantidos (ALR) e os dados elementares distintos que atravessam a fronteira. Selecione os dados aplicáveis dos arquivos referenciados e acrescente os dados específicos da transação quando necessário.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeAnalystResponsibility" datatype="html">
+        <source>The analyst is responsible for identifying unique elementary processes, classifying functions and avoiding duplicate counting of the same logical information.</source>
+        <target>Cabe ao analista identificar processos elementares únicos, classificar as funções e evitar a contagem duplicada da mesma informação lógica.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">40,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeWeightType" datatype="html">
+        <source>Type</source>
+        <target>Tipo</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">48,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeWeightIlf" datatype="html">
+        <source>ILF</source>
+        <target>ALI</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeWeightEif" datatype="html">
+        <source>EIF</source>
+        <target>AIE</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeWeightEi" datatype="html">
+        <source>EI</source>
+        <target>EE</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeWeightEo" datatype="html">
+        <source>EO</source>
+        <target>SE</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeWeightEq" datatype="html">
+        <source>EQ</source>
+        <target>CE</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeSnap" datatype="html">
+        <source>IFPUG provides SNAP as a complementary method for measuring non-functional requirements, with its own sizing rules.</source>
+        <target>O IFPUG disponibiliza o SNAP como método complementar de medição de requisitos não funcionais, com regras próprias de dimensionamento.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">81,83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeEffortTitle" datatype="html">
+        <source>Optional effort estimation</source>
+        <target>Estimativa opcional de esforço</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">83,84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeEffortIntro" datatype="html">
+        <source>The calculator uses a configurable empirical model for each boundary, based on productivity in hours per function point and additional percentages for planning, coordination, testing and deployment.</source>
+        <target>A calculadora utiliza um modelo empírico configurável para cada fronteira, baseado na produtividade em horas por ponto de função e em percentuais adicionais de planejamento, coordenação, testes e implantação.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">84,86</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeBaseEffortFormula" datatype="html">
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Base effort<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/> = points used in the calculation × productivity</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Esforço-base<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/> = pontos utilizados no cálculo × produtividade</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">86,87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeTotalEffortFormula" datatype="html">
+        <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Total effort<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/> = base effort × (1 + sum of the additional percentages / 100)</source>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Esforço total<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/> = esforço-base × (1 + soma dos percentuais adicionais / 100)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">87,88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeEffortDetails" datatype="html">
+        <source>The points used are adjusted points when adjustment is enabled, otherwise unadjusted points. Effort is measured in hours, and depends on the empirical rates supplied. At project level, the calculator sums estimates for boundaries with effort estimation enabled once all of those estimates are available.</source>
+        <target>Os pontos utilizados são os ajustados quando o ajuste está ativado e os não ajustados nos demais casos. O esforço é medido em horas e depende dos parâmetros empíricos informados. No projeto, a calculadora soma as estimativas das fronteiras com a estimativa de esforço ativada quando todas elas estão disponíveis.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">89,91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeReferences" datatype="html">
+        <source>Methodological references</source>
+        <target>Referências metodológicas</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">98,100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeReferenceIfpug" datatype="html">
+        <source>IFPUG — Function Point Analysis and Counting Practices Manual (CPM)</source>
+        <target>IFPUG — Análise de Pontos de Função e Manual de Práticas de Contagem (CPM)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">100,101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeReferenceIso" datatype="html">
+        <source>ISO/IEC 20926:2009 — Functional size measurement method</source>
+        <target>ISO/IEC 20926:2009 — Método de medição do tamanho funcional</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">101,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeReferenceVaf" datatype="html">
+        <source>IFPUG — Historical value adjustment factor</source>
+        <target>IFPUG — Fator de ajuste tradicional</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">102,103</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="homeReferenceSnap" datatype="html">
+        <source>IFPUG — Non-functional measurement (SNAP)</source>
+        <target>IFPUG — Medição não funcional (SNAP)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">103,105</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>
