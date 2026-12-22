@@ -12,6 +12,12 @@ export interface CalculationReportData {
 	measurements: BoundaryMeasurement[];
 }
 
+export interface ReportImages {
+	appLogo: string;
+	companyLogo: string;
+	companyName: string;
+}
+
 const labels = {
 	projectReport: $localize`:@@pdfProjectReport:Project report`,
 	boundaryReport: $localize`:@@pdfBoundaryReport:Boundary report`,
@@ -130,7 +136,7 @@ function donut(breakdown: ReturnType<typeof effortBreakdown>): Content {
 	};
 }
 
-export function buildCalculationReport(data: CalculationReportData, locale: string, generated = new Date()): TDocumentDefinitions {
+export function buildCalculationReport(data: CalculationReportData, locale: string, reportImages: ReportImages, generated = new Date()): TDocumentDefinitions {
 	const language = locale === 'pt' ? 'pt-BR' : locale;
 	const decimal = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
 	const ratio = new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -243,12 +249,20 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 
 	return {
 		pageSize: 'A4',
-		pageMargins: [40, 68, 40, 50],
+		pageMargins: [40, 76, 40, 50],
 		info: { title: `${title} - ${data.project.name}`, author: APP_AUTHOR, creator: APP_TITLE, creationDate: generated },
+		images: { ...reportImages },
 		header: {
-			margin: [40, 25, 40, 0],
+			margin: [40, 20, 40, 0],
 			stack: [
-				{ columns: [{ text: APP_TITLE, color: GOLD, bold: true, fontSize: 15 }, { text: title, alignment: 'right', fontSize: 10, color: MUTED, margin: [0, 4, 0, 0] }] },
+				{
+					columns: [
+						{ image: 'appLogo', width: 32 },
+						{ text: APP_TITLE, color: GOLD, bold: true, fontSize: 15, margin: [0, 7, 0, 0] },
+						{ text: title, alignment: 'right', fontSize: 10, color: MUTED, margin: [0, 10, 0, 0] },
+					],
+					columnGap: 8,
+				},
 				{ canvas: [{ type: 'line', x1: 0, y1: 5, x2: PAPER_WIDTH, y2: 5, lineWidth: 1.2, lineColor: GOLD }], margin: [0, 7, 0, 0] },
 			],
 		},
@@ -256,7 +270,14 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 			margin: [40, 8, 40, 0],
 			stack: [
 				{ canvas: [{ type: 'line', x1: 0, y1: 0, x2: PAPER_WIDTH, y2: 0, lineWidth: 0.7, lineColor: LINE }] },
-				{ columns: [{ text: APP_AUTHOR, bold: true, color: GOLD }, { text: $localize`:@@pdfPageNumber:Page ${page}:page: of ${pages}:pages:`, alignment: 'right', color: MUTED }], fontSize: 9, margin: [0, 8, 0, 0] },
+				{
+					columns: [
+						{ image: 'companyLogo', width: 26 },
+						{ image: 'companyName', width: 120, margin: [0, 7, 0, 0] },
+						{ text: $localize`:@@pdfPageNumber:Page ${page}:page: of ${pages}:pages:`, alignment: 'right', color: MUTED, margin: [0, 8, 0, 0] },
+					],
+					columnGap: 5, fontSize: 9, margin: [0, 8, 0, 0],
+				},
 			],
 		}),
 		defaultStyle: { font: 'Roboto', fontSize: 10, color: INK },

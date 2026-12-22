@@ -16,23 +16,27 @@ const empirical = [
 const first = measureBoundary(boundary, [file], [], empirical);
 const second = measureBoundary({ ...boundary, frontier: 'c', name: 'Second boundary', use_empirical_factors: false }, [file], [], []);
 const report: CalculationReportData = { project, measurements: [first, second] };
+const reportImages = { appLogo: 'app-logo-data', companyLogo: 'logo-data', companyName: 'name-data' };
 
 describe('Calculation PDF report', () => {
-	it('includes the application identity, author and repeated page numbering', () => {
-		const definition = buildCalculationReport(report, 'en', new Date('2026-01-10T00:00:00Z'));
+	it('includes the application identity, author images and repeated page numbering', () => {
+		const definition = buildCalculationReport(report, 'en', reportImages, new Date('2026-01-10T00:00:00Z'));
 		expect(definition.pageSize).toBe('A4');
 		expect(definition.info?.author).toBe('Code Solver');
+		expect(definition.images).toEqual(reportImages);
 		expect(JSON.stringify(definition.header)).toContain('FPA Calculator');
+		expect(JSON.stringify(definition.header)).toContain('"image":"appLogo"');
 		expect(typeof definition.footer).toBe('function');
 		if (typeof definition.footer === 'function') {
 			const content = JSON.stringify(definition.footer(2, 4, { width: 595, height: 842, orientation: 'portrait' }));
-			expect(content).toContain('Code Solver');
+			expect(content).toContain('"image":"companyLogo"');
+			expect(content).toContain('"image":"companyName"');
 			expect(content).toContain('Page 2 of 4');
 		}
 	});
 
 	it('uses project-wide totals, graph values, boundary sections and repeating table headers', () => {
-		const definition = buildCalculationReport(report, 'pt');
+		const definition = buildCalculationReport(report, 'pt', reportImages);
 		const content = JSON.stringify(definition.content);
 		expect(content).toContain('Project report');
 		expect(content).toContain('First boundary');
@@ -47,7 +51,10 @@ describe('Calculation PDF report', () => {
 
 	it('produces a boundary-scoped report and a file-system-safe localized filename', () => {
 		const scope = { project, boundary, measurements: [first] };
-		const content = JSON.stringify(buildCalculationReport(scope, 'en').content);
+		const definition = buildCalculationReport(scope, 'en', reportImages);
+		const content = JSON.stringify(definition.content);
+		expect(definition.images).toEqual(reportImages);
+		expect(JSON.stringify(definition.header)).toContain('"image":"appLogo"');
 		expect(content).toContain('Boundary report');
 		expect(content).toContain('First boundary');
 		expect(content).not.toContain('Second boundary');
@@ -58,7 +65,7 @@ describe('Calculation PDF report', () => {
 
 	it('preserves incomplete and unavailable results rather than reporting zero hours', () => {
 		const pending = measureBoundary(boundary, [{ id: 't', type: 'EE', name: 'Incomplete', description: null, alrs: [] }], [], empirical);
-		const content = JSON.stringify(buildCalculationReport({ project, measurements: [pending] }, 'en').content);
+		const content = JSON.stringify(buildCalculationReport({ project, measurements: [pending] }, 'en', reportImages).content);
 		expect(content).toContain('1 functions need DER or RLR information');
 		expect(content).toContain('Pending estimate');
 		expect(content).toContain('No effort estimate is available');

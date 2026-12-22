@@ -38,7 +38,7 @@
         </context-group>
         <note priority="1" from="description">Sign in Button</note>
       </trans-unit>
-      <trans-unit id="4588433998250975863" datatype="html">
+      <trans-unit id="fpa-intro-title" datatype="html">
         <source>Introduction to Function Point Analysis</source>
         <target>Introdução à Análise de Pontos de Função</target>
         <context-group purpose="location">
@@ -47,7 +47,7 @@
         </context-group>
         <note priority="1" from="description">Introduction of FPA title</note>
       </trans-unit>
-      <trans-unit id="2756130703855588410" datatype="html">
+      <trans-unit id="fpa-intro" datatype="html">
         <source> Function Point Analysis (FPA) is a software measurement technique that quantifies the functionality provided to the end user based on a requirements specification. It is used to estimate the size, effort, and cost of software development. Here is an overview of the method: </source>
         <target> A Análise de Pontos de Função (FPA) é uma técnica de medição de software que quantifica a funcionalidade fornecida ao usuário final com base em uma especificação de requisitos. É usada para estimar o tamanho, esforço e custo do desenvolvimento de software. Aqui está uma visão geral do método: </target>
         <context-group purpose="location">
@@ -56,7 +56,7 @@
         </context-group>
         <note priority="1" from="description">Introduction of FPA</note>
       </trans-unit>
-      <trans-unit id="7294996279873381676" datatype="html">
+      <trans-unit id="fpa-steps" datatype="html">
         <source>Steps of Function Point Analysis</source>
         <target>Etapas da Análise de Pontos de Função</target>
         <context-group purpose="location">
@@ -65,25 +65,25 @@
         </context-group>
         <note priority="1" from="description">Steps for FPA</note>
       </trans-unit>
-      <trans-unit id="7254594801544190368" datatype="html">
+      <trans-unit id="steps1" datatype="html">
         <source>Identification of System Boundaries:</source>
-        <target>Identificação dos Limites do Sistema:</target>
+        <target>Identificação das Fronteiras do Sistema:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">40,42</context>
         </context-group>
         <note priority="1" from="description">Steps - boundaries</note>
       </trans-unit>
-      <trans-unit id="6175032453262755892" datatype="html">
+      <trans-unit id="step1-desc" datatype="html">
         <source>Define the boundaries of the system to be measured. The boundary separates the system from the external environment.</source>
-        <target>Defina os limites do sistema a ser medido. O limite separa o sistema do ambiente externo.</target>
+        <target>Defina as fronteiras do sistema a ser medido. A fronteira separa o sistema do ambiente externo.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">42,44</context>
         </context-group>
         <note priority="1" from="description">Steps - boundaries description</note>
       </trans-unit>
-      <trans-unit id="4345898787931395516" datatype="html">
+      <trans-unit id="step2" datatype="html">
         <source>Counting Data Functions:</source>
         <target>Contagem de Funções de Dados:</target>
         <context-group purpose="location">
@@ -92,25 +92,25 @@
         </context-group>
         <note priority="1" from="description">Steps - Counting Data Functions</note>
       </trans-unit>
-      <trans-unit id="7263100322998055210" datatype="html">
+      <trans-unit id="step2-ilf" datatype="html">
         <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Internal Logical Files (ILF)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Sets of data or information that are maintained within the system.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Arquivos Lógicos Internos (ILF)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Conjuntos de dados ou informações que são mantidos dentro do sistema.</target>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Arquivos Lógicos Internos (ALI)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Conjuntos de dados ou informações que são mantidos dentro do sistema.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">47,48</context>
         </context-group>
         <note priority="1" from="description">Steps - counting ILF</note>
       </trans-unit>
-      <trans-unit id="5485435015878555124" datatype="html">
+      <trans-unit id="step2-eif" datatype="html">
         <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Interface Files (EIF)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Sets of data or information that are maintained outside the system but are used by the system.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Arquivos de Interface Externa (EIF)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Conjuntos de dados ou informações que são mantidos fora do sistema, mas são usados pelo sistema.</target>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Arquivos de Interface Externa (AIE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Conjuntos de dados ou informações que são mantidos fora do sistema, mas são usados pelo sistema.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">49,50</context>
         </context-group>
         <note priority="1" from="description">Steps - counting EIF</note>
       </trans-unit>
-      <trans-unit id="7354247362524505762" datatype="html">
+      <trans-unit id="step3" datatype="html">
         <source>Counting Transactional Functions:</source>
         <target>Contagem de Funções Transacionais:</target>
         <context-group purpose="location">
@@ -119,34 +119,34 @@
         </context-group>
         <note priority="1" from="description">Steps - Couning Transactional Functions</note>
       </trans-unit>
-      <trans-unit id="5606749421847953878" datatype="html">
+      <trans-unit id="step3-ei" datatype="html">
         <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Inputs (EI)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processes that receive data or information from the user.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Entradas Externas (EI)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processos que recebem dados ou informações do usuário.</target>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Entradas Externas (EE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processos que recebem dados ou informações do usuário.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">54,55</context>
         </context-group>
         <note priority="1" from="description">Steps - counting EI</note>
       </trans-unit>
-      <trans-unit id="5060850371166263747" datatype="html">
+      <trans-unit id="step3-eo" datatype="html">
         <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Outputs (EO)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processes that send data or information to the user.</source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Saídas Externas (EO)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processos que enviam dados ou informações ao usuário.</target>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Saídas Externas (SE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processos que enviam dados ou informações ao usuário.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">55,56</context>
         </context-group>
         <note priority="1" from="description">Steps - counting EO</note>
       </trans-unit>
-      <trans-unit id="7619603774607066990" datatype="html">
+      <trans-unit id="step3-eq" datatype="html">
         <source><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>External Inquiries (EQ)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processes that involve querying data or information by the user. </source>
-        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Consultas Externas (EQ)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processos que envolvem a consulta de dados ou informações pelo usuário. </target>
+        <target><x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/>Consultas Externas (CE)<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/>: Processos que envolvem a consulta de dados ou informações pelo usuário. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">56,57</context>
         </context-group>
         <note priority="1" from="description">Steps - counting EQ</note>
       </trans-unit>
-      <trans-unit id="4253204316291804619" datatype="html">
+      <trans-unit id="step4" datatype="html">
         <source>Assigning Weights to Functions</source>
         <target>Atribuição de Pesos às Funções</target>
         <context-group purpose="location">
@@ -155,16 +155,16 @@
         </context-group>
         <note priority="1" from="description">Steps - Assigning Weigts to Functions</note>
       </trans-unit>
-      <trans-unit id="5289738345637007468" datatype="html">
+      <trans-unit id="step4-desc" datatype="html">
         <source>Each type of function (ILF, EIF, EI, EO, EQ) is assigned a weight based on complexity (Low, Medium, High).</source>
-        <target>Cada tipo de função (ILF, EIF, EI, EO, EQ) é atribuído um peso com base na complexidade (Baixa, Média, Alta).</target>
+        <target>A cada tipo de função (ALI, AIE, EE, SE, CE) é atribuído um peso com base na complexidade (Baixa, Média, Alta).</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">61,64</context>
         </context-group>
         <note priority="1" from="description">Steps - Assigning Weigts to Functions description</note>
       </trans-unit>
-      <trans-unit id="1088380685511770425" datatype="html">
+      <trans-unit id="step5" datatype="html">
         <source>Calculating Unadjusted Function Points (UFP)</source>
         <target>Calculando Pontos de Função Não Ajustados (UFP)</target>
         <context-group purpose="location">
@@ -173,7 +173,7 @@
         </context-group>
         <note priority="1" from="description">Steps - Calculating UFP</note>
       </trans-unit>
-      <trans-unit id="5736512968192066493" datatype="html">
+      <trans-unit id="step5-desc" datatype="html">
         <source>Multiply the quantity of each type of function by its respective weight and sum the results. </source>
         <target>Multiplique a quantidade de cada tipo de função pelo seu respectivo peso e some os resultados. </target>
         <context-group purpose="location">
@@ -182,7 +182,7 @@
         </context-group>
         <note priority="1" from="description">Steps - Calculating UFP description</note>
       </trans-unit>
-      <trans-unit id="6019513979877468120" datatype="html">
+      <trans-unit id="step5-note" datatype="html">
         <source><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>This step is performed automatically by the system.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></source>
         <target><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>Esta etapa é realizada automaticamente pelo sistema.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></target>
         <context-group purpose="location">
@@ -191,7 +191,7 @@
         </context-group>
         <note priority="1" from="description">Steps - Calculating UFP note</note>
       </trans-unit>
-      <trans-unit id="8768390528206284228" datatype="html">
+      <trans-unit id="step6" datatype="html">
         <source>Adjusting Function Points</source>
         <target>Ajustando Pontos de Função</target>
         <context-group purpose="location">
@@ -200,7 +200,7 @@
         </context-group>
         <note priority="1" from="description">Step - Adjusting Function Points</note>
       </trans-unit>
-      <trans-unit id="5454872761425912362" datatype="html">
+      <trans-unit id="step6-desc" datatype="html">
         <source>Apply adjustment factors based on general characteristics of the system, such as performance, security, etc. This results in the Adjusted Function Points (AFP).</source>
         <target>Aplicar fatores de ajuste com base nas características gerais do sistema, como desempenho, segurança, etc. Isso resulta nos Pontos de Função Ajustados (AFP).</target>
         <context-group purpose="location">
@@ -209,7 +209,7 @@
         </context-group>
         <note priority="1" from="description">Step - Adjusting Function Points description</note>
       </trans-unit>
-      <trans-unit id="8733084417127928535" datatype="html">
+      <trans-unit id="step6-note" datatype="html">
         <source><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>The adjustments are recalculated automatically by the system.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></source>
         <target><x id="START_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;i&gt;"/>Os ajustes são recalculados automaticamente pelo sistema.<x id="CLOSE_ITALIC_TEXT" ctype="x-i" equiv-text="&lt;/i&gt;"/></target>
         <context-group purpose="location">
@@ -218,7 +218,7 @@
         </context-group>
         <note priority="1" from="description">Step - Adjusting Function Points note</note>
       </trans-unit>
-      <trans-unit id="7622175437440096135" datatype="html">
+      <trans-unit id="formula" datatype="html">
         <source>Formula</source>
         <target>Fórmula</target>
         <context-group purpose="location">
@@ -598,6 +598,11 @@
       <trans-unit id="pdfIncompleteMeasurement" datatype="html"><source><x id="incomplete" equiv-text="incomplete"/> functions need DER or RLR information. <x id="points" equiv-text="countedPoints"/> function points have been counted so far.</source><target><x id="incomplete" equiv-text="incomplete"/> funções precisam de informações de DER ou RLR. <x id="points" equiv-text="countedPoints"/> pontos de função já foram contabilizados.</target></trans-unit>
       <trans-unit id="pdfEffortCoverage" datatype="html"><source>Estimates available for <x id="estimated" equiv-text="estimated"/> of <x id="count" equiv-text="count"/> boundaries. Pending (<x id="pending" equiv-text="pending"/>) and disabled (<x id="disabled" equiv-text="disabled"/>).</source><target>Estimativas disponíveis em <x id="estimated" equiv-text="estimated"/> de <x id="count" equiv-text="count"/> fronteiras. Pendências (<x id="pending" equiv-text="pending"/>) e desativações (<x id="disabled" equiv-text="disabled"/>).</target></trans-unit>
       <trans-unit id="pdfPageNumber" datatype="html"><source>Page <x id="page" equiv-text="page"/> of <x id="pages" equiv-text="pages"/></source><target>Página <x id="page" equiv-text="page"/> de <x id="pages" equiv-text="pages"/></target></trans-unit>
+      <trans-unit id="homeDiagramSource" datatype="html"><source>blocks-diagram-en.dio.svg</source><target>blocks-diagram-pt.dio.svg</target></trans-unit>
+      <trans-unit id="homeDiagramAlt" datatype="html"><source>Function Point Analysis diagram</source><target>Diagrama da Análise de Pontos de Função</target></trans-unit>
+      <trans-unit id="appLogoAlt" datatype="html"><source>Application logo</source><target>Logotipo do sistema</target></trans-unit>
+      <trans-unit id="companyLogoAlt" datatype="html"><source>Code Solver logo</source><target>Logotipo da Code Solver</target></trans-unit>
+      <trans-unit id="accessDenied" datatype="html"><source>Access denied.</source><target>Acesso negado.</target></trans-unit>
     </body>
   </file>
 </xliff>

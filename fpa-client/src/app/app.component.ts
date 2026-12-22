@@ -1,4 +1,5 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { RouterOutlet } from '@angular/router';
 import { APP_TITLE } from './app-identity';
 import { HeaderComponent } from "./components/header/header.component";
@@ -14,5 +15,9 @@ import { FooterComponent } from "./components/footer/footer.component";
 export class AppComponent {
 
 	title = APP_TITLE;
+
+	constructor() {
+		inject(Title).setTitle(this.title);
+	}
 
 }
