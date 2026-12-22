@@ -76,5 +76,15 @@
 	}
 </mat-dialog-content>
 <mat-dialog-actions align="end">
+	@if (exportError()) {
+		<p class="export-error" role="alert" i18n="@@pdfExportError">Could not generate the PDF report. Please try again.</p>
+	}
+	<button mat-flat-button type="button" (click)="exportPdf()" [disabled]="loading() || error() || exporting()">
+		@if (exporting()) {
+			<span i18n="@@pdfGenerating">Generating PDF…</span>
+		} @else {
+			<span i18n="@@pdfExport">Export PDF</span>
+		}
+	</button>
 	<button mat-button mat-dialog-close i18n="@@closeCalculations">Close</button>
 </mat-dialog-actions>

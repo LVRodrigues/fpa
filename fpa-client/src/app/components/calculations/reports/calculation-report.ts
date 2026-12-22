@@ -1,0 +1,273 @@
+import type { Content, TableCell, TDocumentDefinitions } from 'pdfmake/interfaces';
+import { APP_AUTHOR, APP_TITLE } from '../../../app-identity';
+import { empiricalLabels } from '../../../services/adjustments.service';
+import type { Boundary } from '../../../services/boundaries.service';
+import { BoundaryMeasurement, complexityLabels, consolidateBoundaries } from '../../../services/function-points';
+import type { Project } from '../../../services/projects.service';
+import { barWidth, effortBreakdown, effortComparison, summarizeEffort } from '../effort-charts/effort-chart-data';
+
+export interface CalculationReportData {
+	project: Project;
+	boundary?: Boundary;
+	measurements: BoundaryMeasurement[];
+}
+
+const labels = {
+	projectReport: $localize`:@@pdfProjectReport:Project report`,
+	boundaryReport: $localize`:@@pdfBoundaryReport:Boundary report`,
+	project: $localize`:@@projectName:Project`,
+	boundary: $localize`:@@graphBoundaryFilter:Boundary`,
+	generated: $localize`:@@pdfGeneratedAt:Generated on`,
+	summary: $localize`:@@pdfSummary:Calculation summary`,
+	unadjusted: $localize`:@@unadjustedPoints:Unadjusted function points`,
+	adjusted: $localize`:@@adjustedPoints:Adjusted function points`,
+	multiplier: $localize`:@@adjustmentMultiplier:Applied adjustment multiplier`,
+	effort: $localize`:@@estimatedEffort:Estimated effort (hours)`,
+	effortAnalysis: $localize`:@@effortChartsTitle:Effort analysis`,
+	effortBreakdown: $localize`:@@effortBreakdown:Effort breakdown`,
+	effortByBoundary: $localize`:@@effortBoundaryComparison:Effort by boundary`,
+	activity: $localize`:@@pdfActivity:Activity`,
+	hours: $localize`:@@pdfHours:Hours`,
+	share: $localize`:@@pdfShare:Share`,
+	productivity: $localize`:@@productivityHoursPerPoint:Productivity (hours/FP)`,
+	pending: $localize`:@@effortEstimatePending:Pending estimate`,
+	disabled: $localize`:@@effortEstimateDisabled:Effort disabled`,
+	noEstimate: $localize`:@@effortChartNoEstimate:No effort estimate is available for this selection.`,
+	missingFactors: $localize`:@@missingAdjustmentFactors:Complete the methodological factors to calculate adjusted points.`,
+	missingEmpiricals: $localize`:@@missingEmpiricalFactors:Complete the empirical factors to estimate effort.`,
+	functions: $localize`:@@functionMeasurements:Function measurements`,
+	function: $localize`:@@menuFunction:Function`,
+	type: $localize`:@@functionType:Function type`,
+	complexity: $localize`:@@complexityTitle:Complexity`,
+	points: $localize`:@@functionPoints:Function points`,
+	noFunctions: $localize`:@@noFunctions:No functions in this boundary yet.`,
+	noBoundaries: $localize`:@@noBoundaries:No boundaries in this project yet.`,
+};
+
+const GOLD = '#88650f';
+const INK = '#282620';
+const MUTED = '#66645e';
+const LINE = '#e1ddd4';
+const PAPER_WIDTH = 515;
+
+function reportTitle(data: CalculationReportData): string {
+	return data.boundary ? labels.boundaryReport : labels.projectReport;
+}
+
+function safeFilename(value: string): string {
+	return value.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-').replace(/[. ]+$/g, '').trim().slice(0, 100) || 'FPA';
+}
+
+export function reportFilename(data: CalculationReportData): string {
+	const prefix = data.boundary ? $localize`:@@pdfBoundaryFilename:boundary-report` : $localize`:@@pdfProjectFilename:project-report`;
+	const names = data.boundary ? data.project.name + ' - ' + data.boundary.name : data.project.name;
+	return `${prefix} - ${safeFilename(names)}.pdf`;
+}
+
+function table(headers: string[], widths: (number | '*' | 'auto')[], rows: TableCell[][]): Content {
+	return {
+		table: {
+			headerRows: 1, widths, keepWithHeaderRows: rows.length ? 1 : 0,
+			body: [headers.map(text => ({ text, style: 'tableHeader', fillColor: '#f1eee6' })), ...rows],
+		},
+		layout: 'lightHorizontalLines',
+		margin: [0, 4, 0, 12],
+	};
+}
+
+function heading(text: string): Content {
+	return { text, style: 'section' };
+}
+
+function metricRow(values: { label: string; value: string }[]): Content {
+	return {
+		table: { widths: values.map(() => '*'), body: [values.map(item => ({
+			stack: [
+				{ text: item.label, color: MUTED, fontSize: 9, margin: [0, 0, 0, 5] },
+				{ text: item.value, fontSize: 17, bold: true, color: GOLD },
+			],
+			fillColor: '#f6f3ec', margin: [6, 7, 6, 7],
+		}))] },
+		layout: 'noBorders',
+		margin: [0, 6, 0, 10],
+	};
+}
+
+function partialMeasurement(incomplete: number, countedPoints: number): string {
+	return $localize`:@@pdfIncompleteMeasurement:${incomplete}:incomplete: functions need DER or RLR information. ${countedPoints}:points: function points have been counted so far.`;
+}
+
+function coverage(estimated: number, count: number, pending: number, disabled: number): string {
+	return $localize`:@@pdfEffortCoverage:Estimates available for ${estimated}:estimated: of ${count}:count: boundaries. Pending (${pending}:pending:) and disabled (${disabled}:disabled:).`;
+}
+
+function bar(segments: { color: string; hours: number }[], max: number, width: number): Content {
+	let x = 0;
+	const canvas: { type: 'rect'; x: number; y: number; w: number; h: number; color: string; lineWidth: number }[] = [
+		{ type: 'rect', x: 0, y: 0, w: width, h: 9, color: LINE, lineWidth: 0 },
+	];
+	for (const segment of segments) {
+		const length = Math.min(width - x, width * barWidth(segment.hours, max) / 100);
+		if (length > 0) canvas.push({ type: 'rect', x, y: 0, w: length, h: 9, color: segment.color, lineWidth: 0 });
+		x += length;
+	}
+	return { canvas, margin: [0, 3, 0, 3] };
+}
+
+function donut(breakdown: ReturnType<typeof effortBreakdown>): Content {
+	const radius = 47;
+	const circumference = 2 * Math.PI * radius;
+	let offset = 0;
+	const segments = breakdown.activities.filter(activity => activity.hours > 0).map(activity => {
+		const length = circumference * activity.percent / 100;
+		const circle = `<circle cx="64" cy="64" r="${radius}" fill="none" stroke="${activity.color}" stroke-width="21" stroke-dasharray="${length} ${circumference}" stroke-dashoffset="${-offset}" transform="rotate(-90 64 64)"/>`;
+		offset += length;
+		return circle;
+	});
+	return {
+		svg: `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="${radius}" fill="none" stroke="${LINE}" stroke-width="21"/>${segments.join('')}</svg>`,
+		width: 110, alignment: 'center',
+	};
+}
+
+export function buildCalculationReport(data: CalculationReportData, locale: string, generated = new Date()): TDocumentDefinitions {
+	const language = locale === 'pt' ? 'pt-BR' : locale;
+	const decimal = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
+	const ratio = new Intl.NumberFormat(language, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+	const percent = new Intl.NumberFormat(language, { style: 'percent', maximumFractionDigits: 1 });
+	const date = new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(generated);
+	const number = (value: number | null) => value === null ? '—' : decimal.format(value);
+	const multiplier = (value: number | null) => value === null ? '—' : ratio.format(value);
+	const summary = consolidateBoundaries(data.measurements);
+	const title = reportTitle(data);
+	const content: Content[] = [
+		{ text: title, style: 'title' },
+		{ text: `${labels.project}: ${data.project.name}`, style: 'identity' },
+	];
+	if (data.project.description) content.push({ text: data.project.description, color: MUTED, margin: [0, 0, 0, 5] });
+	if (data.boundary) {
+		content.push({ text: `${labels.boundary}: ${data.boundary.name}`, style: 'identity' });
+		if (data.boundary.description) content.push({ text: data.boundary.description, color: MUTED });
+	}
+	content.push({ text: `${labels.generated}: ${date}`, style: 'caption', margin: [0, 5, 0, 12] });
+	content.push(heading(labels.summary));
+	const metrics = [
+		{ label: labels.unadjusted, value: number(summary.unadjusted) },
+		{ label: labels.adjusted, value: number(summary.adjusted) },
+		{ label: labels.effort, value: number(summary.effort) },
+	];
+	if (data.boundary && data.measurements[0]) {
+		metrics.splice(1, 0, { label: labels.multiplier, value: multiplier(data.measurements[0].multiplier) });
+	}
+	content.push(metricRow(metrics));
+	if (summary.incomplete) content.push({ text: partialMeasurement(summary.incomplete, summary.countedPoints), style: 'notice' });
+
+	const effort = summarizeEffort(data.measurements);
+	if (effort.estimated) {
+		content.push(heading(labels.effortAnalysis));
+		content.push({ text: coverage(effort.estimated, data.measurements.length, effort.pending, effort.disabled), style: 'caption' });
+		const activityRows: TableCell[][] = effort.activities.map(activity => [
+			{ text: activity.label, color: activity.color, bold: true },
+			{ text: number(activity.hours), alignment: 'right' },
+			{ text: percent.format(activity.percent / 100), alignment: 'right' },
+			bar([activity], Math.max(...effort.activities.map(item => item.hours)), 65),
+		]);
+		content.push({
+			columns: [
+				{ width: 124, stack: [donut(effort), { text: number(effort.total) + ' h', bold: true, alignment: 'center', margin: [0, 3, 0, 0] }] },
+				{ width: '*', stack: [table([labels.activity, labels.hours, labels.share, ''], ['*', 43, 59, 65], activityRows)] },
+			],
+			columnGap: 8, margin: [0, 8, 0, 6],
+		});
+	} else if (data.measurements.length) {
+		content.push({ text: labels.noEstimate, style: 'notice' });
+	}
+
+	if (!data.boundary && data.measurements.length) {
+		const comparison = effortComparison(data.measurements);
+		content.push(heading(labels.effortByBoundary));
+		const rows: TableCell[][] = comparison.rows.map(row => [
+			row.boundary.name,
+			row.breakdown ? bar(row.breakdown.activities, comparison.max, 180) : { text: row.boundary.use_empirical_factors ? labels.pending : labels.disabled, color: MUTED },
+			{ text: row.breakdown ? number(row.breakdown.total) : '—', alignment: 'right' },
+		]);
+		content.push(table([labels.boundary, labels.effortBreakdown, labels.hours], ['*', 192, 55], rows));
+	}
+
+	for (const result of data.measurements) {
+		if (!data.boundary) {
+			content.push({ text: result.boundary.name, style: 'title', pageBreak: 'before' });
+			if (result.boundary.description) content.push({ text: result.boundary.description, color: MUTED, margin: [0, 0, 0, 8] });
+			content.push(metricRow([
+				{ label: labels.unadjusted, value: number(result.unadjusted) },
+				{ label: labels.multiplier, value: multiplier(result.multiplier) },
+				{ label: labels.adjusted, value: number(result.adjusted) },
+				{ label: labels.effort, value: number(result.effort?.total ?? null) },
+			]));
+			if (result.incomplete) content.push({ text: partialMeasurement(result.incomplete, result.countedPoints), style: 'notice' });
+		}
+		if (result.multiplier === null) content.push({ text: labels.missingFactors, style: 'notice' });
+		if (result.effort) {
+			const breakdown = effortBreakdown([result.effort]);
+			content.push(heading(labels.effortBreakdown));
+			content.push({ text: `${labels.productivity}: ${number(result.effort.productivity)}`, style: 'caption' });
+			content.push(table([labels.activity, labels.hours, labels.share], ['*', 90, 90], breakdown.activities.map(activity => [
+				{ text: activity.label, color: activity.color, bold: true },
+				{ text: number(activity.hours), alignment: 'right' },
+				{ text: percent.format(activity.percent / 100), alignment: 'right' },
+			])));
+		} else {
+			const message = result.boundary.use_empirical_factors
+				? (result.adjusted !== null ? labels.missingEmpiricals : labels.pending) : labels.disabled;
+			content.push({ text: message, style: 'caption' });
+		}
+		content.push(heading(labels.functions));
+		if (!result.functions.length) {
+			content.push({ text: labels.noFunctions, style: 'caption' });
+			continue;
+		}
+		content.push(table([labels.function, labels.type, 'DER', 'RLR / ALR', labels.complexity, labels.points],
+			['*', 42, 34, 57, 70, 60], result.functions.map(item => [
+				{ stack: [
+					{ text: item.function.name, bold: true },
+					...(item.function.description ? [{ text: item.function.description, color: MUTED, fontSize: 9 }] : []),
+				] },
+				item.function.type,
+				{ text: number(item.derCount), alignment: 'right' },
+				{ text: number(item.referenceCount), alignment: 'right' },
+				item.complexity ? complexityLabels[item.complexity] : '—',
+				{ text: number(item.points), alignment: 'right' },
+			])));
+	}
+	if (!data.measurements.length) content.push({ text: labels.noBoundaries, style: 'caption' });
+
+	return {
+		pageSize: 'A4',
+		pageMargins: [40, 68, 40, 50],
+		info: { title: `${title} - ${data.project.name}`, author: APP_AUTHOR, creator: APP_TITLE, creationDate: generated },
+		header: {
+			margin: [40, 25, 40, 0],
+			stack: [
+				{ columns: [{ text: APP_TITLE, color: GOLD, bold: true, fontSize: 15 }, { text: title, alignment: 'right', fontSize: 10, color: MUTED, margin: [0, 4, 0, 0] }] },
+				{ canvas: [{ type: 'line', x1: 0, y1: 5, x2: PAPER_WIDTH, y2: 5, lineWidth: 1.2, lineColor: GOLD }], margin: [0, 7, 0, 0] },
+			],
+		},
+		footer: (page, pages) => ({
+			margin: [40, 8, 40, 0],
+			stack: [
+				{ canvas: [{ type: 'line', x1: 0, y1: 0, x2: PAPER_WIDTH, y2: 0, lineWidth: 0.7, lineColor: LINE }] },
+				{ columns: [{ text: APP_AUTHOR, bold: true, color: GOLD }, { text: $localize`:@@pdfPageNumber:Page ${page}:page: of ${pages}:pages:`, alignment: 'right', color: MUTED }], fontSize: 9, margin: [0, 8, 0, 0] },
+			],
+		}),
+		defaultStyle: { font: 'Roboto', fontSize: 10, color: INK },
+		styles: {
+			title: { fontSize: 23, bold: true, color: INK, margin: [0, 0, 0, 10] },
+			identity: { fontSize: 12, bold: true, margin: [0, 0, 0, 4] },
+			section: { fontSize: 13, bold: true, color: GOLD, margin: [0, 12, 0, 4] },
+			tableHeader: { fontSize: 9, bold: true, color: INK, margin: [0, 4, 0, 4] },
+			caption: { color: MUTED, fontSize: 9, margin: [0, 4, 0, 6] },
+			notice: { color: '#765116', fontSize: 9, margin: [0, 3, 0, 8] },
+		},
+		content,
+	};
+}

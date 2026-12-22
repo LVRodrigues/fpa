@@ -583,6 +583,21 @@
       <trans-unit id="effortEstimatePending" datatype="html"><source>Pending estimate</source><target>Estimativa pendente</target></trans-unit>
       <trans-unit id="effortEstimateDisabled" datatype="html"><source>Effort disabled</source><target>Esforço desativado</target></trans-unit>
       <trans-unit id="effortChartCoverage" datatype="html"><source><x id="INTERPOLATION" equiv-text="{{ breakdown().estimated }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ scope().length }}"/> boundaries have an estimate. <x id="INTERPOLATION_2" equiv-text="{{ breakdown().pending }}"/> pending and <x id="INTERPOLATION_3" equiv-text="{{ breakdown().disabled }}"/> disabled.</source><target>Estimativas disponíveis em <x id="INTERPOLATION" equiv-text="{{ breakdown().estimated }}"/> de <x id="INTERPOLATION_1" equiv-text="{{ scope().length }}"/> fronteiras. Pendências (<x id="INTERPOLATION_2" equiv-text="{{ breakdown().pending }}"/>) e desativações (<x id="INTERPOLATION_3" equiv-text="{{ breakdown().disabled }}"/>).</target></trans-unit>
+      <trans-unit id="pdfExportError" datatype="html"><source>Could not generate the PDF report. Please try again.</source><target>Não foi possível gerar o relatório PDF. Tente novamente.</target></trans-unit>
+      <trans-unit id="pdfGenerating" datatype="html"><source>Generating PDF…</source><target>Gerando PDF…</target></trans-unit>
+      <trans-unit id="pdfExport" datatype="html"><source>Export PDF</source><target>Exportar PDF</target></trans-unit>
+      <trans-unit id="pdfProjectReport" datatype="html"><source>Project report</source><target>Relatório do projeto</target></trans-unit>
+      <trans-unit id="pdfBoundaryReport" datatype="html"><source>Boundary report</source><target>Relatório da fronteira</target></trans-unit>
+      <trans-unit id="pdfGeneratedAt" datatype="html"><source>Generated on</source><target>Gerado em</target></trans-unit>
+      <trans-unit id="pdfSummary" datatype="html"><source>Calculation summary</source><target>Resumo dos cálculos</target></trans-unit>
+      <trans-unit id="pdfActivity" datatype="html"><source>Activity</source><target>Atividade</target></trans-unit>
+      <trans-unit id="pdfHours" datatype="html"><source>Hours</source><target>Horas</target></trans-unit>
+      <trans-unit id="pdfShare" datatype="html"><source>Share</source><target>Participação</target></trans-unit>
+      <trans-unit id="pdfBoundaryFilename" datatype="html"><source>boundary-report</source><target>relatorio-fronteira</target></trans-unit>
+      <trans-unit id="pdfProjectFilename" datatype="html"><source>project-report</source><target>relatorio-projeto</target></trans-unit>
+      <trans-unit id="pdfIncompleteMeasurement" datatype="html"><source><x id="incomplete" equiv-text="incomplete"/> functions need DER or RLR information. <x id="points" equiv-text="countedPoints"/> function points have been counted so far.</source><target><x id="incomplete" equiv-text="incomplete"/> funções precisam de informações de DER ou RLR. <x id="points" equiv-text="countedPoints"/> pontos de função já foram contabilizados.</target></trans-unit>
+      <trans-unit id="pdfEffortCoverage" datatype="html"><source>Estimates available for <x id="estimated" equiv-text="estimated"/> of <x id="count" equiv-text="count"/> boundaries. Pending (<x id="pending" equiv-text="pending"/>) and disabled (<x id="disabled" equiv-text="disabled"/>).</source><target>Estimativas disponíveis em <x id="estimated" equiv-text="estimated"/> de <x id="count" equiv-text="count"/> fronteiras. Pendências (<x id="pending" equiv-text="pending"/>) e desativações (<x id="disabled" equiv-text="disabled"/>).</target></trans-unit>
+      <trans-unit id="pdfPageNumber" datatype="html"><source>Page <x id="page" equiv-text="page"/> of <x id="pages" equiv-text="pages"/></source><target>Página <x id="page" equiv-text="page"/> de <x id="pages" equiv-text="pages"/></target></trans-unit>
     </body>
   </file>
 </xliff>

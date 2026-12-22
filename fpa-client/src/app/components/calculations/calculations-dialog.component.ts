@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, LOCALE_ID, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
@@ -26,15 +26,36 @@ export interface CalculationsDialogData {
 export class CalculationsDialogComponent {
 	private readonly service = inject(CalculationsService);
 	private readonly destroyRef = inject(DestroyRef);
+	private readonly locale = inject(LOCALE_ID);
 	readonly data = inject<CalculationsDialogData>(MAT_DIALOG_DATA);
 	readonly measurements = signal<BoundaryMeasurement[]>([]);
 	readonly summary = computed(() => consolidateBoundaries(this.measurements()));
 	readonly loading = signal(false);
 	readonly error = signal(false);
+	readonly exporting = signal(false);
+	readonly exportError = signal(false);
 	readonly complexityLabels = complexityLabels;
 
 	constructor() {
 		this.load();
+	}
+
+	async exportPdf(): Promise<void> {
+		if (this.loading() || this.error() || this.exporting()) return;
+		this.exporting.set(true);
+		this.exportError.set(false);
+		try {
+			const { downloadCalculationReport } = await import('./reports/pdf-download');
+			await downloadCalculationReport({
+				project: this.data.project,
+				boundary: this.data.boundary,
+				measurements: this.measurements(),
+			}, this.locale);
+		} catch {
+			this.exportError.set(true);
+		} finally {
+			this.exporting.set(false);
+		}
 	}
 
 	load(): void {

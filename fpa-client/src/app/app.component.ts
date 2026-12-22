@@ -1,5 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { APP_TITLE } from './app-identity';
 import { HeaderComponent } from "./components/header/header.component";
 import { FooterComponent } from "./components/footer/footer.component";
 
@@ -12,6 +13,6 @@ import { FooterComponent } from "./components/footer/footer.component";
 })
 export class AppComponent {
 
-	title = $localize`:Application Title:FPA Calculator`;
+	title = APP_TITLE;
 
 }
