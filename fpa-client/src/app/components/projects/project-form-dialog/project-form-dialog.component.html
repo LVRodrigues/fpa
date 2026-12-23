@@ -31,6 +31,9 @@
 				}
 			</mat-select>
 		</mat-form-field>
+		@if (form.controls.count_type.value === 'enhancement') {
+			<p i18n="@@enhancementProjectInitialCount">New boundaries start with a manual application count to establish the required baseline for enhancements.</p>
+		}
 		@if (error()) {
 			<p class="project-form__error" role="alert">{{ error() }}</p>
 		}

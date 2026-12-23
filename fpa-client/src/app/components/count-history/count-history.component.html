@@ -1,0 +1,147 @@
+<section class="count-history" aria-labelledby="count-history-title">
+	<a mat-button [routerLink]="['/projects', projectId(), 'boundaries', boundaryId(), 'functions']">
+		<mat-icon>arrow_back</mat-icon><span i18n="@@viewBoundaryFunctions">View boundary functions</span>
+	</a>
+	<header class="heading">
+		<p class="context">{{ project()?.name }} @if (boundary()) { / {{ boundary()?.name }} }</p>
+		<h1 id="count-history-title" i18n="@@countHistoryTitle">Count evolution</h1>
+	</header>
+	@if (loading()) {
+		<mat-progress-bar mode="indeterminate"></mat-progress-bar>
+		<p role="status" i18n="@@loadingCountHistory">Loading count history…</p>
+	} @else if (error()) {
+		<div class="empty" role="alert">
+			<mat-icon>error_outline</mat-icon>
+			<p i18n="@@countHistoryError">Could not load the count history.</p>
+			<button mat-stroked-button (click)="retry()" i18n="@@retry">Retry</button>
+		</div>
+	} @else if (!layout().points.length) {
+		<div class="empty">
+			<mat-icon>timeline</mat-icon>
+			<h2 i18n="@@countHistoryEmpty">No finalized counts yet</h2>
+			<p i18n="@@countHistoryEmptyHelp">Finalize a count to start the evolution history of this boundary.</p>
+			<a mat-flat-button [routerLink]="['/projects', projectId(), 'boundaries', boundaryId(), 'functions']" i18n="@@viewBoundaryFunctions">View boundary functions</a>
+		</div>
+	} @else {
+		<div class="metrics">
+			<div><span i18n="@@historyLatestBaseline">Latest application baseline</span><strong>{{ latestBaseline()?.applicationPoints ?? '—' }} {{ pointUnit }}</strong>
+				@if (latestBaseline(); as point) { <small>{{ countName(point.count) }} · {{ point.count.closed_at | date:'shortDate' }}</small> }
+			</div>
+			<div><span i18n="@@historyLatestEnhancement">Latest enhancement</span><strong>{{ latestEnhancement()?.measuredPoints ?? '—' }} {{ pointUnit }}</strong>
+				@if (latestEnhancement(); as point) { <small>{{ countName(point.count) }} · {{ point.count.closed_at | date:'shortDate' }}</small> }
+			</div>
+			<div><span i18n="@@historyLatestVariation">Variation in application size</span>
+				<strong [class.positive]="(latestEnhancement()?.variation ?? 0) > 0" [class.negative]="(latestEnhancement()?.variation ?? 0) < 0">{{ variation(latestEnhancement()?.variation ?? null) }} {{ pointUnit }}</strong>
+				@if (latestEnhancement(); as point) { <small>{{ point.previousPoints ?? '—' }} → {{ point.applicationPoints ?? '—' }} {{ pointUnit }}</small> }
+			</div>
+		</div>
+		<section class="panel" aria-labelledby="history-chart-title">
+			<h2 id="history-chart-title" i18n="@@historyChartTitle">Functional size over successive counts</h2>
+			<p class="context" i18n="@@historyChartHelp">The graph uses unadjusted application size. Lines follow recorded source counts, including branches from earlier baselines. Select a point to see its measurement.</p>
+			<div class="legend">
+				<span><i class="application"></i>{{ countTypeLabels.application }}</span>
+				<span><i class="development"></i>{{ countTypeLabels.development }}</span>
+				<span><i class="enhancement"></i>{{ countTypeLabels.enhancement }}</span>
+				<span><i class="line"></i><span i18n="@@historySourceLink">Source link</span></span>
+			</div>
+			<div class="chart-scroll" tabindex="0" aria-label="Scrollable count evolution graph" i18n-aria-label="@@historyChartViewport">
+				<svg role="group" aria-label="Evolution of application function points" i18n-aria-label="@@historyChartAria" [attr.width]="layout().width" [attr.height]="layout().height" [attr.viewBox]="'0 0 ' + layout().width + ' ' + layout().height">
+					@for (tick of layout().ticks; track tick.value) {
+						<line class="grid" [attr.x1]="layout().plotLeft" [attr.x2]="layout().plotRight" [attr.y1]="tick.y" [attr.y2]="tick.y"/>
+						<text class="tick" text-anchor="end" [attr.x]="layout().plotLeft - 9" [attr.y]="tick.y + 4">{{ tick.value | number:'1.0-0' }}</text>
+					}
+					<text class="tick" [attr.x]="layout().plotLeft" y="18">{{ pointUnit }}</text>
+					@for (edge of layout().edges; track edge.source.count.count_id + ':' + edge.target.count.count_id) {
+						<line class="edge" [class.unknown]="edge.source.applicationPoints === null || edge.target.applicationPoints === null"
+							[class.highlighted]="edge.source.count.count_id === selectedId() || edge.target.count.count_id === selectedId()"
+							[attr.x1]="edge.source.x" [attr.y1]="edge.source.y" [attr.x2]="edge.target.x" [attr.y2]="edge.target.y"/>
+					}
+					@for (point of layout().points; track point.count.count_id) {
+						<g class="history-point" [class.application]="point.count.count_type === 'application'" [class.development]="point.count.count_type === 'development'"
+							[class.enhancement]="point.count.count_type === 'enhancement'" [class.selected]="point.count.count_id === selectedId()"
+							role="button" tabindex="0" [attr.aria-label]="pointLabel(point)" [attr.aria-pressed]="point.count.count_id === selectedId()"
+							(click)="select(point)" (keydown.enter)="select(point)" (keydown.space)="$event.preventDefault(); select(point)">
+							<title>{{ pointLabel(point) }}</title>
+							<circle class="point-hit" [attr.cx]="point.x" [attr.cy]="point.y" r="21"/>
+							@if (point.count.count_type === 'enhancement') {
+								<rect class="point-marker" [attr.x]="point.x - 8" [attr.y]="point.y - 8" width="16" height="16" rx="2" [attr.transform]="'rotate(45 ' + point.x + ' ' + point.y + ')'"/>
+							} @else if (point.count.count_type === 'development') {
+								<rect class="point-marker" [attr.x]="point.x - 9" [attr.y]="point.y - 9" width="18" height="18" rx="2"/>
+							} @else {
+								<circle class="point-marker" [attr.cx]="point.x" [attr.cy]="point.y" r="9"/>
+							}
+							<text class="value" text-anchor="middle" [attr.x]="point.x" [attr.y]="point.y - 26">{{ point.applicationPoints ?? '—' }} {{ pointUnit }}</text>
+							<text class="type" text-anchor="middle" [attr.x]="point.x" y="315">{{ countTypeLabels[point.count.count_type] }}</text>
+							<text class="name" text-anchor="middle" [attr.x]="point.x" y="334">{{ shortName(point.count) }}</text>
+							<text class="tick" text-anchor="middle" [attr.x]="point.x" y="351">{{ point.count.closed_at | date:'shortDate' }}</text>
+							@if (point.count.count_type === 'enhancement') {
+								<text class="variation" text-anchor="middle" [attr.x]="point.x" y="372">{{ point.measuredPoints ?? '—' }} {{ pointUnit }} · Δ {{ variation(point.variation) }} {{ pointUnit }}</text>
+							}
+						</g>
+					}
+				</svg>
+			</div>
+		</section>
+		@if (selected(); as point) {
+			<section class="panel selection" aria-labelledby="history-selection-title">
+				<header>
+					<div><p class="context">{{ countTypeLabels[point.count.count_type] }} · {{ countStage(point.count) }}</p>
+						<h2 id="history-selection-title">{{ countName(point.count) }}</h2>
+					</div>
+					<a mat-stroked-button [routerLink]="['/projects', projectId(), 'boundaries', boundaryId(), 'functions']" [queryParams]="{ count: point.count.count_id }">
+						<span i18n="@@historyOpenCount">Open count</span><mat-icon>arrow_forward</mat-icon>
+					</a>
+				</header>
+				<dl class="selected-values">
+					<div><dt i18n="@@historyMeasuredPoints">Measured points</dt><dd>{{ point.measuredPoints ?? '—' }} {{ pointUnit }}</dd></div>
+					@if (point.count.count_type === 'enhancement') {
+						<div><dt i18n="@@historyBeforeSize">Previous application size</dt><dd>{{ point.previousPoints ?? '—' }} {{ pointUnit }}</dd></div>
+					}
+					<div><dt i18n="@@historyApplicationSize">Resulting application size</dt><dd>{{ point.applicationPoints ?? '—' }} {{ pointUnit }}</dd></div>
+					@if (point.count.count_type === 'enhancement') {
+						<div><dt i18n="@@historyVariation">Size variation</dt><dd [class.positive]="(point.variation ?? 0) > 0" [class.negative]="(point.variation ?? 0) < 0">{{ variation(point.variation) }} {{ pointUnit }}</dd></div>
+					}
+					@if (selectedSource(); as source) {
+						<div><dt i18n="@@historySourceCount">Source count</dt><dd><button class="text-button" (click)="select(source)">{{ countName(source.count) }}</button></dd></div>
+					}
+				</dl>
+				@if (point.count.count_type === 'enhancement') {
+					<dl class="breakdown">
+						@for (action of enhancementActions; track action) {
+							<div><dt>{{ countBreakdownLabels[action] }}</dt><dd>{{ point.count.result?.breakdown?.[action] ?? '—' }} {{ pointUnit }}</dd></div>
+						}
+					</dl>
+				}
+			</section>
+		}
+		<section class="panel" aria-labelledby="history-table-title">
+			<h2 id="history-table-title" i18n="@@historyTableTitle">Finalized counts</h2>
+			<div class="table-scroll">
+				<table>
+					<thead><tr>
+						<th scope="col" i18n="@@countName">Count name</th>
+						<th scope="col" i18n="@@countType">Count type</th>
+						<th scope="col" i18n="@@historyFinalizedDate">Finalized</th>
+						<th scope="col" i18n="@@historySourceCount">Source count</th>
+						<th scope="col" i18n="@@historyMeasuredPoints">Measured points</th>
+						<th scope="col" i18n="@@historyApplicationSize">Resulting application size</th>
+						<th scope="col" i18n="@@historyVariation">Size variation</th>
+					</tr></thead>
+					<tbody>
+						@for (point of layout().points; track point.count.count_id) {
+							<tr [class.selected-row]="point.count.count_id === selectedId()">
+								<th scope="row"><button class="text-button" type="button" (click)="select(point)">{{ countName(point.count) }}</button><small>{{ countStage(point.count) }}</small></th>
+								<td>{{ countTypeLabels[point.count.count_type] }}</td>
+								<td>{{ point.count.closed_at | date:'shortDate' }}</td>
+								<td>{{ sourceName(point.count) }}</td>
+								<td>{{ point.measuredPoints ?? '—' }}</td>
+								<td>{{ point.applicationPoints ?? '—' }}</td>
+								<td [class.positive]="(point.variation ?? 0) > 0" [class.negative]="(point.variation ?? 0) < 0">{{ variation(point.variation) }}</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+	}
+</section>

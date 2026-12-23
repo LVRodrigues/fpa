@@ -98,7 +98,10 @@
 									</th>
 									<td role="cell">{{ boundary.description || '—' }}</td>
 									<td role="cell" class="boundaries__actions">
-										<button mat-icon-button type="button" (click)="openCalculations(boundary)" matTooltip="View calculations" i18n-matTooltip="@@viewCalculations" aria-label="View calculations" i18n-aria-label="@@viewCalculations">
+										<a mat-icon-button [routerLink]="['/projects', project()?.project, 'boundaries', boundary.frontier, 'history']" matTooltip="Count evolution" i18n-matTooltip="@@viewCountHistory" aria-label="Count evolution" i18n-aria-label="@@viewCountHistory">
+										<mat-icon>timeline</mat-icon>
+									</a>
+									<button mat-icon-button type="button" (click)="openCalculations(boundary)" matTooltip="View calculations" i18n-matTooltip="@@viewCalculations" aria-label="View calculations" i18n-aria-label="@@viewCalculations">
 											<mat-icon>calculate</mat-icon>
 										</button>
 										<button mat-icon-button type="button" (click)="openAdjustments(boundary)"

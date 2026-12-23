@@ -122,7 +122,7 @@ fn has_details(record: &Function) -> bool {
         _ => false,
     }
 }
-fn remap_deleted(record: &mut Function, target_ids: &HashMap<Uuid, Uuid>) {
+fn remap_references(record: &mut Function, target_ids: &HashMap<Uuid, Uuid>) {
     macro_rules! remap {
         ($f:expr) => {{
             for file in &mut $f.alrs {
@@ -184,6 +184,80 @@ fn remove_deleted_references(record: &mut Function, deleted: &HashSet<Uuid>) {
     }
 }
 
+/// Create an independent read-only application inventory from the installed functions.
+pub fn application_baseline(mut records: Vec<Function>, previous: &[Function]) -> Vec<Function> {
+    let excluded: HashSet<_> = records
+        .iter()
+        .filter(|record| {
+            matches!(
+                record.metadata().2,
+                CountAction::Deleted | CountAction::Conversion
+            )
+        })
+        .map(|record| record.metadata().0)
+        .collect();
+    records.retain(|record| !excluded.contains(&record.metadata().0));
+    let previous_ids: HashMap<_, _> = previous
+        .iter()
+        .filter_map(|record| lineage(record).map(|id| (id, record.metadata().0)))
+        .collect();
+    let ids: HashMap<_, _> = records
+        .iter()
+        .map(|record| {
+            let id = record.metadata().0;
+            (
+                id,
+                previous_ids.get(&id).copied().unwrap_or_else(Uuid::now_v7),
+            )
+        })
+        .collect();
+    for record in &mut records {
+        let origin = record.metadata().0;
+        remove_deleted_references(record, &excluded);
+        // Retained functions are now part of the installed application.
+        classify(
+            record,
+            ids[&origin],
+            Some(origin),
+            CountAction::Regular,
+            None,
+        );
+        remap_references(record, &ids);
+        macro_rules! installed_references {
+            ($f:expr) => {{
+                for file in &mut $f.alrs {
+                    match file {
+                        FunctionData::ALI(v) => {
+                            v.count_action = CountAction::Regular;
+                            v.previous_points = None;
+                        }
+                        FunctionData::AIE(v) => {
+                            v.count_action = CountAction::Regular;
+                            v.previous_points = None;
+                        }
+                    }
+                }
+                // A selection referring to a removed file cannot be carried into the inventory.
+                if $f.der_details.as_ref().is_some_and(|details| {
+                    details
+                        .selected
+                        .iter()
+                        .any(|der| excluded.contains(&der.function))
+                }) {
+                    $f.der_details = None;
+                }
+            }};
+        }
+        match record {
+            Function::EE(f) => installed_references!(f),
+            Function::CE(f) => installed_references!(f),
+            Function::SE(f) => installed_references!(f),
+            _ => (),
+        }
+    }
+    records
+}
+
 pub fn reconcile(
     source: &[Function],
     mut current: Vec<Function>,
@@ -235,7 +309,7 @@ pub fn reconcile(
             if action == CountAction::Deleted {
                 *record = original.clone();
                 classify(record, id, Some(*origin), CountAction::Deleted, None);
-                remap_deleted(record, &target_ids);
+                remap_references(record, &target_ids);
             } else {
                 let details = has_details(record) && has_details(original);
                 let changed = action == CountAction::Changed
@@ -283,7 +357,7 @@ pub fn reconcile(
         }
         let mut deleted = original.clone();
         classify(&mut deleted, id, Some(id), CountAction::Deleted, None);
-        remap_deleted(&mut deleted, &target_ids);
+        remap_references(&mut deleted, &target_ids);
         current.push(deleted);
     }
     current
@@ -335,7 +409,7 @@ pub async fn effective(
 mod tests {
     use super::*;
     use crate::handlers::functions::{
-        FunctionAIE, FunctionALI, FunctionCE, FunctionEE, FunctionSE, DER, RLR,
+        DER, FunctionAIE, FunctionALI, FunctionCE, FunctionEE, FunctionSE, RLR,
     };
     use crate::model::sea_orm_active_enums::FunctionType;
 
@@ -454,5 +528,46 @@ mod tests {
         } else {
             panic!("wrong type");
         }
+
+        // Inventory carries the installed version, while the delivery retains its operations.
+        let mut delivery = result;
+        let mut conversion = data(Uuid::now_v7(), "Migration");
+        conversion.count_action = CountAction::Conversion;
+        delivery.push(Function::ALI(conversion));
+        let baseline = application_baseline(delivery.clone(), &[]);
+        assert_eq!(baseline.len(), 4);
+        assert!(
+            baseline
+                .iter()
+                .all(|f| f.metadata().2 == CountAction::Regular)
+        );
+        assert_eq!(
+            baseline
+                .iter()
+                .map(|f| count_results::function_result(f).points.unwrap())
+                .sum::<i32>(),
+            20
+        );
+        let internal = baseline
+            .iter()
+            .find(|f| lineage(f) == Some(ids[5]))
+            .unwrap()
+            .metadata()
+            .0;
+        let query = baseline
+            .iter()
+            .find(|f| lineage(f) == Some(ids[6]))
+            .unwrap();
+        if let Function::CE(f) = query {
+            assert_eq!(f.previous_points, None);
+            assert!(matches!(&f.alrs[0], FunctionData::ALI(file) if file.id == internal));
+        } else {
+            panic!("wrong type");
+        }
+        let regenerated = application_baseline(delivery, &baseline);
+        assert_eq!(
+            serde_json::to_value(regenerated).unwrap(),
+            serde_json::to_value(baseline).unwrap()
+        );
     }
 }

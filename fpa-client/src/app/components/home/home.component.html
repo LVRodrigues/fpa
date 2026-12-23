@@ -14,6 +14,31 @@
             Function Point Analysis (FPA) measures the functional size of software from the user's requirements, independently of implementation technology. It provides a basis for estimating effort, cost and schedule. The IFPUG functional sizing method is standardized in ISO/IEC 20926:2009.
         </p>
 
+        <section class="count-lifecycle" aria-labelledby="count-lifecycle-title">
+            <h2 id="count-lifecycle-title" i18n="@@countLifecycleTitle">Counting lifecycle by boundary</h2>
+            <p i18n="@@countLifecycleIntro">Choose the starting point according to whether the application already exists. Each boundary has its own history of finalized counts.</p>
+            <div class="count-lifecycle__starts">
+                <section>
+                    <h3 i18n="@@countLifecycleNew">New application</h3>
+                    <p class="count-lifecycle__path" i18n="@@countLifecycleDevelopmentPath">Development → finalize → application baseline (automatic)</p>
+                    <p i18n="@@countLifecycleDevelopmentDetails">Register the delivered functions and any conversion functions required for the first release. Finalization generates an application count containing the installed functions.</p>
+                </section>
+                <section>
+                    <h3 i18n="@@countLifecycleExisting">Existing application without a count</h3>
+                    <p class="count-lifecycle__path" i18n="@@countLifecycleApplicationPath">Application (manual) → finalize → application baseline</p>
+                    <p i18n="@@countLifecycleApplicationDetails">Inventory the functions available in the existing application and finalize the count to establish its functional size.</p>
+                </section>
+            </div>
+            <h3 i18n="@@countLifecycleEvolution">Evolving an application</h3>
+            <p class="count-lifecycle__path" i18n="@@countLifecycleEnhancementPath">Finalized application → enhancement → finalize → updated application (automatic)</p>
+            <ol>
+                <li i18n="@@countLifecycleSelect">Select a finalized application count as the mandatory baseline for the enhancement. Choose the version corresponding to the scope being modified, usually the latest one.</li>
+                <li i18n="@@countLifecycleChange">Register additions, changes and removals. The calculator compares structural changes with the baseline. Mark changes to processing logic that require analyst judgment.</li>
+                <li i18n="@@countLifecycleRepeat">Finalize the enhancement. The calculator preserves its result and generates a new finalized application count for the next enhancement. Previous application counts remain available in the boundary history.</li>
+            </ol>
+            <p i18n="@@countLifecycleExample">For example, an application of 22 FP with a 3 FP function changed without a size variation and 9 FP of deleted functions produces an enhancement of 12 FP and an updated application of 13 FP.</p>
+        </section>
+
         <h3 i18n="@@fpa-steps">Steps of Function Point Analysis</h3>
 
         <ol>

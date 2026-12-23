@@ -1066,8 +1066,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="finalizeCountHelp" datatype="html">
-        <source>Finalization preserves the measured functions and factors for historical comparison. This count becomes read-only.</source>
-        <target>A finalização preserva as funções medidas e os fatores para comparação histórica. A contagem passa a ser somente leitura.</target>
+        <source>Finalization preserves the measured functions and factors for historical comparison. This count becomes read-only. Finalizing a development or enhancement count also creates a read-only application baseline.</source>
+        <target>A finalização preserva as funções medidas e os fatores para comparação histórica. A contagem passa a ser somente leitura. A finalização de uma contagem de desenvolvimento ou melhoria também cria uma linha de base de aplicação somente leitura.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/count-form-dialog/finalize-count-dialog.component.ts</context>
           <context context-type="linenumber">10,11</context>
@@ -1223,6 +1223,414 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
           <context context-type="linenumber">238</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="generateApplicationBaseline" datatype="html">
+        <source>Generate application baseline</source>
+        <target>Gerar linha de base da aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">46,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="generateApplicationError" datatype="html">
+        <source>Could not generate the application baseline.</source>
+        <target>Não foi possível gerar a linha de base da aplicação.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="generatedApplicationName" datatype="html">
+        <source>Application baseline — <x id="source" equiv-text="name"/></source>
+        <target>Linha de base da aplicação — <x id="source" equiv-text="name"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/counts.service.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="viewApplicationBaseline" datatype="html">
+        <source>View application baseline</source>
+        <target>Ver linha de base da aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="viewApplicationSource" datatype="html">
+        <source>View source count</source>
+        <target>Ver contagem de origem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">42,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enhancementBaselineHelp" datatype="html">
+        <source>An enhancement count must use a finalized application count as its baseline.</source>
+        <target>Uma contagem de melhoria deve usar uma contagem de aplicação finalizada como linha de base.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">32,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="invalidCountBaseline" datatype="html">
+        <source>Select a finalized application count as the enhancement baseline.</source>
+        <target>Selecione uma contagem de aplicação finalizada como linha de base da melhoria.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.ts</context>
+          <context context-type="linenumber">84</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enhancementBaselineRequired" datatype="html">
+        <source>Select a finalized application baseline.</source>
+        <target>Selecione uma linha de base de aplicação finalizada.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">28,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="enhancementProjectInitialCount" datatype="html">
+        <source>New boundaries start with a manual application count to establish the required baseline for enhancements.</source>
+        <target>Novas fronteiras iniciam com uma contagem de aplicação manual para estabelecer a linha de base obrigatória das melhorias.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
+          <context context-type="linenumber">35,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="legacyEnhancementBaselineRequired" datatype="html">
+        <source>This draft lacks a finalized application baseline. Create a new enhancement from a finalized application count.</source>
+        <target>Este rascunho não possui uma linha de base de aplicação finalizada. Crie uma nova contagem de melhoria a partir de uma contagem de aplicação finalizada.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">55,62</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noApplicationBaseline" datatype="html">
+        <source>Create an application count, register the existing functions and finalize it before starting an enhancement.</source>
+        <target>Cadastre uma contagem de aplicação, registre as funções existentes e finalize-a antes de iniciar uma melhoria.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">34,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleTitle" datatype="html">
+        <source>Counting lifecycle by boundary</source>
+        <target>Ciclo de contagem por fronteira</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleIntro" datatype="html">
+        <source>Choose the starting point according to whether the application already exists. Each boundary has its own history of finalized counts.</source>
+        <target>Escolha o ponto de partida conforme a existência ou não da aplicação. Cada fronteira possui seu próprio histórico de contagens finalizadas.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleNew" datatype="html">
+        <source>New application</source>
+        <target>Nova aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleDevelopmentPath" datatype="html">
+        <source>Development → finalize → application baseline (automatic)</source>
+        <target>Desenvolvimento → finalizar → linha de base da aplicação (automática)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleDevelopmentDetails" datatype="html">
+        <source>Register the delivered functions and any conversion functions required for the first release. Finalization generates an application count containing the installed functions.</source>
+        <target>Cadastre as funções entregues e as funções de conversão necessárias para a primeira versão. A finalização gera uma contagem de aplicação com as funções instaladas.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">24,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleExisting" datatype="html">
+        <source>Existing application without a count</source>
+        <target>Aplicação existente sem contagem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">27,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleApplicationPath" datatype="html">
+        <source>Application (manual) → finalize → application baseline</source>
+        <target>Aplicação (manual) → finalizar → linha de base da aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleApplicationDetails" datatype="html">
+        <source>Inventory the functions available in the existing application and finalize the count to establish its functional size.</source>
+        <target>Inventarie as funções disponíveis na aplicação existente e finalize a contagem para estabelecer seu tamanho funcional.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleEvolution" datatype="html">
+        <source>Evolving an application</source>
+        <target>Evolução de uma aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">32,33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleEnhancementPath" datatype="html">
+        <source>Finalized application → enhancement → finalize → updated application (automatic)</source>
+        <target>Aplicação finalizada → melhoria → finalizar → aplicação atualizada (automática)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">33,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleSelect" datatype="html">
+        <source>Select a finalized application count as the mandatory baseline for the enhancement. Choose the version corresponding to the scope being modified, usually the latest one.</source>
+        <target>Selecione uma contagem de aplicação finalizada como linha de base obrigatória da melhoria. Escolha a versão correspondente ao escopo a ser modificado, geralmente a mais recente.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleChange" datatype="html">
+        <source>Register additions, changes and removals. The calculator compares structural changes with the baseline. Mark changes to processing logic that require analyst judgment.</source>
+        <target>Registre inclusões, alterações e exclusões. A calculadora compara as mudanças estruturais com a linha de base. Classifique manualmente as funções com mudanças na lógica de processamento que dependem da avaliação do analista.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">36,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleRepeat" datatype="html">
+        <source>Finalize the enhancement. The calculator preserves its result and generates a new finalized application count for the next enhancement. Previous application counts remain available in the boundary history.</source>
+        <target>Finalize a melhoria. A calculadora preserva seu resultado e gera uma nova contagem de aplicação finalizada para a próxima melhoria. As contagens de aplicação anteriores continuam disponíveis no histórico da fronteira.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLifecycleExample" datatype="html">
+        <source>For example, an application of 22 FP with a 3 FP function changed without a size variation and 9 FP of deleted functions produces an enhancement of 12 FP and an updated application of 13 FP.</source>
+        <target>Por exemplo, uma aplicação de 22 PF com uma função de 3 PF alterada sem variação de tamanho e a exclusão de 9 PF resulta em uma melhoria de 12 PF e uma aplicação atualizada de 13 PF.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/home/home.component.html</context>
+          <context context-type="linenumber">39,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countHistoryEmpty" datatype="html">
+        <source>No finalized counts yet</source>
+        <target>Nenhuma contagem finalizada</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">21,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countHistoryEmptyHelp" datatype="html">
+        <source>Finalize a count to start the evolution history of this boundary.</source>
+        <target>Finalize uma contagem para iniciar o histórico de evolução desta fronteira.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countHistoryError" datatype="html">
+        <source>Could not load the count history.</source>
+        <target>Não foi possível carregar o histórico de contagens.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">15,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countHistoryTitle" datatype="html">
+        <source>Count evolution</source>
+        <target>Evolução das contagens</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">7,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyApplicationSize" datatype="html">
+        <source>Resulting application size</source>
+        <target>Tamanho resultante da aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">127,128</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyBeforeSize" datatype="html">
+        <source>Previous application size</source>
+        <target>Tamanho anterior da aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyChartAria" datatype="html">
+        <source>Evolution of application function points</source>
+        <target>Evolução dos pontos de função da aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyChartHelp" datatype="html">
+        <source>The graph uses unadjusted application size. Lines follow recorded source counts, including branches from earlier baselines. Select a point to see its measurement.</source>
+        <target>O gráfico utiliza o tamanho funcional não ajustado da aplicação. As ligações seguem as contagens de origem registradas, inclusive ramificações de linhas de base anteriores. Selecione um ponto para consultar sua medição.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">40,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyChartTitle" datatype="html">
+        <source>Functional size over successive counts</source>
+        <target>Tamanho funcional ao longo das contagens</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyChartViewport" datatype="html">
+        <source>Scrollable count evolution graph</source>
+        <target>Gráfico rolável de evolução das contagens</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyFinalizedDate" datatype="html">
+        <source>Finalized</source>
+        <target>Finalizada em</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">124,125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyLatestBaseline" datatype="html">
+        <source>Latest application baseline</source>
+        <target>Última linha de base da aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyLatestEnhancement" datatype="html">
+        <source>Latest enhancement</source>
+        <target>Última melhoria</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyLatestVariation" datatype="html">
+        <source>Variation in application size</source>
+        <target>Variação do tamanho da aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyMeasuredPoints" datatype="html">
+        <source>Measured points</source>
+        <target>Pontos medidos</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">126,127</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyOpenCount" datatype="html">
+        <source>Open count</source>
+        <target>Abrir contagem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyPointUnit" datatype="html">
+        <source>FP</source>
+        <target>PF</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.ts</context>
+          <context context-type="linenumber">48</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historySourceCount" datatype="html">
+        <source>Source count</source>
+        <target>Contagem de origem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">125,126</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historySourceLink" datatype="html">
+        <source>Source link</source>
+        <target>Vínculo com a origem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">45,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyTableTitle" datatype="html">
+        <source>Finalized counts</source>
+        <target>Contagens finalizadas</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">118,119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="historyVariation" datatype="html">
+        <source>Size variation</source>
+        <target>Variação de tamanho</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">102</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">128,130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="loadingCountHistory" datatype="html">
+        <source>Loading count history…</source>
+        <target>Carregando histórico de contagens…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/count-history/count-history.component.html</context>
+          <context context-type="linenumber">11,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="viewCountHistory" datatype="html">
+        <source>Count evolution</source>
+        <target>Evolução das contagens</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">14,17</context>
         </context-group>
       </trans-unit>
     </body>

@@ -11,6 +11,7 @@ pub struct Model {
     #[serde(skip)]
     pub tenant: Uuid,
     pub source_count: Option<Uuid>,
+    pub generated_application: bool,
     pub name: String,
     pub stage: String,
     pub count_type: CountType,

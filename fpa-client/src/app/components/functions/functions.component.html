@@ -9,6 +9,11 @@
 			}
 			<h1 id="functions-title" i18n="@@functionsTitle">Functions</h1>
 		</div>
+		@if (boundary()) {
+			<a mat-stroked-button [routerLink]="['/projects', projectId(), 'boundaries', boundary()?.frontier, 'history']">
+				<mat-icon>timeline</mat-icon><span i18n="@@viewCountHistory">Count evolution</span>
+			</a>
+		}
 		@if (selectedCount()) {
 			<a mat-stroked-button [routerLink]="['/projects', projectId(), 'graph']" [queryParams]="{ boundary: boundary()?.frontier, count: selectedCount()?.count_id }">
 				<mat-icon>account_tree</mat-icon><span i18n="@@viewProjectGraph">View graph</span>
@@ -38,10 +43,23 @@
 				<button mat-stroked-button type="button" (click)="openCountAdjustments()" i18n="@@boundaryAdjustmentFactors">Adjustment factors</button>
 				@if (count.closed_at) {
                     <span i18n="@@countFinalizedOn">Finalized on {{ count.closed_at | date:'mediumDate' }}</span>
-                    @if (count.reconciled_at) { <span i18n="@@countReconciledOn">Reconciled on {{ count.reconciled_at | date:'mediumDate' }}</span> }
+					@if (count.generated_application && count.source_count) {
+						<button mat-stroked-button type="button" (click)="selectCount(count.source_count)" [disabled]="countBusy()" i18n="@@viewApplicationSource">View source count</button>
+					} @else if (count.count_type !== 'application') {
+						<button mat-stroked-button type="button" (click)="openApplication()" [disabled]="countBusy()">
+							<mat-icon>inventory_2</mat-icon>
+							@if (generatedApplication()) { <span i18n="@@viewApplicationBaseline">View application baseline</span> } @else { <span i18n="@@generateApplicationBaseline">Generate application baseline</span> }
+						</button>
+					}
+                    @if (count.reconciled_at && count.original_result) { <span i18n="@@countReconciledOn">Reconciled on {{ count.reconciled_at | date:'mediumDate' }}</span> }
                     @else if (count.count_type === 'enhancement' && count.source_count) { <button mat-stroked-button type="button" (click)="reconcileCount()" [disabled]="countBusy()" i18n="@@reconcileCount">Reconcile with baseline</button> }
                 }
-				@else { <button mat-stroked-button type="button" (click)="finalizeCount()" [disabled]="countBusy()" i18n="@@finalizeCount">Finalize count</button> }
+				@else {
+					<button mat-stroked-button type="button" (click)="finalizeCount()" [disabled]="countBusy() || missingEnhancementBaseline()" i18n="@@finalizeCount">Finalize count</button>
+					@if (missingEnhancementBaseline()) {
+						<span role="status" i18n="@@legacyEnhancementBaselineRequired">This draft lacks a finalized application baseline. Create a new enhancement from a finalized application count.</span>
+					}
+				}
 			}
 		</section>
 	}

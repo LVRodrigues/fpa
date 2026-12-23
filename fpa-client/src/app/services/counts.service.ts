@@ -21,6 +21,7 @@ export type FinalCountResult = Omit<BoundaryMeasurement, 'boundary' | 'count' | 
 
 export interface FrontierCount extends CountInput {
 	count_id: string;
+	generated_application?: boolean;
 	frontier: string;
 	created_at: string;
 	closed_at: string | null;
@@ -31,8 +32,13 @@ export interface FrontierCount extends CountInput {
 
 export interface BoundaryCounts { boundary: Boundary; counts: FrontierCount[] }
 
+export function isApplicationBaseline(count: FrontierCount): boolean {
+	return count.count_type === 'application' && !!count.closed_at;
+}
+
 export function countName(count: FrontierCount): string {
-	return count.count_id === count.frontier && count.name === 'Initial count' ? $localize`:@@initialCount:Initial count` : count.name;
+	const name = (count.count_id === count.frontier || count.generated_application && count.source_count === count.frontier) && count.name === 'Initial count' ? $localize`:@@initialCount:Initial count` : count.name;
+	return count.generated_application ? $localize`:@@generatedApplicationName:Application baseline — ${name}:source:` : name;
 }
 
 export function countStage(count: FrontierCount): string {
@@ -68,6 +74,10 @@ export class CountsService {
 
 	reconcile(project: string, boundary: string, count: string) {
 		return this.http.post<FrontierCount>(`${this.url(project, boundary)}/${encodeURIComponent(count)}/reconcile`, {});
+	}
+
+	application(project: string, boundary: string, count: string) {
+		return this.http.post<FrontierCount>(`${this.url(project, boundary)}/${encodeURIComponent(count)}/application`, {});
 	}
 
 	finalize(project: string, boundary: string, count: string) {

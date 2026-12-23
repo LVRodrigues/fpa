@@ -28,6 +28,18 @@ Project Management using Function Points Analysis.
 
 ![Static Badge](https://img.shields.io/badge/docker-27.4.0-blue?logo=docker) 
 
+## Counting lifecycle
+
+Each application boundary has its own history of measurements.
+
+- **New application** — create a development count, register the delivered functions and finalize. FPA automatically generates the application baseline, excluding temporary conversion functions.
+- **Existing application with no count history** — create and finalize a manual application count of the installed functions.
+- **Application evolution** — create an enhancement count from a finalized application baseline. Register added, changed and removed functions, then finalize the enhancement. FPA generates the updated application baseline for the next enhancement.
+
+A finalized application count is required for every new enhancement. The user selects the corresponding baseline version from the same boundary. Historical measurements remain available independently.
+
+For example, an application of 22 FP undergoing a 3 FP change without a size variation and 9 FP of removal has a 12 FP enhancement and a resulting application size of 13 FP.
+
 # Useful Links
 
 * [![Static Badge](https://img.shields.io/badge/User_Manual-blue)](https://github.com/LVRodrigues/apf-calc/wiki/User-Manual)

@@ -12,13 +12,13 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { distinctUntilChanged, forkJoin, map, Subscription } from 'rxjs';
+import { distinctUntilChanged, forkJoin, map, Subscription, switchMap } from 'rxjs';
 import { Boundary, BoundariesService } from '../../services/boundaries.service';
 import { countActionLabels, FunctionRecord, FunctionsService, FunctionType, FUNCTION_TYPES, isDataFunction } from '../../services/functions.service';
 import { complexityLabels, measureFunction } from '../../services/function-points';
 import { countTypeLabels, Project, ProjectsService } from '../../services/projects.service';
 import { DatePipe } from '@angular/common';
-import { CountsService, FrontierCount, countName, countStage } from '../../services/counts.service';
+import { CountsService, FrontierCount, countName, countStage, isApplicationBaseline } from '../../services/counts.service';
 import { CountFormDialogComponent } from './count-form-dialog/count-form-dialog.component';
 import { FinalizeCountDialogComponent } from './count-form-dialog/finalize-count-dialog.component';
 import { createPaginatorIntl } from '../../services/paginator-intl';
@@ -57,7 +57,13 @@ export class FunctionsComponent implements OnInit {
 	readonly countTypeLabels = countTypeLabels;
 	readonly countType = computed(() => this.selectedCount()?.count_type ?? 'application');
 	readonly countClosed = computed(() => !!this.selectedCount()?.closed_at);
+	readonly missingEnhancementBaseline = computed(() => {
+		const count = this.selectedCount();
+		return !!count && count.count_type === 'enhancement' && !count.closed_at &&
+			!this.counts().some(source => source.count_id === count.source_count && isApplicationBaseline(source));
+	});
 	readonly countBusy = signal(false);
+	readonly generatedApplication = computed(() => this.counts().find(item => item.generated_application && item.source_count === this.selectedCount()?.count_id));
 	readonly contextLoading = signal(true);
 	readonly contextError = signal('');
 	readonly functions = signal<FunctionRecord[]>([]);
@@ -161,12 +167,12 @@ export class FunctionsComponent implements OnInit {
 
 	finalizeCount(): void {
 		const project = this.project(); const boundary = this.boundary(); const count = this.selectedCount();
-		if (!project || !boundary || !count || count.closed_at || this.countBusy()) return;
+		if (!project || !boundary || !count || count.closed_at || this.countBusy() || this.missingEnhancementBaseline()) return;
 		this.dialog.open(FinalizeCountDialogComponent, { width: '440px' }).afterClosed().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(confirmed => {
 			if (confirmed !== true || this.selectedCount()?.count_id !== count.count_id) return;
 			this.countBusy.set(true);
-			this.countsService.finalize(project.project, boundary.frontier, count.count_id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-				next: updated => { this.countBusy.set(false); this.counts.update(items => items.map(item => item.count_id === updated.count_id ? updated : item)); if (this.selectedCount()?.count_id === updated.count_id) { this.selectedCount.set(updated); this.retry(); } },
+			this.countsService.finalize(project.project, boundary.frontier, count.count_id).pipe(switchMap(() => this.countsService.list(project.project, boundary.frontier)), takeUntilDestroyed(this.destroyRef)).subscribe({
+				next: items => this.refreshCountHistory(items, count.count_id),
 				error: () => { this.countBusy.set(false); this.snackBar.open($localize`:@@countFinalizeError:Could not finalize the count.`, undefined, { duration: 4000 }); },
 			});
 		});
@@ -177,9 +183,37 @@ export class FunctionsComponent implements OnInit {
 		const project = this.project(); const boundary = this.boundary(); const count = this.selectedCount();
 		if (!project || !boundary || !count?.closed_at || !count.source_count || count.count_type !== 'enhancement' || count.reconciled_at || this.countBusy()) return;
 		this.countBusy.set(true);
-		this.countsService.reconcile(project.project, boundary.frontier, count.count_id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-			next: updated => { this.countBusy.set(false); this.counts.update(items => items.map(item => item.count_id === updated.count_id ? updated : item)); if (this.selectedCount()?.count_id === updated.count_id) { this.selectedCount.set(updated); this.retry(); } },
+		this.countsService.reconcile(project.project, boundary.frontier, count.count_id).pipe(switchMap(() => this.countsService.list(project.project, boundary.frontier)), takeUntilDestroyed(this.destroyRef)).subscribe({
+			next: items => this.refreshCountHistory(items, count.count_id),
 			error: () => { this.countBusy.set(false); this.snackBar.open($localize`:@@countReconcileError:Could not reconcile the count with its baseline.`, undefined, { duration: 4000 }); },
+		});
+	}
+
+	private refreshCountHistory(items: FrontierCount[], countId: string): void {
+		this.countBusy.set(false);
+		if (this.selectedCount()?.count_id !== countId) return;
+		this.counts.set(items);
+		this.selectedCount.set(items.find(item => item.count_id === countId) ?? null);
+		this.retry();
+	}
+
+	openApplication(): void {
+		const project = this.project(); const boundary = this.boundary(); const count = this.selectedCount();
+		if (!project || !boundary || !count?.closed_at || count.count_type === 'application' || this.countBusy()) return;
+		const generated = this.generatedApplication();
+		if (generated) { this.selectCount(generated.count_id); return; }
+		this.countBusy.set(true);
+		this.countsService.application(project.project, boundary.frontier, count.count_id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+			next: result => {
+				this.countBusy.set(false);
+				if (this.selectedCount()?.count_id !== count.count_id) return;
+				this.counts.update(items => items.some(item => item.count_id === result.count_id) ? items : [result, ...items]);
+				this.selectCount(result.count_id);
+			},
+			error: () => {
+				this.countBusy.set(false);
+				this.snackBar.open($localize`:@@generateApplicationError:Could not generate the application baseline.`, undefined, { duration: 4000 });
+			},
 		});
 	}
 

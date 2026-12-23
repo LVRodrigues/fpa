@@ -43,6 +43,7 @@ pub enum Error {
     CountScopeInvalid,
     CountClosed,
     CountMetadataInvalid,
+    CountBaselineRequired,
     FunctionCreate,
     FunctionTypeUpdateError,
     FunctionNameDuplicated,
@@ -155,6 +156,15 @@ impl IntoResponse for Error {
             Error::CountMetadataInvalid => (
                 StatusCode::NOT_ACCEPTABLE,
                 ErrorResponse { id: Uuid::now_v7(), time: Utc::now(), error: "COUNT_METADATA_INVALID", message: "Invalid count name, stage or source." },
+            ),
+            Error::CountBaselineRequired => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: Utc::now(),
+                    error: "COUNT_BASELINE_REQUIRED",
+                    message: "An enhancement count requires a finalized application count in the same frontier.",
+                },
             ),
             Error::CountScopeInvalid => (
                 StatusCode::NOT_ACCEPTABLE,

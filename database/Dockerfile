@@ -23,6 +23,7 @@ COPY \
     setup/016-ifpug-counting.sql \
     setup/017-frontier-counts.sql \
     setup/018-count-reconciliation.sql \
+    setup/019-generated-application-counts.sql \
     setup/999-desenv.sql \
     /docker-entrypoint-initdb.d/
 

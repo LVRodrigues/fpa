@@ -1,10 +1,10 @@
 use std::sync::Arc;
 
 use axum::{
+    Json,
     extract::{Path, State},
     http::StatusCode,
     response::IntoResponse,
-    Json,
 };
 use chrono::Utc;
 use sea_orm::{
@@ -79,6 +79,8 @@ pub async fn resolve(
     let mut query = Entity::find().filter(frontier_counts::Column::Frontier.eq(frontier));
     if let Some(id) = id {
         query = query.filter(frontier_counts::Column::CountId.eq(id));
+    } else {
+        query = query.filter(frontier_counts::Column::GeneratedApplication.eq(false));
     }
     query = query
         .order_by_desc(frontier_counts::Column::CreatedAt)
@@ -127,11 +129,18 @@ pub async fn initial(
     count_type: CountType,
     db: &DatabaseTransaction,
 ) -> Result<Model, Error> {
+    // A new frontier has no application inventory yet.
+    let count_type = if count_type == CountType::Enhancement {
+        CountType::Application
+    } else {
+        count_type
+    };
     Ok(frontier_counts::ActiveModel {
         count_id: Set(boundary.frontier),
         frontier: Set(boundary.frontier),
         tenant: Set(boundary.tenant),
         source_count: Set(None),
+        generated_application: Set(false),
         name: Set("Initial count".to_string()),
         stage: Set(String::new()),
         count_type: Set(count_type),
@@ -149,6 +158,42 @@ pub async fn initial(
     .await?)
 }
 
+async fn copy_factors(source: Uuid, target: Uuid, db: &DatabaseTransaction) -> Result<(), Error> {
+    for old in Factors::find()
+        .filter(crate::model::factors::Column::CountId.eq(source))
+        .all(db)
+        .await?
+    {
+        let mut factor: crate::model::factors::ActiveModel = old.into();
+        factor.count_id = Set(target);
+        factor.insert(db).await?;
+    }
+    for old in Empiricals::find()
+        .filter(crate::model::empiricals::Column::CountId.eq(source))
+        .all(db)
+        .await?
+    {
+        let mut empirical: crate::model::empiricals::ActiveModel = old.into();
+        empirical.count_id = Set(target);
+        empirical.insert(db).await?;
+    }
+    Ok(())
+}
+
+async fn enhancement_baseline(
+    project: Uuid,
+    frontier: Uuid,
+    source_id: Option<Uuid>,
+    db: &DatabaseTransaction,
+) -> Result<Model, Error> {
+    let source_id = source_id.ok_or(Error::CountBaselineRequired)?;
+    let source = resolve(project, frontier, Some(source_id), false, db).await?;
+    if source.closed_at.is_none() || source.count_type != CountType::Application {
+        return Err(Error::CountBaselineRequired);
+    }
+    Ok(source)
+}
+
 pub async fn create(
     Path((project, frontier)): Path<(Uuid, Uuid)>,
     context: Option<Context>,
@@ -159,9 +204,10 @@ pub async fn create(
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
     let boundary = boundary(project, frontier, &db).await?;
-    let source = if let Some(id) = input.source_count {
+    let source = if input.count_type == CountType::Enhancement {
+        Some(enhancement_baseline(project, frontier, input.source_count, &db).await?)
+    } else if let Some(id) = input.source_count {
         let source = resolve(project, frontier, Some(id), false, &db).await?;
-        // The source count must be finalized, so copying cannot race with edits.
         if source.closed_at.is_none() {
             return Err(Error::CountMetadataInvalid);
         }
@@ -174,6 +220,7 @@ pub async fn create(
         frontier: Set(frontier),
         tenant: Set(boundary.tenant),
         source_count: Set(input.source_count),
+        generated_application: Set(false),
         name: Set(input.name.trim().to_owned()),
         stage: Set(input.stage.trim().to_owned()),
         count_type: Set(input.count_type),
@@ -190,24 +237,7 @@ pub async fn create(
     .insert(&db)
     .await?;
     if let Some(source) = source {
-        for old in Factors::find()
-            .filter(crate::model::factors::Column::CountId.eq(source.count_id))
-            .all(&db)
-            .await?
-        {
-            let mut factor: crate::model::factors::ActiveModel = old.into();
-            factor.count_id = Set(count.count_id);
-            factor.insert(&db).await?;
-        }
-        for old in Empiricals::find()
-            .filter(crate::model::empiricals::Column::CountId.eq(source.count_id))
-            .all(&db)
-            .await?
-        {
-            let mut empirical: crate::model::empiricals::ActiveModel = old.into();
-            empirical.count_id = Set(count.count_id);
-            empirical.insert(&db).await?;
-        }
+        copy_factors(source.count_id, count.count_id, &db).await?;
         function_handlers::copy_baseline(&source, &count, &db, &ctx).await?;
     } else {
         frontier_handlers::add_factors(&db, frontier, count.count_id, boundary.tenant).await?;
@@ -235,6 +265,9 @@ pub async fn update(
     let db = state.connection(ctx.tenant()).await?;
     let previous = resolve(project, frontier, Some(count), true, &db).await?;
     if input.count_type != previous.count_type {
+        if input.count_type == CountType::Enhancement {
+            enhancement_baseline(project, frontier, previous.source_count, &db).await?;
+        }
         let records = Functions::find()
             .filter(functions::Column::CountId.eq(count))
             .all(&db)
@@ -264,11 +297,17 @@ pub async fn finalize(
 ) -> Result<impl IntoResponse, Error> {
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
-    let selected = resolve(project, frontier, Some(count), false, &db).await?;
+    let selected = lock_count(project, frontier, count, &db).await?;
     if selected.closed_at.is_some() {
+        if selected.count_type != CountType::Application {
+            ensure_application(&selected, &db).await?;
+        }
+        db.commit().await.map_err(|_| Error::DatabaseTransaction)?;
         return Ok(Json(selected));
     }
-    let selected = resolve(project, frontier, Some(count), true, &db).await?;
+    if selected.count_type == CountType::Enhancement {
+        enhancement_baseline(project, frontier, selected.source_count, &db).await?;
+    }
     let records = function_handlers::count_functions(&selected, &db).await?;
     let result = super::count_results::measure(&selected, &records, &db).await?;
     let mut data: frontier_counts::ActiveModel = selected.into();
@@ -280,8 +319,107 @@ pub async fn finalize(
     ));
     data.closed_at = Set(Some(Utc::now().into()));
     let updated = data.update(&db).await?;
+    if updated.count_type != CountType::Application {
+        ensure_application(&updated, &db).await?;
+    }
     db.commit().await.map_err(|_| Error::DatabaseTransaction)?;
     Ok(Json(updated))
+}
+
+async fn lock_count(
+    project: Uuid,
+    frontier: Uuid,
+    count: Uuid,
+    db: &DatabaseTransaction,
+) -> Result<Model, Error> {
+    boundary(project, frontier, db).await?;
+    Entity::find_by_id(count)
+        .filter(frontier_counts::Column::Frontier.eq(frontier))
+        .lock_exclusive()
+        .one(db)
+        .await?
+        .ok_or(Error::NotFound)
+}
+
+async fn ensure_application(source: &Model, db: &DatabaseTransaction) -> Result<Model, Error> {
+    let closed_at = source.closed_at.ok_or(Error::CountMetadataInvalid)?;
+    if source.count_type == CountType::Application {
+        return Err(Error::CountMetadataInvalid);
+    }
+    let existing = Entity::find()
+        .filter(frontier_counts::Column::SourceCount.eq(source.count_id))
+        .filter(frontier_counts::Column::GeneratedApplication.eq(true))
+        .one(db)
+        .await?;
+    if let Some(existing) = &existing {
+        // A reconciliation of a legacy source may also require correcting its derived snapshot.
+        if source.reconciled_at.is_none() || existing.reconciled_at == source.reconciled_at {
+            return Ok(existing.clone());
+        }
+    }
+    let previous = match &existing {
+        Some(existing) => function_handlers::count_functions(existing, db).await?,
+        None => Vec::new(),
+    };
+    let records = super::reconciliation::application_baseline(
+        function_handlers::count_functions(source, db).await?,
+        &previous,
+    );
+    let snapshot = serde_json::to_value(&records).map_err(|_| Error::DatabaseTransaction)?;
+    let count = if let Some(existing) = existing {
+        existing
+    } else {
+        let count = frontier_counts::ActiveModel {
+            count_id: Set(Uuid::now_v7()),
+            frontier: Set(source.frontier),
+            tenant: Set(source.tenant),
+            source_count: Set(Some(source.count_id)),
+            generated_application: Set(true),
+            name: Set(source.name.clone()),
+            stage: Set(source.stage.clone()),
+            count_type: Set(CountType::Application),
+            created_at: Set(closed_at),
+            use_adjustment_factors: Set(source.use_adjustment_factors),
+            // Inventory size is independent of the effort spent delivering the source count.
+            use_empirical_factors: Set(false),
+            closed_at: Set(None),
+            frozen_functions: Set(None),
+            result: Set(None),
+            original_frozen_functions: Set(None),
+            original_result: Set(None),
+            reconciled_at: Set(None),
+        }
+        .insert(db)
+        .await?;
+        copy_factors(source.count_id, count.count_id, db).await?;
+        count
+    };
+    let result = serde_json::to_value(super::count_results::measure(&count, &records, db).await?)
+        .map_err(|_| Error::DatabaseTransaction)?;
+    let mut completed: frontier_counts::ActiveModel = count.clone().into();
+    if count.closed_at.is_some() && count.original_result.is_none() {
+        completed.original_result = Set(count.result);
+        completed.original_frozen_functions = Set(count.frozen_functions);
+    }
+    completed.closed_at = Set(Some(closed_at));
+    completed.frozen_functions = Set(Some(snapshot));
+    completed.result = Set(Some(result));
+    completed.reconciled_at = Set(source.reconciled_at);
+    Ok(completed.update(db).await?)
+}
+
+/// Generate or retrieve the application snapshot of an already finalized delivery.
+pub async fn application(
+    Path((project, frontier, count)): Path<(Uuid, Uuid, Uuid)>,
+    context: Option<Context>,
+    state: State<Arc<AppState>>,
+) -> Result<impl IntoResponse, Error> {
+    let ctx = context.unwrap();
+    let db = state.connection(ctx.tenant()).await?;
+    let source = lock_count(project, frontier, count, &db).await?;
+    let generated = ensure_application(&source, &db).await?;
+    db.commit().await.map_err(|_| Error::DatabaseTransaction)?;
+    Ok(Json(generated))
 }
 
 /// Correct a finalized legacy enhancement using its original frozen measurement and baseline.
@@ -331,6 +469,7 @@ pub async fn reconcile(
     updated.result = Set(Some(result));
     updated.reconciled_at = Set(Some(Utc::now().into()));
     let updated = updated.update(&db).await?;
+    ensure_application(&updated, &db).await?;
     db.commit().await.map_err(|_| Error::DatabaseTransaction)?;
     Ok(Json(updated))
 }
