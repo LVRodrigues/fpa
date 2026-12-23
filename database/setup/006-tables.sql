@@ -110,7 +110,9 @@ CREATE TABLE projects (
     name        brief,
     description description,
     time        datetime        NOT NULL,
-    "user"      id
+    "user"      id,
+    count_type  varchar(20) NOT NULL DEFAULT 'application'
+        CHECK (count_type IN ('application', 'development', 'enhancement'))
 );
 
 COMMENT ON TABLE projects               IS 'Project information.';
@@ -154,7 +156,9 @@ CREATE TABLE frontiers (
     project     id,
     tenant      id,
     name        brief,
-    description description
+    description description,
+    use_adjustment_factors boolean NOT NULL DEFAULT false,
+    use_empirical_factors boolean NOT NULL DEFAULT false
 );
 
 COMMENT ON TABLE frontiers                IS 'Frontier for group Functions on a Project.';
@@ -192,11 +196,45 @@ CREATE UNIQUE INDEX uq_frontiers_project_name ON frontiers (project, name);
 
 COMMENT ON INDEX uq_frontiers_project_name IS 'Unique index for exclusive frontiers`s name on a Project.';
 
+CREATE TABLE frontier_counts (
+    count_id uuid PRIMARY KEY,
+    frontier uuid NOT NULL REFERENCES frontiers(frontier) ON DELETE CASCADE,
+    tenant uuid NOT NULL REFERENCES tenants(tenant),
+    source_count uuid REFERENCES frontier_counts(count_id) ON DELETE SET NULL,
+    name varchar(255) NOT NULL,
+    stage varchar(255) NOT NULL DEFAULT '',
+    count_type varchar(20) NOT NULL CHECK (count_type IN ('application', 'development', 'enhancement')),
+    created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    use_adjustment_factors boolean NOT NULL DEFAULT false,
+    use_empirical_factors boolean NOT NULL DEFAULT false,
+    closed_at timestamptz,
+    frozen_functions jsonb,
+    result jsonb,
+    original_frozen_functions jsonb,
+    original_result jsonb,
+    reconciled_at timestamptz,
+    generated_application boolean NOT NULL DEFAULT false,
+    UNIQUE (count_id, frontier, tenant),
+    CHECK (
+        (closed_at IS NULL AND frozen_functions IS NULL AND result IS NULL) OR
+        (closed_at IS NOT NULL AND frozen_functions IS NOT NULL
+            AND jsonb_typeof(frozen_functions) = 'array'
+            AND result IS NOT NULL AND jsonb_typeof(result) = 'object')
+    ),
+    CONSTRAINT ck_generated_application CHECK (NOT generated_application OR count_type = 'application')
+);
+
+CREATE INDEX ix_frontier_counts_frontier ON frontier_counts(frontier, created_at DESC);
+
+CREATE UNIQUE INDEX ux_frontier_counts_generated_application
+    ON frontier_counts(source_count) WHERE generated_application;
+
 CREATE TABLE factors (
-    frontier    id,
+    frontier    id NOT NULL,
     factor      factor_type NOT NULL,
     tenant      id,
-    influence   influence_type NOT NULL
+    influence   influence_type NOT NULL,
+    count_id    uuid NOT NULL
 );
 
 COMMENT ON TABLE factors            IS 'Adjustments Factors for the Frontire.';
@@ -207,14 +245,20 @@ COMMENT ON COLUMN factors.influence	IS 'Influence value for the factor on this F
 
 ALTER TABLE factors ADD
     CONSTRAINT pk_factors
-    PRIMARY KEY (frontier, factor);
+    PRIMARY KEY (count_id, factor);
 
-COMMENT ON INDEX pk_factors IS 'Primary key for the Factor`s Types on a Frontier.';
+COMMENT ON INDEX pk_factors IS 'Primary key for the Factor`s Types in a Count.';
 
 ALTER TABLE factors ADD
     CONSTRAINT fk_factors_frontier
     FOREIGN KEY (frontier)
     REFERENCES frontiers (frontier)
+    ON DELETE CASCADE;
+
+ALTER TABLE factors ADD
+    CONSTRAINT fk_factors_count
+    FOREIGN KEY (count_id, frontier, tenant)
+    REFERENCES frontier_counts (count_id, frontier, tenant)
     ON DELETE CASCADE;
 
 CREATE INDEX ix_factors_frontier ON factors (frontier);
@@ -239,10 +283,11 @@ CREATE INDEX ix_factors_influence ON factors (influence);
 COMMENT ON INDEX ix_factors_influence IS 'Influence value for the Factor`s Type on this Frontier.';
 
 CREATE TABLE empiricals (
-    frontier    id,
+    frontier    id NOT NULL,
     empirical   empirical_type NOT NULL,
     tenant      id,
-    value       INTEGER NOT NULL
+    value       INTEGER NOT NULL,
+    count_id    uuid NOT NULL
 );
 
 COMMENT ON TABLE empiricals            IS 'Empirical Adjusts Factors for the Frontier.';
@@ -253,14 +298,20 @@ COMMENT ON COLUMN empiricals.value     IS 'Percent of influence for the Empirica
 
 ALTER TABLE empiricals ADD
     CONSTRAINT pk_empiricals
-    PRIMARY KEY (frontier, empirical);
+    PRIMARY KEY (count_id, empirical);
 
-COMMENT ON INDEX pk_empiricals IS 'Primary key for the Empirical`s Factors on a Frontier.';
+COMMENT ON INDEX pk_empiricals IS 'Primary key for the Empirical`s Factors in a Count.';
 
 ALTER TABLE empiricals ADD
     CONSTRAINT fk_empiricals_frontier
     FOREIGN KEY (frontier)
     REFERENCES frontiers (frontier)
+    ON DELETE CASCADE;
+
+ALTER TABLE empiricals ADD
+    CONSTRAINT fk_empiricals_count
+    FOREIGN KEY (count_id, frontier, tenant)
+    REFERENCES frontier_counts (count_id, frontier, tenant)
     ON DELETE CASCADE;
 
 CREATE INDEX ix_empiricals_frontier ON empiricals (frontier);
@@ -286,8 +337,24 @@ CREATE TABLE functions (
     tenant      id,
     type        function_type NOT NULL,
     name        brief,
-    description description
-
+    description description,
+    der_count   integer
+        CHECK (der_count IS NULL OR (type IN ('EE', 'CE', 'SE') AND der_count > 0)),
+    der_details jsonb
+        CHECK (der_details IS NULL OR (type IN ('EE', 'CE', 'SE') AND jsonb_typeof(der_details) = 'object')),
+    count_action varchar(20) NOT NULL DEFAULT 'regular'
+        CHECK (count_action IN ('regular', 'added', 'changed', 'deleted', 'conversion')),
+    previous_points integer,
+    count_id    uuid NOT NULL,
+    baseline_function_id uuid,
+    CONSTRAINT function_previous_points_check CHECK (
+        (count_action = 'changed' AND previous_points IS NOT NULL AND (
+            (type = 'ALI' AND previous_points IN (7, 10, 15)) OR
+            (type = 'AIE' AND previous_points IN (5, 7, 10)) OR
+            (type IN ('EE', 'CE') AND previous_points IN (3, 4, 6)) OR
+            (type = 'SE' AND previous_points IN (4, 5, 7))
+        )) OR (count_action <> 'changed' AND previous_points IS NULL)
+    )
 );
 
 COMMENT ON TABLE functions              IS 'Set of All Functions for the Frontier.';
@@ -308,6 +375,11 @@ ALTER TABLE functions ADD
     CONSTRAINT fk_functions_frontier
     FOREIGN KEY (frontier)
     REFERENCES frontiers (frontier);
+
+ALTER TABLE functions ADD
+    CONSTRAINT fk_functions_count
+    FOREIGN KEY (count_id, frontier, tenant)
+    REFERENCES frontier_counts (count_id, frontier, tenant);
 
 CREATE INDEX ix_functions_frontier ON functions (frontier);
 
@@ -346,6 +418,13 @@ ALTER TABLE functions_datas ADD
     CONSTRAINT fk_functions_datas_frontier
     FOREIGN KEY (frontier)
     REFERENCES frontiers (frontier);
+
+ALTER TABLE functions_datas ADD
+    CONSTRAINT fk_functions_datas_count
+    FOREIGN KEY (count_id, frontier, tenant)
+    REFERENCES frontier_counts (count_id, frontier, tenant);
+
+CREATE INDEX ix_functions_datas_count ON functions_datas(count_id);
 
 CREATE INDEX ix_functions_datas_frontier ON functions (frontier);
 
@@ -388,6 +467,13 @@ ALTER TABLE functions_transactions ADD
     CONSTRAINT fk_functions_transactions_frontier
     FOREIGN KEY (frontier)
     REFERENCES frontiers (frontier);
+
+ALTER TABLE functions_transactions ADD
+    CONSTRAINT fk_functions_transactions_count
+    FOREIGN KEY (count_id, frontier, tenant)
+    REFERENCES frontier_counts (count_id, frontier, tenant);
+
+CREATE INDEX ix_functions_transactions_count ON functions_transactions(count_id);
 
 CREATE INDEX ix_functions_transactions_frontier ON functions (frontier);
 

@@ -3,7 +3,7 @@ name = "fpa-server"
 version = "0.5.0"
 edition = "2021"
 description = "Project Management using Function Points Analysis."
-authors = ["Luciano Vieira Rodrigues <lvrodrigues@gmail.com>"]
+authors = ["Luciano Vieira Rodrigues <luciano@codesolver.com.br>"]
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 

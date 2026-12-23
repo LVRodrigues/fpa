@@ -16,14 +16,6 @@ COPY \
     setup/009-functions.sql \
     setup/010-roles.sql \
     setup/011-populate.sql \
-    setup/012-project-adjustments.sql \
-    setup/013-frontier-adjustments.sql \
-    setup/014-transaction-der-count.sql \
-    setup/015-transaction-der-details.sql \
-    setup/016-ifpug-counting.sql \
-    setup/017-frontier-counts.sql \
-    setup/018-count-reconciliation.sql \
-    setup/019-generated-application-counts.sql \
     setup/999-desenv.sql \
     /docker-entrypoint-initdb.d/
 
