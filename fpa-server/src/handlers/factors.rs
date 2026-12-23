@@ -27,13 +27,14 @@ use crate::{
     state::AppState,
 };
 
-/// Search for a set of Factor´s Adjustment for a Frontier.
+/// List the methodological adjustment factors of a count.
 #[utoipa::path(
     tag = "Factors",
     get,
     path = "/api/projects/{project}/frontiers/{frontier}/factors",
+    operation_id = "listFactors",
     responses(
-        (status = OK, description = "Success", body = factors::Model),
+        (status = OK, description = "Success", body = Page<factors::Model>),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
@@ -41,6 +42,7 @@ use crate::{
     params(
         ("project" = Uuid, description = "Project Unique ID."),
         ("frontier" = Uuid, Path, description = "Frontier Unique ID."),
+        CountQuery,
     ),
     security(("fpa-security" = []))
 )]
@@ -77,26 +79,29 @@ pub async fn list(
 /// Adjustments Factors's properties.
 #[derive(Debug, Deserialize, ToSchema)]
 pub struct FactorParam {
-    /// Adjustment Fator for the Project.
+    /// Methodological factor of the count.
     pub factor: FactorType,
-    /// Influence value for the factor on this project.
+    /// Influence of the factor on this count.
     pub influence: InfluenceType,
 }
 
-/// Update a adjustement Factor.
+/// Update a methodological adjustment factor of an editable count.
 #[utoipa::path(
     tag = "Factors",
     put,
     path = "/api/projects/{project}/frontiers/{frontier}/factors",
+    operation_id = "updateFactor",
     responses(
         (status = OK, description = "Success", body = factors::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
+        (status = CONFLICT, description = "The selected count is finalized and read-only.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
     params(
         ("project" = Uuid, description = "Project Unique ID."),
         ("frontier" = Uuid, Path, description = "Frontier Unique ID."),
+        CountQuery,
     ),
     security(("fpa-security" = []))
 )]

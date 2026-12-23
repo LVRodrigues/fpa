@@ -38,10 +38,10 @@ use crate::{
     tag = "Frontiers",
     get,
     path = "/api/projects/{project}/frontiers",
+    operation_id = "listFrontiers",
     responses(
-        (status = OK, description = "Success", body = Page<frontiers::Model>),
+        (status = OK, description = "Page of frontiers, empty when none match.", body = Page<frontiers::Model>),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
-        (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
     params(
@@ -87,6 +87,7 @@ pub async fn list(
     tag = "Frontiers",
     get,
     path = "/api/projects/{project}/frontiers/{frontier}",
+    operation_id = "getFrontier",
     responses(
         (status = OK, description = "Success.", body = frontiers::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -133,9 +134,9 @@ pub struct FrontierParam {
     pub name: String,
     /// Description for the Frontier.
     pub description: Option<String>,
-    /// Apply methodological adjustment factors. Omission preserves the setting on update.
+    /// Default methodological adjustment setting for new counts. Omission preserves the frontier setting on update.
     pub use_adjustment_factors: Option<bool>,
-    /// Apply empirical factors. Omission preserves the setting on update.
+    /// Default empirical adjustment setting for new counts. Omission preserves the frontier setting on update.
     pub use_empirical_factors: Option<bool>,
 }
 
@@ -144,9 +145,12 @@ pub struct FrontierParam {
     tag = "Frontiers",
     post,
     path = "/api/projects/{project}/frontiers",
+    operation_id = "createFrontier",
+    description = "Creates the frontier and its initial count and factors. A project with enhancement as its default starts with an application inventory.",
     responses(
         (status = CREATED, description = "Success.", body = frontiers::Model, headers(("Location", description = "New Frontier address."))),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
+        (status = NOT_FOUND, description = "Project not found.", body = ErrorResponse),
         (status = CONFLICT, description = "The name must be unique for the selected project.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
@@ -325,6 +329,7 @@ pub(crate) async fn add_empiricals(
     tag = "Frontiers",
     put,
     path = "/api/projects/{project}/frontiers/{frontier}",
+    operation_id = "updateFrontier",
     responses(
         (status = OK, description = "Success.", body = frontiers::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -398,11 +403,13 @@ pub async fn update(
     tag = "Frontiers",
     delete,
     path = "/api/projects/{project}/frontiers/{frontier}",
+    operation_id = "deleteFrontier",
     responses(
         (status = NO_CONTENT, description = "Success."),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project or Frontier not founded.", body = ErrorResponse),
         (status = PRECONDITION_FAILED, description = "Frontier has related records.", body = ErrorResponse),
+        (status = CONFLICT, description = "An unexpected number of rows were affected.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse),
     ),
     params(

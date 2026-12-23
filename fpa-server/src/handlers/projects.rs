@@ -33,6 +33,7 @@ use uuid::Uuid;
     tag = "Projects",
     get,
     path = "/api/projects",
+    operation_id = "listProjects",
     responses(
         (status = OK, description = "Success.", body = Page<projects::Model>),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -76,6 +77,7 @@ pub async fn list(
     tag = "Projects",
     get,
     path = "/api/projects/{project}",
+    operation_id = "getProject",
     responses(
         (status = OK, description = "Success.", body = projects::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -113,6 +115,7 @@ pub struct ProjectParam {
     pub name: String,
     /// Project's description.
     pub description: Option<String>,
+    /// Default count type for new boundaries. Defaults to application on creation. Omission preserves the current value on update.
     pub count_type: Option<CountType>,
 }
 
@@ -121,6 +124,7 @@ pub struct ProjectParam {
     tag = "Projects",
     post,
     path = "/api/projects",
+    operation_id = "createProject",
     responses(
         (status = CREATED, description = "Success.", body = projects::Model, headers(("Location", description = "New project address."))),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -193,6 +197,7 @@ pub async fn create(
     tag = "Projects",
     put,
     path = "/api/projects/{project}",
+    operation_id = "updateProject",
     responses(
         (status = OK, description = "Success.", body = projects::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -259,11 +264,13 @@ pub async fn update(
     tag = "Projects",
     delete,
     path = "/api/projects/{project}",
+    operation_id = "deleteProject",
     responses(
         (status = NO_CONTENT, description = "Success."),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = PRECONDITION_FAILED, description = "Project has related records.", body = ErrorResponse),
+        (status = CONFLICT, description = "An unexpected number of rows were affected.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse),
     ),
     params(

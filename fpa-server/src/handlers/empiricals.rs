@@ -26,13 +26,14 @@ use serde_json::json;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
-/// Search for a set of Empirical's Factor for a Project.
+/// List the empirical adjustment factors of a count.
 #[utoipa::path(
     tag = "Empiricals",
     get,
     path = "/api/projects/{project}/frontiers/{frontier}/empiricals",
+    operation_id = "listEmpiricals",
     responses(
-        (status = OK, description = "Success", body = empiricals::Model),
+        (status = OK, description = "Success", body = Page<empiricals::Model>),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
@@ -40,6 +41,7 @@ use uuid::Uuid;
     params(
         ("project" = Uuid, description = "Project Unique ID."),
         ("frontier" = Uuid, Path, description = "Frontier Unique ID."),
+        CountQuery,
     ),
     security(("fpa-security" = []))
 )]
@@ -78,24 +80,28 @@ pub async fn list(
 pub struct EmpiricalParam {
     /// Empirical`s Factor
     pub empirical: EmpiricalType,
-    /// Percent of influence for the Empirical`s Factor.
+    /// Productivity in hours per FP (1–50), or an additional effort percentage (0–100).
     pub value: i32,
 }
 
-/// Update a Empirical Factor.
+/// Update an empirical adjustment factor of an editable count.
 #[utoipa::path(
     tag = "Empiricals",
     put,
     path = "/api/projects/{project}/frontiers/{frontier}/empiricals",
+    operation_id = "updateEmpirical",
     responses(
         (status = OK, description = "Success", body = empiricals::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
+        (status = CONFLICT, description = "The selected count is finalized and read-only.", body = ErrorResponse),
+        (status = NOT_ACCEPTABLE, description = "Empirical value outside the permitted range.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
     params(
         ("project" = Uuid, description = "Project Unique ID."),
         ("frontier" = Uuid, Path, description = "Frontier Unique ID."),
+        CountQuery,
     ),
     security(("fpa-security" = []))
 )]

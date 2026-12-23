@@ -36,6 +36,7 @@ use crate::{
 /// Data Element Reference
 #[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
 pub struct DER {
+    /// Optional logical identifier used to deduplicate transaction DERs.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub logical_key: Option<String>,
     /// Unique Identifier of the DER.
@@ -67,6 +68,7 @@ pub struct FunctionALI {
     /// Description of the Function.
     pub description: Option<String>,
     pub count_action: CountAction,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Record Layout Reference.
     pub rlrs: Vec<RLR>,
@@ -79,7 +81,9 @@ pub struct FunctionALIParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    /// Function action. Application accepts regular, development accepts regular, added and conversion, and enhancement accepts all actions.
     pub count_action: Option<CountAction>,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Record Layout Reference.
     pub rlrs: Vec<RLR>,
@@ -97,6 +101,7 @@ pub struct FunctionAIE {
     /// Description of the Function.
     pub description: Option<String>,
     pub count_action: CountAction,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Record Layout Reference.
     pub rlrs: Vec<RLR>,
@@ -109,7 +114,9 @@ pub struct FunctionAIEParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    /// Function action. Application accepts regular, development accepts regular, added and conversion, and enhancement accepts all actions.
     pub count_action: Option<CountAction>,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Record Layout Reference.
     pub rlrs: Vec<RLR>,
@@ -134,6 +141,7 @@ pub struct ALR {
 /// Selection of a DER from a referenced data function.
 #[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
 pub struct ReferencedDER {
+    /// Optional case-insensitive logical identifier. The DER name is used when omitted.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub logical_key: Option<String>,
     pub function: Uuid,
@@ -141,10 +149,12 @@ pub struct ReferencedDER {
     pub name: String,
 }
 
-/// Detailed DER measurement. A missing value identifies a legacy count.
+/// Detailed transaction DER measurement. When provided, overrides der_count and counts unique logical identifiers.
 #[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
 pub struct TransactionDERs {
+    /// DERs selected from files referenced by the transaction.
     pub selected: Vec<ReferencedDER>,
+    /// DERs specific to the transaction.
     pub specific: Vec<DER>,
 }
 
@@ -160,6 +170,7 @@ pub struct FunctionEE {
     /// Description of the Function.
     pub description: Option<String>,
     pub count_action: CountAction,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<FunctionData>,
@@ -176,7 +187,9 @@ pub struct FunctionEEParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    /// Function action. Application accepts regular, development accepts regular, added and conversion, and enhancement accepts all actions.
     pub count_action: Option<CountAction>,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<ALR>,
@@ -198,6 +211,7 @@ pub struct FunctionCE {
     /// Description of the Function.
     pub description: Option<String>,
     pub count_action: CountAction,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<FunctionData>,
@@ -214,7 +228,9 @@ pub struct FunctionCEParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    /// Function action. Application accepts regular, development accepts regular, added and conversion, and enhancement accepts all actions.
     pub count_action: Option<CountAction>,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<ALR>,
@@ -236,6 +252,7 @@ pub struct FunctionSE {
     /// Description of the Function.
     pub description: Option<String>,
     pub count_action: CountAction,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<FunctionData>,
@@ -252,7 +269,9 @@ pub struct FunctionSEParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    /// Function action. Application accepts regular, development accepts regular, added and conversion, and enhancement accepts all actions.
     pub count_action: Option<CountAction>,
+    /// Previous valid function-point weight when explicitly marking a function as changed.
     pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<ALR>,
@@ -415,6 +434,7 @@ pub struct FunctionsParams {
     name: Option<String>,
     /// Filter by Function Type.
     r#type: Option<FunctionType>,
+    /// Count to measure. If omitted, selects the latest non-generated count of the frontier.
     count: Option<Uuid>,
 }
 
@@ -459,6 +479,7 @@ impl FunctionsParams {
     tag = "Functions",
     get,
     path = "/api/projects/{project}/frontiers/{frontier}/functions",
+    operation_id = "listFunctions",
     responses(
         (status = OK, description = "Success", body = Page<Function>),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -544,6 +565,7 @@ pub async fn list(
     tag = "Functions",
     get,
     path = "/api/projects/{project}/frontiers/{frontier}/functions/{function}",
+    operation_id = "getFunction",
     responses(
         (status = OK, description = "Success", body = Function),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -554,6 +576,7 @@ pub async fn list(
         ("project" = Uuid, description = "Project Unique ID."),
         ("frontier" = Uuid, Path, description = "Frontier Unique ID."),
         ("function" = Uuid, Path, description = "Function Unique ID."),
+        ("count" = Option<Uuid>, Query, description = "Count ID. If omitted, the count is inferred from the live function ID. Specify the count for historical snapshots."),
     ),
     security(("fpa-security" = []))
 )]
@@ -761,16 +784,19 @@ async fn load_rlrs(function: Uuid, db: &DatabaseTransaction) -> Result<Vec<RLR>,
     tag = "Functions",
     post,
     path = "/api/projects/{project}/frontiers/{frontier}/functions",
+    operation_id = "createFunction",
     responses(
         (status = CREATED, description = "Success.", body = Function, headers(("Location", description = "New function address."))),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project or Frontier not founded.", body = ErrorResponse),
-        (status = NOT_ACCEPTABLE, description = "Function Type incorrect.", body = ErrorResponse),
+        (status = NOT_ACCEPTABLE, description = "Invalid function action, previous points, DER measurement or file reference.", body = ErrorResponse),
+        (status = CONFLICT, description = "The selected count is finalized and read-only.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
     params(
         ("project" = Uuid, Path, description = "Project Unique ID."),
         ("frontier" = Uuid, Path, description = "Frontier Unique ID."),
+        CountQuery,
     ),
     security(("fpa-security" = []))
 )]
@@ -1036,18 +1062,20 @@ async fn insert_function_data(
     tag = "Functions",
     put,
     path = "/api/projects/{project}/frontiers/{frontier}/functions/{function}",
+    operation_id = "updateFunction",
     responses(
         (status = OK, description = "Success.", body = Function),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project or Frontier not founded.", body = ErrorResponse),
-        (status = NOT_ACCEPTABLE, description = "The Function Type cannot be updated.", body = ErrorResponse),
-        (status = CONFLICT, description = "The name must be unique for this scope.", body = ErrorResponse),
+        (status = NOT_ACCEPTABLE, description = "Function type, count action, previous points, DER measurement or file reference is invalid.", body = ErrorResponse),
+        (status = CONFLICT, description = "The name is duplicated or the selected count is finalized.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
     params(
         ("project" = Uuid, Path, description = "Project Unique ID."),
         ("frontier" = Uuid, Path, description = "Frontier Unique ID."),
         ("function" = Uuid, Path, description = "Functions Unique ID."),
+        ("count" = Option<Uuid>, Query, description = "Count ID. If omitted, the count is inferred from the live function ID. Specify the count for historical snapshots."),
     ),
     security(("fpa-security" = []))
 )]
@@ -1339,22 +1367,26 @@ async fn delete_related_alrs(function: Uuid, db: &DatabaseTransaction) -> Result
     Ok(())
 }
 
-/// Remove a existing Function.
+/// Remove a function from an editable count.
+/// A baseline function removed from an enhancement remains represented as a deletion in its measured history.
 #[utoipa::path(
     tag = "Functions",
     delete,
     path = "/api/projects/{project}/frontiers/{frontier}/functions/{function}",
+    operation_id = "deleteFunction",
     responses(
         (status = NO_CONTENT, description = "Success."),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project or Frontier not founded.", body = ErrorResponse),
-        (status = PRECONDITION_FAILED, description = "Frontier has related records.", body = ErrorResponse),
+        (status = PRECONDITION_FAILED, description = "Function has related records.", body = ErrorResponse),
+        (status = CONFLICT, description = "The selected count is finalized and read-only.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse),
     ),
     params(
         ("project" = Uuid, Path, description = "Project Unique ID."),
         ("frontier" = Uuid, Path, description = "Frontier Unique ID."),
         ("function" = Uuid, Path, description = "Functions Unique ID."),
+        ("count" = Option<Uuid>, Query, description = "Count ID. If omitted, the count is inferred from the live function ID. Specify the count for historical snapshots."),
     ),
     security(("fpa-security" = []))
 )]

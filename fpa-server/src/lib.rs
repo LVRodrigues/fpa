@@ -26,7 +26,10 @@ pub async fn start() -> Result<(), Box<dyn Error + Send + Sync>> {
     let router = Router::new()
         .merge(SwaggerUi::new("/doc/swagger").url("/doc/openapi.json", docs::ApiDoc::openapi()))
         //.merge(RapiDoc::new("/doc/openapi.json").path("/doc/rapidoc"))
-        .merge(Redoc::with_url("/", docs::ApiDoc::openapi()))
+        .merge(
+            Redoc::with_url("/", "/doc/openapi.json")
+                .custom_html(include_str!("redoc.html")),
+        )
         .nest_service("/assets", get_service(ServeDir::new("./assets")))
         .merge(handlers::router(config.clone()).await?);
 

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FPA Server API Documentation</title>
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; }
+        nav { display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 24px; border-bottom: 1px solid #ddd; }
+        nav a { color: #204c94; }
+        .status { margin: 24px; }
+    </style>
+</head>
+<body>
+    <nav aria-label="API documentation formats">
+        <strong>FPA Server</strong>
+        <a href="/doc/swagger/">Swagger UI</a>
+        <a href="/doc/openapi.json">OpenAPI JSON</a>
+    </nav>
+    <main id="redoc-container">
+        <p class="status" role="status">Loading API documentation…</p>
+        <noscript><p class="status">Enable JavaScript to view the documentation, or open the <a href="/doc/openapi.json">OpenAPI specification</a>.</p></noscript>
+    </main>
+    <script type="module">
+        const container = document.getElementById('redoc-container');
+        try {
+            const { init } = await import('/assets/redoc/redoc.standalone.js');
+            await init($spec, { ...$config, disableTelemetry: true }, container);
+        } catch (error) {
+            console.error('Could not initialize API documentation:', error);
+            const message = document.createElement('p');
+            message.className = 'status';
+            message.textContent = 'Could not render the API documentation. Use the Swagger UI or OpenAPI JSON links above.';
+            container.replaceChildren(message);
+        }
+    </script>
+</body>
+</html>

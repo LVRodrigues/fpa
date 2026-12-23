@@ -13,10 +13,12 @@ use crate::{
 use sea_orm::{ColumnTrait, DatabaseTransaction, EntityTrait, QueryFilter};
 use serde::Serialize;
 use std::collections::HashSet;
+use utoipa::ToSchema;
 use uuid::Uuid;
 
-#[derive(Serialize)]
+#[derive(Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
+/// Measurement of an individual function in the finalized snapshot.
 pub struct FunctionResult {
     id: Uuid,
     der_count: Option<i32>,
@@ -131,18 +133,22 @@ pub(crate) fn function_result(record: &Function) -> FunctionResult {
     result
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
+/// Unadjusted points by function action and registered baseline size.
 struct Breakdown {
     regular: Option<i32>,
     added: Option<i32>,
     changed: Option<i32>,
     deleted: Option<i32>,
     conversion: Option<i32>,
+    /// Registered application size before an enhancement.
     baseline_before: Option<i32>,
+    /// Registered application size after the measurement, excluding conversion.
     baseline_after: Option<i32>,
 }
-#[derive(Serialize)]
+#[derive(Serialize, ToSchema)]
+/// Estimated effort in hours, based on the enabled empirical factors.
 struct Effort {
     productivity: i32,
     base: f64,
@@ -152,13 +158,16 @@ struct Effort {
     deployment: f64,
     total: f64,
 }
-#[derive(Serialize)]
+#[derive(Serialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
+/// Measurement preserved when a count is finalized. Null totals indicate incomplete measurements or inactive effort estimation.
 pub struct CountResult {
     functions: Vec<FunctionResult>,
     breakdown: Breakdown,
     incomplete: usize,
+    /// Sum of the contributions that could be measured.
     counted_points: i32,
+    /// Unadjusted function points for this count type.
     unadjusted: Option<i32>,
     adjusted: Option<f64>,
     multiplier: Option<f64>,

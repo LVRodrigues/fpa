@@ -1,10 +1,10 @@
 use std::sync::Arc;
 
 use axum::{
-    Json,
     extract::{Path, State},
     http::StatusCode,
     response::IntoResponse,
+    Json,
 };
 use chrono::Utc;
 use sea_orm::{
@@ -12,12 +12,13 @@ use sea_orm::{
     QuerySelect, Set,
 };
 use serde::Deserialize;
+use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
 use super::{frontiers as frontier_handlers, functions as function_handlers};
 use crate::{
     ctx::Context,
-    error::Error,
+    error::{Error, ErrorResponse},
     model::{
         frontier_counts::{self, Entity, Model},
         frontiers, functions,
@@ -27,19 +28,28 @@ use crate::{
     state::AppState,
 };
 
-#[derive(Debug, Default, Deserialize)]
+#[derive(Debug, Default, Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
 pub struct CountQuery {
+    /// Count ID. If omitted, the latest non-generated count of the frontier is used.
     pub count: Option<Uuid>,
 }
 
-#[derive(Debug, Deserialize)]
+/// Count metadata and initial factor settings.
+#[derive(Debug, Deserialize, ToSchema)]
 pub struct CountInput {
+    /// Non-empty count name, trimmed on save.
+    #[schema(min_length = 1, max_length = 255)]
     pub name: String,
+    /// Project stage used to group compatible counts.
     #[serde(default)]
+    #[schema(max_length = 255, default = "")]
     pub stage: String,
     pub count_type: CountType,
     pub use_adjustment_factors: bool,
     pub use_empirical_factors: bool,
+    /// Optional finalized source for application or development counts. Enhancement requires a
+    /// finalized application count from the same frontier. The source cannot be changed on update.
     pub source_count: Option<Uuid>,
 }
 
@@ -95,6 +105,24 @@ pub async fn resolve(
     Ok(count)
 }
 
+#[utoipa::path(
+    tag = "Counts",
+    get,
+    path = "/api/projects/{project}/frontiers/{frontier}/counts",
+    operation_id = "listFrontierCounts",
+    description = "List the frontier history in reverse creation order, including draft, finalized and generated application counts.",
+    responses(
+        (status = OK, description = "Success.", body = [Model]),
+        (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
+        (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
+    ),
+    params(
+        ("project" = Uuid, Path, description = "Project ID."),
+        ("frontier" = Uuid, Path, description = "Frontier ID."),
+    ),
+    security(("fpa-security" = []))
+)]
 pub async fn list(
     Path((project, frontier)): Path<(Uuid, Uuid)>,
     context: Option<Context>,
@@ -112,6 +140,25 @@ pub async fn list(
     Ok(Json(counts))
 }
 
+#[utoipa::path(
+    tag = "Counts",
+    get,
+    path = "/api/projects/{project}/frontiers/{frontier}/counts/{count}",
+    operation_id = "getFrontierCount",
+    description = "Retrieve metadata and the preserved result of a specific count.",
+    responses(
+        (status = OK, description = "Success.", body = Model),
+        (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
+        (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
+    ),
+    params(
+        ("project" = Uuid, Path, description = "Project ID."),
+        ("frontier" = Uuid, Path, description = "Frontier ID."),
+        ("count" = Uuid, Path, description = "Count ID."),
+    ),
+    security(("fpa-security" = []))
+)]
 pub async fn by_id(
     Path((project, frontier, count)): Path<(Uuid, Uuid, Uuid)>,
     context: Option<Context>,
@@ -194,6 +241,26 @@ async fn enhancement_baseline(
     Ok(source)
 }
 
+#[utoipa::path(
+    tag = "Counts",
+    post,
+    path = "/api/projects/{project}/frontiers/{frontier}/counts",
+    operation_id = "createFrontierCount",
+    description = "Create an editable count. Enhancement requires a finalized application baseline in this frontier. Copying a source reuses its retained functions and factors.",
+    request_body = CountInput,
+    responses(
+        (status = CREATED, description = "Success.", body = Model),
+        (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
+        (status = NOT_ACCEPTABLE, description = "Invalid metadata, count scope or required application baseline.", body = ErrorResponse),
+        (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
+    ),
+    params(
+        ("project" = Uuid, Path, description = "Project ID."),
+        ("frontier" = Uuid, Path, description = "Frontier ID."),
+    ),
+    security(("fpa-security" = []))
+)]
 pub async fn create(
     Path((project, frontier)): Path<(Uuid, Uuid)>,
     context: Option<Context>,
@@ -254,6 +321,28 @@ pub async fn create(
     Ok((StatusCode::CREATED, Json(count)))
 }
 
+#[utoipa::path(
+    tag = "Counts",
+    put,
+    path = "/api/projects/{project}/frontiers/{frontier}/counts/{count}",
+    operation_id = "updateFrontierCount",
+    description = "Update an editable count. The source ID remains the original source. Changing the count type must be compatible with its functions and baseline.",
+    request_body = CountInput,
+    responses(
+        (status = OK, description = "Success.", body = Model),
+        (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
+        (status = NOT_ACCEPTABLE, description = "Invalid metadata, count scope or required application baseline.", body = ErrorResponse),
+        (status = CONFLICT, description = "The count is finalized and read-only.", body = ErrorResponse),
+        (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
+    ),
+    params(
+        ("project" = Uuid, Path, description = "Project ID."),
+        ("frontier" = Uuid, Path, description = "Frontier ID."),
+        ("count" = Uuid, Path, description = "Count ID."),
+    ),
+    security(("fpa-security" = []))
+)]
 pub async fn update(
     Path((project, frontier, count)): Path<(Uuid, Uuid, Uuid)>,
     context: Option<Context>,
@@ -290,6 +379,26 @@ pub async fn update(
     Ok(Json(updated))
 }
 
+#[utoipa::path(
+    tag = "Counts",
+    post,
+    path = "/api/projects/{project}/frontiers/{frontier}/counts/{count}/finalize",
+    operation_id = "finalizeFrontierCount",
+    description = "Freeze the measured functions and results. Finalizing a development or enhancement automatically generates its application baseline. Repeated requests return the finalized count.",
+    responses(
+        (status = OK, description = "Success.", body = Model),
+        (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
+        (status = NOT_ACCEPTABLE, description = "Required application baseline is missing or invalid.", body = ErrorResponse),
+        (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
+    ),
+    params(
+        ("project" = Uuid, Path, description = "Project ID."),
+        ("frontier" = Uuid, Path, description = "Frontier ID."),
+        ("count" = Uuid, Path, description = "Count ID."),
+    ),
+    security(("fpa-security" = []))
+)]
 pub async fn finalize(
     Path((project, frontier, count)): Path<(Uuid, Uuid, Uuid)>,
     context: Option<Context>,
@@ -409,6 +518,26 @@ async fn ensure_application(source: &Model, db: &DatabaseTransaction) -> Result<
 }
 
 /// Generate or retrieve the application snapshot of an already finalized delivery.
+#[utoipa::path(
+    tag = "Counts",
+    post,
+    path = "/api/projects/{project}/frontiers/{frontier}/counts/{count}/application",
+    operation_id = "generateApplicationBaseline",
+    description = "Generate or retrieve the immutable application snapshot for a finalized development or enhancement. Repeated requests return the same application count.",
+    responses(
+        (status = OK, description = "Success.", body = Model),
+        (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
+        (status = NOT_ACCEPTABLE, description = "The source is an application count or is not finalized.", body = ErrorResponse),
+        (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
+    ),
+    params(
+        ("project" = Uuid, Path, description = "Project ID."),
+        ("frontier" = Uuid, Path, description = "Frontier ID."),
+        ("count" = Uuid, Path, description = "Count ID."),
+    ),
+    security(("fpa-security" = []))
+)]
 pub async fn application(
     Path((project, frontier, count)): Path<(Uuid, Uuid, Uuid)>,
     context: Option<Context>,
@@ -424,6 +553,26 @@ pub async fn application(
 
 /// Correct a finalized legacy enhancement using its original frozen measurement and baseline.
 /// The prior snapshot and result are retained for audit; repeated requests are idempotent.
+#[utoipa::path(
+    tag = "Counts",
+    post,
+    path = "/api/projects/{project}/frontiers/{frontier}/counts/{count}/reconcile",
+    operation_id = "reconcileFrontierCount",
+    description = "Reconcile a finalized historical enhancement with its source baseline and preserve the initial result for audit. Repeated requests are idempotent.",
+    responses(
+        (status = OK, description = "Success.", body = Model),
+        (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
+        (status = NOT_ACCEPTABLE, description = "The count is not a finalized enhancement with a source baseline.", body = ErrorResponse),
+        (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
+    ),
+    params(
+        ("project" = Uuid, Path, description = "Project ID."),
+        ("frontier" = Uuid, Path, description = "Frontier ID."),
+        ("count" = Uuid, Path, description = "Count ID."),
+    ),
+    security(("fpa-security" = []))
+)]
 pub async fn reconcile(
     Path((project, frontier, count)): Path<(Uuid, Uuid, Uuid)>,
     context: Option<Context>,

@@ -1,5 +1,5 @@
 pub mod counts;
-mod count_results;
+pub(crate) mod count_results;
 mod reconciliation;
 pub mod empiricals;
 pub mod factors;
@@ -120,6 +120,7 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
     tag = "Status",
     get,
     path = "/api/health",
+    operation_id = "checkHealth",
     responses(
         (status = NO_CONTENT, description = "FPA Management service available."),
         (status = UNAUTHORIZED, description = "User not authorized."),

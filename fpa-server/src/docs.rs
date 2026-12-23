@@ -2,10 +2,11 @@ use serde_json::json;
 use utoipa::{
     openapi::{
         extensions::Extensions,
+        response::{ResponseBuilder, ResponseExt},
         security::{Flow, OAuth2, Password, Scopes, SecurityScheme},
-        Components,
+        Components, Content,
     },
-    Modify, OpenApi,
+    Modify, OpenApi, PartialSchema,
 };
 
 #[derive(OpenApi)]
@@ -13,7 +14,8 @@ use utoipa::{
     tags(
         [name = "Status", description = "Check service health."],
         [name = "Projects", description = "FPA Projects management."],
-        [name = "Frontiers", description = "Analysis frontier."],
+        [name = "Frontiers", description = "Application boundaries."],
+        [name = "Counts", description = "Independent counts, finalized measurements and application baseline history."],
         [name = "Empiricals", description = "Empiricals Adjustments Factors."],
         [name = "Factors", description = "Adjustments Factors."],
         [name = "Functions", description = "Function management for analysis."],
@@ -34,6 +36,13 @@ use utoipa::{
         crate::handlers::frontiers::create,
         crate::handlers::frontiers::update,
         crate::handlers::frontiers::remove,
+        crate::handlers::counts::list,
+        crate::handlers::counts::by_id,
+        crate::handlers::counts::create,
+        crate::handlers::counts::update,
+        crate::handlers::counts::finalize,
+        crate::handlers::counts::application,
+        crate::handlers::counts::reconcile,
         crate::handlers::functions::list,
         crate::handlers::functions::by_id,
         crate::handlers::functions::create,
@@ -51,6 +60,9 @@ use utoipa::{
             crate::model::empiricals::Model,
             crate::model::factors::Model,
             crate::model::frontiers::Model,
+            crate::model::frontier_counts::Model,
+            crate::handlers::counts::CountInput,
+            crate::handlers::count_results::CountResult,
             crate::model::versions::Model,
             crate::error::ErrorResponse,
             crate::handlers::projects::ProjectParam,
@@ -72,7 +84,7 @@ use utoipa::{
             crate::handlers::functions::FunctionParam,
         ),
     ),
-    modifiers(&SecuritySchemas, &InfoModifier),
+    modifiers(&SecuritySchemas, &InfoModifier, &CommonResponses),
 )]
 pub struct ApiDoc;
 
@@ -98,9 +110,75 @@ Actual API requests continue to require a valid access token.
 
 # Authentication
 
-<SecurityDefinitions />
+Obtain an OAuth 2.0 access token from a configured Keycloak realm and send it
+in the `Authorization: Bearer <access_token>` header. The API validates the token's
+issuer, audience and tenant. Swagger UI exposes the default realm's OAuth 2.0 flow.
+
+# Count lifecycle
+
+Each frontier starts with an initial count. Finalizing development or enhancement
+creates a read-only application baseline linked to that count. New enhancements
+require a finalized application count from the same frontier. For existing
+applications without history, finalize a manual application count first.
+
+Use the optional `count` query parameter when reading or modifying functions and
+factors to select the intended measurement. Finalized counts are read-only. The
+result distinguishes measured points from the before and after application sizes.
         "#;
         openapi.info.description = Some(desc.to_owned());
+    }
+}
+
+/// Axum rejects malformed extractors before invoking a handler. Document the shared
+/// plain-text client errors and the API's standard internal error response.
+struct CommonResponses;
+impl Modify for CommonResponses {
+    fn modify(&self, openapi: &mut utoipa::openapi::OpenApi) {
+        for path in openapi.paths.paths.values_mut() {
+            for operation in [
+                &mut path.get,
+                &mut path.post,
+                &mut path.put,
+                &mut path.delete,
+            ]
+            .into_iter()
+            .flatten()
+            {
+                let has_body = operation.request_body.is_some();
+                let has_parameters = operation
+                    .parameters
+                    .as_ref()
+                    .is_some_and(|params| !params.is_empty());
+                let responses = &mut operation.responses.responses;
+                let text_response = |description: &str| {
+                    ResponseBuilder::new()
+                        .description(description)
+                        .content("text/plain", Content::new(Some(String::schema())))
+                        .build()
+                        .into()
+                };
+                if has_parameters || has_body {
+                    responses.entry("400".into()).or_insert_with(|| {
+                        text_response("Malformed path, query parameters or JSON.")
+                    });
+                }
+                if has_body {
+                    responses.entry("415".into()).or_insert_with(|| {
+                        text_response("Request content type must be application/json.")
+                    });
+                    responses.entry("422".into()).or_insert_with(|| {
+                        text_response("JSON does not match the request schema.")
+                    });
+                }
+                responses.entry("500".into()).or_insert_with(|| {
+                    ResponseBuilder::new()
+                        .description("Internal service error.")
+                        .json_schema_ref("Error")
+                        .build()
+                        .into()
+                });
+            }
+        }
     }
 }
 
@@ -121,5 +199,130 @@ impl Modify for SecuritySchemas {
         let oauth2 = OAuth2::new(flows);
         let scheme = SecurityScheme::OAuth2(oauth2);
         components.add_security_scheme("fpa-security", scheme);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::collections::HashSet;
+
+    #[test]
+    fn published_spec_covers_api_routes_and_count_contracts() {
+        let spec = serde_json::to_value(ApiDoc::openapi()).unwrap();
+        let paths = spec["paths"].as_object().unwrap();
+        let frontier = "/api/projects/{project}/frontiers/{frontier}";
+        let counts = format!("{frontier}/counts");
+        let functions = format!("{frontier}/functions");
+        let expected = [
+            ("/api/health".to_string(), vec!["get"]),
+            ("/api/projects".to_string(), vec!["get", "post"]),
+            (
+                "/api/projects/{project}".to_string(),
+                vec!["get", "put", "delete"],
+            ),
+            (
+                "/api/projects/{project}/frontiers".to_string(),
+                vec!["get", "post"],
+            ),
+            (frontier.to_string(), vec!["get", "put", "delete"]),
+            (counts.clone(), vec!["get", "post"]),
+            (format!("{counts}/{{count}}"), vec!["get", "put"]),
+            (format!("{counts}/{{count}}/finalize"), vec!["post"]),
+            (format!("{counts}/{{count}}/application"), vec!["post"]),
+            (format!("{counts}/{{count}}/reconcile"), vec!["post"]),
+            (format!("{frontier}/factors"), vec!["get", "put"]),
+            (format!("{frontier}/empiricals"), vec!["get", "put"]),
+            (functions.clone(), vec!["get", "post"]),
+            (
+                format!("{functions}/{{function}}"),
+                vec!["get", "put", "delete"],
+            ),
+        ];
+        assert_eq!(paths.len(), expected.len());
+        let mut ids = HashSet::new();
+        for (path, methods) in expected {
+            let item = paths.get(&path).expect(&path);
+            for method in methods {
+                let op = &item[method];
+                assert!(op.is_object(), "{method} {path}");
+                assert!(
+                    ids.insert(op["operationId"].as_str().unwrap()),
+                    "duplicate operation ID"
+                );
+                assert!(
+                    op["security"].is_array(),
+                    "{method} {path} has no authentication declaration"
+                );
+                assert!(op["responses"]["500"].is_object());
+            }
+        }
+        assert_eq!(ids.len(), 27);
+        for (path, methods) in [
+            (format!("{frontier}/factors"), vec!["get", "put"]),
+            (format!("{frontier}/empiricals"), vec!["get", "put"]),
+            (functions.clone(), vec!["get", "post"]),
+            (
+                format!("{functions}/{{function}}"),
+                vec!["get", "put", "delete"],
+            ),
+        ] {
+            for method in methods {
+                let parameters = paths[&path][method]["parameters"].as_array().unwrap();
+                assert!(
+                    parameters
+                        .iter()
+                        .any(|p| p["name"] == "count" && p["in"] == "query"),
+                    "{method} {path} missing count query"
+                );
+            }
+        }
+        for (resource, schema) in [("factors", "Page_Factor"), ("empiricals", "Page_Empirical")] {
+            assert_eq!(
+                paths[&format!("{frontier}/{resource}")]["get"]["responses"]["200"]["content"]
+                    ["application/json"]["schema"]["$ref"],
+                format!("#/components/schemas/{schema}")
+            );
+        }
+        let schemas = &spec["components"]["schemas"];
+        let count = &schemas["FrontierCount"]["properties"];
+        for field in [
+            "count_id",
+            "frontier",
+            "count_type",
+            "source_count",
+            "generated_application",
+            "closed_at",
+            "result",
+            "original_result",
+            "reconciled_at",
+        ] {
+            assert!(count[field].is_object(), "missing count field {field}");
+        }
+        for field in ["tenant", "frozen_functions", "original_frozen_functions"] {
+            assert!(
+                count[field].is_null(),
+                "internal field {field} exposed in schema"
+            );
+        }
+        assert!(count["result"].to_string().contains("CountResult"));
+        for field in [
+            "functions",
+            "breakdown",
+            "incomplete",
+            "countedPoints",
+            "unadjusted",
+            "adjusted",
+            "multiplier",
+            "effort",
+        ] {
+            assert!(
+                schemas["CountResult"]["properties"][field].is_object(),
+                "missing result field {field}"
+            );
+        }
+        assert!(paths[&counts]["post"]["requestBody"].is_object());
+        assert!(paths[&counts]["post"]["responses"]["406"].is_object());
+        assert!(paths[&format!("{counts}/{{count}}")]["put"]["responses"]["409"].is_object());
     }
 }
