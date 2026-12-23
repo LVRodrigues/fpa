@@ -11,8 +11,9 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { distinctUntilChanged, map, Subscription } from 'rxjs';
+import { distinctUntilChanged, firstValueFrom, map, Subscription } from 'rxjs';
 import { Boundary, BoundariesService } from '../../services/boundaries.service';
+import { CountsService } from '../../services/counts.service';
 import { Project, ProjectsService } from '../../services/projects.service';
 import { createPaginatorIntl } from '../../services/paginator-intl';
 import { BoundaryFormDialogComponent, BoundaryFormDialogData } from './boundary-form-dialog/boundary-form-dialog.component';
@@ -31,6 +32,7 @@ export class BoundariesComponent implements OnInit {
 	private readonly route = inject(ActivatedRoute);
 	private readonly service = inject(BoundariesService);
 	private readonly projectsService = inject(ProjectsService);
+	private readonly countsService = inject(CountsService);
 	private readonly dialog = inject(MatDialog);
 	private readonly snackBar = inject(MatSnackBar);
 	private readonly destroyRef = inject(DestroyRef);
@@ -150,12 +152,14 @@ export class BoundariesComponent implements OnInit {
 		if (!project) {
 			return;
 		}
+		const count = await firstValueFrom(this.countsService.list(project.project, boundary.frontier)).then(counts => counts[0]).catch(() => undefined);
+		if (!count) { this.snackBar.open($localize`:@@countLoadError:Could not load the counts.`, undefined, { duration: 4000 }); return; }
 		const { AdjustmentsDialogComponent } = await import('./adjustments-dialog/adjustments-dialog.component');
 		if (this.project()?.project !== project.project) {
 			return;
 		}
 		const dialog = this.dialog.open(AdjustmentsDialogComponent, {
-			data: { project, boundary },
+			data: { project, boundary, count },
 			width: '820px',
 			maxWidth: 'calc(100vw - 32px)',
 		});

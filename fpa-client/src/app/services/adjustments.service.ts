@@ -55,19 +55,19 @@ export class AdjustmentsService {
 		return `${environment.apiBaseUrl}/projects/${encodeURIComponent(project)}/frontiers/${encodeURIComponent(boundary)}`;
 	}
 
-	factors(project: string, boundary: string) {
-		return this.http.get<Page<Factor>>(`${this.url(project, boundary)}/factors`);
+	factors(project: string, boundary: string, count?: string) {
+		return this.http.get<Page<Factor>>(`${this.url(project, boundary)}/factors`, { params: count ? { count } : {} });
 	}
 
-	empiricals(project: string, boundary: string) {
-		return this.http.get<Page<Empirical>>(`${this.url(project, boundary)}/empiricals`);
+	empiricals(project: string, boundary: string, count?: string) {
+		return this.http.get<Page<Empirical>>(`${this.url(project, boundary)}/empiricals`, { params: count ? { count } : {} });
 	}
 
-	updateFactor(project: string, boundary: string, factor: Factor) {
-		return this.http.put<Factor>(`${this.url(project, boundary)}/factors`, factor);
+	updateFactor(project: string, boundary: string, factor: Factor, count?: string) {
+		return this.http.put<Factor>(`${this.url(project, boundary)}/factors`, factor, { params: count ? { count } : {} });
 	}
 
-	updateEmpirical(project: string, boundary: string, empirical: Empirical) {
-		return this.http.put<Empirical>(`${this.url(project, boundary)}/empiricals`, empirical);
+	updateEmpirical(project: string, boundary: string, empirical: Empirical, count?: string) {
+		return this.http.put<Empirical>(`${this.url(project, boundary)}/empiricals`, empirical, { params: count ? { count } : {} });
 	}
 }

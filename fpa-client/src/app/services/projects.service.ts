@@ -3,9 +3,18 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { Page } from './page';
 
+export type CountType = 'application' | 'development' | 'enhancement';
+export const countTypeLabels: Record<CountType, string> = {
+	application: $localize`:@@countApplication:Application`,
+	development: $localize`:@@countDevelopment:Development`,
+	enhancement: $localize`:@@countEnhancement:Enhancement`,
+};
+export const COUNT_TYPES = Object.keys(countTypeLabels) as CountType[];
+
 export interface ProjectInput {
 	name: string;
 	description: string | null;
+	count_type?: CountType;
 }
 
 export interface Project extends ProjectInput {

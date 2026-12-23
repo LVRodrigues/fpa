@@ -3,22 +3,43 @@ import { inject, Injectable } from '@angular/core';
 import { EMPTY, expand, forkJoin, map, reduce } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Page } from './page';
+import type { CountType } from './projects.service';
 
 export type DataFunctionType = 'ALI' | 'AIE';
 export type TransactionFunctionType = 'EE' | 'CE' | 'SE';
 export type FunctionType = DataFunctionType | TransactionFunctionType;
 
+export type CountAction = 'regular' | 'added' | 'changed' | 'deleted' | 'conversion';
+export const countActionLabels: Record<CountAction, string> = {
+	regular: $localize`:@@actionRegular:Existing function`,
+	added: $localize`:@@actionAdded:Added`,
+	changed: $localize`:@@actionChanged:Changed`,
+	deleted: $localize`:@@actionDeleted:Deleted`,
+	conversion: $localize`:@@actionConversion:Conversion`,
+};
+export function allowedCountActions(type: CountType): CountAction[] {
+	if (type === 'application') return ['regular'];
+	if (type === 'development') return ['regular', 'added', 'conversion'];
+	return ['regular', 'added', 'changed', 'deleted', 'conversion'];
+}
+interface CountScope {
+	count_action?: CountAction;
+	previous_points?: number | null;
+}
+
 export interface DataElement {
 	name: string;
 	description: string | null;
+	logical_key?: string;
 }
 
 export interface LogicalRecord extends DataElement {
 	ders: DataElement[];
 }
 
-interface FunctionFields extends DataElement {
+interface FunctionFields extends DataElement, CountScope {
 	id: string;
+	baseline_function_id?: string | null;
 }
 
 interface DataFunctionBody extends FunctionFields {
@@ -28,9 +49,14 @@ interface DataFunctionBody extends FunctionFields {
 type DataFunctionWire = { ALI: DataFunctionBody } | { AIE: DataFunctionBody };
 
 export interface ReferencedDER {
+	logical_key?: string;
 	function: string;
 	rlr: string;
 	name: string;
+}
+
+export function logicalDerKey(element: { name: string; logical_key?: string }): string {
+	return (element.logical_key?.trim() || element.name.trim()).toLowerCase();
 }
 
 export interface TransactionDERs {
@@ -59,8 +85,8 @@ export interface TransactionFunction extends FunctionFields {
 
 export type FunctionRecord = DataFunction | TransactionFunction;
 
-export type FunctionInput = (DataElement & { type: DataFunctionType; rlrs: LogicalRecord[] })
-	| (DataElement & { type: TransactionFunctionType; der_count?: number | null; der_details?: TransactionDERs; alrs: { id: string }[] });
+export type FunctionInput = CountScope & ((DataElement & { type: DataFunctionType; rlrs: LogicalRecord[] })
+	| (DataElement & { type: TransactionFunctionType; der_count?: number | null; der_details?: TransactionDERs; alrs: { id: string }[] }));
 
 export const FUNCTION_TYPES: { type: FunctionType; label: string }[] = [
 	{ type: 'ALI', label: $localize`:@@functionALI:Internal Logical File` },
@@ -100,8 +126,9 @@ export class FunctionsService {
 		return `${this.projectsUrl}/${encodeURIComponent(projectId)}/frontiers/${encodeURIComponent(boundaryId)}/functions`;
 	}
 
-	list(projectId: string, boundaryId: string, page: number, size: number, name = '', type: FunctionType | '' = '') {
+	list(projectId: string, boundaryId: string, page: number, size: number, name = '', type: FunctionType | '' = '', count?: string) {
 		let params = new HttpParams().set('page', page).set('size', size);
+		if (count) params = params.set('count', count);
 		if (name) {
 			params = params.set('name', name);
 		}
@@ -113,31 +140,31 @@ export class FunctionsService {
 		);
 	}
 
-	all(projectId: string, boundaryId: string, type: FunctionType | '' = '') {
-		return this.list(projectId, boundaryId, 1, 50, '', type).pipe(
+	all(projectId: string, boundaryId: string, type: FunctionType | '' = '', count?: string) {
+		return this.list(projectId, boundaryId, 1, 50, '', type, count).pipe(
 			expand(page => page.index < page.pages
-				? this.list(projectId, boundaryId, page.index + 1, 50, '', type)
+				? this.list(projectId, boundaryId, page.index + 1, 50, '', type, count)
 				: EMPTY),
 			reduce((items, page) => items.concat(page.items), [] as FunctionRecord[]),
 		);
 	}
 
-	dataFunctions(projectId: string, boundaryId: string) {
-		return forkJoin([this.all(projectId, boundaryId, 'ALI'), this.all(projectId, boundaryId, 'AIE')])
-			.pipe(map(([ali, aie]) => [...ali, ...aie].filter(isDataFunction)));
+	dataFunctions(projectId: string, boundaryId: string, count?: string) {
+		return forkJoin([this.all(projectId, boundaryId, 'ALI', count), this.all(projectId, boundaryId, 'AIE', count)])
+			.pipe(map(([ali, aie]) => [...ali, ...aie].filter(isDataFunction).filter(record => record.count_action !== 'deleted')));
 	}
 
-	create(projectId: string, boundaryId: string, input: FunctionInput) {
+	create(projectId: string, boundaryId: string, input: FunctionInput, count?: string) {
 		const { type, ...body } = input;
-		return this.http.post<FunctionWire>(this.url(projectId, boundaryId), { [type]: body }).pipe(map(decodeFunction));
+		return this.http.post<FunctionWire>(this.url(projectId, boundaryId), { [type]: body }, { params: count ? { count } : {} }).pipe(map(decodeFunction));
 	}
 
-	update(projectId: string, boundaryId: string, id: string, input: FunctionInput) {
+	update(projectId: string, boundaryId: string, id: string, input: FunctionInput, count?: string) {
 		const { type, ...body } = input;
-		return this.http.put<FunctionWire>(`${this.url(projectId, boundaryId)}/${encodeURIComponent(id)}`, { [type]: body }).pipe(map(decodeFunction));
+		return this.http.put<FunctionWire>(`${this.url(projectId, boundaryId)}/${encodeURIComponent(id)}`, { [type]: body }, { params: count ? { count } : {} }).pipe(map(decodeFunction));
 	}
 
-	remove(projectId: string, boundaryId: string, id: string) {
-		return this.http.delete<void>(`${this.url(projectId, boundaryId)}/${encodeURIComponent(id)}`);
+	remove(projectId: string, boundaryId: string, id: string, count?: string) {
+		return this.http.delete<void>(`${this.url(projectId, boundaryId)}/${encodeURIComponent(id)}`, { params: count ? { count } : {} });
 	}
 }

@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { concatMap, from, map, toArray } from 'rxjs';
-import { Boundary, BoundariesService } from './boundaries.service';
+import { Boundary } from './boundaries.service';
+import { CountsService, countName } from './counts.service';
 import { FunctionRecord, FunctionsService, isDataFunction } from './functions.service';
 
 export interface BoundaryFunctions {
@@ -66,16 +67,21 @@ export function filterProjectGraph(graph: ProjectGraph, boundaryId: string): Pro
 
 @Injectable({ providedIn: 'root' })
 export class ProjectGraphService {
-	private readonly boundaries = inject(BoundariesService);
+	private readonly counts = inject(CountsService);
 	private readonly functions = inject(FunctionsService);
 
-	load(projectId: string) {
-		return this.boundaries.all(projectId).pipe(
-			concatMap(boundaries => from(boundaries).pipe(
-				concatMap(boundary => this.functions.all(projectId, boundary.frontier).pipe(map(functions => ({ boundary, functions })))),
-				toArray(),
-			)),
-			map(buildProjectGraph),
+	load(projectId: string, boundaryId?: string, countId?: string) {
+		return this.counts.project(projectId).pipe(
+			concatMap(sets => {
+				const selected = sets.find(set => set.boundary.frontier === boundaryId)?.counts.find(count => count.count_id === countId);
+				const scoped = sets.flatMap(set => {
+					const count = set.boundary.frontier === boundaryId && selected ? selected : selected
+						? set.counts.find(count => count.count_type === selected.count_type && count.stage.trim().toLowerCase() === selected.stage.trim().toLowerCase())
+						: set.counts[0];
+					return count ? [{ boundary: { ...set.boundary, name: `${set.boundary.name} · ${countName(count)}` }, count }] : [];
+				});
+				return from(scoped).pipe(concatMap(({ boundary, count }) => this.functions.all(projectId, boundary.frontier, '', count.count_id).pipe(map(functions => ({ boundary, functions })))), toArray());
+			}), map(buildProjectGraph),
 		);
 	}
 }

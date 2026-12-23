@@ -48,7 +48,7 @@ describe('FunctionFormDialogComponent', () => {
 		component.removeElement(record, 1);
 		component.save();
 		const create = http.expectOne(url);
-		expect(create.request.body).toEqual({ ALI: { name: 'Inventory', description: null, rlrs: dataFunction.rlrs } });
+		expect(create.request.body).toEqual({ ALI: { name: 'Inventory', description: null, count_action: 'regular', previous_points: null, rlrs: dataFunction.rlrs } });
 		create.flush({ ALI: dataFunction });
 		expect(dialog.close).toHaveBeenCalledOnceWith(true);
 	});
@@ -61,12 +61,12 @@ describe('FunctionFormDialogComponent', () => {
 		component.form.controls.name.setValue('Updated');
 		component.save();
 		const update = http.expectOne(`${url}/${dataFunction.id}`);
-		expect(update.request.body).toEqual({ ALI: { name: 'Updated', description: null, rlrs: dataFunction.rlrs } });
+		expect(update.request.body).toEqual({ ALI: { name: 'Updated', description: null, count_action: 'regular', previous_points: null, rlrs: dataFunction.rlrs } });
 		update.flush({ ALI: { ...dataFunction, name: 'Updated' } });
 	});
 
 	it('loads reference options and submits selected and specific DERs without a manual count', () => {
-		const component = setup({ type: 'EE', id: 'transaction-a', name: 'Register', description: null, alrs: [dataFunction] });
+		const component = setup({ type: 'EE', id: 'transaction-a', name: 'Register', description: null, count_action: 'regular', previous_points: null, alrs: [dataFunction] });
 		const http = TestBed.inject(HttpTestingController);
 		http.expectOne(req => req.url === url && req.params.get('type') === 'ALI').flush({ pages: 0, index: 1, records: 0, size: 0, items: [] });
 		http.expectOne(req => req.url === url && req.params.get('type') === 'AIE').flush({ pages: 1, index: 1, records: 1, size: 1, items: [{ AIE: { ...dataFunction, id: 'data-b' } }] });
@@ -79,11 +79,11 @@ describe('FunctionFormDialogComponent', () => {
 		component.toggleDer('data-b', 'Record', 'Field', true);
 		component.addSpecificDer();
 		component.form.controls.specificDers.at(0).controls.name.setValue('Confirmation');
-		expect(component.derTotal()).toBe(3);
+		expect(component.derTotal()).toBe(2);
 		component.save();
 		const update = http.expectOne(`${url}/transaction-a`);
-		expect(update.request.body).toEqual({ EE: { name: 'Register', description: null, alrs: [{ id: 'data-a' }, { id: 'data-b' }], der_details: { selected: [{ function: 'data-a', rlr: 'Record', name: 'Field' }, { function: 'data-b', rlr: 'Record', name: 'Field' }], specific: [{ name: 'Confirmation', description: null }] } } });
-		update.flush({ EE: { id: 'transaction-a', name: 'Register', description: null, der_count: 3, alrs: [{ ALI: dataFunction }], der_details: update.request.body.EE.der_details } });
+		expect(update.request.body).toEqual({ EE: { name: 'Register', description: null, count_action: 'regular', previous_points: null, alrs: [{ id: 'data-a' }, { id: 'data-b' }], der_details: { selected: [{ function: 'data-a', rlr: 'Record', name: 'Field' }, { function: 'data-b', rlr: 'Record', name: 'Field' }], specific: [{ name: 'Confirmation', description: null }] } } });
+		update.flush({ EE: { id: 'transaction-a', name: 'Register', description: null, der_count: 2, alrs: [{ ALI: dataFunction }], der_details: update.request.body.EE.der_details } });
 	});
 	it('restores saved DER selections, counts repeated attributes once per file and removes selections when the ALR is removed', () => {
 		const file = { ...dataFunction, rlrs: [...dataFunction.rlrs, { name: 'Other record', description: null, ders: [{ name: 'Field', description: null }] }] };

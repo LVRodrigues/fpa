@@ -63,6 +63,9 @@ describe('Project relationship graph', () => {
 		TestBed.inject(ProjectGraphService).load('p').subscribe(graph => result = graph);
 		http.expectOne(req => req.url === url && req.params.get('page') === '1').flush({ index: 1, pages: 2, items: [first] });
 		http.expectOne(req => req.url === url && req.params.get('page') === '2').flush({ index: 2, pages: 2, items: [second] });
+		const count = (frontier: string) => ({ count_id: frontier + '-count', frontier, name: 'Initial', stage: 'Stage', count_type: 'application', created_at: '2026-01-01T00:00:00Z', closed_at: null, use_adjustment_factors: false, use_empirical_factors: false });
+		http.expectOne(url + '/a/counts').flush([count('a')]);
+		http.expectOne(url + '/b/counts').flush([count('b')]);
 		http.expectOne(req => req.url === url + '/a/functions' && req.params.get('page') === '1').flush({ index: 1, pages: 2, items: [wire] });
 		http.expectOne(req => req.url === url + '/a/functions' && req.params.get('page') === '2').flush({ index: 2, pages: 2, items: [{ ALI: { ...wire.ALI, id: 'other' } }] });
 		http.expectOne(req => req.url === url + '/b/functions').flush({ index: 1, pages: 0, items: [] });

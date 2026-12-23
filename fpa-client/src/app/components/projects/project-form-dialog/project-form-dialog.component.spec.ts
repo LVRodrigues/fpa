@@ -50,12 +50,12 @@ describe('ProjectFormDialogComponent', () => {
 	it('creates a project, prevents duplicate submission and closes after success', () => {
 		const component = setup(null).componentInstance;
 		http = TestBed.inject(HttpTestingController);
-		component.form.setValue({ name: '  New project  ', description: '  ' });
+		component.form.setValue({ name: '  New project  ', description: '  ', count_type: 'application' });
 		component.save();
 		component.save();
 		const req = http.expectOne(url);
 		expect(req.request.method).toBe('POST');
-		expect(req.request.body).toEqual({ name: 'New project', description: null });
+		expect(req.request.body).toEqual({ name: 'New project', description: null, count_type: 'application' });
 		expect(component.saving()).toBeTrue();
 		expect(dialog.disableClose).toBeTrue();
 		req.flush({ ...project, name: 'New project', description: null }, { status: 201, statusText: 'Created' });
@@ -65,12 +65,12 @@ describe('ProjectFormDialogComponent', () => {
 	it('pre-fills the edit form and updates the selected project', () => {
 		const component = setup(project).componentInstance;
 		http = TestBed.inject(HttpTestingController);
-		expect(component.form.getRawValue()).toEqual({ name: 'Inventory', description: 'Stock control' });
+		expect(component.form.getRawValue()).toEqual({ name: 'Inventory', description: 'Stock control', count_type: 'application' });
 		component.form.controls.name.setValue('Updated inventory');
 		component.save();
 		const req = http.expectOne(`${url}/${project.project}`);
 		expect(req.request.method).toBe('PUT');
-		expect(req.request.body).toEqual({ name: 'Updated inventory', description: 'Stock control' });
+		expect(req.request.body).toEqual({ name: 'Updated inventory', description: 'Stock control', count_type: 'application' });
 		req.flush({ ...project, name: 'Updated inventory' });
 		expect(dialog.close).toHaveBeenCalledOnceWith(true);
 	});
@@ -78,14 +78,14 @@ describe('ProjectFormDialogComponent', () => {
 	it('keeps the form open with its inputs on duplicate names and permits retry', () => {
 		const component = setup(null).componentInstance;
 		http = TestBed.inject(HttpTestingController);
-		component.form.setValue({ name: 'Inventory', description: 'Description' });
+		component.form.setValue({ name: 'Inventory', description: 'Description', count_type: 'application' });
 		component.save();
 		http.expectOne(url).flush({}, { status: 409, statusText: 'Conflict' });
 		expect(component.error()).toContain('already exists');
 		expect(component.saving()).toBeFalse();
 		expect(dialog.disableClose).toBeFalse();
 		expect(dialog.close).not.toHaveBeenCalled();
-		expect(component.form.getRawValue()).toEqual({ name: 'Inventory', description: 'Description' });
+		expect(component.form.getRawValue()).toEqual({ name: 'Inventory', description: 'Description', count_type: 'application' });
 		component.form.controls.name.setValue('Unique');
 		component.save();
 		http.expectOne(url).flush({ ...project, name: 'Unique' });

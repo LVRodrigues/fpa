@@ -22,6 +22,9 @@ describe('ProjectGraphComponent', () => {
 		http.expectOne(req => req.url === url + '/frontiers').flush({ index: 1, pages: 1, items: [
 			{ frontier: 'a', name: 'First', description: null }, { frontier: 'b', name: 'Second', description: null },
 		] });
+		const count = (frontier: string) => ({ count_id: frontier + '-count', frontier, name: 'Initial', stage: 'Stage', count_type: 'application', created_at: '2026-01-01T00:00:00Z', closed_at: null });
+		http.expectOne(url + '/frontiers/a/counts').flush([count('a')]);
+		http.expectOne(url + '/frontiers/b/counts').flush([count('b')]);
 		const file = { id: 'file', name: 'File', description: null, rlrs: [] };
 		http.expectOne(req => req.url === url + '/frontiers/a/functions').flush({ index: 1, pages: 1, items: [{ ALI: file }] });
 		http.expectOne(req => req.url === url + '/frontiers/b/functions').flush({ index: 1, pages: 1, items: [

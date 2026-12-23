@@ -82,4 +82,31 @@ describe('Function point calculations', () => {
 		expect(measureBoundary(boundary, [data('ALI', 1, 1)], [], empiricals).adjusted).toBeNull();
 		expect(estimateEffort(10, empiricals.slice(1))).toBeNull();
 	});
+	it('distinguishes development effort and baseline, and counts enhancement changes at the proper weights', () => {
+		const boundary = { frontier: 'b', name: 'Boundary', description: null };
+		const regular = { ...data('ALI', 1, 1), count_action: 'regular' as const };
+		const added = { ...transaction('EE', 1, 4), count_action: 'added' as const };
+		const changed = { ...data('AIE', 1, 51), count_action: 'changed' as const, previous_points: 5 };
+		const deleted = { ...transaction('SE', 1, 5), count_action: 'deleted' as const };
+		const conversion = { ...transaction('CE', 1, 5), count_action: 'conversion' as const };
+		const enhancement = measureBoundary(boundary, [regular, added, changed, deleted, conversion], [], [], 'enhancement');
+		expect(enhancement.unadjusted).toBe(17);
+		expect(enhancement.breakdown?.baselineBefore).toBe(16);
+		expect(enhancement.breakdown?.baselineAfter).toBe(17);
+		const development = measureBoundary(boundary, [regular, added, conversion], [], [], 'development');
+		expect(development.unadjusted).toBe(13);
+		expect(development.breakdown?.baselineAfter).toBe(10);
+		expect(measureBoundary(boundary, [regular], [], [], 'application').unadjusted).toBe(7);
+	});
+
+	it('excludes unchanged functions from enhancement effort while preserving incomplete baseline status', () => {
+		const boundary = { frontier: 'b', name: 'Boundary', description: null };
+		const unchanged = { ...transaction('CE', 1), count_action: 'regular' as const };
+		const added = { ...transaction('EE', 1, 4), count_action: 'added' as const };
+		const result = measureBoundary(boundary, [unchanged, added], [], [], 'enhancement');
+		expect(result.unadjusted).toBe(3);
+		expect(result.breakdown?.baselineAfter).toBeNull();
+		expect(result.incomplete).toBe(0);
+	});
+
 });

@@ -191,14 +191,27 @@ pub async fn create(
         }
     };
 
+    let project = model::projects::Entity::find_by_id(project)
+        .one(&db)
+        .await?
+        .ok_or(Error::NotFound)?;
+    let count = super::counts::initial(&frontier, project.count_type, &db).await?;
     trace!("Adding factors to the new Frontier.");
-    match add_factors(&db, frontier.frontier.clone(), ctx.tenant().clone()).await {
+    match add_factors(&db, frontier.frontier, count.count_id, *ctx.tenant()).await {
         Ok(_) => (),
         Err(_) => return Err(Error::ProjectFactorCreate),
     };
 
     trace!("Adding empiricals to the new Frontier.");
-    match add_empiricals(&db, frontier.frontier.clone(), ctx.tenant().clone(), config).await {
+    match add_empiricals(
+        &db,
+        frontier.frontier,
+        count.count_id,
+        *ctx.tenant(),
+        config,
+    )
+    .await
+    {
         Ok(_) => (),
         Err(_) => return Err(Error::ProjectEmpiricalCreate),
     };
@@ -233,10 +246,16 @@ pub async fn create(
     Ok((StatusCode::CREATED, header, Json(frontier)))
 }
 
-async fn add_factors(db: &DatabaseTransaction, frontier: Uuid, tenant: Uuid) -> Result<(), DbErr> {
+pub(crate) async fn add_factors(
+    db: &DatabaseTransaction,
+    frontier: Uuid,
+    count_id: Uuid,
+    tenant: Uuid,
+) -> Result<(), DbErr> {
     for factor_type in FactorType::iter() {
         let factor = factors::ActiveModel {
             frontier: Set(frontier),
+            count_id: Set(count_id),
             tenant: Set(tenant),
             factor: Set(factor_type),
             influence: Set(InfluenceType::Absent),
@@ -246,14 +265,16 @@ async fn add_factors(db: &DatabaseTransaction, frontier: Uuid, tenant: Uuid) -> 
     Ok(())
 }
 
-async fn add_empiricals(
+pub(crate) async fn add_empiricals(
     db: &DatabaseTransaction,
     frontier: Uuid,
+    count_id: Uuid,
     tenant: Uuid,
     config: &Configuration,
 ) -> Result<(), DbErr> {
     let coordination = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Coordination),
         value: Set(config.empiricals.coordination),
@@ -262,6 +283,7 @@ async fn add_empiricals(
 
     let deployment = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Deployment),
         value: Set(config.empiricals.deployment),
@@ -270,6 +292,7 @@ async fn add_empiricals(
 
     let planning = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Planning),
         value: Set(config.empiricals.planning),
@@ -278,6 +301,7 @@ async fn add_empiricals(
 
     let productivity = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Productivity),
         value: Set(config.empiricals.productivity),
@@ -286,6 +310,7 @@ async fn add_empiricals(
 
     let testing = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Testing),
         value: Set(config.empiricals.testing),
@@ -409,6 +434,15 @@ pub async fn remove(
         None => return Err(Error::NotFound),
     };
 
+    if model::frontier_counts::Entity::find()
+        .filter(model::frontier_counts::Column::Frontier.eq(frontier))
+        .filter(model::frontier_counts::Column::ClosedAt.is_not_null())
+        .count(&db)
+        .await?
+        > 0
+    {
+        return Err(Error::FrontierConstraints);
+    }
     match data.delete(&db).await {
         Ok(v) => {
             if v.rows_affected != 1 {

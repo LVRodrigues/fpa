@@ -9,6 +9,8 @@ export interface FunctionDeleteDialogData {
 	projectId: string;
 	boundaryId: string;
 	record: FunctionRecord;
+	countId?: string;
+	baselineRemoval?: boolean;
 }
 
 @Component({
@@ -34,7 +36,7 @@ export class FunctionDeleteDialogComponent {
 		this.error.set('');
 		this.deleting.set(true);
 		this.dialogRef.disableClose = true;
-		this.service.remove(this.data.projectId, this.data.boundaryId, this.data.record.id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+		this.service.remove(this.data.projectId, this.data.boundaryId, this.data.record.id, this.data.countId).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
 			next: () => this.dialogRef.close(true),
 			error: (response: HttpErrorResponse) => {
 				this.deleting.set(false);

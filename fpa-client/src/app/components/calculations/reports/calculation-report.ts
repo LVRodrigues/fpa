@@ -2,14 +2,17 @@ import type { Content, TableCell, TDocumentDefinitions } from 'pdfmake/interface
 import { APP_AUTHOR, APP_TITLE } from '../../../app-identity';
 import { empiricalLabels } from '../../../services/adjustments.service';
 import type { Boundary } from '../../../services/boundaries.service';
-import { BoundaryMeasurement, complexityLabels, consolidateBoundaries } from '../../../services/function-points';
-import type { Project } from '../../../services/projects.service';
+import { BoundaryMeasurement, complexityLabels, consolidateBoundaries, CountBreakdown, countBreakdownKeys, countBreakdownLabels, countContribution } from '../../../services/function-points';
+import { CountType, countTypeLabels, Project } from '../../../services/projects.service';
+import { countName, countStage } from '../../../services/counts.service';
+import { countActionLabels } from '../../../services/functions.service';
 import { barWidth, effortBreakdown, effortComparison, summarizeEffort } from '../effort-charts/effort-chart-data';
 
 export interface CalculationReportData {
 	project: Project;
 	boundary?: Boundary;
 	measurements: BoundaryMeasurement[];
+	countType?: CountType;
 }
 
 export interface ReportImages {
@@ -66,7 +69,9 @@ function safeFilename(value: string): string {
 
 export function reportFilename(data: CalculationReportData): string {
 	const prefix = data.boundary ? $localize`:@@pdfBoundaryFilename:boundary-report` : $localize`:@@pdfProjectFilename:project-report`;
-	const names = data.boundary ? data.project.name + ' - ' + data.boundary.name : data.project.name;
+	const count = data.measurements[0]?.count;
+	const scope = data.boundary ? data.project.name + ' - ' + data.boundary.name : data.project.name;
+	const names = count ? scope + ' - ' + (data.boundary ? countName(count) : `${countTypeLabels[count.count_type]} - ${countStage(count)}`) : scope;
 	return `${prefix} - ${safeFilename(names)}.pdf`;
 }
 
@@ -79,6 +84,11 @@ function table(headers: string[], widths: (number | '*' | 'auto')[], rows: Table
 		layout: 'lightHorizontalLines',
 		margin: [0, 4, 0, 12],
 	};
+}
+
+function countDetails(type: CountType, breakdown: CountBreakdown): Content[] {
+	const keys = countBreakdownKeys(type);
+	return keys.length ? [heading($localize`:@@countBreakdown:Count breakdown`), table([$localize`:@@countAction:Function action`, $localize`:@@functionPoints:Function points`], ['*', 90], keys.map(key => [countBreakdownLabels[key], { text: breakdown[key]?.toString() ?? '—', alignment: 'right' }]))] : [];
 }
 
 function heading(text: string): Content {
@@ -145,15 +155,22 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 	const number = (value: number | null) => value === null ? '—' : decimal.format(value);
 	const multiplier = (value: number | null) => value === null ? '—' : ratio.format(value);
 	const summary = consolidateBoundaries(data.measurements);
+	const countType = data.countType ?? data.measurements[0]?.countType ?? data.project.count_type ?? 'application';
+	const selectedCount = data.measurements[0]?.count;
+	const countDetailsText = (result: BoundaryMeasurement) => result.count ? `${$localize`:@@countName:Count name`}: ${countName(result.count)} · ${$localize`:@@countStage:Stage`}: ${countStage(result.count)} · ${new Intl.DateTimeFormat(language, { dateStyle: 'medium' }).format(new Date(result.count.created_at))}` : '';
 	const title = reportTitle(data);
 	const content: Content[] = [
 		{ text: title, style: 'title' },
 		{ text: `${labels.project}: ${data.project.name}`, style: 'identity' },
+		{ text: `${$localize`:@@countType:Count type`}: ${countTypeLabels[countType]}`, style: 'caption' },
 	];
 	if (data.project.description) content.push({ text: data.project.description, color: MUTED, margin: [0, 0, 0, 5] });
 	if (data.boundary) {
 		content.push({ text: `${labels.boundary}: ${data.boundary.name}`, style: 'identity' });
 		if (data.boundary.description) content.push({ text: data.boundary.description, color: MUTED });
+	}
+	if (selectedCount) {
+		content.push({ text: data.boundary ? countDetailsText(data.measurements[0]) : `${$localize`:@@countStage:Stage`}: ${countStage(selectedCount)}`, style: 'identity' });
 	}
 	content.push({ text: `${labels.generated}: ${date}`, style: 'caption', margin: [0, 5, 0, 12] });
 	content.push(heading(labels.summary));
@@ -166,6 +183,8 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 		metrics.splice(1, 0, { label: labels.multiplier, value: multiplier(data.measurements[0].multiplier) });
 	}
 	content.push(metricRow(metrics));
+	content.push(...countDetails(countType, summary.breakdown));
+	if (countType !== 'application') content.push({ text: $localize`:@@registeredBaselineHelp:Baseline totals represent the functions registered in this scope, including unchanged functions where applicable.`, style: 'caption' });
 	if (summary.incomplete) content.push({ text: partialMeasurement(summary.incomplete, summary.countedPoints), style: 'notice' });
 
 	const effort = summarizeEffort(data.measurements);
@@ -203,6 +222,7 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 	for (const result of data.measurements) {
 		if (!data.boundary) {
 			content.push({ text: result.boundary.name, style: 'title', pageBreak: 'before' });
+			if (result.count) content.push({ text: countDetailsText(result), style: 'identity' });
 			if (result.boundary.description) content.push({ text: result.boundary.description, color: MUTED, margin: [0, 0, 0, 8] });
 			content.push(metricRow([
 				{ label: labels.unadjusted, value: number(result.unadjusted) },
@@ -210,7 +230,12 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 				{ label: labels.adjusted, value: number(result.adjusted) },
 				{ label: labels.effort, value: number(result.effort?.total ?? null) },
 			]));
+			if (result.breakdown) content.push(...countDetails(countType, result.breakdown));
 			if (result.incomplete) content.push({ text: partialMeasurement(result.incomplete, result.countedPoints), style: 'notice' });
+		}
+		if (result.count?.reconciled_at && result.count.original_result) {
+			const original = result.count.original_result.unadjusted;
+			content.push({ text: $localize`:@@pdfReconciledOriginalResult:Reconciled with the baseline. Original recorded value: ${number(original)}:points: FP.`, style: 'notice' });
 		}
 		if (result.multiplier === null) content.push({ text: labels.missingFactors, style: 'notice' });
 		if (result.effort) {
@@ -232,10 +257,12 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 			content.push({ text: labels.noFunctions, style: 'caption' });
 			continue;
 		}
-		content.push(table([labels.function, labels.type, 'DER', 'RLR / ALR', labels.complexity, labels.points],
-			['*', 42, 34, 57, 70, 60], result.functions.map(item => [
+		content.push(table([labels.function, labels.type, 'DER', 'RLR / ALR', labels.complexity, labels.points, ...(countType === 'application' ? [] : [$localize`:@@countContribution:Counted FP`])],
+			['*', 35, 30, 48, 56, 52, ...(countType === 'application' ? [] : [54])], result.functions.map(item => [
 				{ stack: [
 					{ text: item.function.name, bold: true },
+					...(countType !== 'application' ? [{ text: countActionLabels[item.function.count_action ?? 'regular'], fontSize: 9, color: MUTED }] : []),
+					...(item.function.previous_points != null ? [{ text: `${$localize`:@@previousFunctionPoints:Function points before change`}: ${item.function.previous_points}`, fontSize: 8, color: MUTED }] : []),
 					...(item.function.description ? [{ text: item.function.description, color: MUTED, fontSize: 9 }] : []),
 				] },
 				item.function.type,
@@ -243,6 +270,7 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 				{ text: number(item.referenceCount), alignment: 'right' },
 				item.complexity ? complexityLabels[item.complexity] : '—',
 				{ text: number(item.points), alignment: 'right' },
+				...(countType === 'application' ? [] : [{ text: number(countContribution(item, countType)), alignment: 'right' as const }]),
 			])));
 	}
 	if (!data.measurements.length) content.push({ text: labels.noBoundaries, style: 'caption' });

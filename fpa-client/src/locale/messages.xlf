@@ -40,19 +40,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">9,10</context>
+          <context context-type="linenumber">31,32</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">119,120</context>
+          <context context-type="linenumber">141,142</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">55,57</context>
+          <context context-type="linenumber">79,81</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">64,65</context>
+          <context context-type="linenumber">88,89</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
@@ -107,19 +107,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">14</context>
+          <context context-type="linenumber">36</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">71</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="enableFactorsInBoundary" datatype="html">
-        <source>Enable this group in the boundary settings to apply it to calculations.</source>
+        <source>Enable this group in the count settings to apply it to calculations.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/adjustments-dialog/adjustments-dialog.component.html</context>
           <context context-type="linenumber">26,28</context>
@@ -165,12 +165,20 @@
           <context context-type="linenumber">39,40</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">33,34</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/finalize-count-dialog.component.ts</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
-          <context context-type="linenumber">14,15</context>
+          <context context-type="linenumber">17,18</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">224,225</context>
+          <context context-type="linenumber">263,264</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
@@ -178,7 +186,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
-          <context context-type="linenumber">32,33</context>
+          <context context-type="linenumber">40,41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectSaving" datatype="html">
@@ -193,11 +201,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">227,228</context>
+          <context context-type="linenumber">266,267</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
-          <context context-type="linenumber">35,36</context>
+          <context context-type="linenumber">43,44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="saveProjectChanges" datatype="html">
@@ -211,12 +219,16 @@
           <context context-type="linenumber">44,46</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">34,36</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">229,231</context>
+          <context context-type="linenumber">268,270</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
-          <context context-type="linenumber">37,39</context>
+          <context context-type="linenumber">45,47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="backToProjects" datatype="html">
@@ -275,7 +287,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">41,42</context>
+          <context context-type="linenumber">65,66</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
@@ -359,11 +371,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">74,77</context>
+          <context context-type="linenumber">116,119</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">53</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
@@ -393,19 +405,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">67,68</context>
+          <context context-type="linenumber">89,90</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">97,98</context>
+          <context context-type="linenumber">119,120</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">204,205</context>
+          <context context-type="linenumber">239,240</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">82,83</context>
+          <context context-type="linenumber">106,107</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
@@ -424,7 +436,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">86,88</context>
+          <context context-type="linenumber">110,112</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
@@ -451,6 +463,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.html</context>
           <context context-type="linenumber">106</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">38,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editBoundary" datatype="html">
@@ -486,11 +502,11 @@
         <source>This project no longer exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
-          <context context-type="linenumber">78</context>
+          <context context-type="linenumber">80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
-          <context context-type="linenumber">91</context>
+          <context context-type="linenumber">93</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.ts</context>
@@ -498,56 +514,63 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.ts</context>
-          <context context-type="linenumber">56</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selectedProjectLoadError" datatype="html">
         <source>Could not load the selected project. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
-          <context context-type="linenumber">92</context>
+          <context context-type="linenumber">94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editBoundaryNamed" datatype="html">
         <source>Edit <x id="name" equiv-text="boundary.name"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
-          <context context-type="linenumber">120</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="deleteBoundaryNamed" datatype="html">
         <source>Delete <x id="name" equiv-text="boundary.name"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
-          <context context-type="linenumber">124</context>
+          <context context-type="linenumber">126</context>
         </context-group>
       </trans-unit>
       <trans-unit id="boundaryUpdated" datatype="html">
         <source>Boundary updated.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
-          <context context-type="linenumber">140</context>
+          <context context-type="linenumber">142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="boundaryCreated" datatype="html">
         <source>Boundary created.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
-          <context context-type="linenumber">141</context>
+          <context context-type="linenumber">143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLoadError" datatype="html">
+        <source>Could not load the counts.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
+          <context context-type="linenumber">156</context>
         </context-group>
       </trans-unit>
       <trans-unit id="adjustmentsSaved" datatype="html">
         <source>Adjustment factors saved.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
-          <context context-type="linenumber">164</context>
+          <context context-type="linenumber">168</context>
         </context-group>
       </trans-unit>
       <trans-unit id="boundaryDeleted" datatype="html">
         <source>Boundary deleted.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
-          <context context-type="linenumber">189</context>
+          <context context-type="linenumber">193</context>
         </context-group>
       </trans-unit>
       <trans-unit id="confirmDeleteBoundary" datatype="html">
@@ -565,7 +588,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
-          <context context-type="linenumber">17,19</context>
+          <context context-type="linenumber">20,22</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
@@ -609,11 +632,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">49</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">250</context>
+          <context context-type="linenumber">282</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.ts</context>
@@ -621,7 +644,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="boundaryDeleteError" datatype="html">
@@ -650,11 +673,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">63,65</context>
+          <context context-type="linenumber">85,87</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">93,95</context>
+          <context context-type="linenumber">115,117</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
@@ -662,7 +685,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="boundaryCalculationFactors" datatype="html">
-        <source>Calculation factors</source>
+        <source>Default calculation factors</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.html</context>
           <context context-type="linenumber">27,28</context>
@@ -683,7 +706,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="boundaryFactorsHelp" datatype="html">
-        <source>Set the individual values in the boundary adjustment factors dialog. Disabling a group preserves its values.</source>
+        <source>These defaults are used for new counts. Set the individual values and enable factors within each count.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.html</context>
           <context context-type="linenumber">30,33</context>
@@ -717,124 +740,167 @@
           <context context-type="linenumber">1,2</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="consolidationScope" datatype="html">
+        <source>Count type and stage</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countCoverage" datatype="html">
+        <source>Consolidating <x id="INTERPOLATION" equiv-text="{{ selectedCounts().length }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ countSets().length }}"/> boundaries with the selected type and stage.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">23,26</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="calculationsLoading" datatype="html">
         <source>Calculating all functions…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">6,8</context>
+          <context context-type="linenumber">28,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="calculationsError" datatype="html">
         <source>Could not load the data for calculation.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">8,9</context>
+          <context context-type="linenumber">30,31</context>
         </context-group>
       </trans-unit>
       <trans-unit id="unadjustedPoints" datatype="html">
         <source>Unadjusted function points</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">12</context>
+          <context context-type="linenumber">34</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">33</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">28</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="adjustedPoints" datatype="html">
-        <source>Adjusted function points</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">16</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">35</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">29</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="estimatedEffort" datatype="html">
-        <source>Estimated effort (hours)</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">17</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">70</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
           <context context-type="linenumber">31</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="adjustedPoints" datatype="html">
+        <source>Adjusted function points</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">38</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="estimatedEffort" datatype="html">
+        <source>Estimated effort (hours)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countBreakdown" datatype="html">
+        <source>Count breakdown</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">42,44</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registeredBaselineHelp" datatype="html">
+        <source>Baseline totals represent the functions registered in this scope, including unchanged functions where applicable.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">48,50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">187</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reconciledOriginalResult" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ result.boundary.name }}"/>: reconciled with the baseline. Original recorded value: <x id="INTERPOLATION_1" equiv-text="{{ original.unadjusted ?? &apos;—&apos; }}"/> FP.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">52,56</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="calculationIncomplete" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ summary().incomplete }}"/> functions need DER or RLR information. <x id="INTERPOLATION_1" equiv-text="{{ summary().countedPoints }}"/> function points have been counted so far.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">20,22</context>
+          <context context-type="linenumber">57,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="effortCoverage" datatype="html">
         <source>Effort enabled in <x id="INTERPOLATION" equiv-text="{{ summary().effortBoundaries }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ measurements().length }}"/> boundaries.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">23,25</context>
+          <context context-type="linenumber">60,62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="missingAdjustmentFactors" datatype="html">
         <source>Complete the methodological factors to calculate adjusted points.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">40,42</context>
+          <context context-type="linenumber">82,84</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="effortBreakdown" datatype="html">
         <source>Effort breakdown</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">44,45</context>
+          <context context-type="linenumber">86,87</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="productivityHoursPerPoint" datatype="html">
         <source>Productivity (hours/FP)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">46,47</context>
+          <context context-type="linenumber">88,89</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="baseEffort" datatype="html">
         <source>Base effort (hours)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="empiricalPlanning" datatype="html">
         <source>Planning</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">90</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/adjustments.service.ts</context>
@@ -845,7 +911,7 @@
         <source>Coordination</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">91</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/adjustments.service.ts</context>
@@ -856,7 +922,7 @@
         <source>Testing</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">92</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/adjustments.service.ts</context>
@@ -867,7 +933,7 @@
         <source>Deployment</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">51</context>
+          <context context-type="linenumber">93</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/adjustments.service.ts</context>
@@ -878,82 +944,29 @@
         <source>Complete the empirical factors to estimate effort.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">55,57</context>
+          <context context-type="linenumber">97,99</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionMeasurements" datatype="html">
         <source>Function measurements</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">58,59</context>
+          <context context-type="linenumber">100,101</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="menuFunction" datatype="html">
         <source>Function</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">61</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">45</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">80,81</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="functionType" datatype="html">
-        <source>Function type</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">61</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">46</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">12,13</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">33,34</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">81,82</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="complexityTitle" datatype="html">
-        <source>Complexity</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">61</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">47</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">84,85</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="functionPoints" datatype="html">
-        <source>Function points</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">61,62</context>
+          <context context-type="linenumber">103</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
@@ -961,22 +974,105 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">85,86</context>
+          <context context-type="linenumber">104,105</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="noFunctions" datatype="html">
-        <source>No functions in this boundary yet.</source>
+      <trans-unit id="functionType" datatype="html">
+        <source>Function type</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">66,68</context>
+          <context context-type="linenumber">103</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
           <context context-type="linenumber">49</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">72,75</context>
+          <context context-type="linenumber">57,58</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">105,106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="complexityTitle" datatype="html">
+        <source>Complexity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">108,109</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="functionPoints" datatype="html">
+        <source>Function points</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">103</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">51</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">109,110</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countContribution" datatype="html">
+        <source>Counted FP</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">103,104</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">260</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="previousFunctionPoints" datatype="html">
+        <source>Function points before change</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">106</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">265</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="noFunctions" datatype="html">
+        <source>No functions in this boundary yet.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">108,110</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">52</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">96,99</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
@@ -987,28 +1083,28 @@
         <source>Could not generate the PDF report. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">80,82</context>
+          <context context-type="linenumber">122,124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfGenerating" datatype="html">
         <source>Generating PDF…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">84,86</context>
+          <context context-type="linenumber">126,128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfExport" datatype="html">
         <source>Export PDF</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">86,89</context>
+          <context context-type="linenumber">128,131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="closeCalculations" datatype="html">
         <source>Close</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
-          <context context-type="linenumber">89,91</context>
+          <context context-type="linenumber">131,133</context>
         </context-group>
       </trans-unit>
       <trans-unit id="effortDevelopment" datatype="html">
@@ -1026,7 +1122,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="graphBoundaryFilter" datatype="html">
@@ -1037,7 +1133,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">28</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/project-graph/project-graph.component.html</context>
@@ -1070,7 +1166,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="effortDistribution" datatype="html">
@@ -1102,7 +1198,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="effortEstimatePending" datatype="html">
@@ -1113,7 +1209,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="effortEstimateDisabled" datatype="html">
@@ -1124,28 +1220,28 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfProjectReport" datatype="html">
         <source>Project report</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfBoundaryReport" datatype="html">
         <source>Boundary report</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectName" datatype="html">
         <source>Project</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">27</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
@@ -1156,70 +1252,125 @@
         <source>Generated on</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">26</context>
+          <context context-type="linenumber">29</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfSummary" datatype="html">
         <source>Calculation summary</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfActivity" datatype="html">
         <source>Activity</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfHours" datatype="html">
         <source>Hours</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfShare" datatype="html">
         <source>Share</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfBoundaryFilename" datatype="html">
         <source>boundary-report</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfProjectFilename" datatype="html">
         <source>project-report</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countAction" datatype="html">
+        <source>Function action</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">38,39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfIncompleteMeasurement" datatype="html">
         <source><x id="incomplete" equiv-text="incomplete"/> functions need DER or RLR information. <x id="points" equiv-text="countedPoints"/> function points have been counted so far.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">113</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfEffortCoverage" datatype="html">
         <source>Estimates available for <x id="estimated" equiv-text="estimated"/> of <x id="count" equiv-text="count"/> boundaries. Pending (<x id="pending" equiv-text="pending"/>) and disabled (<x id="disabled" equiv-text="disabled"/>).</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countName" datatype="html">
+        <source>Count name</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countStage" datatype="html">
+        <source>Stage</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">173</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countType" datatype="html">
+        <source>Count type</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">165</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pdfReconciledOriginalResult" datatype="html">
+        <source>Reconciled with the baseline. Original recorded value: <x id="points" equiv-text="number(original)"/> FP.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">238</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pdfPageNumber" datatype="html">
         <source>Page <x id="page" equiv-text="page"/> of <x id="pages" equiv-text="pages"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
-          <context context-type="linenumber">277</context>
+          <context context-type="linenumber">305</context>
         </context-group>
       </trans-unit>
       <trans-unit id="companyLogoAlt" datatype="html">
@@ -1236,6 +1387,99 @@
           <context context-type="linenumber">1,2</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="editCount" datatype="html">
+        <source>Edit count</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="newCount" datatype="html">
+        <source>New count</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">1,2</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="copyBaseline" datatype="html">
+        <source>Reuse finalized baseline</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="emptyCount" datatype="html">
+        <source>Start empty</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="copyBaselineHelp" datatype="html">
+        <source>The new count copies retained functions and factors from the finalized source. Operations start as existing functions.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countUseAdjustment" datatype="html">
+        <source>Apply methodological adjustment factors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countUseEmpirical" datatype="html">
+        <source>Estimate effort using empirical factors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countSaveError" datatype="html">
+        <source>Could not save the count. Check the count type, source and function references.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.ts</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="finalizeCount" datatype="html">
+        <source>Finalize count</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/finalize-count-dialog.component.ts</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/finalize-count-dialog.component.ts</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">44,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="finalizeCountHelp" datatype="html">
+        <source>Finalization preserves the measured functions and factors for historical comparison. This count becomes read-only.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/finalize-count-dialog.component.ts</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registerFunctionRemoval" datatype="html">
+        <source>Register function removal</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="deleteFunction" datatype="html">
         <source>Delete function</source>
         <context-group purpose="location">
@@ -1244,28 +1488,42 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">101</context>
+          <context context-type="linenumber">125</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="confirmBaselineRemoval" datatype="html">
+        <source>Remove <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ data.record.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> from the new baseline? The original function and its points will be preserved as a deletion in this enhancement count.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">5,6</context>
         </context-group>
       </trans-unit>
       <trans-unit id="confirmDeleteFunction" datatype="html">
         <source>Delete <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ data.record.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>? This action cannot be undone.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
-          <context context-type="linenumber">4,5</context>
+          <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="deleteDataFunctionReferences" datatype="html">
         <source>Logical records, data elements and references to this function in transactional functions will also be removed.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
-          <context context-type="linenumber">6,9</context>
+          <context context-type="linenumber">8,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="baselineRemovalReferences" datatype="html">
+        <source>Transactions referencing this file may need to be reviewed and will be compared with the baseline.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">10,12</context>
         </context-group>
       </trans-unit>
       <trans-unit id="deleteProjectAction" datatype="html">
         <source>Delete</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
-          <context context-type="linenumber">19,22</context>
+          <context context-type="linenumber">22,25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
@@ -1276,25 +1534,25 @@
         <source>This function has related records and cannot be deleted.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionNotFound" datatype="html">
         <source>This function no longer exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">47</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">246</context>
+          <context context-type="linenumber">278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionDeleteError" datatype="html">
         <source>Could not delete the function. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editFunction" datatype="html">
@@ -1305,7 +1563,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">100</context>
+          <context context-type="linenumber">124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addFunction" datatype="html">
@@ -1327,7 +1585,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">28,29</context>
+          <context context-type="linenumber">52,53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="requiredResourceName" datatype="html">
@@ -1338,283 +1596,340 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">61,62</context>
+          <context context-type="linenumber">83,84</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">91,92</context>
+          <context context-type="linenumber">113,114</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">200,202</context>
+          <context context-type="linenumber">235,237</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="automaticCountComparison" datatype="html">
+        <source>The baseline identifies added, deleted and structurally changed functions automatically. Mark a function as changed when its processing logic changed without a difference in its fields or references.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">36,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="changedFunctionHelp" datatype="html">
+        <source>Register the function as it will be after the change, and enter its previous point value.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">50,51</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deletedFunctionHelp" datatype="html">
+        <source>Register the function as it existed before deletion. Its points contribute to the enhancement count.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">52,54</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countScopeInvalid" datatype="html">
+        <source>Check the count action and previous function points.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">54,57</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="logicalRecords" datatype="html">
         <source>Referenced logical records (RLR)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">38,39</context>
+          <context context-type="linenumber">60,61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addLogicalRecord" datatype="html">
         <source>Add record</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">40,42</context>
+          <context context-type="linenumber">62,64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noLogicalRecords" datatype="html">
         <source>No logical records added.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">44,46</context>
+          <context context-type="linenumber">66,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duplicateLogicalRecords" datatype="html">
         <source>Logical record names must be unique within this function.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">47,49</context>
+          <context context-type="linenumber">69,71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="logicalRecordNumber" datatype="html">
         <source>Record <x id="INTERPOLATION" equiv-text="{{ i + 1 }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">52,53</context>
+          <context context-type="linenumber">74,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="removeLogicalRecord" datatype="html">
         <source>Remove record</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="logicalRecordName" datatype="html">
         <source>Record name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">58,59</context>
+          <context context-type="linenumber">80,81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dataElements" datatype="html">
         <source>Data element references (DER)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">73,74</context>
+          <context context-type="linenumber">95,96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addDataElement" datatype="html">
         <source>Add element</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">75,77</context>
+          <context context-type="linenumber">97,99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noDataElements" datatype="html">
         <source>No data elements added.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">79,81</context>
+          <context context-type="linenumber">101,103</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">171,173</context>
+          <context context-type="linenumber">206,208</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duplicateDataElements" datatype="html">
         <source>Data element names must be unique within this record.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">82,84</context>
+          <context context-type="linenumber">104,106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dataElementName" datatype="html">
         <source>Element name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">88,89</context>
+          <context context-type="linenumber">110,111</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">197,198</context>
+          <context context-type="linenumber">232,233</context>
         </context-group>
       </trans-unit>
       <trans-unit id="removeDataElement" datatype="html">
         <source>Remove element</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">102</context>
+          <context context-type="linenumber">124</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">156</context>
+          <context context-type="linenumber">185</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">209</context>
+          <context context-type="linenumber">248</context>
         </context-group>
       </trans-unit>
       <trans-unit id="logicalFileReferences" datatype="html">
         <source>Referenced logical files (ALR)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">112,113</context>
+          <context context-type="linenumber">134,135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selectedReferences" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ form.controls.alrs.value.length }}"/> selected</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">113,114</context>
+          <context context-type="linenumber">135,136</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadingDataFunctions" datatype="html">
         <source>Loading data functions…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">116,117</context>
+          <context context-type="linenumber">138,139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dataFunctionsLoadError" datatype="html">
         <source>Could not load data functions.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">118,119</context>
+          <context context-type="linenumber">140,141</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noDataFunctions" datatype="html">
         <source>No data functions are available in this boundary.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">121,123</context>
+          <context context-type="linenumber">143,145</context>
         </context-group>
       </trans-unit>
       <trans-unit id="searchDataFunctions" datatype="html">
         <source>Search data functions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">124,125</context>
+          <context context-type="linenumber">146,147</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noMatchingDataFunctions" datatype="html">
         <source>No data functions match your search.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">133,137</context>
+          <context context-type="linenumber">155,159</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDers" datatype="html">
         <source>Transaction data elements (DER)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">141,142</context>
+          <context context-type="linenumber">163,164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDerTotal" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ derTotal() }}"/> DER</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">142,143</context>
+          <context context-type="linenumber">164,165</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDerSelectionHelp" datatype="html">
         <source>Select only the distinct elements that cross the application boundary during this transaction.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">144,146</context>
+          <context context-type="linenumber">166,167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="derLogicalKeyHelp" datatype="html">
+        <source>Elements with the same logical name are counted once across files and specific elements. Use a logical identifier to distinguish different information with the same name or group aliases of the same information.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">167,168</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="duplicateDerGroups" datatype="html">
+        <source>Repeated logical elements counted once</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">170,171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="legacyDerCountHelp" datatype="html">
         <source>Previously recorded count: <x id="INTERPOLATION" equiv-text="{{ legacyDerCount }}"/> DER. Identify the individual elements to replace it with an automatic count.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">146,148</context>
+          <context context-type="linenumber">175,177</context>
         </context-group>
       </trans-unit>
       <trans-unit id="staleDerHelp" datatype="html">
         <source>Some previously selected elements no longer exist in the referenced files. Remove them and select their replacements before saving.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">151,152</context>
+          <context context-type="linenumber">180,181</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="derLogicalKey" datatype="html">
+        <source>Logical identifier (optional)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">201,202</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">243,244</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noReferencedDers" datatype="html">
         <source>No data elements are available in this file.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">175,178</context>
+          <context context-type="linenumber">210,213</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selectFileForDers" datatype="html">
         <source>Select a referenced logical file above to see its DERs.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">179,182</context>
+          <context context-type="linenumber">214,217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="specificTransactionDers" datatype="html">
         <source>Specific transaction DERs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">183,184</context>
+          <context context-type="linenumber">218,219</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addSpecificDer" datatype="html">
         <source>Add specific DER</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">185,187</context>
+          <context context-type="linenumber">220,222</context>
         </context-group>
       </trans-unit>
       <trans-unit id="specificDerHelp" datatype="html">
         <source>Include additional inputs, calculated outputs, control actions or response messages according to the counting rules.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">188,189</context>
+          <context context-type="linenumber">223,224</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duplicateSpecificDers" datatype="html">
         <source>Specific DER names must be unique.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">191,193</context>
+          <context context-type="linenumber">226,228</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDerRequired" datatype="html">
         <source>Select or add at least one DER.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">214,218</context>
+          <context context-type="linenumber">253,257</context>
         </context-group>
       </trans-unit>
       <trans-unit id="createFunction" datatype="html">
         <source>Create function</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">231,234</context>
+          <context context-type="linenumber">270,273</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionSaveConflict" datatype="html">
         <source>A function or reference with this name already exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">244</context>
+          <context context-type="linenumber">276</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDerSaveError" datatype="html">
         <source>Check the selected and specific DERs; the referenced fields must still exist.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">248</context>
+          <context context-type="linenumber">280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionSaveError" datatype="html">
         <source>Could not save the function. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">252</context>
+          <context context-type="linenumber">284</context>
         </context-group>
       </trans-unit>
       <trans-unit id="backToBoundaries" datatype="html">
@@ -1639,131 +1954,173 @@
           <context context-type="linenumber">29,31</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="frontierCount" datatype="html">
+        <source>Frontier count</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countFinalizedOn" datatype="html">
+        <source>Finalized on <x id="INTERPOLATION" equiv-text="{{ count.closed_at | date:&apos;mediumDate&apos; }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">40,41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countReconciledOn" datatype="html">
+        <source>Reconciled on <x id="INTERPOLATION" equiv-text="{{ count.reconciled_at | date:&apos;mediumDate&apos; }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reconcileCount" datatype="html">
+        <source>Reconcile with baseline</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">42,43</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="allFunctionTypes" datatype="html">
         <source>All types</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">35,36</context>
+          <context context-type="linenumber">59,60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="clearFunctionFilters" datatype="html">
         <source>Clear filters</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">43,48</context>
+          <context context-type="linenumber">67,72</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">70,72</context>
+          <context context-type="linenumber">94,96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadingSelectedBoundary" datatype="html">
         <source>Loading boundary…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">51,52</context>
+          <context context-type="linenumber">75,76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadingFunctions" datatype="html">
         <source>Loading functions…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">60,61</context>
+          <context context-type="linenumber">84,85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionsLoadError" datatype="html">
         <source>Could not load functions. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">63,64</context>
+          <context context-type="linenumber">87,88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noMatchingFunctions" datatype="html">
         <source>No functions match your filters.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">69,70</context>
+          <context context-type="linenumber">93,94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionReferences" datatype="html">
         <source>References</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">83,84</context>
+          <context context-type="linenumber">107,108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionPagesLabel" datatype="html">
         <source>Function pages</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
-          <context context-type="linenumber">111</context>
+          <context context-type="linenumber">135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selectedBoundaryNotFound" datatype="html">
         <source>This project or boundary no longer exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">115</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">111</context>
+          <context context-type="linenumber">135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selectedBoundaryLoadError" datatype="html">
         <source>Could not load the selected boundary. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">112</context>
+          <context context-type="linenumber">136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countFinalizeError" datatype="html">
+        <source>Could not finalize the count.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countReconcileError" datatype="html">
+        <source>Could not reconcile the count with its baseline.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">182</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dataFunctionReferenceSummary" datatype="html">
         <source><x id="records" equiv-text="records"/> RLR · <x id="elements" equiv-text="elements"/> DER</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">149</context>
+          <context context-type="linenumber">226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionFunctionReferenceSummary" datatype="html">
         <source><x id="references" equiv-text="record.alrs.length"/> ALR</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">151</context>
+          <context context-type="linenumber">228</context>
         </context-group>
       </trans-unit>
       <trans-unit id="editFunctionNamed" datatype="html">
         <source>Edit <x id="name" equiv-text="record.name"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">155</context>
+          <context context-type="linenumber">232</context>
         </context-group>
       </trans-unit>
       <trans-unit id="deleteFunctionNamed" datatype="html">
         <source>Delete <x id="name" equiv-text="record.name"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">159</context>
+          <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionUpdated" datatype="html">
         <source>Function updated.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">184</context>
+          <context context-type="linenumber">263</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionCreated" datatype="html">
         <source>Function created.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">184</context>
+          <context context-type="linenumber">263</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionDeleted" datatype="html">
         <source>Function deleted.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
-          <context context-type="linenumber">203</context>
+          <context context-type="linenumber">283</context>
         </context-group>
       </trans-unit>
       <trans-unit id="appLogoAlt" datatype="html">
@@ -1809,7 +2166,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="homeDiagramDescription" datatype="html">
-        <source>A project can contain several application boundaries, each with its own functions and optional adjustment and effort factors.</source>
+        <source>A project can contain several application boundaries. Each boundary can have multiple counts with independent types, stages, functions and optional factors. Finalized counts preserve their history.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">5,8</context>
@@ -1844,7 +2201,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="step1-desc" datatype="html">
-        <source>Identify the type of count (application, development or enhancement), the functions included in the scope and each application boundary from the user&apos;s business perspective. The calculator totals the functions registered in each boundary. Specific rules for development and enhancement counts, including conversion, additions, changes and deletions, require separate analysis.</source>
+        <source>Identify the type of count (application, development or enhancement), the functions included in the scope and each application boundary from the user&apos;s business perspective. Choose the count type and stage for each measurement, then classify its functions within the boundary.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">22,24</context>
@@ -1907,14 +2264,14 @@
         </context-group>
       </trans-unit>
       <trans-unit id="homeTransactionDetails" datatype="html">
-        <source>For each transaction, identify the logical files read or maintained (ALR/FTR) and the distinct data elements that cross the boundary. Select the applicable elements from referenced files and add transaction-specific elements as needed.</source>
+        <source>For each transaction, identify the logical files read or maintained (ALR/FTR) and the distinct data elements that cross the boundary. Select applicable elements from referenced files and add transaction-specific elements as needed. The calculator groups repeated logical elements by identifier across all selected files and specific fields.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">39,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeAnalystResponsibility" datatype="html">
-        <source>The analyst is responsible for identifying unique elementary processes, classifying functions and avoiding duplicate counting of the same logical information.</source>
+        <source>The analyst identifies unique elementary processes, classifies functions and confirms the logical identifiers: shared identifiers represent the same information, and distinct identifiers represent different information.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">40,43</context>
@@ -1949,7 +2306,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/function-points.ts</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="complexityAverage" datatype="html">
@@ -1960,7 +2317,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/function-points.ts</context>
-          <context context-type="linenumber">8</context>
+          <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
       <trans-unit id="complexityHigh" datatype="html">
@@ -1971,7 +2328,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/function-points.ts</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeWeightIlf" datatype="html">
@@ -2017,7 +2374,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="step5-desc" datatype="html">
-        <source>Sum the weights of all measured functions in the scope. This is the functional size according to ISO/IEC 20926. The calculator consolidates the totals of the project boundaries.</source>
+        <source>The calculator sums the function point contributions according to each count type and consolidates compatible counts of the same type and stage, selecting one count per boundary. The application count measures the registered functional baseline. A development count includes delivered functions and conversion functions; the baseline excludes conversion. An enhancement count includes added functions, changed functions measured after the change, deleted functions measured before deletion, and conversion functions. When a baseline is reused, the calculator automatically compares the functions and retains deleted functions for measurement.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">65,66</context>
@@ -2038,7 +2395,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="step6-desc" datatype="html">
-        <source>The current IFPUG functional sizing standard uses unadjusted points. For historical or contractual purposes, the calculator also supports the legacy value adjustment factor (VAF), which can be enabled separately for each boundary.</source>
+        <source>The current IFPUG functional sizing standard uses unadjusted points. For historical or contractual purposes, the calculator also supports the legacy value adjustment factor (VAF), which can be enabled separately for each count.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">71,72</context>
@@ -2094,7 +2451,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="homeEffortIntro" datatype="html">
-        <source>The calculator uses a configurable empirical model for each boundary, based on productivity in hours per function point and additional percentages for planning, coordination, testing and deployment.</source>
+        <source>The calculator uses a configurable empirical model for each count, based on productivity in hours per function point and additional percentages for planning, coordination, testing and deployment.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">84,86</context>
@@ -2115,7 +2472,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="homeEffortDetails" datatype="html">
-        <source>The points used are adjusted points when adjustment is enabled, otherwise unadjusted points. Effort is measured in hours, and depends on the empirical rates supplied. At project level, the calculator sums estimates for boundaries with effort estimation enabled once all of those estimates are available.</source>
+        <source>The points used are adjusted points when adjustment is enabled, otherwise unadjusted points. Effort is measured in hours, and depends on the empirical rates supplied. At project level, the calculator sums estimates for the selected compatible counts with effort estimation enabled once all of those estimates are available.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">89,91</context>
@@ -2411,25 +2768,39 @@
           <context context-type="linenumber">15,16</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="projectDefaultCountType" datatype="html">
+        <source>Default count type for new boundaries</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
+          <context context-type="linenumber">27,28</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="createProject" datatype="html">
         <source>Create project</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
-          <context context-type="linenumber">39,42</context>
+          <context context-type="linenumber">47,50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectNameDuplicated" datatype="html">
         <source>A project with this name already exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">58</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countTypeIncompatible" datatype="html">
+        <source>Reclassify functions with actions incompatible with the selected count type before changing it.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.ts</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectSaveError" datatype="html">
         <source>Could not save the project. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadingProjects" datatype="html">
@@ -2478,6 +2849,13 @@
           <context context-type="linenumber">64</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="defaultCountType" datatype="html">
+        <source>Default count type</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="projectPagesLabel" datatype="html">
         <source>Project pages</source>
         <context-group purpose="location">
@@ -2489,35 +2867,35 @@
         <source>Edit <x id="name" equiv-text="project.name"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="deleteProjectNamed" datatype="html">
         <source>Delete <x id="name" equiv-text="project.name"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.ts</context>
-          <context context-type="linenumber">75</context>
+          <context context-type="linenumber">76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectUpdated" datatype="html">
         <source>Project updated.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.ts</context>
-          <context context-type="linenumber">87</context>
+          <context context-type="linenumber">88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectCreatedSuccessfully" datatype="html">
         <source>Project created.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.ts</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectDeleted" datatype="html">
         <source>Project deleted.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="factorDataCommunications" datatype="html">
@@ -2667,39 +3045,102 @@
           <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="initialCount" datatype="html">
+        <source>Initial count</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/counts.service.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="unspecifiedStage" datatype="html">
+        <source>Unspecified stage</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/counts.service.ts</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="baselineBefore" datatype="html">
+        <source>Registered baseline before</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/function-points.ts</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="baselineAfter" datatype="html">
+        <source>Registered baseline after</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/function-points.ts</context>
+          <context context-type="linenumber">90</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionRegular" datatype="html">
+        <source>Existing function</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionAdded" datatype="html">
+        <source>Added</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionChanged" datatype="html">
+        <source>Changed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionDeleted" datatype="html">
+        <source>Deleted</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionConversion" datatype="html">
+        <source>Conversion</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="functionALI" datatype="html">
         <source>Internal Logical File</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/functions.service.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionAIE" datatype="html">
         <source>External Interface File</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/functions.service.ts</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionEE" datatype="html">
         <source>External Input</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/functions.service.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionCE" datatype="html">
         <source>External Inquiry</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/functions.service.ts</context>
-          <context context-type="linenumber">69</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionSE" datatype="html">
         <source>External Output</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/functions.service.ts</context>
-          <context context-type="linenumber">70</context>
+          <context context-type="linenumber">96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="rowsPerPage" datatype="html">
@@ -2762,7 +3203,28 @@
         <source>Referenced data outside the project</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/project-graph.service.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countApplication" datatype="html">
+        <source>Application</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/projects.service.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countDevelopment" datatype="html">
+        <source>Development</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/projects.service.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countEnhancement" datatype="html">
+        <source>Enhancement</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/projects.service.ts</context>
+          <context context-type="linenumber">10</context>
         </context-group>
       </trans-unit>
     </body>

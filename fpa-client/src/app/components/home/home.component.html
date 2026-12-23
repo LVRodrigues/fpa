@@ -2,7 +2,7 @@
     <article class="diagram">
         <img i18n-src="@@homeDiagramSource" src="blocks-diagram-en.dio.svg"
             i18n-alt="@@homeDiagramAlt" alt="Function Point Analysis diagram"/>
-        <p i18n="@@homeDiagramDescription">A project can contain several application boundaries, each with its own functions and optional adjustment and effort factors.</p>
+        <p i18n="@@homeDiagramDescription">A project can contain several application boundaries. Each boundary can have multiple counts with independent types, stages, functions and optional factors. Finalized counts preserve their history.</p>
     </article>
 
     <article class="infos">
@@ -19,7 +19,7 @@
         <ol>
             <li>
                 <b i18n="@@steps1">Define the purpose, scope and application boundaries.</b>
-                <p i18n="@@step1-desc">Identify the type of count (application, development or enhancement), the functions included in the scope and each application boundary from the user's business perspective. The calculator totals the functions registered in each boundary. Specific rules for development and enhancement counts, including conversion, additions, changes and deletions, require separate analysis.</p>
+                <p i18n="@@step1-desc">Identify the type of count (application, development or enhancement), the functions included in the scope and each application boundary from the user's business perspective. Choose the count type and stage for each measurement, then classify its functions within the boundary.</p>
             </li>
             <li>
                 <b i18n="@@step2">Identify data functions.</b>
@@ -36,8 +36,8 @@
                     <li i18n="@@step3-eo"><b>External Output (EO)</b>: an elementary process that presents information outside the boundary and includes additional processing, such as calculating or deriving data, maintaining an ILF or changing application behavior.</li>
                     <li i18n="@@step3-eq"><b>External Inquiry (EQ)</b>: an elementary process that retrieves and presents existing information without deriving data, performing calculations, maintaining an ILF or changing application behavior.</li>
                 </ul>
-                <p i18n="@@homeTransactionDetails">For each transaction, identify the logical files read or maintained (ALR/FTR) and the distinct data elements that cross the boundary. Select the applicable elements from referenced files and add transaction-specific elements as needed.</p>
-                <p i18n="@@homeAnalystResponsibility">The analyst is responsible for identifying unique elementary processes, classifying functions and avoiding duplicate counting of the same logical information.</p>
+                <p i18n="@@homeTransactionDetails">For each transaction, identify the logical files read or maintained (ALR/FTR) and the distinct data elements that cross the boundary. Select applicable elements from referenced files and add transaction-specific elements as needed. The calculator groups repeated logical elements by identifier across all selected files and specific fields.</p>
+                <p i18n="@@homeAnalystResponsibility">The analyst identifies unique elementary processes, classifies functions and confirms the logical identifiers: shared identifiers represent the same information, and distinct identifiers represent different information.</p>
             </li>
             <li>
                 <b i18n="@@step4">Determine complexity and function point weights.</b>
@@ -62,13 +62,13 @@
             </li>
             <li>
                 <b i18n="@@step5">Calculate unadjusted function points (UFP).</b>
-                <p i18n="@@step5-desc">Sum the weights of all measured functions in the scope. This is the functional size according to ISO/IEC 20926. The calculator consolidates the totals of the project boundaries.</p>
+                <p i18n="@@step5-desc">The calculator sums the function point contributions according to each count type and consolidates compatible counts of the same type and stage, selecting one count per boundary. The application count measures the registered functional baseline. A development count includes delivered functions and conversion functions; the baseline excludes conversion. An enhancement count includes added functions, changed functions measured after the change, deleted functions measured before deletion, and conversion functions. When a baseline is reused, the calculator automatically compares the functions and retains deleted functions for measurement.</p>
                 <p i18n="@@step5-note"><i>When required data is missing, the calculator shows the counted points and flags the unavailable final total.</i></p>
             </li>
         </ol>
 
         <h2 i18n="@@step6">Optional value adjustment</h2>
-        <p i18n="@@step6-desc">The current IFPUG functional sizing standard uses unadjusted points. For historical or contractual purposes, the calculator also supports the legacy value adjustment factor (VAF), which can be enabled separately for each boundary.</p>
+        <p i18n="@@step6-desc">The current IFPUG functional sizing standard uses unadjusted points. For historical or contractual purposes, the calculator also supports the legacy value adjustment factor (VAF), which can be enabled separately for each count.</p>
         <blockquote>
             <b i18n="@@afp-formula">AFP = UFP × [0.65 + (0.01 × TDI)]</b>
             <ul>
@@ -81,12 +81,12 @@
         <p i18n="@@homeSnap">IFPUG provides SNAP as a complementary method for measuring non-functional requirements, with its own sizing rules.</p>
 
         <h2 i18n="@@homeEffortTitle">Optional effort estimation</h2>
-        <p i18n="@@homeEffortIntro">The calculator uses a configurable empirical model for each boundary, based on productivity in hours per function point and additional percentages for planning, coordination, testing and deployment.</p>
+        <p i18n="@@homeEffortIntro">The calculator uses a configurable empirical model for each count, based on productivity in hours per function point and additional percentages for planning, coordination, testing and deployment.</p>
         <blockquote>
             <p i18n="@@homeBaseEffortFormula"><b>Base effort</b> = points used in the calculation × productivity</p>
             <p i18n="@@homeTotalEffortFormula"><b>Total effort</b> = base effort × (1 + sum of the additional percentages / 100)</p>
         </blockquote>
-        <p i18n="@@homeEffortDetails">The points used are adjusted points when adjustment is enabled, otherwise unadjusted points. Effort is measured in hours, and depends on the empirical rates supplied. At project level, the calculator sums estimates for boundaries with effort estimation enabled once all of those estimates are available.</p>
+        <p i18n="@@homeEffortDetails">The points used are adjusted points when adjustment is enabled, otherwise unadjusted points. Effort is measured in hours, and depends on the empirical rates supplied. At project level, the calculator sums estimates for the selected compatible counts with effort estimation enabled once all of those estimates are available.</p>
 
         <h2 i18n="@@benefits">Benefits of FPA</h2>
         <ul>

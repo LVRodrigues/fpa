@@ -24,10 +24,10 @@
 		</mat-form-field>
 
 		<fieldset class="boundary-form__adjustments">
-			<legend i18n="@@boundaryCalculationFactors">Calculation factors</legend>
+			<legend i18n="@@boundaryCalculationFactors">Default calculation factors</legend>
 			<mat-checkbox formControlName="use_adjustment_factors" i18n="@@useAdjustmentFactors">Use methodological adjustment factors</mat-checkbox>
 			<mat-checkbox formControlName="use_empirical_factors" i18n="@@useEmpiricalFactors">Use empirical factors</mat-checkbox>
-			<p i18n="@@boundaryFactorsHelp">Set the individual values in the boundary adjustment factors dialog. Disabling a group preserves its values.</p>
+			<p i18n="@@boundaryFactorsHelp">These defaults are used for new counts. Set the individual values and enable factors within each count.</p>
 		</fieldset>
 
 		@if (error()) {

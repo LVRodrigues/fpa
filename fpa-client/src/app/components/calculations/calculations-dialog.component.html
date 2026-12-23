@@ -1,6 +1,28 @@
 <h2 mat-dialog-title i18n="@@calculationsTitle">Function point calculations</h2>
 <mat-dialog-content [attr.aria-busy]="loading()">
-	<p class="context">{{ data.project.name }}@if (data.boundary) { / {{ data.boundary.name }} }</p>
+	<p class="context">{{ data.project.name }}@if (data.boundary) { / {{ data.boundary.name }} } · {{ countTypeLabels[countType()] }}</p>
+	@if (countSets().length) {
+		<div class="count-selection">
+			@if (!data.boundary) {
+				<mat-form-field appearance="outline" subscriptSizing="dynamic">
+					<mat-label i18n="@@consolidationScope">Count type and stage</mat-label>
+					<mat-select [value]="groupKey()" (selectionChange)="selectGroup($event.value)" [disabled]="exporting()">
+						@for (group of groupOptions(); track group.key) { <mat-option [value]="group.key">{{ countTypeLabels[group.type] }} · {{ group.stage }}</mat-option> }
+					</mat-select>
+				</mat-form-field>
+			}
+			@for (set of availableSets(); track set.boundary.frontier) {
+				<mat-form-field appearance="outline" subscriptSizing="dynamic">
+					<mat-label>{{ set.boundary.name }}</mat-label>
+					<mat-select [value]="selections()[set.boundary.frontier]" (selectionChange)="selectCount(set.boundary.frontier, $event.value)" [disabled]="exporting()">
+						@for (count of set.counts; track count.count_id) { <mat-option [value]="count.count_id">{{ countName(count) }} · {{ countStage(count) }} · {{ count.created_at | date:'short' }}</mat-option> }
+					</mat-select>
+				</mat-form-field>
+			}
+		</div>
+		@if (!data.boundary) { <p class="context" i18n="@@countCoverage">Consolidating {{ selectedCounts().length }} of {{ countSets().length }} boundaries with the selected type and stage.</p> }
+	}
+
 	@if (loading()) {
 		<mat-progress-bar mode="indeterminate"></mat-progress-bar>
 		<p role="status" i18n="@@calculationsLoading">Calculating all functions…</p>
@@ -16,6 +38,21 @@
 			<div><span i18n="@@adjustedPoints">Adjusted function points</span><strong>{{ summary().adjusted === null ? '—' : (summary().adjusted | number:'1.0-2') }}</strong></div>
 			<div><span i18n="@@estimatedEffort">Estimated effort (hours)</span><strong>{{ summary().effort === null ? '—' : (summary().effort | number:'1.0-2') }}</strong></div>
 		</div>
+		@if (countBreakdownKeys().length) {
+			<h3 i18n="@@countBreakdown">Count breakdown</h3>
+			<dl class="effort">
+				@for (key of countBreakdownKeys(); track key) {
+					<dt>{{ countBreakdownLabels[key] }}</dt><dd>{{ summary().breakdown[key] ?? '—' }}</dd>
+				}
+			</dl>
+			<p class="context" i18n="@@registeredBaselineHelp">Baseline totals represent the functions registered in this scope, including unchanged functions where applicable.</p>
+		}
+		@for (result of measurements(); track result.boundary.frontier) {
+			@if (result.count?.reconciled_at && result.count?.original_result; as original) {
+				<p class="notice" i18n="@@reconciledOriginalResult">{{ result.boundary.name }}: reconciled with the baseline. Original recorded value: {{ original.unadjusted ?? '—' }} FP.</p>
+			}
+		}
+
 		@if (summary().incomplete > 0) {
 			<p class="notice" role="status" i18n="@@calculationIncomplete">{{ summary().incomplete }} functions need DER or RLR information. {{ summary().countedPoints }} function points have been counted so far.</p>
 		}
@@ -28,13 +65,18 @@
 		@for (result of measurements(); track result.boundary.frontier) {
 			<section class="result">
 				@if (!data.boundary) {
-					<h3>{{ result.boundary.name }}</h3>
+					<h3>{{ result.boundary.name }} @if (result.count; as count) { · {{ countName(count) }} }</h3>
 					<div class="metrics">
 						<div><span i18n="@@unadjustedPoints">Unadjusted function points</span><b>{{ result.unadjusted ?? '—' }}</b></div>
 						<div><span i18n="@@adjustmentMultiplier">Applied adjustment multiplier</span><b>{{ result.multiplier === null ? '—' : (result.multiplier | number:'1.2-2') }}</b></div>
 						<div><span i18n="@@adjustedPoints">Adjusted function points</span><b>{{ result.adjusted === null ? '—' : (result.adjusted | number:'1.0-2') }}</b></div>
 						<div><span i18n="@@estimatedEffort">Estimated effort (hours)</span><b>{{ result.effort === null ? '—' : (result.effort.total | number:'1.0-2') }}</b></div>
 					</div>
+				}
+				@if (!data.boundary && countBreakdownKeys().length && result.breakdown; as breakdown) {
+					<dl class="effort">
+						@for (key of countBreakdownKeys(); track key) { <dt>{{ countBreakdownLabels[key] }}</dt><dd>{{ breakdown[key] ?? '—' }}</dd> }
+					</dl>
 				}
 				@if (result.multiplier === null) {
 					<p class="notice" i18n="@@missingAdjustmentFactors">Complete the methodological factors to calculate adjusted points.</p>
@@ -58,12 +100,12 @@
 					<summary i18n="@@functionMeasurements">Function measurements</summary>
 					<div class="table-scroll">
 						<table>
-							<thead><tr><th i18n="@@menuFunction">Function</th><th i18n="@@functionType">Function type</th><th>DER</th><th>RLR / ALR</th><th i18n="@@complexityTitle">Complexity</th><th i18n="@@functionPoints">Function points</th></tr></thead>
+							<thead><tr><th i18n="@@menuFunction">Function</th><th i18n="@@functionType">Function type</th><th>DER</th><th>RLR / ALR</th><th i18n="@@complexityTitle">Complexity</th><th i18n="@@functionPoints">Function points</th>@if (countType() !== 'application') { <th i18n="@@countContribution">Counted FP</th> }</tr></thead>
 							<tbody>
 								@for (item of result.functions; track item.function.id) {
-									<tr><td>{{ item.function.name }}</td><td>{{ item.function.type }}</td><td>{{ item.derCount ?? '—' }}</td><td>{{ item.referenceCount }}</td><td>{{ item.complexity ? complexityLabels[item.complexity] : '—' }}</td><td>{{ item.points ?? '—' }}</td></tr>
+									<tr><td>{{ item.function.name }}@if (countType() !== 'application') { <br><small>{{ countActionLabels[item.function.count_action ?? 'regular'] }}@if (item.function.previous_points != null) { · <span i18n="@@previousFunctionPoints">Function points before change</span>: {{ item.function.previous_points }} }</small> }</td><td>{{ item.function.type }}</td><td>{{ item.derCount ?? '—' }}</td><td>{{ item.referenceCount }}</td><td>{{ item.complexity ? complexityLabels[item.complexity] : '—' }}</td><td>{{ item.points ?? '—' }}</td>@if (countType() !== 'application') { <td>{{ countContribution(item, countType()) ?? '—' }}</td> }</tr>
 								} @empty {
-									<tr><td colspan="6" i18n="@@noFunctions">No functions in this boundary yet.</td></tr>
+									<tr><td [attr.colspan]="countType() === 'application' ? 6 : 7" i18n="@@noFunctions">No functions in this boundary yet.</td></tr>
 								}
 							</tbody>
 						</table>

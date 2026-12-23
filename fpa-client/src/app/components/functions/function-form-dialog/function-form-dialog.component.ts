@@ -9,15 +9,20 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
-import { DataElement, DataFunction, FUNCTION_TYPES, FunctionInput, FunctionRecord, FunctionsService, FunctionType, isDataFunction, LogicalRecord, ReferencedDER } from '../../../services/functions.service';
+import { allowedCountActions, CountAction, countActionLabels, DataElement, DataFunction, FUNCTION_TYPES, FunctionInput, FunctionRecord, FunctionsService, FunctionType, isDataFunction, LogicalRecord, logicalDerKey, ReferencedDER } from '../../../services/functions.service';
+import { CountType } from '../../../services/projects.service';
+import { functionWeights, measureFunction } from '../../../services/function-points';
 
 export interface FunctionFormDialogData {
 	projectId: string;
 	boundaryId: string;
 	record: FunctionRecord | null;
+	countType?: CountType;
+	countId?: string;
+	sourceCount?: string | null;
 }
 
-type ElementForm = FormGroup<{ name: FormControl<string>; description: FormControl<string> }>;
+type ElementForm = FormGroup<{ name: FormControl<string>; description: FormControl<string>; logical_key: FormControl<string> }>;
 type RecordForm = FormGroup<{ name: FormControl<string>; description: FormControl<string>; ders: FormArray<ElementForm> }>;
 
 function nameControl(value = '') {
@@ -34,7 +39,7 @@ function uniqueNames(control: AbstractControl): ValidationErrors | null {
 }
 
 function uniqueSpecificNames(control: AbstractControl): ValidationErrors | null {
-	const names = (control as FormArray<ElementForm>).controls.map(item => item.controls.name.value.trim().toLowerCase()).filter(Boolean);
+	const names = (control as FormArray<ElementForm>).controls.map(item => item.getRawValue()).filter(item => item.name.trim()).map(item => JSON.stringify([item.name.trim().toLowerCase(), logicalDerKey(item)]));
 	return new Set(names).size === names.length ? null : { duplicateNames: true };
 }
 
@@ -43,7 +48,7 @@ function derKey(der: ReferencedDER): string {
 }
 
 function elementForm(element?: DataElement): ElementForm {
-	return new FormGroup({ name: nameControl(element?.name), description: descriptionControl(element?.description) });
+	return new FormGroup({ name: nameControl(element?.name), description: descriptionControl(element?.description), logical_key: new FormControl(element?.logical_key ?? '', { nonNullable: true, validators: [Validators.maxLength(255)] }) });
 }
 
 function recordForm(record?: LogicalRecord): RecordForm {
@@ -67,6 +72,14 @@ export class FunctionFormDialogComponent {
 	private readonly destroyRef = inject(DestroyRef);
 	readonly data = inject<FunctionFormDialogData>(MAT_DIALOG_DATA);
 	readonly record = this.data.record;
+	readonly countType = this.data.countType ?? 'application';
+	readonly automaticComparison = this.countType === 'enhancement' && !!this.data.sourceCount;
+	readonly actions: CountAction[] = this.automaticComparison
+		? this.record?.baseline_function_id ? ['regular', 'changed', 'deleted'] : ['added', 'conversion']
+		: allowedCountActions(this.countType);
+	readonly actionLabels = countActionLabels;
+	readonly pointOptions = computed(() => Object.values(functionWeights[this.type()]));
+	readonly countError = signal(false);
 	private readonly transaction = this.record && !isDataFunction(this.record) ? this.record : null;
 	readonly legacyDerCount = this.transaction && !this.transaction.der_details ? this.transaction.der_count ?? null : null;
 	readonly derError = signal(false);
@@ -75,7 +88,7 @@ export class FunctionFormDialogComponent {
 	readonly dataType = computed(() => this.type() === 'ALI' || this.type() === 'AIE');
 	readonly saving = signal(false);
 	readonly error = signal('');
-	readonly references = signal<DataFunction[]>(this.record && !isDataFunction(this.record) ? this.record.alrs : []);
+	readonly references = signal<DataFunction[]>(this.record && !isDataFunction(this.record) ? this.record.alrs.filter(item => item.count_action !== 'deleted') : []);
 	readonly referencesLoading = signal(false);
 	readonly referencesError = signal(false);
 	readonly referencesLoaded = signal(false);
@@ -85,6 +98,8 @@ export class FunctionFormDialogComponent {
 		return this.references().filter(reference => `${reference.type} ${reference.name}`.toLocaleLowerCase().includes(search));
 	});
 	readonly form = new FormGroup({
+		count_action: new FormControl<CountAction>(this.record?.count_action ?? (this.record || this.countType === 'application' ? 'regular' : 'added'), { nonNullable: true }),
+		previous_points: new FormControl<number | null>(this.record?.previous_points ?? (this.automaticComparison && this.record?.baseline_function_id ? measureFunction(this.record).points : null)),
 		type: new FormControl<FunctionType>(this.record?.type ?? 'ALI', { nonNullable: true }),
 		name: nameControl(this.record?.name),
 		description: descriptionControl(this.record?.description),
@@ -104,14 +119,19 @@ export class FunctionFormDialogComponent {
 			rlr.ders.map(der => derKey({ function: file.id, rlr: rlr.name, name: der.name })))));
 		return this.form.controls.selectedDers.value.filter(der => !available.has(derKey(der)));
 	});
-	readonly derTotal = computed(() => {
+	readonly derGroups = computed(() => {
 		this.formChanges();
 		const stale = new Set(this.staleDers().map(derKey));
-		const selected = new Set(this.form.controls.selectedDers.value.filter(der => !stale.has(derKey(der)))
-			.map(der => JSON.stringify([der.function, der.name.trim().toLowerCase()])));
-		const specific = new Set(this.form.controls.specificDers.controls.map(item => item.controls.name.value.trim().toLowerCase()).filter(Boolean));
-		return selected.size + specific.size;
+		const elements = [...this.form.controls.selectedDers.value.filter(der => !stale.has(derKey(der))), ...this.form.controls.specificDers.getRawValue()];
+		const groups = new Map<string, number>();
+		for (const element of elements) {
+			const key = logicalDerKey(element);
+			if (element.name.trim() && key) groups.set(key, (groups.get(key) ?? 0) + 1);
+		}
+		return groups;
 	});
+	readonly derTotal = computed(() => this.derGroups().size);
+	readonly duplicateDers = computed(() => [...this.derGroups()].filter(([, count]) => count > 1));
 
 	constructor() {
 		this.configureType(this.form.controls.type.value);
@@ -142,10 +162,10 @@ export class FunctionFormDialogComponent {
 	loadReferences(): void {
 		this.referencesError.set(false);
 		this.referencesLoading.set(true);
-		this.service.dataFunctions(this.data.projectId, this.data.boundaryId).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+		this.service.dataFunctions(this.data.projectId, this.data.boundaryId, this.data.countId).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
 			next: references => {
 				// Preserve references already attached to this transaction even if they belong to a different boundary.
-				const existing = this.record && !isDataFunction(this.record) ? this.record.alrs : [];
+				const existing = this.record && !isDataFunction(this.record) ? this.record.alrs.filter(item => item.count_action !== 'deleted') : [];
 				const options = new Map([...existing, ...references].map(reference => [reference.id, reference]));
 				this.references.set([...options.values()]);
 				this.referencesLoaded.set(true);
@@ -200,6 +220,16 @@ export class FunctionFormDialogComponent {
 		control.markAsDirty();
 	}
 
+	derLogicalKey(file: string, rlr: string, name: string): string {
+		return this.form.controls.selectedDers.value.find(der => derKey(der) === derKey({ function: file, rlr, name }))?.logical_key ?? '';
+	}
+
+	setDerLogicalKey(file: string, rlr: string, name: string, key: string): void {
+		const control = this.form.controls.selectedDers;
+		const target = derKey({ function: file, rlr, name });
+		control.setValue(control.value.map(der => derKey(der) === target ? { ...der, logical_key: key.trim() || undefined } : der));
+	}
+
 	addSpecificDer(): void {
 		this.form.controls.specificDers.push(elementForm());
 	}
@@ -216,23 +246,25 @@ export class FunctionFormDialogComponent {
 		if (this.saving() || (!this.dataType() && !this.referencesLoaded())) {
 			return;
 		}
+		const action = this.form.controls.count_action.value;
+		this.countError.set(!this.actions.includes(action) || (action === 'changed' && !this.pointOptions().includes(this.form.controls.previous_points.value ?? -1)));
 		this.derError.set(!this.dataType() && (this.derTotal() < 1 || this.staleDers().length > 0));
-		if (this.form.invalid || this.derError()) {
+		if (this.form.invalid || this.derError() || this.countError()) {
 			this.form.markAllAsTouched();
 			return;
 		}
-		const { type, name, description, rlrs, alrs, selectedDers, specificDers } = this.form.getRawValue();
-		const fields = this.normalizedElement({ name, description });
+		const { type, name, description, rlrs, alrs, selectedDers, specificDers, count_action, previous_points } = this.form.getRawValue();
+		const fields = { ...this.normalizedElement({ name, description }), count_action, previous_points: count_action === 'changed' ? previous_points : null };
 		const input: FunctionInput = type === 'ALI' || type === 'AIE'
 			? { ...fields, type, rlrs: rlrs.map(record => ({ ...this.normalizedElement(record), ders: record.ders.map(element => this.normalizedElement(element)) })) }
-			: { ...fields, type, alrs: alrs.map(id => ({ id })), der_details: { selected: selectedDers, specific: specificDers.map(element => this.normalizedElement(element)) } };
+			: { ...fields, type, alrs: alrs.map(id => ({ id })), der_details: { selected: selectedDers, specific: specificDers.map(element => ({ ...this.normalizedElement(element), ...(element.logical_key.trim() ? { logical_key: element.logical_key.trim() } : {}) })) } };
 		this.error.set('');
 		this.saving.set(true);
 		this.form.disable({ emitEvent: false });
 		this.dialogRef.disableClose = true;
 		const request = this.record
-			? this.service.update(this.data.projectId, this.data.boundaryId, this.record.id, input)
-			: this.service.create(this.data.projectId, this.data.boundaryId, input);
+			? this.service.update(this.data.projectId, this.data.boundaryId, this.record.id, input, this.data.countId)
+			: this.service.create(this.data.projectId, this.data.boundaryId, input, this.data.countId);
 		request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
 			next: () => this.dialogRef.close(true),
 			error: (response: HttpErrorResponse) => {
@@ -245,7 +277,7 @@ export class FunctionFormDialogComponent {
 				} else if (response.status === 404) {
 					this.error.set($localize`:@@functionNotFound:This function no longer exists.`);
 				} else if (response.status === 406) {
-					this.error.set($localize`:@@transactionDerSaveError:Check the selected and specific DERs; the referenced fields must still exist.`);
+					this.error.set(response.error?.error === 'COUNT_SCOPE_INVALID' ? $localize`:@@countScopeInvalid:Check the count action and previous function points.` : $localize`:@@transactionDerSaveError:Check the selected and specific DERs; the referenced fields must still exist.`);
 				} else if (response.status === 401) {
 					this.error.set($localize`:@@projectSessionExpired:Your session has expired. Sign in again.`);
 				} else {

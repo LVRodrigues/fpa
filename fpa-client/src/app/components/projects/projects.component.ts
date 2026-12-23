@@ -12,7 +12,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { Project, ProjectsService } from '../../services/projects.service';
+import { countTypeLabels, Project, ProjectsService } from '../../services/projects.service';
 import { createPaginatorIntl } from '../../services/paginator-intl';
 import { ProjectFormDialogComponent } from './project-form-dialog/project-form-dialog.component';
 import { ProjectDeleteDialogComponent } from './project-delete-dialog/project-delete-dialog.component';
@@ -32,6 +32,7 @@ export class ProjectsComponent implements OnInit {
 	private readonly snackBar = inject(MatSnackBar);
 	private readonly destroyRef = inject(DestroyRef);
 	private request?: Subscription;
+	readonly countTypeLabels = countTypeLabels;
 	readonly projects = signal<Project[]>([]);
 	readonly totalRecords = signal(0);
 	readonly pageIndex = signal(0);

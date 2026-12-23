@@ -57,7 +57,7 @@ export class ProjectGraphComponent implements OnInit {
 				this.graph.set({ groups: [], edges: [] });
 				this.loading.set(true);
 				this.error.set(false);
-				return forkJoin({ project: this.projects.get(projectId), graph: this.service.load(projectId) })
+				return forkJoin({ project: this.projects.get(projectId), graph: this.service.load(projectId, query.get('boundary') ?? undefined, query.get('count') ?? undefined) })
 					.pipe(catchError(() => of(null)));
 			}),
 			takeUntilDestroyed(this.destroyRef),

@@ -13,8 +13,10 @@ use utoipa::ToSchema;
 pub struct Model {
     /// Frontier Unique Identifier.
     #[serde(skip)]
-    #[sea_orm(primary_key, auto_increment = false)]
     pub frontier: Uuid,
+    #[serde(skip)]
+    #[sea_orm(primary_key, auto_increment = false)]
+    pub count_id: Uuid,
     /// Empirical`s Factor
     #[sea_orm(primary_key, auto_increment = false)]
     pub empirical: EmpiricalType,

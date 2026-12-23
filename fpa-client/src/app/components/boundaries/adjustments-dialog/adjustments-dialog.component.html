@@ -1,6 +1,6 @@
 <h2 mat-dialog-title i18n="@@adjustBoundaryFactors">Boundary adjustment factors</h2>
 <mat-dialog-content [attr.aria-busy]="loading() || saving()">
-	<p class="context">{{ data.project.name }} / {{ data.boundary.name }}</p>
+	<p class="context">{{ data.project.name }} / {{ data.boundary.name }} @if (data.count; as count) { / {{ countName(count) }} }</p>
 	@if (loading()) {
 		<mat-progress-bar mode="indeterminate"></mat-progress-bar>
 	} @else if (loadError()) {
@@ -10,8 +10,8 @@
 		<section class="factor-group" aria-labelledby="method-title">
 			<div class="group-heading">
 				<h3 id="method-title" i18n="@@methodologicalFactors">Methodological adjustment factors</h3>
-				<span class="status" [class.active]="data.boundary.use_adjustment_factors">
-					@if (data.boundary.use_adjustment_factors) {
+				<span class="status" [class.active]="(data.count ?? data.boundary).use_adjustment_factors">
+					@if ((data.count ?? data.boundary).use_adjustment_factors) {
 						<span i18n="@@factorsEnabled">Enabled</span>
 					} @else {
 						<span i18n="@@factorsDisabled">Disabled</span>
@@ -22,14 +22,14 @@
 				<div><span i18n="@@totalInfluence">Total influence</span><strong>{{ total() }} / 70</strong></div>
 				<div><span i18n="@@adjustmentMultiplier">Applied adjustment multiplier</span><strong>{{ multiplier() | number:'1.2-2' }}×</strong></div>
 			</div>
-			@if (!data.boundary.use_adjustment_factors) {
-				<p class="hint" i18n="@@enableFactorsInBoundary">Enable this group in the boundary settings to apply it to calculations.</p>
+			@if (!(data.count ?? data.boundary).use_adjustment_factors) {
+				<p class="hint" i18n="@@enableFactorsInBoundary">Enable this group in the count settings to apply it to calculations.</p>
 			}
 			<div class="slider-grid">
 				@for (factor of factors(); track factor.factor) {
 					<div class="slider-row">
 						<div class="slider-label"><span>{{ factorLabels[factor.factor] }}</span><strong>{{ level(factor) }} · {{ influenceLabels[level(factor)] }}</strong></div>
-						<mat-slider min="0" max="5" step="1" discrete showTickMarks [disabled]="saving() || !data.boundary.use_adjustment_factors">
+						<mat-slider min="0" max="5" step="1" discrete showTickMarks [disabled]="readOnly || saving() || !(data.count ?? data.boundary).use_adjustment_factors">
 							<input matSliderThumb [value]="level(factor)" (valueChange)="changeFactor(factor, $event)" [attr.aria-label]="factorLabels[factor.factor]" [attr.aria-valuetext]="influenceLabels[level(factor)]">
 						</mat-slider>
 					</div>
@@ -39,16 +39,16 @@
 		<section class="factor-group" aria-labelledby="empirical-title">
 			<div class="group-heading">
 				<h3 id="empirical-title" i18n="@@empiricalFactors">Empirical factors</h3>
-				<span class="status" [class.active]="data.boundary.use_empirical_factors">
-					@if (data.boundary.use_empirical_factors) {
+				<span class="status" [class.active]="(data.count ?? data.boundary).use_empirical_factors">
+					@if ((data.count ?? data.boundary).use_empirical_factors) {
 						<span i18n="@@factorsEnabled">Enabled</span>
 					} @else {
 						<span i18n="@@factorsDisabled">Disabled</span>
 					}
 				</span>
 			</div>
-			@if (!data.boundary.use_empirical_factors) {
-				<p class="hint" i18n="@@enableFactorsInBoundary">Enable this group in the boundary settings to apply it to calculations.</p>
+			@if (!(data.count ?? data.boundary).use_empirical_factors) {
+				<p class="hint" i18n="@@enableFactorsInBoundary">Enable this group in the count settings to apply it to calculations.</p>
 			}
 			<div class="slider-grid">
 				@for (empirical of empiricals(); track empirical.empirical) {
@@ -57,7 +57,7 @@
 							<span>{{ empiricalLabels[empirical.empirical] }}</span>
 							<strong>{{ empirical.value }}@if (empirical.empirical !== 'Productivity') { % }</strong>
 						</div>
-						<mat-slider [min]="empirical.empirical === 'Productivity' ? 1 : 0" [max]="empirical.empirical === 'Productivity' ? 50 : 100" step="1" discrete [disabled]="saving() || !data.boundary.use_empirical_factors">
+						<mat-slider [min]="empirical.empirical === 'Productivity' ? 1 : 0" [max]="empirical.empirical === 'Productivity' ? 50 : 100" step="1" discrete [disabled]="readOnly || saving() || !(data.count ?? data.boundary).use_empirical_factors">
 							<input matSliderThumb [value]="empirical.value" (valueChange)="changeEmpirical(empirical, $event)" [attr.aria-label]="empiricalLabels[empirical.empirical]">
 						</mat-slider>
 						@if (empirical.empirical === 'Productivity') {
@@ -74,7 +74,7 @@
 </mat-dialog-content>
 <mat-dialog-actions align="end">
 	<button mat-button mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
-	<button mat-flat-button (click)="save()" [disabled]="saving() || loading() || loadError() || !dirty()">
+	<button mat-flat-button (click)="save()" [disabled]="readOnly || saving() || loading() || loadError() || !dirty()">
 		@if (saving()) {
 			<span i18n="@@projectSaving">Saving…</span>
 		} @else {

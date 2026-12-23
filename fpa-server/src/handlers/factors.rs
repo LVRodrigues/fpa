@@ -1,15 +1,14 @@
+use super::counts::{self, CountQuery};
 use std::sync::Arc;
 
 use axum::{
-    extract::{Path, State},
+    extract::{Path, Query, State},
     response::IntoResponse,
     Json,
 };
 use log::{debug, trace};
 use reqwest::StatusCode;
-use sea_orm::{
-    ActiveModelTrait, ColumnTrait, Condition, EntityTrait, ModelTrait, QueryFilter, Set,
-};
+use sea_orm::{ActiveModelTrait, ColumnTrait, Condition, EntityTrait, QueryFilter, Set};
 use serde::Deserialize;
 use serde_json::json;
 use utoipa::ToSchema;
@@ -47,6 +46,7 @@ use crate::{
 )]
 pub async fn list(
     Path((project, frontier)): Path<(Uuid, Uuid)>,
+    Query(query): Query<CountQuery>,
     context: Option<Context>,
     state: State<Arc<AppState>>,
 ) -> Result<impl IntoResponse, Error> {
@@ -58,16 +58,11 @@ pub async fn list(
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
 
-    let mut conditions = Condition::all();
-    conditions = conditions.add(frontiers::Column::Frontier.eq(frontier));
-    conditions = conditions.add(frontiers::Column::Project.eq(project));
-
-    let frontier = match Frontiers::find().filter(conditions).one(&db).await? {
-        Some(v) => v,
-        None => return Err(Error::NotFound),
-    };
-
-    let items = frontier.find_related(Factors).all(&db).await?;
+    let count = counts::resolve(project, frontier, query.count, false, &db).await?;
+    let items = Factors::find()
+        .filter(factors::Column::CountId.eq(count.count_id))
+        .all(&db)
+        .await?;
     let mut page: Page<Model> = Page::new();
     page.pages = 1;
     page.index = 1;
@@ -107,6 +102,7 @@ pub struct FactorParam {
 )]
 pub async fn update(
     Path((project, frontier)): Path<(Uuid, Uuid)>,
+    Query(query): Query<CountQuery>,
     context: Option<Context>,
     state: State<Arc<AppState>>,
     Json(params): Json<FactorParam>,
@@ -119,7 +115,9 @@ pub async fn update(
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
 
+    let count = counts::resolve(project, frontier, query.count, true, &db).await?;
     let mut conditions = Condition::all();
+    conditions = conditions.add(factors::Column::CountId.eq(count.count_id));
     conditions = conditions.add(frontiers::Column::Project.eq(project));
     conditions = conditions.add(factors::Column::Frontier.eq(frontier));
     conditions = conditions.add(factors::Column::Factor.eq(params.factor));

@@ -1,3 +1,4 @@
+use super::counts::{self, CountQuery};
 use std::sync::Arc;
 
 use crate::{
@@ -13,15 +14,13 @@ use crate::{
     state::AppState,
 };
 use axum::{
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::StatusCode,
     response::IntoResponse,
     Json,
 };
 use log::{debug, trace};
-use sea_orm::{
-    ActiveModelTrait, ColumnTrait, Condition, EntityTrait, ModelTrait, QueryFilter, Set,
-};
+use sea_orm::{ActiveModelTrait, ColumnTrait, Condition, EntityTrait, QueryFilter, Set};
 use serde::Deserialize;
 use serde_json::json;
 use utoipa::ToSchema;
@@ -46,6 +45,7 @@ use uuid::Uuid;
 )]
 pub async fn list(
     Path((project, frontier)): Path<(Uuid, Uuid)>,
+    Query(query): Query<CountQuery>,
     context: Option<Context>,
     state: State<Arc<AppState>>,
 ) -> Result<impl IntoResponse, Error> {
@@ -57,16 +57,11 @@ pub async fn list(
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
 
-    let mut conditions = Condition::all();
-    conditions = conditions.add(frontiers::Column::Frontier.eq(frontier));
-    conditions = conditions.add(frontiers::Column::Project.eq(project));
-
-    let frontier = match Frontiers::find().filter(conditions).one(&db).await? {
-        Some(v) => v,
-        None => return Err(Error::NotFound),
-    };
-
-    let items = frontier.find_related(Empiricals).all(&db).await?;
+    let count = counts::resolve(project, frontier, query.count, false, &db).await?;
+    let items = Empiricals::find()
+        .filter(empiricals::Column::CountId.eq(count.count_id))
+        .all(&db)
+        .await?;
     let mut page: Page<Model> = Page::new();
     page.pages = 1;
     page.index = 1;
@@ -106,6 +101,7 @@ pub struct EmpiricalParam {
 )]
 pub async fn update(
     Path((project, frontier)): Path<(Uuid, Uuid)>,
+    Query(query): Query<CountQuery>,
     context: Option<Context>,
     state: State<Arc<AppState>>,
     Json(params): Json<EmpiricalParam>,
@@ -128,7 +124,9 @@ pub async fn update(
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
 
+    let count = counts::resolve(project, frontier, query.count, true, &db).await?;
     let mut conditions = Condition::all();
+    conditions = conditions.add(empiricals::Column::CountId.eq(count.count_id));
     conditions = conditions.add(frontiers::Column::Project.eq(project));
     conditions = conditions.add(empiricals::Column::Frontier.eq(frontier));
     conditions = conditions.add(empiricals::Column::Empirical.eq(params.empirical));

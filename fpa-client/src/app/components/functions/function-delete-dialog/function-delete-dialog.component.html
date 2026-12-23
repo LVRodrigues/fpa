@@ -1,10 +1,13 @@
-<h2 mat-dialog-title i18n="@@deleteFunction">Delete function</h2>
+<h2 mat-dialog-title>@if (data.baselineRemoval) { <span i18n="@@registerFunctionRemoval">Register function removal</span> } @else { <span i18n="@@deleteFunction">Delete function</span> }</h2>
 
 <mat-dialog-content [attr.aria-busy]="deleting()">
-	<p i18n="@@confirmDeleteFunction">Delete <strong>{{ data.record.name }}</strong>? This action cannot be undone.</p>
-	@if (dataFunction) {
+	@if (data.baselineRemoval) {
+		<p i18n="@@confirmBaselineRemoval">Remove <strong>{{ data.record.name }}</strong> from the new baseline? The original function and its points will be preserved as a deletion in this enhancement count.</p>
+	} @else { <p i18n="@@confirmDeleteFunction">Delete <strong>{{ data.record.name }}</strong>? This action cannot be undone.</p> }
+	@if (dataFunction && !data.baselineRemoval) {
 		<p i18n="@@deleteDataFunctionReferences">Logical records, data elements and references to this function in transactional functions will also be removed.</p>
 	}
+	@if (dataFunction && data.baselineRemoval) { <p i18n="@@baselineRemovalReferences">Transactions referencing this file may need to be reviewed and will be compared with the baseline.</p> }
 	@if (error()) {
 		<p class="function-delete__error" role="alert">{{ error() }}</p>
 	}

@@ -7,6 +7,7 @@ use crate::{
         page::{Page, PageParams},
         prelude::*,
         projects::{self, ActiveModel, Model},
+        sea_orm_active_enums::CountType,
     },
     state::AppState,
 };
@@ -20,7 +21,7 @@ use chrono::Utc;
 use log::{debug, trace};
 use sea_orm::{
     ActiveModelTrait, ColumnTrait, Condition, EntityTrait, ModelTrait, PaginatorTrait, QueryFilter,
-    Set,
+    QuerySelect, Set,
 };
 use serde_derive::Deserialize;
 use serde_json::json;
@@ -112,6 +113,7 @@ pub struct ProjectParam {
     pub name: String,
     /// Project's description.
     pub description: Option<String>,
+    pub count_type: Option<CountType>,
 }
 
 /// Create a new Project.
@@ -145,6 +147,7 @@ pub async fn create(
         time: Set(Utc::now().into()),
         name: Set(params.name.to_owned()),
         description: Set(params.description.to_owned()),
+        count_type: Set(params.count_type.unwrap_or_default()),
     };
     let project: projects::Model = match project.insert(&db).await {
         Ok(v) => v,
@@ -216,12 +219,17 @@ pub async fn update(
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
 
-    let data: Option<Model> = Projects::find_by_id(project).one(&db).await?;
+    let data: Option<Model> = Projects::find_by_id(project)
+        .lock_exclusive()
+        .one(&db)
+        .await?;
     let data = match data {
         Some(v) => v,
         None => return Err(Error::NotFound),
     };
+    let count_type = params.count_type.unwrap_or(data.count_type);
     let mut data: ActiveModel = data.into();
+    data.count_type = Set(count_type);
     data.name = Set(params.name);
     data.description = Set(params.description);
 

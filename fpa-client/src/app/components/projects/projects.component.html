@@ -67,7 +67,7 @@
 										<mat-icon class="projects__open-icon">chevron_right</mat-icon>
 									</a>
 								</th>
-								<td role="cell">{{ project.description || '—' }}</td>
+								<td role="cell">{{ project.description || '—' }}<br><small><span i18n="@@defaultCountType">Default count type</span> · {{ countTypeLabels[project.count_type ?? 'application'] }}</small></td>
 								<td role="cell" class="projects__date">
 									<span class="projects__mobile-label" aria-hidden="true" i18n="@@projectCreated">Created</span>
 									<time [attr.datetime]="project.time">{{ project.time | date: 'mediumDate' }}</time>

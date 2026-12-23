@@ -23,6 +23,14 @@
 			<textarea matInput formControlName="description" rows="4" [readonly]="saving()"></textarea>
 		</mat-form-field>
 
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@projectDefaultCountType">Default count type for new boundaries</mat-label>
+			<mat-select formControlName="count_type" [disabled]="saving()">
+				@for (type of countTypes; track type) {
+					<mat-option [value]="type">{{ countTypeLabels[type] }}</mat-option>
+				}
+			</mat-select>
+		</mat-form-field>
 		@if (error()) {
 			<p class="project-form__error" role="alert">{{ error() }}</p>
 		}

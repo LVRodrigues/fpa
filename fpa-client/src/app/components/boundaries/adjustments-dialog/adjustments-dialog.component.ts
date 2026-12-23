@@ -8,11 +8,13 @@ import { DecimalPipe } from '@angular/common';
 import { concat, forkJoin, tap } from 'rxjs';
 import { AdjustmentsService, Empirical, Factor, empiricalLabels, factorLabels, influences, influenceLabels } from '../../../services/adjustments.service';
 import { Boundary } from '../../../services/boundaries.service';
+import { FrontierCount, countName } from '../../../services/counts.service';
 import { Project } from '../../../services/projects.service';
 
 export interface AdjustmentsDialogData {
 	project: Project;
 	boundary: Boundary;
+	count?: FrontierCount;
 }
 
 @Component({
@@ -27,6 +29,8 @@ export class AdjustmentsDialogComponent {
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly dialog = inject<MatDialogRef<AdjustmentsDialogComponent>>(MatDialogRef);
 	readonly data = inject<AdjustmentsDialogData>(MAT_DIALOG_DATA);
+	readonly countName = countName;
+	readonly readOnly = !!this.data.count?.closed_at;
 	readonly factors = signal<Factor[]>([]);
 	readonly empiricals = signal<Empirical[]>([]);
 	private readonly savedFactors = signal<Factor[]>([]);
@@ -39,7 +43,7 @@ export class AdjustmentsDialogComponent {
 	readonly empiricalLabels = empiricalLabels;
 	readonly influenceLabels = influenceLabels;
 	readonly total = computed(() => this.factors().reduce((sum, factor) => sum + this.level(factor), 0));
-	readonly multiplier = computed(() => this.data.boundary.use_adjustment_factors ? 0.65 + 0.01 * this.total() : 1);
+	readonly multiplier = computed(() => (this.data.count ?? this.data.boundary).use_adjustment_factors ? 0.65 + 0.01 * this.total() : 1);
 	readonly changedFactors = computed(() => this.factors().filter(item =>
 		item.influence !== this.savedFactors().find(saved => saved.factor === item.factor)?.influence));
 	readonly changedEmpiricals = computed(() => this.empiricals().filter(item =>
@@ -55,8 +59,8 @@ export class AdjustmentsDialogComponent {
 		this.loadError.set(false);
 		const { project, boundary } = this.data;
 		forkJoin({
-			factors: this.service.factors(project.project, boundary.frontier),
-			empiricals: this.service.empiricals(project.project, boundary.frontier),
+			factors: this.service.factors(project.project, boundary.frontier, this.data.count?.count_id),
+			empiricals: this.service.empiricals(project.project, boundary.frontier, this.data.count?.count_id),
 		}).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
 			next: ({ factors, empiricals }) => {
 				const orderedFactors = Object.keys(factorLabels).flatMap(key => factors.items.filter(item => item.factor === key));
@@ -88,15 +92,15 @@ export class AdjustmentsDialogComponent {
 	}
 
 	save(): void {
-		if (this.saving() || !this.dirty()) {
+		if (this.readOnly || this.saving() || !this.dirty()) {
 			return;
 		}
 		const { project, boundary } = this.data;
 		const requests = [
-			...this.changedFactors().map(factor => this.service.updateFactor(project.project, boundary.frontier, factor).pipe(
+			...this.changedFactors().map(factor => this.service.updateFactor(project.project, boundary.frontier, factor, this.data.count?.count_id).pipe(
 				tap(saved => this.savedFactors.update(items => items.map(item => item.factor === saved.factor ? saved : item))),
 			)),
-			...this.changedEmpiricals().map(empirical => this.service.updateEmpirical(project.project, boundary.frontier, empirical).pipe(
+			...this.changedEmpiricals().map(empirical => this.service.updateEmpirical(project.project, boundary.frontier, empirical, this.data.count?.count_id).pipe(
 				tap(saved => this.savedEmpiricals.update(items => items.map(item => item.empirical === saved.empirical ? saved : item))),
 			)),
 		];

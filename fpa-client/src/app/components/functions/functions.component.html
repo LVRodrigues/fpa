@@ -9,18 +9,42 @@
 			}
 			<h1 id="functions-title" i18n="@@functionsTitle">Functions</h1>
 		</div>
-		@if (boundary()) {
-			<a mat-stroked-button [routerLink]="['/projects', projectId(), 'graph']" [queryParams]="{ boundary: boundary()?.frontier }">
+		@if (selectedCount()) {
+			<a mat-stroked-button [routerLink]="['/projects', projectId(), 'graph']" [queryParams]="{ boundary: boundary()?.frontier, count: selectedCount()?.count_id }">
 				<mat-icon>account_tree</mat-icon><span i18n="@@viewProjectGraph">View graph</span>
 			</a>
 			<button mat-stroked-button type="button" (click)="openCalculations()">
 				<mat-icon>calculate</mat-icon><span i18n="@@viewCalculations">View calculations</span>
 			</button>
-			<button mat-flat-button class="functions__add" type="button" (click)="openFunctionForm()">
+			<button mat-flat-button class="functions__add" type="button" (click)="openFunctionForm()" [disabled]="countClosed() || countBusy()">
 				<mat-icon>add</mat-icon><span i18n="@@addFunction">Add function</span>
 			</button>
 		}
 	</header>
+
+	@if (boundary()) {
+		<section class="functions__count-panel">
+			<mat-form-field appearance="outline" subscriptSizing="dynamic">
+				<mat-label i18n="@@frontierCount">Frontier count</mat-label>
+				<mat-select [value]="selectedCount()?.count_id" (selectionChange)="selectCount($event.value)" [disabled]="countBusy()">
+					@for (count of counts(); track count.count_id) {
+						<mat-option [value]="count.count_id">{{ countName(count) }} · {{ countTypeLabels[count.count_type] }} · {{ countStage(count) }} · {{ count.created_at | date:'short' }}</mat-option>
+					}
+				</mat-select>
+			</mat-form-field>
+			<button mat-flat-button type="button" (click)="openCountForm()" [disabled]="countBusy()"><mat-icon>add</mat-icon><span i18n="@@newCount">New count</span></button>
+			@if (selectedCount(); as count) {
+				<button mat-stroked-button type="button" (click)="openCountForm(count)" [disabled]="countClosed() || countBusy()" i18n="@@editCount">Edit count</button>
+				<button mat-stroked-button type="button" (click)="openCountAdjustments()" i18n="@@boundaryAdjustmentFactors">Adjustment factors</button>
+				@if (count.closed_at) {
+                    <span i18n="@@countFinalizedOn">Finalized on {{ count.closed_at | date:'mediumDate' }}</span>
+                    @if (count.reconciled_at) { <span i18n="@@countReconciledOn">Reconciled on {{ count.reconciled_at | date:'mediumDate' }}</span> }
+                    @else if (count.count_type === 'enhancement' && count.source_count) { <button mat-stroked-button type="button" (click)="reconcileCount()" [disabled]="countBusy()" i18n="@@reconcileCount">Reconcile with baseline</button> }
+                }
+				@else { <button mat-stroked-button type="button" (click)="finalizeCount()" [disabled]="countBusy()" i18n="@@finalizeCount">Finalize count</button> }
+			}
+		</section>
+	}
 
 	@if (boundary()) {
 		<form class="functions__search" (submit)="$event.preventDefault(); search()">
@@ -91,14 +115,14 @@
 								@let measured = measure(record);
 								<tr role="row">
 									<th role="rowheader" scope="row"><div class="functions__name"><mat-icon>functions</mat-icon><span>{{ record.name }}</span></div></th>
-									<td role="cell" class="functions__type"><span class="functions__type-code">{{ record.type }}</span><span>{{ typeLabel(record.type) }}</span></td>
+									<td role="cell" class="functions__type"><span class="functions__type-code">{{ record.type }}</span><span>{{ typeLabel(record.type) }}</span>@if (countType() !== 'application') { <small>{{ countActionLabels[record.count_action ?? 'regular'] }}</small> }</td>
 									<td role="cell">{{ record.description || '—' }}</td>
 									<td role="cell" class="functions__references">{{ referenceSummary(record) }}@if (record.type !== 'ALI' && record.type !== 'AIE') { · {{ measured.derCount ?? '—' }} DER }</td>
 									<td role="cell">{{ measured.complexity ? complexityLabels[measured.complexity] : '—' }}</td>
 									<td role="cell">{{ measured.points ?? '—' }}</td>
 									<td role="cell" class="functions__actions">
-										<button mat-icon-button type="button" (click)="openFunctionForm(record)" matTooltip="Edit function" i18n-matTooltip="@@editFunction" [attr.aria-label]="editLabel(record)"><mat-icon>edit</mat-icon></button>
-										<button mat-icon-button type="button" class="functions__delete" (click)="confirmDelete(record)" matTooltip="Delete function" i18n-matTooltip="@@deleteFunction" [attr.aria-label]="deleteLabel(record)"><mat-icon>delete_outline</mat-icon></button>
+										<button mat-icon-button type="button" (click)="openFunctionForm(record)" [disabled]="countClosed() || countBusy() || isBaselineDeletion(record)" matTooltip="Edit function" i18n-matTooltip="@@editFunction" [attr.aria-label]="editLabel(record)"><mat-icon>edit</mat-icon></button>
+										<button mat-icon-button type="button" class="functions__delete" (click)="confirmDelete(record)" [disabled]="countClosed() || countBusy() || isBaselineDeletion(record)" matTooltip="Delete function" i18n-matTooltip="@@deleteFunction" [attr.aria-label]="deleteLabel(record)"><mat-icon>delete_outline</mat-icon></button>
 									</td>
 								</tr>
 							}

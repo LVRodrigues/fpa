@@ -1,3 +1,6 @@
+pub mod counts;
+mod count_results;
+mod reconciliation;
 pub mod empiricals;
 pub mod factors;
 pub mod frontiers;
@@ -77,6 +80,10 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
                     .put(frontiers::update)
                     .delete(frontiers::remove),
             )
+            .route("/projects/{project}/frontiers/{frontier}/counts", get(counts::list).post(counts::create))
+            .route("/projects/{project}/frontiers/{frontier}/counts/{count}", get(counts::by_id).put(counts::update))
+            .route("/projects/{project}/frontiers/{frontier}/counts/{count}/finalize", axum::routing::post(counts::finalize))
+            .route("/projects/{project}/frontiers/{frontier}/counts/{count}/reconcile", axum::routing::post(counts::reconcile))
             .route(
                 "/projects/{project}/frontiers/{frontier}/factors",
                 get(factors::list).put(factors::update),

@@ -10,14 +10,17 @@ use log::{debug, trace};
 use reqwest::StatusCode;
 use sea_orm::{
     ActiveModelTrait, ColumnTrait, Condition, DatabaseTransaction, EntityTrait, ModelTrait,
-    PaginatorTrait, QueryFilter, Set,
+    PaginatorTrait, QueryFilter, QueryOrder, Set,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
-use crate::model::{alrs, ders, functions_datas, functions_transactions, page, prelude::*, rlrs};
+use super::counts::{self, CountQuery};
+use crate::model::{
+    alrs, ders, frontier_counts, functions_datas, functions_transactions, page, prelude::*, rlrs,
+};
 use crate::{
     ctx::Context,
     error::{Error, ErrorResponse},
@@ -25,7 +28,7 @@ use crate::{
         frontiers,
         functions::{self, Model},
         page::Page,
-        sea_orm_active_enums::FunctionType,
+        sea_orm_active_enums::{CountAction, CountType, FunctionType},
     },
     state::AppState,
 };
@@ -33,6 +36,8 @@ use crate::{
 /// Data Element Reference
 #[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
 pub struct DER {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logical_key: Option<String>,
     /// Unique Identifier of the DER.
     pub name: String,
     /// Description of the DER.
@@ -55,10 +60,14 @@ pub struct RLR {
 pub struct FunctionALI {
     /// Unique Identifier of the Function.
     pub id: Uuid,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub baseline_function_id: Option<Uuid>,
     /// Name of the Function.
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: CountAction,
+    pub previous_points: Option<i32>,
     /// Set of Record Layout Reference.
     pub rlrs: Vec<RLR>,
 }
@@ -70,6 +79,8 @@ pub struct FunctionALIParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: Option<CountAction>,
+    pub previous_points: Option<i32>,
     /// Set of Record Layout Reference.
     pub rlrs: Vec<RLR>,
 }
@@ -79,10 +90,14 @@ pub struct FunctionALIParam {
 pub struct FunctionAIE {
     /// Unique Identifier of the Function.
     pub id: Uuid,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub baseline_function_id: Option<Uuid>,
     /// Name of the Function.
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: CountAction,
+    pub previous_points: Option<i32>,
     /// Set of Record Layout Reference.
     pub rlrs: Vec<RLR>,
 }
@@ -94,6 +109,8 @@ pub struct FunctionAIEParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: Option<CountAction>,
+    pub previous_points: Option<i32>,
     /// Set of Record Layout Reference.
     pub rlrs: Vec<RLR>,
 }
@@ -117,6 +134,8 @@ pub struct ALR {
 /// Selection of a DER from a referenced data function.
 #[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
 pub struct ReferencedDER {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub logical_key: Option<String>,
     pub function: Uuid,
     pub rlr: String,
     pub name: String,
@@ -130,14 +149,18 @@ pub struct TransactionDERs {
 }
 
 /// External Input Function.
-#[derive(Debug, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
 pub struct FunctionEE {
     /// Unique Identifier of the Function.
     pub id: Uuid,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub baseline_function_id: Option<Uuid>,
     /// Name of the Function.
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: CountAction,
+    pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<FunctionData>,
     /// Number of distinct data elements crossing the application boundary.
@@ -153,6 +176,8 @@ pub struct FunctionEEParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: Option<CountAction>,
+    pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<ALR>,
     /// Number of distinct data elements crossing the application boundary.
@@ -162,14 +187,18 @@ pub struct FunctionEEParam {
 }
 
 /// External Inquiry Function.
-#[derive(Debug, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
 pub struct FunctionCE {
     /// Unique Identifier of the Function.
     pub id: Uuid,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub baseline_function_id: Option<Uuid>,
     /// Name of the Function.
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: CountAction,
+    pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<FunctionData>,
     /// Number of distinct data elements crossing the application boundary.
@@ -185,6 +214,8 @@ pub struct FunctionCEParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: Option<CountAction>,
+    pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<ALR>,
     /// Number of distinct data elements crossing the application boundary.
@@ -194,14 +225,18 @@ pub struct FunctionCEParam {
 }
 
 /// External Output Function.
-#[derive(Debug, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
 pub struct FunctionSE {
     /// Unique Identifier of the Function.
     pub id: Uuid,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub baseline_function_id: Option<Uuid>,
     /// Name of the Function.
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: CountAction,
+    pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<FunctionData>,
     /// Number of distinct data elements crossing the application boundary.
@@ -217,6 +252,8 @@ pub struct FunctionSEParam {
     pub name: String,
     /// Description of the Function.
     pub description: Option<String>,
+    pub count_action: Option<CountAction>,
+    pub previous_points: Option<i32>,
     /// Set of Data Functions (ALI and AIE).
     pub alrs: Vec<ALR>,
     /// Number of distinct data elements crossing the application boundary.
@@ -226,7 +263,7 @@ pub struct FunctionSEParam {
 }
 
 /// Type of the Function.
-#[derive(Debug, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Serialize, Deserialize, ToSchema, Clone)]
 pub enum Function {
     /// Internal Logic File Function.
     ALI(FunctionALI),
@@ -255,6 +292,112 @@ pub enum FunctionParam {
     SE(FunctionSEParam),
 }
 
+impl FunctionParam {
+    fn scope(&self) -> (FunctionType, Option<CountAction>, Option<i32>) {
+        match self {
+            Self::ALI(v) => (FunctionType::ALI, v.count_action, v.previous_points),
+            Self::AIE(v) => (FunctionType::AIE, v.count_action, v.previous_points),
+            Self::EE(v) => (FunctionType::EE, v.count_action, v.previous_points),
+            Self::CE(v) => (FunctionType::CE, v.count_action, v.previous_points),
+            Self::SE(v) => (FunctionType::SE, v.count_action, v.previous_points),
+        }
+    }
+}
+
+fn validate_count_scope(
+    count_type: CountType,
+    function_type: &FunctionType,
+    action: CountAction,
+    previous: Option<i32>,
+) -> Result<(), Error> {
+    if !count_type.accepts(action)
+        || match action {
+            CountAction::Changed => {
+                !previous.is_some_and(|points| function_type.valid_points(points))
+            }
+            _ => previous.is_some(),
+        }
+    {
+        return Err(Error::CountScopeInvalid);
+    }
+    Ok(())
+}
+
+impl Function {
+    pub(crate) fn metadata(&self) -> (Uuid, &str, CountAction, FunctionType) {
+        match self {
+            Self::ALI(f) => (f.id, &f.name, f.count_action, FunctionType::ALI),
+            Self::AIE(f) => (f.id, &f.name, f.count_action, FunctionType::AIE),
+            Self::EE(f) => (f.id, &f.name, f.count_action, FunctionType::EE),
+            Self::CE(f) => (f.id, &f.name, f.count_action, FunctionType::CE),
+            Self::SE(f) => (f.id, &f.name, f.count_action, FunctionType::SE),
+        }
+    }
+}
+
+async fn function_count(
+    project: Uuid,
+    frontier: Uuid,
+    function: Uuid,
+    explicit: Option<Uuid>,
+    write: bool,
+    db: &DatabaseTransaction,
+) -> Result<frontier_counts::Model, Error> {
+    let count = if explicit.is_some() {
+        explicit
+    } else {
+        Some(
+            Functions::find_by_id(function)
+                .filter(functions::Column::Frontier.eq(frontier))
+                .one(db)
+                .await?
+                .ok_or(Error::NotFound)?
+                .count_id,
+        )
+    };
+    counts::resolve(project, frontier, count, write, db).await
+}
+
+pub async fn count_functions(
+    count: &frontier_counts::Model,
+    db: &DatabaseTransaction,
+) -> Result<Vec<Function>, Error> {
+    if let Some(snapshot) = &count.frozen_functions {
+        return serde_json::from_value(snapshot.clone()).map_err(|_| Error::DatabaseTransaction);
+    }
+    let records = Functions::find()
+        .filter(functions::Column::CountId.eq(count.count_id))
+        .order_by_asc(functions::Column::Function)
+        .all(db)
+        .await?;
+    let mut result = Vec::with_capacity(records.len());
+    for record in records {
+        result.push(translate(record, db).await?);
+    }
+    super::reconciliation::effective(count, result, db).await
+}
+
+async fn validate_alrs(
+    count: Uuid,
+    references: &[ALR],
+    existing: &[Uuid],
+    db: &DatabaseTransaction,
+) -> Result<(), Error> {
+    for reference in references {
+        if existing.contains(&reference.id) {
+            continue;
+        }
+        let data = FunctionsDatas::find_by_id(reference.id)
+            .one(db)
+            .await?
+            .ok_or(Error::NotFound)?;
+        if data.count_id != count {
+            return Err(Error::CountScopeInvalid);
+        }
+    }
+    Ok(())
+}
+
 /// Page select params.
 #[derive(Debug, Deserialize, IntoParams)]
 #[into_params(parameter_in = Query)]
@@ -272,6 +415,7 @@ pub struct FunctionsParams {
     name: Option<String>,
     /// Filter by Function Type.
     r#type: Option<FunctionType>,
+    count: Option<Uuid>,
 }
 
 impl Default for FunctionsParams {
@@ -281,6 +425,7 @@ impl Default for FunctionsParams {
             size: Some(10),
             name: Some(String::new()),
             r#type: None,
+            count: None,
         }
     }
 }
@@ -350,9 +495,34 @@ pub async fn list(
 
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
+    let count = counts::resolve(project, frontier, params.count, false, &db).await?;
+    if count.frozen_functions.is_some()
+        || (count.count_type == CountType::Enhancement && count.source_count.is_some())
+    {
+        let mut records = count_functions(&count, &db).await?;
+        records.retain(|record| {
+            let (_, name, _, kind) = record.metadata();
+            params.name().is_none_or(|filter| name.contains(&filter))
+                && params.r#type().is_none_or(|filter| kind == filter)
+        });
+        let mut page = Page::<Function>::new();
+        page.records = records.len() as u64;
+        page.index = params.page();
+        page.pages = page.records.div_ceil(params.size());
+        let start = ((params.page() - 1).saturating_mul(params.size())).min(page.records) as usize;
+        page.items = records
+            .into_iter()
+            .skip(start)
+            .take(params.size() as usize)
+            .collect();
+        page.size = page.items.len() as u64;
+        return Ok(Json(page));
+    }
+    conditions = conditions.add(functions::Column::CountId.eq(count.count_id));
     let paginator = Functions::find()
         .inner_join(frontiers::Entity)
         .filter(conditions)
+        .order_by_asc(functions::Column::Function)
         .paginate(&db, params.size());
 
     let items = paginator.fetch_page(params.page() - 1).await?;
@@ -389,6 +559,7 @@ pub async fn list(
 )]
 pub async fn by_id(
     Path((project, frontier, function)): Path<(Uuid, Uuid, Uuid)>,
+    Query(query): Query<CountQuery>,
     context: Option<Context>,
     state: State<Arc<AppState>>,
 ) -> Result<impl IntoResponse, Error> {
@@ -404,6 +575,18 @@ pub async fn by_id(
 
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
+    let count = function_count(project, frontier, function, query.count, false, &db).await?;
+    if count.frozen_functions.is_some()
+        || (count.count_type == CountType::Enhancement && count.source_count.is_some())
+    {
+        let selected = count_functions(&count, &db)
+            .await?
+            .into_iter()
+            .find(|record| record.metadata().0 == function)
+            .ok_or(Error::NotFound)?;
+        return Ok(Json(selected));
+    }
+    conditions = conditions.add(functions::Column::CountId.eq(count.count_id));
     let data = match Functions::find()
         .inner_join(frontiers::Entity)
         .filter(conditions)
@@ -426,14 +609,20 @@ async fn translate(func: Model, db: &DatabaseTransaction) -> Result<Function, Er
     let result = match func.r#type {
         FunctionType::ALI => Function::ALI(FunctionALI {
             id: func.function,
+            baseline_function_id: func.baseline_function_id,
             name: func.name,
             description: func.description,
+            count_action: func.count_action,
+            previous_points: func.previous_points,
             rlrs: load_rlrs(func.function, &db).await?,
         }),
         FunctionType::AIE => Function::AIE(FunctionAIE {
             id: func.function,
+            baseline_function_id: func.baseline_function_id,
             name: func.name,
             description: func.description,
+            count_action: func.count_action,
+            previous_points: func.previous_points,
             rlrs: load_rlrs(func.function, &db).await?,
         }),
         FunctionType::EE | FunctionType::CE | FunctionType::SE => {
@@ -452,24 +641,33 @@ async fn translate(func: Model, db: &DatabaseTransaction) -> Result<Function, Er
             match func.r#type {
                 FunctionType::EE => Function::EE(FunctionEE {
                     id: func.function,
+                    baseline_function_id: func.baseline_function_id,
                     name: func.name,
                     description: func.description,
+                    count_action: func.count_action,
+                    previous_points: func.previous_points,
                     alrs,
                     der_count,
                     der_details,
                 }),
                 FunctionType::CE => Function::CE(FunctionCE {
                     id: func.function,
+                    baseline_function_id: func.baseline_function_id,
                     name: func.name,
                     description: func.description,
+                    count_action: func.count_action,
+                    previous_points: func.previous_points,
                     alrs,
                     der_count,
                     der_details,
                 }),
                 FunctionType::SE => Function::SE(FunctionSE {
                     id: func.function,
+                    baseline_function_id: func.baseline_function_id,
                     name: func.name,
                     description: func.description,
+                    count_action: func.count_action,
+                    previous_points: func.previous_points,
                     alrs,
                     der_count,
                     der_details,
@@ -496,14 +694,20 @@ async fn load_arls(function: Uuid, db: &DatabaseTransaction) -> Result<Vec<Funct
         let data = match alr.r#type {
             FunctionType::ALI => FunctionData::ALI(FunctionALI {
                 id: alr.function,
+                baseline_function_id: alr.baseline_function_id,
                 name: alr.name,
                 description: alr.description,
+                count_action: alr.count_action,
+                previous_points: alr.previous_points,
                 rlrs: load_rlrs(alr.function, &db).await?,
             }),
             FunctionType::AIE => FunctionData::AIE(FunctionAIE {
                 id: alr.function,
+                baseline_function_id: alr.baseline_function_id,
                 name: alr.name,
                 description: alr.description,
+                count_action: alr.count_action,
+                previous_points: alr.previous_points,
                 rlrs: load_rlrs(alr.function, &db).await?,
             }),
             _ => return Err(Error::NotFunctionData),
@@ -536,6 +740,7 @@ async fn load_rlrs(function: Uuid, db: &DatabaseTransaction) -> Result<Vec<RLR>,
             .await?;
         for d in der {
             ders.push(DER {
+                logical_key: None,
                 name: d.name,
                 description: d.description,
             });
@@ -571,6 +776,7 @@ async fn load_rlrs(function: Uuid, db: &DatabaseTransaction) -> Result<Vec<RLR>,
 )]
 pub async fn create(
     Path((project, frontier)): Path<(Uuid, Uuid)>,
+    Query(query): Query<CountQuery>,
     context: Option<Context>,
     state: State<Arc<AppState>>,
     Json(params): Json<FunctionParam>,
@@ -584,29 +790,53 @@ pub async fn create(
     let db = state.connection(ctx.tenant()).await?;
     let config = state.configuration();
 
-    // Frontier must belong to the Project.
-    match Frontiers::find()
-        .filter(
-            Condition::all()
-                .add(frontiers::Column::Project.eq(project))
-                .add(frontiers::Column::Frontier.eq(frontier)),
-        )
-        .one(&db)
-        .await
-    {
-        Ok(_) => (),
-        Err(_) => return Err(Error::NotFound),
-    };
-
+    let count = counts::resolve(project, frontier, query.count, true, &db).await?;
+    let count_type = count.count_type;
+    let (kind, action, previous) = params.scope();
+    let action = action.unwrap_or_else(|| {
+        if count_type == CountType::Enhancement && count.source_count.is_some() {
+            CountAction::Added
+        } else {
+            CountAction::Regular
+        }
+    });
+    validate_count_scope(count_type, &kind, action, previous)?;
     let (id, function) = match params {
         FunctionParam::ALI(_) | FunctionParam::AIE(_) => {
-            insert_function_data(params, frontier, &db, &ctx).await?
+            insert_function_data(
+                params,
+                frontier,
+                count.count_id,
+                action,
+                previous,
+                &db,
+                &ctx,
+            )
+            .await?
         }
         FunctionParam::EE(_) | FunctionParam::CE(_) | FunctionParam::SE(_) => {
-            insert_function_transaction(params, frontier, &db, &ctx).await?
+            insert_function_transaction(
+                params,
+                frontier,
+                count.count_id,
+                action,
+                previous,
+                &db,
+                &ctx,
+            )
+            .await?
         }
     };
 
+    let function = if count_type == CountType::Enhancement && count.source_count.is_some() {
+        count_functions(&count, &db)
+            .await?
+            .into_iter()
+            .find(|record| record.metadata().0 == id)
+            .unwrap_or(function)
+    } else {
+        function
+    };
     match db.commit().await {
         Ok(it) => it,
         Err(_) => return Err(Error::DatabaseTransaction),
@@ -620,8 +850,8 @@ pub async fn create(
             config.port.clone()
         ))
         .path_and_query(format!(
-            "/api/projects/{}/frontiers/{}/functions/{}",
-            project, frontier, id
+            "/api/projects/{}/frontiers/{}/functions/{}?count={}",
+            project, frontier, id, count.count_id
         ))
         .build()
         .unwrap()
@@ -640,6 +870,9 @@ pub async fn create(
 async fn insert_function_transaction(
     data: FunctionParam,
     frontier: Uuid,
+    count_id: Uuid,
+    action: CountAction,
+    previous: Option<i32>,
     db: &DatabaseTransaction,
     ctx: &Context,
 ) -> Result<(Uuid, Function), Error> {
@@ -648,7 +881,10 @@ async fn insert_function_transaction(
     let mut function = functions_transactions::ActiveModel {
         function: Set(Uuid::now_v7()),
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(ctx.tenant().clone()),
+        count_action: Set(action),
+        previous_points: Set(previous),
         ..Default::default()
     };
 
@@ -693,6 +929,7 @@ async fn insert_function_transaction(
         }
         _ => return Err(Error::NotFunctionTransaction),
     };
+    validate_alrs(count_id, &alrs, &[], db).await?;
     let function = function.insert(db).await?;
 
     for alr in alrs {
@@ -712,6 +949,9 @@ async fn insert_function_transaction(
 async fn insert_function_data(
     data: FunctionParam,
     frontier: Uuid,
+    count_id: Uuid,
+    action: CountAction,
+    previous: Option<i32>,
     db: &DatabaseTransaction,
     ctx: &Context,
 ) -> Result<(Uuid, Function), Error> {
@@ -720,7 +960,10 @@ async fn insert_function_data(
     let mut function = functions_datas::ActiveModel {
         function: Set(Uuid::now_v7()),
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(ctx.tenant().clone()),
+        count_action: Set(action),
+        previous_points: Set(previous),
         ..Default::default()
     };
 
@@ -766,14 +1009,20 @@ async fn insert_function_data(
     let result = match function.r#type {
         FunctionType::ALI => Function::ALI(FunctionALI {
             id: function.function,
+            baseline_function_id: function.baseline_function_id,
             name: function.name,
             description: function.description,
+            count_action: function.count_action,
+            previous_points: function.previous_points,
             rlrs: rlrs,
         }),
         FunctionType::AIE => Function::AIE(FunctionAIE {
             id: function.function,
+            baseline_function_id: function.baseline_function_id,
             name: function.name,
             description: function.description,
+            count_action: function.count_action,
+            previous_points: function.previous_points,
             rlrs: rlrs,
         }),
         _ => return Err(Error::FunctionCreate),
@@ -804,6 +1053,7 @@ async fn insert_function_data(
 )]
 pub async fn update(
     Path((project, frontier, function)): Path<(Uuid, Uuid, Uuid)>,
+    Query(query): Query<CountQuery>,
     context: Option<Context>,
     state: State<Arc<AppState>>,
     Json(params): Json<FunctionParam>,
@@ -820,6 +1070,9 @@ pub async fn update(
 
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
+    let count = function_count(project, frontier, function, query.count, true, &db).await?;
+    let count_type = count.count_type;
+    conditions = conditions.add(functions::Column::CountId.eq(count.count_id));
     let data = match Functions::find()
         .inner_join(frontiers::Entity)
         .filter(conditions)
@@ -830,18 +1083,44 @@ pub async fn update(
         None => return Err(Error::NotFound),
     };
 
+    let (kind, requested_action, requested_previous) = params.scope();
+    let action = requested_action.unwrap_or(data.count_action);
+    let previous = if action == CountAction::Changed {
+        requested_previous.or(data.previous_points)
+    } else {
+        requested_previous
+    };
+    validate_count_scope(count_type, &kind, action, previous)?;
     let data = match params {
         FunctionParam::ALI(value) => {
             if data.r#type != FunctionType::ALI {
                 return Err(Error::FunctionTypeUpdateError);
             }
-            update_function_data(function, value.name, value.description, value.rlrs, &db).await?
+            update_function_data(
+                function,
+                value.name,
+                value.description,
+                value.rlrs,
+                action,
+                previous,
+                &db,
+            )
+            .await?
         }
         FunctionParam::AIE(value) => {
             if data.r#type != FunctionType::AIE {
                 return Err(Error::FunctionTypeUpdateError);
             }
-            update_function_data(function, value.name, value.description, value.rlrs, &db).await?
+            update_function_data(
+                function,
+                value.name,
+                value.description,
+                value.rlrs,
+                action,
+                previous,
+                &db,
+            )
+            .await?
         }
         FunctionParam::EE(value) => {
             if data.r#type != FunctionType::EE {
@@ -854,6 +1133,8 @@ pub async fn update(
                 value.der_count,
                 value.der_details,
                 value.alrs,
+                action,
+                previous,
                 &db,
             )
             .await?
@@ -869,6 +1150,8 @@ pub async fn update(
                 value.der_count,
                 value.der_details,
                 value.alrs,
+                action,
+                previous,
                 &db,
             )
             .await?
@@ -884,12 +1167,23 @@ pub async fn update(
                 value.der_count,
                 value.der_details,
                 value.alrs,
+                action,
+                previous,
                 &db,
             )
             .await?
         }
     };
 
+    let data = if count_type == CountType::Enhancement && count.source_count.is_some() {
+        count_functions(&count, &db)
+            .await?
+            .into_iter()
+            .find(|record| record.metadata().0 == function)
+            .unwrap_or(data)
+    } else {
+        data
+    };
     match db.commit().await {
         Ok(it) => it,
         Err(_) => return Err(Error::DatabaseTransaction),
@@ -904,6 +1198,8 @@ async fn update_function_data(
     name: String,
     description: Option<String>,
     rlrs: Vec<RLR>,
+    action: CountAction,
+    previous: Option<i32>,
     db: &DatabaseTransaction,
 ) -> Result<Function, Error> {
     trace!("Update Function Data: {:?}", function);
@@ -917,6 +1213,8 @@ async fn update_function_data(
     let mut data: functions_datas::ActiveModel = data.into();
     data.name = Set(name);
     data.description = Set(description);
+    data.count_action = Set(action);
+    data.previous_points = Set(previous);
 
     let data: functions_datas::Model = match data.update(db).await {
         Ok(v) => v,
@@ -972,6 +1270,8 @@ async fn update_function_transaction(
     der_count: Option<i32>,
     der_details: Option<TransactionDERs>,
     alrs: Vec<ALR>,
+    action: CountAction,
+    previous: Option<i32>,
     db: &DatabaseTransaction,
 ) -> Result<Function, Error> {
     trace!("Update Function Transaction: {:?}", function);
@@ -982,9 +1282,19 @@ async fn update_function_transaction(
         .await?
         .unwrap();
 
+    let existing = Alrs::find()
+        .filter(alrs::Column::Function.eq(function))
+        .all(db)
+        .await?
+        .into_iter()
+        .map(|reference| reference.alr)
+        .collect::<Vec<_>>();
+    validate_alrs(data.count_id, &alrs, &existing, db).await?;
     let mut data: functions_transactions::ActiveModel = data.into();
     data.name = Set(name);
     data.description = Set(description);
+    data.count_action = Set(action);
+    data.previous_points = Set(previous);
     // Old clients may update a transaction without sending its detailed measurement.
     // Once details are recorded, their derived count is the only authoritative value.
     if der_details.is_none() && data.der_details.as_ref().is_none() {
@@ -1050,6 +1360,7 @@ async fn delete_related_alrs(function: Uuid, db: &DatabaseTransaction) -> Result
 )]
 pub async fn remove(
     Path((project, frontier, function)): Path<(Uuid, Uuid, Uuid)>,
+    Query(query): Query<CountQuery>,
     context: Option<Context>,
     state: State<Arc<AppState>>,
 ) -> Result<impl IntoResponse, Error> {
@@ -1065,6 +1376,8 @@ pub async fn remove(
 
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
+    let count = function_count(project, frontier, function, query.count, true, &db).await?;
+    conditions = conditions.add(functions::Column::CountId.eq(count.count_id));
     let data = match Functions::find()
         .inner_join(frontiers::Entity)
         .filter(conditions)
@@ -1132,8 +1445,20 @@ fn validate_der_count(count: Option<i32>) -> Result<Option<i32>, Error> {
     Ok(count)
 }
 
+fn logical_der_key(name: &str, key: Option<&str>) -> Result<String, Error> {
+    let key = key
+        .map(str::trim)
+        .filter(|key| !key.is_empty())
+        .unwrap_or(name.trim());
+    if key.is_empty() || key.chars().count() > 255 {
+        return Err(Error::DerDetailsInvalid);
+    }
+    Ok(key.to_lowercase())
+}
+
 fn count_transaction_ders(details: &TransactionDERs, alrs: &[FunctionData]) -> Result<i32, Error> {
-    let mut selected = HashSet::new();
+    let mut elements = HashSet::new();
+    let mut occurrences = std::collections::HashMap::new();
     for der in &details.selected {
         let exists = alrs.iter().any(|file| {
             let (id, rlrs) = match file {
@@ -1148,17 +1473,29 @@ fn count_transaction_ders(details: &TransactionDERs, alrs: &[FunctionData]) -> R
         if !exists {
             return Err(Error::DerDetailsInvalid);
         }
-        selected.insert((der.function, der.name.trim().to_lowercase()));
+        let logical_key = logical_der_key(&der.name, der.logical_key.as_deref())?;
+        let occurrence = (der.function, &der.rlr, &der.name);
+        if occurrences
+            .insert(occurrence, logical_key.clone())
+            .is_some_and(|old| old != logical_key)
+        {
+            return Err(Error::DerDetailsInvalid);
+        }
+        elements.insert(logical_key);
     }
     let mut specific = HashSet::new();
     for der in &details.specific {
         let name = der.name.trim();
-        if name.is_empty() || name.chars().count() > 255 || !specific.insert(name.to_lowercase()) {
+        if name.is_empty() || name.chars().count() > 255 {
             return Err(Error::DerDetailsInvalid);
         }
+        let key = logical_der_key(name, der.logical_key.as_deref())?;
+        if !specific.insert((name.to_lowercase(), key.clone())) {
+            return Err(Error::DerDetailsInvalid);
+        }
+        elements.insert(key);
     }
-    let count =
-        i32::try_from(selected.len() + specific.len()).map_err(|_| Error::DerDetailsInvalid)?;
+    let count = i32::try_from(elements.len()).map_err(|_| Error::DerDetailsInvalid)?;
     validate_der_count(Some(count))?;
     Ok(count)
 }
@@ -1179,4 +1516,224 @@ async fn store_transaction_ders(
         serde_json::to_value(details).map_err(|_| Error::DerDetailsInvalid)?,
     ));
     Ok(data.update(db).await?)
+}
+
+#[cfg(test)]
+mod counting_tests {
+    use super::*;
+
+    #[test]
+    fn validates_count_actions_and_previous_weights() {
+        assert!(validate_count_scope(
+            CountType::Application,
+            &FunctionType::ALI,
+            CountAction::Conversion,
+            None
+        )
+        .is_err());
+        assert!(validate_count_scope(
+            CountType::Development,
+            &FunctionType::EE,
+            CountAction::Conversion,
+            None
+        )
+        .is_ok());
+        assert!(validate_count_scope(
+            CountType::Enhancement,
+            &FunctionType::ALI,
+            CountAction::Changed,
+            Some(7)
+        )
+        .is_ok());
+        assert!(validate_count_scope(
+            CountType::Enhancement,
+            &FunctionType::ALI,
+            CountAction::Changed,
+            Some(3)
+        )
+        .is_err());
+        assert!(validate_count_scope(
+            CountType::Enhancement,
+            &FunctionType::ALI,
+            CountAction::Changed,
+            None
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn groups_equal_logical_elements_across_files_and_specific_fields() {
+        let first = Uuid::now_v7();
+        let second = Uuid::now_v7();
+        let element = || DER {
+            name: "Customer ID".into(),
+            description: None,
+            logical_key: None,
+        };
+        let file = |id| {
+            FunctionData::ALI(FunctionALI {
+                id,
+                baseline_function_id: None,
+                name: id.to_string(),
+                description: None,
+                count_action: CountAction::Regular,
+                previous_points: None,
+                rlrs: vec![RLR {
+                    name: "R".into(),
+                    description: None,
+                    ders: vec![element()],
+                }],
+            })
+        };
+        let mut details = TransactionDERs {
+            selected: [first, second]
+                .into_iter()
+                .map(|function| ReferencedDER {
+                    function,
+                    rlr: "R".into(),
+                    name: "Customer ID".into(),
+                    logical_key: None,
+                })
+                .collect(),
+            specific: vec![element()],
+        };
+        let files = vec![file(first), file(second)];
+        assert_eq!(count_transaction_ders(&details, &files).unwrap(), 1);
+        details.selected[1].logical_key = Some("Billing customer ID".into());
+        assert_eq!(count_transaction_ders(&details, &files).unwrap(), 2);
+        details.specific[0].name = "Customer number".into();
+        details.specific[0].logical_key = Some("customer id".into());
+        assert_eq!(count_transaction_ders(&details, &files).unwrap(), 2);
+        details.selected[0].name = "missing".into();
+        assert!(count_transaction_ders(&details, &files).is_err());
+    }
+}
+
+/// Reuse the delivered baseline for the next measurement. Both the old count and its snapshot remain intact.
+pub async fn copy_baseline(
+    source: &frontier_counts::Model,
+    target: &frontier_counts::Model,
+    db: &DatabaseTransaction,
+    ctx: &Context,
+) -> Result<(), Error> {
+    let mut records = count_functions(source, db).await?;
+    records.retain(|record| {
+        !matches!(
+            record.metadata().2,
+            CountAction::Deleted | CountAction::Conversion
+        )
+    });
+    let mut ids = std::collections::HashMap::new();
+    let mut transactions = Vec::new();
+    for record in records {
+        let (old_id, _, _, _) = record.metadata();
+        let params = match record {
+            Function::ALI(f) => FunctionParam::ALI(FunctionALIParam {
+                name: f.name,
+                description: f.description,
+                rlrs: f.rlrs,
+                count_action: None,
+                previous_points: None,
+            }),
+            Function::AIE(f) => FunctionParam::AIE(FunctionAIEParam {
+                name: f.name,
+                description: f.description,
+                rlrs: f.rlrs,
+                count_action: None,
+                previous_points: None,
+            }),
+            other => {
+                transactions.push(other);
+                continue;
+            }
+        };
+        let (id, _) = insert_function_data(
+            params,
+            target.frontier,
+            target.count_id,
+            CountAction::Regular,
+            None,
+            db,
+            ctx,
+        )
+        .await?;
+        Functions::update_many()
+            .filter(functions::Column::Function.eq(id))
+            .filter(functions::Column::CountId.eq(target.count_id))
+            .col_expr(
+                functions::Column::BaselineFunctionId,
+                sea_orm::sea_query::Expr::value(old_id),
+            )
+            .exec(db)
+            .await?;
+        ids.insert(old_id, id);
+    }
+    fn remap(
+        ids: &std::collections::HashMap<Uuid, Uuid>,
+        alrs: Vec<FunctionData>,
+        mut details: Option<TransactionDERs>,
+    ) -> Result<(Vec<ALR>, Option<TransactionDERs>), Error> {
+        let references = alrs
+            .into_iter()
+            .map(|file| {
+                let id = match file {
+                    FunctionData::ALI(f) => f.id,
+                    FunctionData::AIE(f) => f.id,
+                };
+                ids.get(&id)
+                    .map(|id| ALR { id: *id })
+                    .ok_or(Error::CountMetadataInvalid)
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        if let Some(details) = &mut details {
+            for der in &mut details.selected {
+                der.function = *ids.get(&der.function).ok_or(Error::CountMetadataInvalid)?;
+            }
+        }
+        Ok((references, details))
+    }
+    for record in transactions {
+        let old_id = record.metadata().0;
+        macro_rules! transaction {
+            ($value:expr, $variant:ident, $param:ident) => {{
+                let f = $value;
+                let (alrs, der_details) = remap(&ids, f.alrs, f.der_details)?;
+                FunctionParam::$variant($param {
+                    name: f.name,
+                    description: f.description,
+                    count_action: None,
+                    previous_points: None,
+                    der_count: f.der_count,
+                    der_details,
+                    alrs,
+                })
+            }};
+        }
+        let params = match record {
+            Function::EE(f) => transaction!(f, EE, FunctionEEParam),
+            Function::CE(f) => transaction!(f, CE, FunctionCEParam),
+            Function::SE(f) => transaction!(f, SE, FunctionSEParam),
+            _ => unreachable!(),
+        };
+        let (id, _) = insert_function_transaction(
+            params,
+            target.frontier,
+            target.count_id,
+            CountAction::Regular,
+            None,
+            db,
+            ctx,
+        )
+        .await?;
+        Functions::update_many()
+            .filter(functions::Column::Function.eq(id))
+            .filter(functions::Column::CountId.eq(target.count_id))
+            .col_expr(
+                functions::Column::BaselineFunctionId,
+                sea_orm::sea_query::Expr::value(old_id),
+            )
+            .exec(db)
+            .await?;
+    }
+    Ok(())
 }

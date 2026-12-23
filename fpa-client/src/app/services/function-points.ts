@@ -1,6 +1,8 @@
 import { Empirical, Factor, influences } from './adjustments.service';
 import { Boundary } from './boundaries.service';
-import { FunctionRecord, FunctionType, isDataFunction } from './functions.service';
+import { CountAction, countActionLabels, FunctionRecord, FunctionType, isDataFunction } from './functions.service';
+import type { CountType } from './projects.service';
+import type { FrontierCount } from './counts.service';
 
 export type Complexity = 'low' | 'average' | 'high';
 export const complexityLabels: Record<Complexity, string> = {
@@ -9,7 +11,7 @@ export const complexityLabels: Record<Complexity, string> = {
 	high: $localize`:@@complexityHigh:High`,
 };
 
-const weights: Record<FunctionType, Record<Complexity, number>> = {
+export const functionWeights: Record<FunctionType, Record<Complexity, number>> = {
 	ALI: { low: 7, average: 10, high: 15 },
 	AIE: { low: 5, average: 7, high: 10 },
 	EE: { low: 3, average: 4, high: 6 },
@@ -52,7 +54,7 @@ export function measureFunction(record: FunctionRecord): FunctionMeasurement {
 		column = derCount <= 5 ? 0 : derCount <= 19 ? 1 : 2;
 	}
 	const complexity = matrix[row][column];
-	return { function: record, derCount, referenceCount, complexity, points: weights[record.type][complexity] };
+	return { function: record, derCount, referenceCount, complexity, points: functionWeights[record.type][complexity] };
 }
 
 export function adjustmentMultiplier(enabled: boolean, factors: Factor[]): number | null {
@@ -72,8 +74,58 @@ export interface EffortEstimate {
 	total: number;
 }
 
+export interface CountBreakdown {
+	regular: number | null;
+	added: number | null;
+	changed: number | null;
+	deleted: number | null;
+	conversion: number | null;
+	baselineBefore: number | null;
+	baselineAfter: number | null;
+}
+
+export const countBreakdownLabels: Record<keyof CountBreakdown, string> = {
+	...countActionLabels,
+	baselineBefore: $localize`:@@baselineBefore:Registered baseline before`,
+	baselineAfter: $localize`:@@baselineAfter:Registered baseline after`,
+};
+
+export function countBreakdownKeys(type: CountType): (keyof CountBreakdown)[] {
+	if (type === 'application') return [];
+	if (type === 'development') return ['regular', 'added', 'conversion', 'baselineAfter'];
+	return ['regular', 'added', 'changed', 'deleted', 'conversion', 'baselineBefore', 'baselineAfter'];
+}
+
+export function countContribution(item: FunctionMeasurement, type: CountType): number | null {
+	const action = item.function.count_action ?? 'regular';
+	if (type === 'application') return action === 'regular' ? item.points : 0;
+	if (type === 'development') return action === 'regular' || action === 'added' || action === 'conversion' ? item.points : 0;
+	return action === 'regular' ? 0 : item.points;
+}
+
+function total(values: (number | null)[]): number | null {
+	return values.some(value => value === null) ? null : values.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+}
+
+function countBreakdown(functions: FunctionMeasurement[], type: CountType): CountBreakdown {
+	const byAction = (action: CountAction) => total(functions.filter(item => (item.function.count_action ?? 'regular') === action).map(item => item.points));
+	const regular = byAction('regular');
+	const added = byAction('added');
+	const changed = byAction('changed');
+	const deleted = byAction('deleted');
+	const conversion = byAction('conversion');
+	const previous = total(functions.filter(item => item.function.count_action === 'changed').map(item => item.function.previous_points ?? null));
+	return { regular, added, changed, deleted, conversion,
+		baselineBefore: type === 'enhancement' ? total([regular, previous, deleted]) : null,
+		baselineAfter: type === 'enhancement' ? total([regular, added, changed]) : type === 'development' ? total([regular, added]) : regular,
+	};
+}
+
 export interface BoundaryMeasurement {
 	boundary: Boundary;
+	countType?: CountType;
+	count?: FrontierCount;
+	breakdown?: CountBreakdown;
 	functions: FunctionMeasurement[];
 	incomplete: number;
 	countedPoints: number;
@@ -99,18 +151,21 @@ export function estimateEffort(points: number, empiricals: Empirical[]): EffortE
 	return { ...result, total: base + result.planning + result.coordination + result.testing + result.deployment };
 }
 
-export function measureBoundary(boundary: Boundary, records: FunctionRecord[], factors: Factor[], empiricals: Empirical[]): BoundaryMeasurement {
+export function measureBoundary(boundary: Boundary, records: FunctionRecord[], factors: Factor[], empiricals: Empirical[], countType: CountType = 'application'): BoundaryMeasurement {
 	const functions = records.map(measureFunction);
-	const incomplete = functions.filter(item => item.points === null).length;
-	const countedPoints = functions.reduce((sum, item) => sum + (item.points ?? 0), 0);
+	const contributions = functions.map(item => countContribution(item, countType));
+	const incomplete = contributions.filter(points => points === null).length;
+	const countedPoints = contributions.reduce<number>((sum, points) => sum + (points ?? 0), 0);
 	const unadjusted = incomplete ? null : countedPoints;
 	const multiplier = adjustmentMultiplier(!!boundary.use_adjustment_factors, factors);
 	const adjusted = unadjusted === null || multiplier === null ? null : unadjusted * multiplier;
 	const effort = boundary.use_empirical_factors && adjusted !== null ? estimateEffort(adjusted, empiricals) : null;
-	return { boundary, functions, incomplete, countedPoints, unadjusted, adjusted, multiplier, effort };
+	return { boundary, countType, breakdown: countBreakdown(functions, countType), functions, incomplete, countedPoints, unadjusted, adjusted, multiplier, effort };
 }
 
 export function consolidateBoundaries(boundaries: BoundaryMeasurement[]) {
+	const aggregate = (key: keyof CountBreakdown) => total(boundaries.map(item => item.breakdown?.[key] ?? null));
+	const breakdown: CountBreakdown = { regular: aggregate('regular'), added: aggregate('added'), changed: aggregate('changed'), deleted: aggregate('deleted'), conversion: aggregate('conversion'), baselineBefore: aggregate('baselineBefore'), baselineAfter: aggregate('baselineAfter') };
 	const unadjusted = boundaries.every(item => item.unadjusted !== null)
 		? boundaries.reduce((sum, item) => sum + item.unadjusted!, 0) : null;
 	const adjusted = boundaries.every(item => item.adjusted !== null)
@@ -118,7 +173,7 @@ export function consolidateBoundaries(boundaries: BoundaryMeasurement[]) {
 	const effortBoundaries = boundaries.filter(item => item.boundary.use_empirical_factors);
 	const effort = effortBoundaries.length && effortBoundaries.every(item => item.effort !== null)
 		? effortBoundaries.reduce((sum, item) => sum + item.effort!.total, 0) : null;
-	return { unadjusted, adjusted, effort, effortBoundaries: effortBoundaries.length,
+	return { unadjusted, adjusted, effort, breakdown, effortBoundaries: effortBoundaries.length,
 		incomplete: boundaries.reduce((sum, item) => sum + item.incomplete, 0),
 		countedPoints: boundaries.reduce((sum, item) => sum + item.countedPoints, 0) };
 }

@@ -26,3 +26,6 @@ th, td { text-align: left; padding: 9px; border-bottom: 1px solid var(--mat-sys-
 .effort dd { text-align: right; margin: 0; }
 
 .export-error { color: var(--mat-sys-error); font-size: .875rem; margin: 0 8px; }
+
+.count-selection { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.count-selection mat-form-field { flex: 1 1 240px; }

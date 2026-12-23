@@ -73,8 +73,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="step1-desc" datatype="html">
-        <source>Identify the type of count (application, development or enhancement), the functions included in the scope and each application boundary from the user&apos;s business perspective. The calculator totals the functions registered in each boundary. Specific rules for development and enhancement counts, including conversion, additions, changes and deletions, require separate analysis.</source>
-        <target>Identifique o tipo de contagem (aplicação, desenvolvimento ou melhoria), as funções incluídas no escopo e cada fronteira de aplicação sob a perspectiva de negócio do usuário. A calculadora totaliza as funções cadastradas em cada fronteira. As regras específicas das contagens de desenvolvimento e melhoria, incluindo conversão, inclusão, alteração e exclusão de funções, exigem análise à parte.</target>
+        <source>Identify the type of count (application, development or enhancement), the functions included in the scope and each application boundary from the user&apos;s business perspective. Choose the count type and stage for each measurement, then classify its functions within the boundary.</source>
+        <target>Identifique o tipo de contagem (aplicação, desenvolvimento ou melhoria), as funções incluídas no escopo e cada fronteira de aplicação sob a perspectiva de negócio do usuário. Selecione o tipo e a etapa de cada contagem e classifique suas funções na fronteira.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">22,24</context>
@@ -161,8 +161,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="step5-desc" datatype="html">
-        <source>Sum the weights of all measured functions in the scope. This is the functional size according to ISO/IEC 20926. The calculator consolidates the totals of the project boundaries.</source>
-        <target>Some os pesos de todas as funções medidas no escopo. Esse é o tamanho funcional conforme a ISO/IEC 20926. A calculadora consolida os totais das fronteiras do projeto.</target>
+        <source>The calculator sums the function point contributions according to each count type and consolidates compatible counts of the same type and stage, selecting one count per boundary. The application count measures the registered functional baseline. A development count includes delivered functions and conversion functions; the baseline excludes conversion. An enhancement count includes added functions, changed functions measured after the change, deleted functions measured before deletion, and conversion functions. When a baseline is reused, the calculator automatically compares the functions and retains deleted functions for measurement.</source>
+        <target>A calculadora soma as contribuições em pontos de função conforme o tipo de cada contagem e consolida contagens compatíveis do mesmo tipo e etapa, selecionando uma contagem por fronteira. A contagem de aplicação mede a linha de base funcional cadastrada. A contagem de desenvolvimento inclui as funções entregues e de conversão; a linha de base exclui as de conversão. A contagem de melhoria inclui as funções incluídas, as alteradas medidas após a alteração, as excluídas medidas antes da exclusão e as de conversão. Quando uma linha de base é reutilizada, a calculadora compara automaticamente as funções e preserva as funções excluídas para medição.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">65,66</context>
@@ -185,8 +185,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="step6-desc" datatype="html">
-        <source>The current IFPUG functional sizing standard uses unadjusted points. For historical or contractual purposes, the calculator also supports the legacy value adjustment factor (VAF), which can be enabled separately for each boundary.</source>
-        <target>O padrão atual de medição funcional do IFPUG utiliza os pontos não ajustados. Para fins históricos ou contratuais, a calculadora também disponibiliza o fator de ajuste (FA) tradicional, que pode ser ativado separadamente em cada fronteira.</target>
+        <source>The current IFPUG functional sizing standard uses unadjusted points. For historical or contractual purposes, the calculator also supports the legacy value adjustment factor (VAF), which can be enabled separately for each count.</source>
+        <target>O padrão atual de medição funcional do IFPUG utiliza os pontos não ajustados. Para fins históricos ou contratuais, a calculadora também disponibiliza o fator de ajuste (FA) tradicional, que pode ser ativado separadamente em cada contagem.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">71,72</context>
@@ -415,16 +415,41 @@
       <trans-unit id="factorsDisabled" datatype="html"><source>Disabled</source><target>Desativados</target></trans-unit>
       <trans-unit id="totalInfluence" datatype="html"><source>Total influence</source><target>Grau de influência total</target></trans-unit>
       <trans-unit id="adjustmentMultiplier" datatype="html"><source>Applied adjustment multiplier</source><target>Multiplicador de ajuste aplicado</target></trans-unit>
-      <trans-unit id="enableFactorsInBoundary" datatype="html"><source>Enable this group in the boundary settings to apply it to calculations.</source><target>Ative este grupo nas configurações da fronteira para aplicá-lo aos cálculos.</target></trans-unit>
+      <trans-unit id="enableFactorsInBoundary" datatype="html">
+        <source>Enable this group in the count settings to apply it to calculations.</source>
+        <target>Ative este grupo nas configurações da contagem para aplicá-lo aos cálculos.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/adjustments-dialog/adjustments-dialog.component.html</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/adjustments-dialog/adjustments-dialog.component.html</context>
+          <context context-type="linenumber">51,53</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="empiricalFactors" datatype="html"><source>Empirical factors</source><target>Fatores empíricos</target></trans-unit>
       <trans-unit id="productivityUnit" datatype="html"><source>Productivity (hours/FP, 1–50)</source><target>Produtividade (horas/PF, 1–50)</target></trans-unit>
       <trans-unit id="adjustmentsSaveError" datatype="html"><source>Some changes could not be saved. Successfully saved values are retained; retry to save the remaining changes.</source><target>Algumas alterações não puderam ser salvas. Os valores já salvos foram mantidos. Tente novamente para salvar as alterações restantes.</target></trans-unit>
       <trans-unit id="boundaryAdjustmentFactors" datatype="html"><source>Adjustment factors</source><target>Fatores de ajuste</target></trans-unit>
       <trans-unit id="adjustmentsSaved" datatype="html"><source>Adjustment factors saved.</source><target>Fatores de ajuste salvos.</target></trans-unit>
-      <trans-unit id="boundaryCalculationFactors" datatype="html"><source>Calculation factors</source><target>Fatores de cálculo</target></trans-unit>
+      <trans-unit id="boundaryCalculationFactors" datatype="html">
+        <source>Default calculation factors</source>
+        <target>Fatores de cálculo padrão</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.html</context>
+          <context context-type="linenumber">27,28</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="useAdjustmentFactors" datatype="html"><source>Use methodological adjustment factors</source><target>Usar fatores de ajuste metodológicos</target></trans-unit>
       <trans-unit id="useEmpiricalFactors" datatype="html"><source>Use empirical factors</source><target>Usar fatores empíricos</target></trans-unit>
-      <trans-unit id="boundaryFactorsHelp" datatype="html"><source>Set the individual values in the boundary adjustment factors dialog. Disabling a group preserves its values.</source><target>Defina os valores individuais no diálogo de fatores de ajuste da fronteira. Desativar um grupo preserva seus valores.</target></trans-unit>
+      <trans-unit id="boundaryFactorsHelp" datatype="html">
+        <source>These defaults are used for new counts. Set the individual values and enable factors within each count.</source>
+        <target>Estes padrões são usados em novas contagens. Configure os valores individuais e a ativação dos fatores em cada contagem.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundary-form-dialog/boundary-form-dialog.component.html</context>
+          <context context-type="linenumber">30,33</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="factorDataCommunications" datatype="html"><source>Data communications</source><target>Comunicação de dados</target></trans-unit>
       <trans-unit id="factorDistributedDataProcessing" datatype="html"><source>Distributed data processing</source><target>Processamento distribuído de dados</target></trans-unit>
       <trans-unit id="factorPerformance" datatype="html"><source>Performance</source><target>Desempenho</target></trans-unit>
@@ -537,8 +562,8 @@
       <trans-unit id="companyLogoAlt" datatype="html"><source>Code Solver logo</source><target>Logotipo da Code Solver</target></trans-unit>
       <trans-unit id="accessDenied" datatype="html"><source>Access denied.</source><target>Acesso negado.</target></trans-unit>
       <trans-unit id="homeDiagramDescription" datatype="html">
-        <source>A project can contain several application boundaries, each with its own functions and optional adjustment and effort factors.</source>
-        <target>Um projeto pode conter várias fronteiras de aplicação, cada uma com suas próprias funções e fatores opcionais de ajuste e de esforço.</target>
+        <source>A project can contain several application boundaries. Each boundary can have multiple counts with independent types, stages, functions and optional factors. Finalized counts preserve their history.</source>
+        <target>Um projeto pode conter várias fronteiras de aplicação. Cada fronteira pode possuir múltiplas contagens, com tipos, etapas, funções e fatores opcionais independentes. As contagens finalizadas preservam seu histórico.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">5,8</context>
@@ -553,16 +578,16 @@
         </context-group>
       </trans-unit>
       <trans-unit id="homeTransactionDetails" datatype="html">
-        <source>For each transaction, identify the logical files read or maintained (ALR/FTR) and the distinct data elements that cross the boundary. Select the applicable elements from referenced files and add transaction-specific elements as needed.</source>
-        <target>Para cada transação, identifique os arquivos lógicos lidos ou mantidos (ALR) e os dados elementares distintos que atravessam a fronteira. Selecione os dados aplicáveis dos arquivos referenciados e acrescente os dados específicos da transação quando necessário.</target>
+        <source>For each transaction, identify the logical files read or maintained (ALR/FTR) and the distinct data elements that cross the boundary. Select applicable elements from referenced files and add transaction-specific elements as needed. The calculator groups repeated logical elements by identifier across all selected files and specific fields.</source>
+        <target>Para cada transação, identifique os arquivos lógicos lidos ou mantidos (ALR) e os dados elementares distintos que atravessam a fronteira. Selecione os dados aplicáveis dos arquivos referenciados e acrescente os dados específicos da transação quando necessário. A calculadora agrupa os DER lógicos repetidos pelo identificador em todos os arquivos selecionados e dados específicos.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">39,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="homeAnalystResponsibility" datatype="html">
-        <source>The analyst is responsible for identifying unique elementary processes, classifying functions and avoiding duplicate counting of the same logical information.</source>
-        <target>Cabe ao analista identificar processos elementares únicos, classificar as funções e evitar a contagem duplicada da mesma informação lógica.</target>
+        <source>The analyst identifies unique elementary processes, classifies functions and confirms the logical identifiers: shared identifiers represent the same information, and distinct identifiers represent different information.</source>
+        <target>Cabe ao analista identificar processos elementares únicos, classificar as funções e confirmar os identificadores lógicos. Identificadores compartilhados representam a mesma informação e identificadores distintos representam informações diferentes.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">40,43</context>
@@ -633,8 +658,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="homeEffortIntro" datatype="html">
-        <source>The calculator uses a configurable empirical model for each boundary, based on productivity in hours per function point and additional percentages for planning, coordination, testing and deployment.</source>
-        <target>A calculadora utiliza um modelo empírico configurável para cada fronteira, baseado na produtividade em horas por ponto de função e em percentuais adicionais de planejamento, coordenação, testes e implantação.</target>
+        <source>The calculator uses a configurable empirical model for each count, based on productivity in hours per function point and additional percentages for planning, coordination, testing and deployment.</source>
+        <target>A calculadora utiliza um modelo empírico configurável para cada contagem, baseado na produtividade em horas por ponto de função e em percentuais adicionais de planejamento, coordenação, testes e implantação.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">84,86</context>
@@ -657,8 +682,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="homeEffortDetails" datatype="html">
-        <source>The points used are adjusted points when adjustment is enabled, otherwise unadjusted points. Effort is measured in hours, and depends on the empirical rates supplied. At project level, the calculator sums estimates for boundaries with effort estimation enabled once all of those estimates are available.</source>
-        <target>Os pontos utilizados são os ajustados quando o ajuste está ativado e os não ajustados nos demais casos. O esforço é medido em horas e depende dos parâmetros empíricos informados. No projeto, a calculadora soma as estimativas das fronteiras com a estimativa de esforço ativada quando todas elas estão disponíveis.</target>
+        <source>The points used are adjusted points when adjustment is enabled, otherwise unadjusted points. Effort is measured in hours, and depends on the empirical rates supplied. At project level, the calculator sums estimates for the selected compatible counts with effort estimation enabled once all of those estimates are available.</source>
+        <target>Os pontos utilizados são os ajustados quando o ajuste está ativado e os não ajustados nos demais casos. O esforço é medido em horas e depende dos parâmetros empíricos informados. No projeto, a calculadora soma as estimativas das contagens compatíveis selecionadas com a estimativa de esforço ativada quando todas elas estão disponíveis.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">89,91</context>
@@ -702,6 +727,502 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/home/home.component.html</context>
           <context context-type="linenumber">103,105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="changedFunctionHelp" datatype="html">
+        <source>Register the function as it will be after the change, and enter its previous point value.</source>
+        <target>Cadastre a função como ficará após a alteração e informe sua pontuação anterior.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">49,50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countType" datatype="html">
+        <source>Count type</source>
+        <target>Tipo de contagem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">159</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
+          <context context-type="linenumber">27,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registeredBaselineHelp" datatype="html">
+        <source>Baseline totals represent the functions registered in this scope, including unchanged functions where applicable.</source>
+        <target>Os totais da linha de base representam as funções cadastradas neste escopo, incluindo as funções inalteradas quando aplicável.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">178</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countTypeIncompatible" datatype="html">
+        <source>Reclassify functions with actions incompatible with the selected count type before changing it.</source>
+        <target>Reclassifique as funções com operações incompatíveis com o tipo de contagem selecionado antes de alterá-lo.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.ts</context>
+          <context context-type="linenumber">60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countContribution" datatype="html">
+        <source>Counted FP</source>
+        <target>PF contabilizados</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">75,76</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">246</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countDevelopment" datatype="html">
+        <source>Development</source>
+        <target>Desenvolvimento</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/projects.service.ts</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionRegular" datatype="html">
+        <source>Existing function</source>
+        <target>Função existente</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="baselineAfter" datatype="html">
+        <source>Registered baseline after</source>
+        <target>Linha de base cadastrada após</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/function-points.ts</context>
+          <context context-type="linenumber">89</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countApplication" datatype="html">
+        <source>Application</source>
+        <target>Aplicação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/projects.service.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="previousFunctionPoints" datatype="html">
+        <source>Function points before change</source>
+        <target>Pontos de função antes da alteração</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">251</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">44,45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countBreakdown" datatype="html">
+        <source>Count breakdown</source>
+        <target>Detalhamento da contagem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">20,22</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="deletedFunctionHelp" datatype="html">
+        <source>Register the function as it existed before deletion. Its points contribute to the enhancement count.</source>
+        <target>Cadastre a função como existia antes da exclusão. Seus pontos contribuem para a contagem de melhoria.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">51,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionDeleted" datatype="html">
+        <source>Deleted</source>
+        <target>Excluída</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="derLogicalKey" datatype="html">
+        <source>Logical identifier (optional)</source>
+        <target>Identificador lógico (opcional)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">200,201</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">242,243</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionAdded" datatype="html">
+        <source>Added</source>
+        <target>Incluída</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionConversion" datatype="html">
+        <source>Conversion</source>
+        <target>Conversão</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="duplicateDerGroups" datatype="html">
+        <source>Repeated logical elements counted once</source>
+        <target>DER lógicos repetidos contabilizados uma única vez</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">169,170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countEnhancement" datatype="html">
+        <source>Enhancement</source>
+        <target>Melhoria</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/projects.service.ts</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="actionChanged" datatype="html">
+        <source>Changed</source>
+        <target>Alterada</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/functions.service.ts</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="baselineBefore" datatype="html">
+        <source>Registered baseline before</source>
+        <target>Linha de base cadastrada antes</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/function-points.ts</context>
+          <context context-type="linenumber">88</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="derLogicalKeyHelp" datatype="html">
+        <source>Elements with the same logical name are counted once across files and specific elements. Use a logical identifier to distinguish different information with the same name or group aliases of the same information.</source>
+        <target>Dados com o mesmo nome lógico são contabilizados uma única vez entre arquivos e DER específicos. Use um identificador lógico para distinguir informações diferentes com o mesmo nome ou agrupar sinônimos da mesma informação.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">166,167</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countAction" datatype="html">
+        <source>Function action</source>
+        <target>Operação da função</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">87</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countScopeInvalid" datatype="html">
+        <source>Check the count action and previous function points.</source>
+        <target>Verifique a operação da função e a pontuação anterior.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">53,56</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">275</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countName" datatype="html">
+        <source>Count name</source>
+        <target>Nome da contagem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="copyBaselineHelp" datatype="html">
+        <source>The new count copies retained functions and factors from the finalized source. Operations start as existing functions.</source>
+        <target>A nova contagem copia as funções que permanecem na aplicação e os fatores da contagem finalizada. As funções são inicialmente classificadas como existentes.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="frontierCount" datatype="html">
+        <source>Frontier count</source>
+        <target>Contagem da fronteira</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="projectDefaultCountType" datatype="html">
+        <source>Default count type for new boundaries</source>
+        <target>Tipo de contagem padrão para novas fronteiras</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
+          <context context-type="linenumber">27,28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countFinalizeError" datatype="html">
+        <source>Could not finalize the count.</source>
+        <target>Não foi possível finalizar a contagem.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="defaultCountType" datatype="html">
+        <source>Default count type</source>
+        <target>Tipo de contagem padrão</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/projects.component.html</context>
+          <context context-type="linenumber">70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countUseEmpirical" datatype="html">
+        <source>Estimate effort using empirical factors</source>
+        <target>Estimar esforço com fatores empíricos</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">29,30</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countUseAdjustment" datatype="html">
+        <source>Apply methodological adjustment factors</source>
+        <target>Aplicar fatores de ajuste metodológicos</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">28,29</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countCoverage" datatype="html">
+        <source>Consolidating <x id="INTERPOLATION" equiv-text="{{ selectedCounts().length }}"/> of <x id="INTERPOLATION_1" equiv-text="{{ countSets().length }}"/> boundaries with the selected type and stage.</source>
+        <target>Consolidando <x id="INTERPOLATION" equiv-text="{{ selectedCounts().length }}"/> de <x id="INTERPOLATION_1" equiv-text="{{ countSets().length }}"/> fronteiras com o tipo e a etapa selecionados.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">23,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="emptyCount" datatype="html">
+        <source>Start empty</source>
+        <target>Iniciar vazia</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countSaveError" datatype="html">
+        <source>Could not save the count. Check the count type, source and function references.</source>
+        <target>Não foi possível salvar a contagem. Verifique o tipo, a origem e as referências das funções.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="copyBaseline" datatype="html">
+        <source>Reuse finalized baseline</source>
+        <target>Reutilizar linha de base finalizada</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="initialCount" datatype="html">
+        <source>Initial count</source>
+        <target>Contagem inicial</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/counts.service.ts</context>
+          <context context-type="linenumber">33</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="consolidationScope" datatype="html">
+        <source>Count type and stage</source>
+        <target>Tipo e etapa da contagem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="finalizeCountHelp" datatype="html">
+        <source>Finalization preserves the measured functions and factors for historical comparison. This count becomes read-only.</source>
+        <target>A finalização preserva as funções medidas e os fatores para comparação histórica. A contagem passa a ser somente leitura.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/finalize-count-dialog.component.ts</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countStage" datatype="html">
+        <source>Stage</source>
+        <target>Etapa</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">173</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="editCount" datatype="html">
+        <source>Edit count</source>
+        <target>Editar contagem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">37,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="finalizeCount" datatype="html">
+        <source>Finalize count</source>
+        <target>Finalizar contagem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/finalize-count-dialog.component.ts</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/finalize-count-dialog.component.ts</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">40,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countLoadError" datatype="html">
+        <source>Could not load the counts.</source>
+        <target>Não foi possível carregar as contagens.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/boundaries/boundaries.component.ts</context>
+          <context context-type="linenumber">156</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="unspecifiedStage" datatype="html">
+        <source>Unspecified stage</source>
+        <target>Etapa não informada</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/services/counts.service.ts</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="newCount" datatype="html">
+        <source>New count</source>
+        <target>Nova contagem</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
+          <context context-type="linenumber">1,2</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">35,36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countFinalizedOn" datatype="html">
+        <source>Finalized on <x id="INTERPOLATION" equiv-text="{{ count.closed_at | date:&apos;mediumDate&apos; }}"/></source>
+        <target>Finalizada em <x id="INTERPOLATION" equiv-text="{{ count.closed_at | date:&apos;mediumDate&apos; }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">39,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countReconcileError" datatype="html">
+        <source>Could not reconcile the count with its baseline.</source>
+        <target>Não foi possível reconciliar a contagem com sua linha de base.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.ts</context>
+          <context context-type="linenumber">182</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="countReconciledOn" datatype="html">
+        <source>Reconciled on <x id="INTERPOLATION" equiv-text="{{ count.reconciled_at | date:&apos;mediumDate&apos; }}"/></source>
+        <target>Reconciliada em <x id="INTERPOLATION" equiv-text="{{ count.reconciled_at | date:&apos;mediumDate&apos; }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">41,42</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reconcileCount" datatype="html">
+        <source>Reconcile with baseline</source>
+        <target>Reconciliar com a linha de base</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
+          <context context-type="linenumber">42,43</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="automaticCountComparison" datatype="html">
+        <source>The baseline identifies added, deleted and structurally changed functions automatically. Mark a function as changed when its processing logic changed without a difference in its fields or references.</source>
+        <target>A linha de base permite identificar automaticamente as funções incluídas, excluídas e alteradas em sua estrutura. Classifique uma função como alterada quando a lógica de processamento mudar sem mudanças em dados ou arquivos referenciados.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">36,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="registerFunctionRemoval" datatype="html">
+        <source>Register function removal</source>
+        <target>Registrar exclusão de função</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">1</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="confirmBaselineRemoval" datatype="html">
+        <source>Remove <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ data.record.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> from the new baseline? The original function and its points will be preserved as a deletion in this enhancement count.</source>
+        <target>Excluir <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ data.record.name }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> da nova linha de base? A função original e seus pontos serão preservados como uma exclusão nesta contagem de melhoria.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">5,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="baselineRemovalReferences" datatype="html">
+        <source>Transactions referencing this file may need to be reviewed and will be compared with the baseline.</source>
+        <target>As transações que referenciam este arquivo podem precisar de revisão e serão comparadas com a linha de base.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.html</context>
+          <context context-type="linenumber">10,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="reconciledOriginalResult" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ result.boundary.name }}"/>: reconciled with the baseline. Original recorded value: <x id="INTERPOLATION_1" equiv-text="{{ original.unadjusted ?? &apos;—&apos; }}"/> FP.</source>
+        <target><x id="INTERPOLATION" equiv-text="{{ result.boundary.name }}"/>: contagem reconciliada com a linha de base. Valor original registrado: <x id="INTERPOLATION_1" equiv-text="{{ original.unadjusted ?? &apos;—&apos; }}"/> PF.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/calculations-dialog.component.html</context>
+          <context context-type="linenumber">52,56</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="pdfReconciledOriginalResult" datatype="html">
+        <source>Reconciled with the baseline. Original recorded value: <x id="points" equiv-text="number(original)"/> FP.</source>
+        <target>Contagem reconciliada com a linha de base. Valor original registrado: <x id="points" equiv-text="number(original)"/> PF.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/calculations/reports/calculation-report.ts</context>
+          <context context-type="linenumber">238</context>
         </context-group>
       </trans-unit>
     </body>

@@ -40,6 +40,9 @@ pub enum Error {
     NotFunctionTransaction,
     DerCountInvalid,
     DerDetailsInvalid,
+    CountScopeInvalid,
+    CountClosed,
+    CountMetadataInvalid,
     FunctionCreate,
     FunctionTypeUpdateError,
     FunctionNameDuplicated,
@@ -143,6 +146,23 @@ impl IntoResponse for Error {
                     time: Utc::now(),
                     error: "NOT_ACCEPTABLE",
                     message: "Productivity must have a value between 1 and 50.",
+                },
+            ),
+            Error::CountClosed => (
+                StatusCode::CONFLICT,
+                ErrorResponse { id: Uuid::now_v7(), time: Utc::now(), error: "COUNT_CLOSED", message: "This count has been finalized." },
+            ),
+            Error::CountMetadataInvalid => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse { id: Uuid::now_v7(), time: Utc::now(), error: "COUNT_METADATA_INVALID", message: "Invalid count name, stage or source." },
+            ),
+            Error::CountScopeInvalid => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: Utc::now(),
+                    error: "COUNT_SCOPE_INVALID",
+                    message: "Function actions or previous points are incompatible with the count type.",
                 },
             ),
             Error::DerDetailsInvalid => (
