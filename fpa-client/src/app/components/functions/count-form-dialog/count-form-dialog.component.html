@@ -24,9 +24,6 @@
 					}
 					@for (source of sources(); track source.count_id) { <mat-option [value]="source.count_id">{{ countName(source) }} · {{ typeLabels[source.count_type] }} · {{ countStage(source) }} · {{ source.created_at | date:'short' }}</mat-option> }
 				</mat-select>
-				@if (form.controls.source_count.hasError('required')) {
-					<mat-error i18n="@@enhancementBaselineRequired">Select a finalized application baseline.</mat-error>
-				}
 			</mat-form-field>
 			@if (countType() === 'enhancement') {
 				<p i18n="@@enhancementBaselineHelp">An enhancement count must use a finalized application count as its baseline.</p>
@@ -38,10 +35,26 @@
 		}
 		<mat-checkbox formControlName="use_adjustment_factors" i18n="@@countUseAdjustment">Apply methodological adjustment factors</mat-checkbox>
 		<mat-checkbox formControlName="use_empirical_factors" i18n="@@countUseEmpirical">Estimate effort using empirical factors</mat-checkbox>
-		@if (error()) { <p role="alert">{{ error() }}</p> }
 	</mat-dialog-content>
 	<mat-dialog-actions align="end">
-		<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
-		<button mat-flat-button type="submit" [disabled]="saving()" i18n="@@saveProjectChanges">Save changes</button>
+		<div role="alert">
+			@if (form.controls.name.touched && form.controls.name.invalid) {
+				@if (form.controls.name.hasError('maxlength')) {
+					<p i18n="@@projectNameMaxLength">Use no more than 255 characters.</p>
+				} @else {
+					<p i18n="@@countNameRequired">Enter the count name.</p>
+				}
+			}
+			@if (form.controls.source_count.touched && form.controls.source_count.hasError('required')) {
+				<p i18n="@@enhancementBaselineRequired">Select a finalized application baseline.</p>
+			}
+			@if (error()) {
+				<p>{{ error() }}</p>
+			}
+		</div>
+		<div class="dialog-buttons">
+			<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
+			<button mat-flat-button type="submit" [disabled]="saving()" i18n="@@saveProjectChanges">Save changes</button>
+		</div>
 	</mat-dialog-actions>
 </form>

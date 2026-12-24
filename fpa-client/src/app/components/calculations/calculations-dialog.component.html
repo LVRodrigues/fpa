@@ -26,10 +26,7 @@
 	@if (loading()) {
 		<mat-progress-bar mode="indeterminate"></mat-progress-bar>
 		<p role="status" i18n="@@calculationsLoading">Calculating all functions…</p>
-	} @else if (error()) {
-		<p role="alert" i18n="@@calculationsError">Could not load the data for calculation.</p>
-		<button mat-stroked-button (click)="load()" i18n="@@retry">Retry</button>
-	} @else {
+	} @else if (!error()) {
 		<div class="summary">
 			<div><span i18n="@@unadjustedPoints">Unadjusted function points</span><strong>{{ summary().unadjusted === null ? '—' : (summary().unadjusted | number:'1.0-0') }}</strong></div>
 			@if (data.boundary && measurements()[0]; as measured) {
@@ -100,7 +97,19 @@
 					<summary i18n="@@functionMeasurements">Function measurements</summary>
 					<div class="table-scroll">
 						<table>
-							<thead><tr><th i18n="@@menuFunction">Function</th><th i18n="@@functionType">Function type</th><th>DER</th><th>RLR / ALR</th><th i18n="@@complexityTitle">Complexity</th><th i18n="@@functionPoints">Function points</th>@if (countType() !== 'application') { <th i18n="@@countContribution">Counted FP</th> }</tr></thead>
+							<thead>
+								<tr>
+									<th i18n="@@menuFunction">Function</th>
+									<th i18n="@@functionColumnType">Type</th>
+									<th>DER</th>
+									<th>RLR/ALR</th>
+									<th i18n="@@complexityTitle">Complexity</th>
+									<th i18n="@@functionColumnPoints">Points</th>
+									@if (countType() !== 'application') {
+										<th i18n="@@countContribution">Counted FP</th>
+									}
+								</tr>
+							</thead>
 							<tbody>
 								@for (item of result.functions; track item.function.id) {
 									<tr><td>{{ item.function.name }}@if (countType() !== 'application') { <br><small>{{ countActionLabels[item.function.count_action ?? 'regular'] }}@if (item.function.previous_points != null) { · <span i18n="@@previousFunctionPoints">Function points before change</span>: {{ item.function.previous_points }} }</small> }</td><td>{{ item.function.type }}</td><td>{{ item.derCount ?? '—' }}</td><td>{{ item.referenceCount }}</td><td>{{ item.complexity ? complexityLabels[item.complexity] : '—' }}</td><td>{{ item.points ?? '—' }}</td>@if (countType() !== 'application') { <td>{{ countContribution(item, countType()) ?? '—' }}</td> }</tr>
@@ -118,15 +127,22 @@
 	}
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-	@if (exportError()) {
-		<p class="export-error" role="alert" i18n="@@pdfExportError">Could not generate the PDF report. Please try again.</p>
+	@if (error()) {
+		<p role="alert" i18n="@@calculationsError">Could not load the data for calculation.</p>
+	} @else if (exportError()) {
+		<p role="alert" i18n="@@pdfExportError">Could not generate the PDF report. Please try again.</p>
 	}
-	<button mat-flat-button type="button" (click)="exportPdf()" [disabled]="loading() || error() || exporting()">
-		@if (exporting()) {
-			<span i18n="@@pdfGenerating">Generating PDF…</span>
-		} @else {
-			<span i18n="@@pdfExport">Export PDF</span>
+	<div class="dialog-buttons">
+		@if (error()) {
+			<button mat-stroked-button (click)="load()" i18n="@@retry">Retry</button>
 		}
-	</button>
-	<button mat-button mat-dialog-close i18n="@@closeCalculations">Close</button>
+		<button mat-flat-button type="button" (click)="exportPdf()" [disabled]="loading() || error() || exporting()">
+			@if (exporting()) {
+				<span i18n="@@pdfGenerating">Generating PDF…</span>
+			} @else {
+				<span i18n="@@pdfExport">Export PDF</span>
+			}
+		</button>
+		<button mat-button mat-dialog-close i18n="@@closeCalculations">Close</button>
+	</div>
 </mat-dialog-actions>

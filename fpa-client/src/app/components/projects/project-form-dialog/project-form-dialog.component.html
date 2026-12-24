@@ -11,11 +11,6 @@
 		<mat-form-field appearance="outline">
 			<mat-label i18n="@@searchProjectName">Project name</mat-label>
 			<input matInput formControlName="name" maxlength="255" required [readonly]="saving()">
-			@if (form.controls.name.hasError('required') || form.controls.name.hasError('pattern')) {
-				<mat-error i18n="@@projectNameRequired">Enter the project name.</mat-error>
-			} @else if (form.controls.name.hasError('maxlength')) {
-				<mat-error i18n="@@projectNameMaxLength">Use no more than 255 characters.</mat-error>
-			}
 		</mat-form-field>
 
 		<mat-form-field appearance="outline">
@@ -34,21 +29,32 @@
 		@if (form.controls.count_type.value === 'enhancement') {
 			<p i18n="@@enhancementProjectInitialCount">New boundaries start with a manual application count to establish the required baseline for enhancements.</p>
 		}
-		@if (error()) {
-			<p class="project-form__error" role="alert">{{ error() }}</p>
-		}
 	</mat-dialog-content>
 
 	<mat-dialog-actions align="end">
-		<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
-		<button mat-flat-button type="submit" [disabled]="saving()">
-			@if (saving()) {
-				<span i18n="@@projectSaving">Saving…</span>
-			} @else if (project) {
-				<span i18n="@@saveProjectChanges">Save changes</span>
-			} @else {
-				<span i18n="@@createProject">Create project</span>
+		<div role="alert">
+			@if (form.controls.name.touched && form.controls.name.invalid) {
+				@if (form.controls.name.hasError('maxlength')) {
+					<p i18n="@@projectNameMaxLength">Use no more than 255 characters.</p>
+				} @else {
+					<p i18n="@@projectNameRequired">Enter the project name.</p>
+				}
 			}
-		</button>
+			@if (error()) {
+				<p>{{ error() }}</p>
+			}
+		</div>
+		<div class="dialog-buttons">
+			<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
+			<button mat-flat-button type="submit" [disabled]="saving()">
+				@if (saving()) {
+					<span i18n="@@projectSaving">Saving…</span>
+				} @else if (project) {
+					<span i18n="@@saveProjectChanges">Save changes</span>
+				} @else {
+					<span i18n="@@createProject">Create project</span>
+				}
+			</button>
+		</div>
 	</mat-dialog-actions>
 </form>

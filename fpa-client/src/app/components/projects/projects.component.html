@@ -5,7 +5,6 @@
 		<form class="projects__search" (submit)="$event.preventDefault(); search()">
 			<mat-form-field appearance="outline" subscriptSizing="dynamic">
 				<mat-label i18n="@@searchProjectName">Project name</mat-label>
-				<mat-icon matIconPrefix>search</mat-icon>
 				<input matInput #searchInput [value]="searchTerm()" (input)="searchTerm.set(searchInput.value)">
 				@if (searchTerm() || filter()) {
 					<button mat-icon-button matIconSuffix type="button" (click)="clearSearch()"
@@ -14,7 +13,10 @@
 					</button>
 				}
 			</mat-form-field>
-			<button mat-flat-button type="submit" i18n="@@searchProjects">Search</button>
+			<button mat-flat-button type="submit">
+				<mat-icon>search</mat-icon>
+				<span i18n="@@searchProjects">Search</span>
+			</button>
 		</form>
 		<button mat-flat-button class="projects__add" type="button" (click)="openProjectForm()">
 			<mat-icon>add</mat-icon>

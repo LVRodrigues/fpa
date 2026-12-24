@@ -3,10 +3,7 @@
 	<p class="context">{{ data.project.name }} / {{ data.boundary.name }} @if (data.count; as count) { / {{ countName(count) }} }</p>
 	@if (loading()) {
 		<mat-progress-bar mode="indeterminate"></mat-progress-bar>
-	} @else if (loadError()) {
-		<p role="alert" i18n="@@adjustmentsLoadError">Could not load the factors.</p>
-		<button mat-stroked-button (click)="load()" i18n="@@retry">Retry</button>
-	} @else {
+	} @else if (!loadError()) {
 		<section class="factor-group" aria-labelledby="method-title">
 			<div class="group-heading">
 				<h3 id="method-title" i18n="@@methodologicalFactors">Methodological adjustment factors</h3>
@@ -67,18 +64,25 @@
 				}
 			</div>
 		</section>
-		@if (saveError()) {
-			<p class="error" role="alert" i18n="@@adjustmentsSaveError">Some changes could not be saved. Successfully saved values are retained; retry to save the remaining changes.</p>
-		}
 	}
 </mat-dialog-content>
 <mat-dialog-actions align="end">
-	<button mat-button mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
-	<button mat-flat-button (click)="save()" [disabled]="readOnly || saving() || loading() || loadError() || !dirty()">
-		@if (saving()) {
-			<span i18n="@@projectSaving">Saving…</span>
-		} @else {
-			<span i18n="@@saveProjectChanges">Save changes</span>
+	@if (loadError()) {
+		<p role="alert" i18n="@@adjustmentsLoadError">Could not load the factors.</p>
+	} @else if (saveError()) {
+		<p role="alert" i18n="@@adjustmentsSaveError">Some changes could not be saved. Successfully saved values are retained; retry to save the remaining changes.</p>
+	}
+	<div class="dialog-buttons">
+		@if (loadError()) {
+			<button mat-stroked-button (click)="load()" i18n="@@retry">Retry</button>
 		}
-	</button>
+		<button mat-button mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
+		<button mat-flat-button (click)="save()" [disabled]="readOnly || saving() || loading() || loadError() || !dirty()">
+			@if (saving()) {
+				<span i18n="@@projectSaving">Saving…</span>
+			} @else {
+				<span i18n="@@saveProjectChanges">Save changes</span>
+			}
+		</button>
+	</div>
 </mat-dialog-actions>

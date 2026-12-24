@@ -5,9 +5,12 @@
 	</a>
 
 	<header class="boundaries__header">
-		<div class="boundaries__heading">
+		<div class="resource-heading">
 			@if (project(); as selected) {
-				<p class="boundaries__project">{{ selected.name }}</p>
+				<p class="resource-heading__context">
+					<mat-icon>folder</mat-icon>
+					<span>{{ selected.name }}</span>
+				</p>
 			}
 			<h1 id="boundaries-title" i18n="@@boundariesTitle">Boundaries</h1>
 		</div>
@@ -16,7 +19,6 @@
 			<form class="boundaries__search" (submit)="$event.preventDefault(); search()">
 				<mat-form-field appearance="outline" subscriptSizing="dynamic">
 					<mat-label i18n="@@searchBoundaryName">Boundary name</mat-label>
-					<mat-icon matIconPrefix>search</mat-icon>
 					<input matInput #searchInput [value]="searchTerm()" (input)="searchTerm.set(searchInput.value)">
 					@if (searchTerm() || filter()) {
 						<button mat-icon-button matIconSuffix type="button" (click)="clearSearch()"
@@ -25,7 +27,10 @@
 						</button>
 					}
 				</mat-form-field>
-				<button mat-flat-button type="submit" i18n="@@searchProjects">Search</button>
+				<button mat-flat-button type="submit">
+					<mat-icon>search</mat-icon>
+					<span i18n="@@searchProjects">Search</span>
+				</button>
 			</form>
 			<a mat-stroked-button [routerLink]="['/projects', project()?.project, 'graph']">
 				<mat-icon>account_tree</mat-icon><span i18n="@@viewProjectGraph">View graph</span>

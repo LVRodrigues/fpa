@@ -2,18 +2,20 @@
 
 <mat-dialog-content [attr.aria-busy]="deleting()">
 	<p i18n="@@confirmDeleteBoundary">Delete <strong>{{ boundary.name }}</strong>? This action cannot be undone.</p>
-	@if (error()) {
-		<p class="boundary-delete__error" role="alert">{{ error() }}</p>
-	}
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-	<button mat-button mat-dialog-close type="button" [disabled]="deleting()" i18n="@@cancel">Cancel</button>
-	<button mat-flat-button class="boundary-delete__confirm" type="button" (click)="remove()" [disabled]="deleting()">
-		@if (deleting()) {
-			<span i18n="@@projectDeleting">Deleting…</span>
-		} @else {
-			<span i18n="@@deleteBoundaryAction">Delete</span>
-		}
-	</button>
+	@if (error()) {
+		<p role="alert">{{ error() }}</p>
+	}
+	<div class="dialog-buttons">
+		<button mat-button mat-dialog-close type="button" [disabled]="deleting()" i18n="@@cancel">Cancel</button>
+		<button mat-flat-button class="boundary-delete__confirm" type="button" (click)="remove()" [disabled]="deleting()">
+			@if (deleting()) {
+				<span i18n="@@projectDeleting">Deleting…</span>
+			} @else {
+				<span i18n="@@deleteBoundaryAction">Delete</span>
+			}
+		</button>
+	</div>
 </mat-dialog-actions>

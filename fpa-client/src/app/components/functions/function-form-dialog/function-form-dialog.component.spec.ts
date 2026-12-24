@@ -170,6 +170,7 @@ describe('FunctionFormDialogComponent', () => {
 		expect(component.derError()).toBeTrue();
 		http.expectNone(`${url}/transaction-a`);
 		component.toggleDer('data-a', 'Record', 'Field', true);
+		expect(component.derError()).toBeFalse();
 		component.toggleDer('data-b', 'Record', 'Field', true);
 		component.addSpecificDer();
 		component.form.controls.specificDers.at(0).controls.name.setValue('Confirmation');

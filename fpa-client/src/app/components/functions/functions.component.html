@@ -3,9 +3,16 @@
 		<mat-icon>arrow_back</mat-icon><span i18n="@@backToBoundaries">Back to boundaries</span>
 	</a>
 	<header class="functions__header">
-		<div class="functions__heading">
+		<div class="resource-heading">
 			@if (project() && boundary()) {
-				<p class="functions__context">{{ project()?.name }} / {{ boundary()?.name }}</p>
+				<p class="resource-heading__context">
+					<mat-icon>folder</mat-icon>
+					<span>{{ project()?.name }}</span>
+				</p>
+				<p class="resource-heading__context">
+					<mat-icon>select_all</mat-icon>
+					<span>{{ boundary()?.name }}</span>
+				</p>
 			}
 			<h1 id="functions-title" i18n="@@functionsTitle">Functions</h1>
 		</div>
@@ -21,54 +28,61 @@
 			<button mat-stroked-button type="button" (click)="openCalculations()">
 				<mat-icon>calculate</mat-icon><span i18n="@@viewCalculations">View calculations</span>
 			</button>
-			<button mat-flat-button class="functions__add" type="button" (click)="openFunctionForm()" [disabled]="countClosed() || countBusy()">
-				<mat-icon>add</mat-icon><span i18n="@@addFunction">Add function</span>
-			</button>
 		}
 	</header>
 
-	@if (boundary()) {
+	@if (selectedCount(); as count) {
 		<section class="functions__count-panel">
 			<mat-form-field appearance="outline" subscriptSizing="dynamic">
 				<mat-label i18n="@@frontierCount">Frontier count</mat-label>
-				<mat-select [value]="selectedCount()?.count_id" (selectionChange)="selectCount($event.value)" [disabled]="countBusy()">
-					@for (count of counts(); track count.count_id) {
-						<mat-option [value]="count.count_id">{{ countName(count) }} · {{ countTypeLabels[count.count_type] }} · {{ countStage(count) }} · {{ count.created_at | date:'short' }}</mat-option>
+				<mat-select [value]="count.count_id" (selectionChange)="selectCount($event.value)" [disabled]="countBusy()">
+					<mat-select-trigger>{{ countName(count) }}</mat-select-trigger>
+					@for (option of counts(); track option.count_id) {
+						<mat-option [value]="option.count_id">
+							<span class="functions__option-name">{{ countName(option) }}</span>
+							<small>{{ countTypeLabels[option.count_type] }} · {{ countStage(option) }} · {{ option.created_at | date:'short' }}</small>
+						</mat-option>
 					}
 				</mat-select>
 			</mat-form-field>
-			<button mat-flat-button type="button" (click)="openCountForm()" [disabled]="countBusy()"><mat-icon>add</mat-icon><span i18n="@@newCount">New count</span></button>
-			@if (selectedCount(); as count) {
-				<button mat-stroked-button type="button" (click)="openCountForm(count)" [disabled]="countClosed() || countBusy()" i18n="@@editCount">Edit count</button>
-				<button mat-stroked-button type="button" (click)="openCountAdjustments()" i18n="@@boundaryAdjustmentFactors">Adjustment factors</button>
+			<button mat-stroked-button type="button" (click)="openCountForm()" [disabled]="countBusy()"><mat-icon>add</mat-icon><span i18n="@@newCount">New count</span></button>
+			<div class="functions__count-details">
+				<span>{{ countTypeLabels[count.count_type] }} · {{ countStage(count) }} · {{ count.created_at | date:'short' }}</span>
 				@if (count.closed_at) {
-                    <span i18n="@@countFinalizedOn">Finalized on {{ count.closed_at | date:'mediumDate' }}</span>
-					@if (count.generated_application && count.source_count) {
-						<button mat-stroked-button type="button" (click)="selectCount(count.source_count)" [disabled]="countBusy()" i18n="@@viewApplicationSource">View source count</button>
-					} @else if (count.count_type !== 'application') {
-						<button mat-stroked-button type="button" (click)="openApplication()" [disabled]="countBusy()">
-							<mat-icon>inventory_2</mat-icon>
-							@if (generatedApplication()) { <span i18n="@@viewApplicationBaseline">View application baseline</span> } @else { <span i18n="@@generateApplicationBaseline">Generate application baseline</span> }
-						</button>
-					}
-                    @if (count.reconciled_at && count.original_result) { <span i18n="@@countReconciledOn">Reconciled on {{ count.reconciled_at | date:'mediumDate' }}</span> }
-                    @else if (count.count_type === 'enhancement' && count.source_count) { <button mat-stroked-button type="button" (click)="reconcileCount()" [disabled]="countBusy()" i18n="@@reconcileCount">Reconcile with baseline</button> }
-                }
-				@else {
-					<button mat-stroked-button type="button" (click)="finalizeCount()" [disabled]="countBusy() || missingEnhancementBaseline()" i18n="@@finalizeCount">Finalize count</button>
-					@if (missingEnhancementBaseline()) {
-						<span role="status" i18n="@@legacyEnhancementBaselineRequired">This draft lacks a finalized application baseline. Create a new enhancement from a finalized application count.</span>
-					}
+					<span class="functions__closed">
+						<mat-icon>lock</mat-icon>
+						<span i18n="@@countFinalizedOn">Finalized on {{ count.closed_at | date:'mediumDate' }}</span>
+					</span>
+				}
+			</div>
+			@if (!count.closed_at) {
+				<button mat-stroked-button type="button" (click)="openCountForm(count)" [disabled]="countBusy()" i18n="@@editCount">Edit count</button>
+			}
+			<button mat-stroked-button type="button" (click)="openCountAdjustments()" i18n="@@boundaryAdjustmentFactors">Adjustment factors</button>
+			@if (count.closed_at) {
+				@if (count.generated_application && count.source_count) {
+					<button mat-stroked-button type="button" (click)="selectCount(count.source_count)" [disabled]="countBusy()" i18n="@@viewApplicationSource">View source count</button>
+				} @else if (count.count_type !== 'application') {
+					<button mat-stroked-button type="button" (click)="openApplication()" [disabled]="countBusy()">
+						<mat-icon>inventory_2</mat-icon>
+						@if (generatedApplication()) { <span i18n="@@viewApplicationBaseline">View application baseline</span> } @else { <span i18n="@@generateApplicationBaseline">Generate application baseline</span> }
+					</button>
+				}
+				@if (count.reconciled_at && count.original_result) { <span i18n="@@countReconciledOn">Reconciled on {{ count.reconciled_at | date:'mediumDate' }}</span> }
+				@else if (count.count_type === 'enhancement' && count.source_count) { <button mat-stroked-button type="button" (click)="reconcileCount()" [disabled]="countBusy()" i18n="@@reconcileCount">Reconcile with baseline</button> }
+			} @else {
+				<button mat-stroked-button type="button" (click)="finalizeCount()" [disabled]="countBusy() || missingEnhancementBaseline()" i18n="@@finalizeCount">Finalize count</button>
+				@if (missingEnhancementBaseline()) {
+					<span role="status" i18n="@@legacyEnhancementBaselineRequired">This draft lacks a finalized application baseline. Create a new enhancement from a finalized application count.</span>
 				}
 			}
 		</section>
 	}
 
-	@if (boundary()) {
+	@if (selectedCount()) {
 		<form class="functions__search" (submit)="$event.preventDefault(); search()">
 			<mat-form-field appearance="outline" subscriptSizing="dynamic" class="functions__name-filter">
 				<mat-label i18n="@@functionName">Function name</mat-label>
-				<mat-icon matIconPrefix>search</mat-icon>
 				<input matInput #searchInput [value]="searchTerm()" (input)="searchTerm.set(searchInput.value)">
 			</mat-form-field>
 			<mat-form-field appearance="outline" subscriptSizing="dynamic" class="functions__type-filter">
@@ -80,9 +94,17 @@
 					}
 				</mat-select>
 			</mat-form-field>
-			<button mat-flat-button type="submit" i18n="@@searchProjects">Search</button>
+			<button mat-stroked-button type="submit">
+				<mat-icon>search</mat-icon>
+				<span i18n="@@searchProjects">Search</span>
+			</button>
 			@if (searchTerm() || filter() || selectedType() || typeFilter()) {
 				<button mat-button type="button" (click)="clearSearch()" i18n="@@clearFunctionFilters">Clear filters</button>
+			}
+			@if (!countClosed()) {
+				<button mat-flat-button class="functions__add" type="button" (click)="openFunctionForm()" [disabled]="countBusy()">
+					<mat-icon>add</mat-icon><span i18n="@@addFunction">Add function</span>
+				</button>
 			}
 		</form>
 	}
@@ -97,7 +119,15 @@
 				<button mat-stroked-button type="button" (click)="loadContext()" i18n="@@retry">Retry</button>
 			</div>
 		} @else {
-			@if (loading()) {
+			@if (!selectedCount()) {
+				<div class="functions__status">
+					<mat-icon>calculate</mat-icon>
+					<p i18n="@@firstBoundaryCount">Create a count to register functions for this boundary.</p>
+					<button mat-flat-button type="button" (click)="openCountForm()" [disabled]="countBusy()">
+						<mat-icon>add</mat-icon><span i18n="@@newCount">New count</span>
+					</button>
+				</div>
+			} @else if (loading()) {
 				<mat-progress-bar mode="indeterminate" aria-hidden="true"></mat-progress-bar>
 				<div class="functions__status" role="status"><p i18n="@@loadingFunctions">Loading functions…</p></div>
 			} @else if (error()) {
@@ -111,7 +141,7 @@
 						<mat-icon>search_off</mat-icon><p i18n="@@noMatchingFunctions">No functions match your filters.</p>
 						<button mat-stroked-button type="button" (click)="clearSearch()" i18n="@@clearFunctionFilters">Clear filters</button>
 					} @else {
-						<mat-icon>functions</mat-icon><p i18n="@@noFunctions">No functions in this boundary yet.</p>
+						<mat-icon>functions</mat-icon><p i18n="@@noCountFunctions">No functions in this count yet.</p>
 					}
 				</div>
 			} @else {
@@ -120,11 +150,12 @@
 						<thead role="rowgroup">
 							<tr role="row">
 								<th role="columnheader" scope="col" i18n="@@menuFunction">Function</th>
-								<th role="columnheader" scope="col" i18n="@@functionType">Function type</th>
+								<th role="columnheader" scope="col" i18n="@@functionColumnType">Type</th>
 								<th role="columnheader" scope="col" i18n="@@projectDescription">Description</th>
-								<th role="columnheader" scope="col" i18n="@@functionReferences">References</th>
+								<th role="columnheader" scope="col">DER</th>
+								<th role="columnheader" scope="col">RLR/ALR</th>
 								<th role="columnheader" scope="col" i18n="@@complexityTitle">Complexity</th>
-								<th role="columnheader" scope="col" i18n="@@functionPoints">Function points</th>
+								<th role="columnheader" scope="col" i18n="@@functionColumnPoints">Points</th>
 								<th role="columnheader" scope="col" class="functions__actions" i18n="@@projectActions">Actions</th>
 							</tr>
 						</thead>
@@ -134,10 +165,27 @@
 								<tr role="row">
 									<th role="rowheader" scope="row"><div class="functions__name"><mat-icon>functions</mat-icon><span>{{ record.name }}</span></div></th>
 									<td role="cell" class="functions__type"><span class="functions__type-code">{{ record.type }}</span><span>{{ typeLabel(record.type) }}</span>@if (countType() !== 'application') { <small>{{ countActionLabels[record.count_action ?? 'regular'] }}</small> }</td>
-									<td role="cell">{{ record.description || '—' }}</td>
-									<td role="cell" class="functions__references">{{ referenceSummary(record) }}@if (record.type !== 'ALI' && record.type !== 'AIE') { · {{ measured.derCount ?? '—' }} DER }</td>
-									<td role="cell">{{ measured.complexity ? complexityLabels[measured.complexity] : '—' }}</td>
-									<td role="cell">{{ measured.points ?? '—' }}</td>
+									<td role="cell" [class.functions__empty-description]="!record.description">{{ record.description || '—' }}</td>
+									<td role="cell">
+										<span class="functions__mobile-label">DER</span>
+										{{ measured.derCount ?? '—' }}
+									</td>
+									<td role="cell">
+										<span class="functions__mobile-label">RLR/ALR</span>
+										{{ measured.referenceCount }}
+									</td>
+									<td role="cell">
+										<span class="functions__mobile-label" i18n="@@complexityTitle">Complexity</span>
+										@if (measured.complexity) {
+											{{ complexityLabels[measured.complexity] }}
+										} @else {
+											<span class="functions__incomplete" i18n="@@incompleteFunction">Missing data</span>
+										}
+									</td>
+									<td role="cell">
+										<span class="functions__mobile-label" i18n="@@functionColumnPoints">Points</span>
+										{{ measured.points ?? '—' }}
+									</td>
 									<td role="cell" class="functions__actions">
 										<button mat-icon-button type="button" (click)="openFunctionForm(record)" [disabled]="countClosed() || countBusy() || isBaselineDeletion(record)" matTooltip="Edit function" i18n-matTooltip="@@editFunction" [attr.aria-label]="editLabel(record)"><mat-icon>edit</mat-icon></button>
 										<button mat-icon-button type="button" class="functions__delete" (click)="confirmDelete(record)" [disabled]="countClosed() || countBusy() || isBaselineDeletion(record)" matTooltip="Delete function" i18n-matTooltip="@@deleteFunction" [attr.aria-label]="deleteLabel(record)"><mat-icon>delete_outline</mat-icon></button>
@@ -148,10 +196,12 @@
 					</table>
 				</div>
 			}
-			<mat-paginator [length]="totalRecords()" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
-				[pageSizeOptions]="[5, 10, 25, 50]" [showFirstLastButtons]="true" [disabled]="loading() || error()"
-				(page)="changePage($event)" aria-label="Function pages" i18n-aria-label="@@functionPagesLabel">
-			</mat-paginator>
+			@if (selectedCount() && totalRecords()) {
+				<mat-paginator [length]="totalRecords()" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+					[pageSizeOptions]="[5, 10, 25, 50]" [showFirstLastButtons]="true" [disabled]="loading() || error()"
+					(page)="changePage($event)" aria-label="Function pages" i18n-aria-label="@@functionPagesLabel">
+				</mat-paginator>
+			}
 		}
 	</div>
 </section>

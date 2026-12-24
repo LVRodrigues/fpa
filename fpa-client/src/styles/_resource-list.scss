@@ -1,4 +1,4 @@
-@mixin resource-list($name) {
+@mixin resource-list($name, $mobile-width: 600px) {
 	:host {
 		display: block;
 	}
@@ -142,7 +142,7 @@
 		background: transparent;
 	}
 
-	@media (max-width: 600px) {
+	@media (max-width: $mobile-width) {
 		.#{$name}__header {
 			align-items: center;
 			margin-bottom: 16px;

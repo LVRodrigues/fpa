@@ -46,9 +46,9 @@ const labels = {
 	missingEmpiricals: $localize`:@@missingEmpiricalFactors:Complete the empirical factors to estimate effort.`,
 	functions: $localize`:@@functionMeasurements:Function measurements`,
 	function: $localize`:@@menuFunction:Function`,
-	type: $localize`:@@functionType:Function type`,
+	type: $localize`:@@functionColumnType:Type`,
 	complexity: $localize`:@@complexityTitle:Complexity`,
-	points: $localize`:@@functionPoints:Function points`,
+	points: $localize`:@@functionColumnPoints:Points`,
 	noFunctions: $localize`:@@noFunctions:No functions in this boundary yet.`,
 	noBoundaries: $localize`:@@noBoundaries:No boundaries in this project yet.`,
 };
@@ -260,8 +260,8 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 			content.push({ text: labels.noFunctions, style: 'caption' });
 			continue;
 		}
-		content.push(table([labels.function, labels.type, 'DER', 'RLR / ALR', labels.complexity, labels.points, ...(countType === 'application' ? [] : [$localize`:@@countContribution:Counted FP`])],
-			['*', 35, 30, 48, 56, 52, ...(countType === 'application' ? [] : [54])], result.functions.map(item => [
+		content.push(table([labels.function, labels.type, 'DER', 'RLR/ALR', labels.complexity, labels.points, ...(countType === 'application' ? [] : [$localize`:@@countContribution:Counted FP`])],
+			['*', 35, 30, 48, 'auto', 52, ...(countType === 'application' ? [] : [54])], result.functions.map(item => [
 				{ stack: [
 					{ text: item.function.name, bold: true },
 					...(countType !== 'application' ? [{ text: countActionLabels[item.function.count_action ?? 'regular'], fontSize: 9, color: MUTED }] : []),

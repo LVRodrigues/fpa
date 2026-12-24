@@ -80,10 +80,9 @@ export class FunctionFormDialogComponent {
 		: allowedCountActions(this.countType);
 	readonly actionLabels = countActionLabels;
 	readonly pointOptions = computed(() => Object.values(functionWeights[this.type()]));
-	readonly countError = signal(false);
+	private readonly submitted = signal(false);
 	private readonly transaction = this.record && !isDataFunction(this.record) ? this.record : null;
 	readonly legacyDerCount = this.transaction && !this.transaction.der_details ? this.transaction.der_count ?? null : null;
-	readonly derError = signal(false);
 	readonly types = FUNCTION_TYPES;
 	readonly type = signal<FunctionType>(this.record?.type ?? 'ALI');
 	readonly dataType = computed(() => this.type() === 'ALI' || this.type() === 'AIE');
@@ -91,8 +90,6 @@ export class FunctionFormDialogComponent {
 	readonly error = signal('');
 	readonly generateTransactions = signal(false);
 	readonly generationPartial = signal(false);
-	readonly generationInvalid = signal(false);
-	readonly maintenanceRequired = signal(false);
 	readonly operations = [
 		{ label: $localize`:@@crudCreate:Include`, type: 'EE' as const, enabled: signal(true), fields: signal<string[] | null>(null) },
 		{ label: $localize`:@@crudRead:Consult`, type: 'CE' as const, enabled: signal(true), fields: signal<string[] | null>(null) },
@@ -155,6 +152,36 @@ export class FunctionFormDialogComponent {
 	});
 	readonly derTotal = computed(() => this.derGroups().size);
 	readonly duplicateDers = computed(() => [...this.derGroups()].filter(([, count]) => count > 1));
+	readonly countError = computed(() => {
+		if (!this.submitted()) return false;
+		this.formChanges();
+		const action = this.form.controls.count_action.value;
+		return !this.actions.includes(action) || (action === 'changed' && !this.pointOptions().includes(this.form.controls.previous_points.value ?? -1));
+	});
+	readonly derError = computed(() => this.submitted() && !this.dataType() && (this.derTotal() < 1 || this.staleDers().length > 0));
+	readonly maintenanceRequired = computed(() => this.submitted() && this.canGenerate() && this.generateTransactions()
+		&& this.type() === 'ALI' && this.maintenanceOperationCount() === 0);
+	readonly generationInvalid = computed(() => {
+		if (!this.submitted() || !this.canGenerate() || !this.generateTransactions()) return false;
+		const name = this.form.controls.name.value.trim();
+		return this.availableOperations().some(operation => operation.enabled() &&
+			(!this.selectedGenerationFields(operation).length || `${operation.label} ${name}`.length > 255));
+	});
+
+	get invalidRecordName(): boolean {
+		return this.form.controls.rlrs.controls.some(record => record.controls.name.touched && record.controls.name.invalid);
+	}
+
+	get duplicateElements(): boolean {
+		return this.form.controls.rlrs.controls.some(record => record.controls.ders.hasError('duplicateNames'));
+	}
+
+	get invalidElementName(): boolean {
+		const invalid = (element: ElementForm) => element.controls.name.touched && element.controls.name.invalid;
+		return this.dataType()
+			? this.form.controls.rlrs.controls.some(record => record.controls.ders.controls.some(invalid))
+			: this.form.controls.specificDers.controls.some(invalid);
+	}
 
 	constructor() {
 		this.configureType(this.form.controls.type.value);
@@ -290,14 +317,8 @@ export class FunctionFormDialogComponent {
 		if (this.generationPartial() || this.saving() || (!this.dataType() && !this.referencesLoaded())) {
 			return;
 		}
-		const action = this.form.controls.count_action.value;
-		this.countError.set(!this.actions.includes(action) || (action === 'changed' && !this.pointOptions().includes(this.form.controls.previous_points.value ?? -1)));
-		this.derError.set(!this.dataType() && (this.derTotal() < 1 || this.staleDers().length > 0));
-		const generate = this.canGenerate() && this.generateTransactions();
-		const selectedOperations = this.availableOperations().filter(operation => operation.enabled());
-		this.maintenanceRequired.set(generate && this.type() === 'ALI' && this.maintenanceOperationCount() === 0);
-		this.generationInvalid.set(generate && selectedOperations.some(operation =>
-			!this.selectedGenerationFields(operation).length || `${operation.label} ${this.form.controls.name.value.trim()}`.length > 255));
+		this.submitted.set(true);
+		this.error.set('');
 		if (this.form.invalid || this.derError() || this.countError() || this.maintenanceRequired() || this.generationInvalid()) {
 			this.form.markAllAsTouched();
 			return;
@@ -307,7 +328,7 @@ export class FunctionFormDialogComponent {
 		const input: FunctionInput = type === 'ALI' || type === 'AIE'
 			? { ...fields, type, rlrs: rlrs.map(record => ({ ...this.normalizedElement(record), ders: record.ders.map(element => this.normalizedElement(element)) })) }
 			: { ...fields, type, alrs: alrs.map(id => ({ id })), der_details: { selected: selectedDers, specific: specificDers.map(element => ({ ...this.normalizedElement(element), ...(element.logical_key.trim() ? { logical_key: element.logical_key.trim() } : {}) })) } };
-		this.error.set('');
+		const generate = this.canGenerate() && this.generateTransactions();
 		this.saving.set(true);
 		this.form.disable({ emitEvent: false });
 		this.dialogRef.disableClose = true;

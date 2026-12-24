@@ -8,18 +8,20 @@
 		<p i18n="@@deleteDataFunctionReferences">Logical records, data elements and references to this function in transactional functions will also be removed.</p>
 	}
 	@if (dataFunction && data.baselineRemoval) { <p i18n="@@baselineRemovalReferences">Transactions referencing this file may need to be reviewed and will be compared with the baseline.</p> }
-	@if (error()) {
-		<p class="function-delete__error" role="alert">{{ error() }}</p>
-	}
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-	<button mat-button mat-dialog-close type="button" [disabled]="deleting()" i18n="@@cancel">Cancel</button>
-	<button mat-flat-button class="function-delete__confirm" type="button" (click)="remove()" [disabled]="deleting()">
-		@if (deleting()) {
-			<span i18n="@@projectDeleting">Deleting…</span>
-		} @else {
-			<span i18n="@@deleteProjectAction">Delete</span>
-		}
-	</button>
+	@if (error()) {
+		<p role="alert">{{ error() }}</p>
+	}
+	<div class="dialog-buttons">
+		<button mat-button mat-dialog-close type="button" [disabled]="deleting()" i18n="@@cancel">Cancel</button>
+		<button mat-flat-button class="function-delete__confirm" type="button" (click)="remove()" [disabled]="deleting()">
+			@if (deleting()) {
+				<span i18n="@@projectDeleting">Deleting…</span>
+			} @else {
+				<span i18n="@@deleteProjectAction">Delete</span>
+			}
+		</button>
+	</div>
 </mat-dialog-actions>

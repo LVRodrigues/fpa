@@ -78,10 +78,6 @@ mat-slider {
 	width: calc(100% - 16px);
 }
 
-.error {
-	color: var(--mat-sys-error);
-}
-
 @media (max-width: 640px) {
 	.slider-grid {
 		grid-template-columns: 1fr;

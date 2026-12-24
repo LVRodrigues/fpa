@@ -1,6 +1,8 @@
 @use '@angular/material' as mat;
 @use "./styles/theme-colors.scss" as theme-colors;
 @use "./styles/tokens.scss" as tokens;
+@use "./styles/resource-heading";
+@use "./styles/dialog-actions";
 
 :root {
     --logo-size: 50px;

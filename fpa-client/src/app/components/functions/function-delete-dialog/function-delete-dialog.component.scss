@@ -1,7 +1,3 @@
-.function-delete__error {
-	color: var(--mat-sys-error);
-}
-
 .function-delete__confirm:not(:disabled) {
 	background-color: var(--mat-sys-error);
 	color: var(--mat-sys-on-error);

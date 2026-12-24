@@ -14,7 +14,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { distinctUntilChanged, forkJoin, map, Subscription, switchMap } from 'rxjs';
 import { Boundary, BoundariesService } from '../../services/boundaries.service';
-import { countActionLabels, FunctionRecord, FunctionsService, FunctionType, FUNCTION_TYPES, isDataFunction } from '../../services/functions.service';
+import { countActionLabels, FunctionRecord, FunctionsService, FunctionType, FUNCTION_TYPES } from '../../services/functions.service';
 import { complexityLabels, measureFunction } from '../../services/function-points';
 import { countTypeLabels, Project, ProjectsService } from '../../services/projects.service';
 import { DatePipe } from '@angular/common';
@@ -251,15 +251,6 @@ export class FunctionsComponent implements OnInit {
 
 	typeLabel(type: FunctionType): string {
 		return this.types.find(option => option.type === type)?.label ?? type;
-	}
-
-	referenceSummary(record: FunctionRecord): string {
-		if (isDataFunction(record)) {
-			const records = record.rlrs.length;
-			const elements = measureFunction(record).derCount ?? 0;
-			return $localize`:@@dataFunctionReferenceSummary:${records}:records: RLR · ${elements}:elements: DER`;
-		}
-		return $localize`:@@transactionFunctionReferenceSummary:${record.alrs.length}:references: ALR`;
 	}
 
 	isBaselineDeletion(record: FunctionRecord): boolean {

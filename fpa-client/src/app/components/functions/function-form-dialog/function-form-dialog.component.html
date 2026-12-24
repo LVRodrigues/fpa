@@ -20,11 +20,6 @@
 		<mat-form-field appearance="outline" subscriptSizing="dynamic">
 			<mat-label i18n="@@functionName">Function name</mat-label>
 			<input matInput formControlName="name" maxlength="255" required>
-			@if (form.controls.name.hasError('required') || form.controls.name.hasError('pattern')) {
-				<mat-error i18n="@@requiredResourceName">Enter a name.</mat-error>
-			} @else if (form.controls.name.hasError('maxlength')) {
-				<mat-error i18n="@@projectNameMaxLength">Use no more than 255 characters.</mat-error>
-			}
 		</mat-form-field>
 
 		<mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -51,7 +46,6 @@
 			} @else if (form.controls.count_action.value === 'deleted') {
 				<p class="function-form__muted" i18n="@@deletedFunctionHelp">Register the function as it existed before deletion. Its points contribute to the enhancement count.</p>
 			}
-			@if (countError()) { <p role="alert" class="function-form__error" i18n="@@countScopeInvalid">Check the count action and previous function points.</p> }
 		}
 
 		@if (dataType()) {
@@ -65,9 +59,6 @@
 				@if (form.controls.rlrs.length === 0) {
 					<p class="function-form__muted" i18n="@@noLogicalRecords">No logical records added.</p>
 				}
-				@if (form.controls.rlrs.hasError('duplicateNames')) {
-					<p class="function-form__error" role="alert" i18n="@@duplicateLogicalRecords">Logical record names must be unique within this function.</p>
-				}
 				@for (logicalRecord of form.controls.rlrs.controls; track logicalRecord; let i = $index) {
 					<section class="function-form__record" [formGroupName]="i">
 						<div class="function-form__section-header">
@@ -79,11 +70,6 @@
 							<mat-form-field appearance="outline" subscriptSizing="dynamic">
 								<mat-label i18n="@@logicalRecordName">Record name</mat-label>
 								<input matInput formControlName="name" maxlength="255" required>
-								@if (logicalRecord.controls.name.hasError('required') || logicalRecord.controls.name.hasError('pattern')) {
-									<mat-error i18n="@@requiredResourceName">Enter a name.</mat-error>
-								} @else if (logicalRecord.controls.name.hasError('maxlength')) {
-									<mat-error i18n="@@projectNameMaxLength">Use no more than 255 characters.</mat-error>
-								}
 							</mat-form-field>
 							<mat-form-field appearance="outline" subscriptSizing="dynamic">
 								<mat-label i18n="@@projectDescription">Description</mat-label>
@@ -100,20 +86,12 @@
 							@if (logicalRecord.controls.ders.length === 0) {
 								<p class="function-form__muted" i18n="@@noDataElements">No data elements added.</p>
 							}
-							@if (logicalRecord.controls.ders.hasError('duplicateNames')) {
-								<p class="function-form__error" role="alert" i18n="@@duplicateDataElements">Data element names must be unique within this record.</p>
-							}
 							@for (element of logicalRecord.controls.ders.controls; track element; let j = $index) {
 								<div class="function-form__element" [formGroupName]="j">
 									<div class="function-form__fields">
 										<mat-form-field appearance="outline" subscriptSizing="dynamic">
 											<mat-label i18n="@@dataElementName">Element name</mat-label>
 											<input matInput formControlName="name" maxlength="255" required>
-											@if (element.controls.name.hasError('required') || element.controls.name.hasError('pattern')) {
-												<mat-error i18n="@@requiredResourceName">Enter a name.</mat-error>
-											} @else if (element.controls.name.hasError('maxlength')) {
-												<mat-error i18n="@@projectNameMaxLength">Use no more than 255 characters.</mat-error>
-											}
 										</mat-form-field>
 										<mat-form-field appearance="outline" subscriptSizing="dynamic">
 											<mat-label i18n="@@projectDescription">Description</mat-label>
@@ -154,12 +132,6 @@
 								}
 							</div>
 						}
-						@if (maintenanceRequired() && type() === 'ALI') {
-							<p class="function-form__error" role="alert" i18n="@@crudMaintenanceRequired">Select at least one maintenance operation for the ALI.</p>
-						}
-						@if (generationInvalid()) {
-							<p class="function-form__error" role="alert" i18n="@@crudValidation">Select at least one data element for each selected operation. Generated function names must be no more than 255 characters.</p>
-						}
 					}
 				</section>
 			}
@@ -171,12 +143,9 @@
 				</div>
 				@if (referencesLoading()) {
 					<p role="status" i18n="@@loadingDataFunctions">Loading data functions…</p>
-				} @else if (referencesError()) {
-					<p class="function-form__error" role="alert" i18n="@@dataFunctionsLoadError">Could not load data functions.</p>
-					<button mat-stroked-button type="button" (click)="loadReferences()" i18n="@@retry">Retry</button>
-				} @else if (references().length === 0) {
+				} @else if (referencesLoaded() && references().length === 0) {
 					<p class="function-form__muted" i18n="@@noDataFunctions">No data functions are available in this boundary.</p>
-				} @else {
+				} @else if (referencesLoaded()) {
 					<mat-form-field appearance="outline" subscriptSizing="dynamic" class="function-form__reference-search">
 						<mat-label i18n="@@searchDataFunctions">Search data functions</mat-label>
 						<mat-icon matIconPrefix>search</mat-icon>
@@ -211,8 +180,7 @@
 				}
 				@if (referencesLoaded()) {
 					@if (staleDers().length) {
-						<div class="function-form__notice" role="alert">
-							<p i18n="@@staleDerHelp">Some previously selected elements no longer exist in the referenced files. Remove them and select their replacements before saving.</p>
+						<div class="function-form__notice">
 							@for (der of staleDers(); track der) {
 								<div class="function-form__stale-row">
 									<span>{{ der.rlr }} / {{ der.name }}</span>
@@ -257,18 +225,12 @@
 				</div>
 				<p class="function-form__muted" i18n="@@specificDerHelp">Include additional inputs, calculated outputs, control actions or response messages according to the counting rules.</p>
 				<div formArrayName="specificDers">
-					@if (form.controls.specificDers.hasError('duplicateNames')) {
-						<p class="function-form__error" role="alert" i18n="@@duplicateSpecificDers">Specific DER names must be unique.</p>
-					}
 					@for (element of form.controls.specificDers.controls; track element; let i = $index) {
 						<div class="function-form__element" [formGroupName]="i">
 							<div class="function-form__fields">
 								<mat-form-field appearance="outline" subscriptSizing="dynamic">
 									<mat-label i18n="@@dataElementName">Element name</mat-label>
 									<input matInput formControlName="name" maxlength="255" required>
-									@if (element.controls.name.hasError('required') || element.controls.name.hasError('pattern')) {
-										<mat-error i18n="@@requiredResourceName">Enter a name.</mat-error>
-									}
 								</mat-form-field>
 								<mat-form-field appearance="outline" subscriptSizing="dynamic">
 									<mat-label i18n="@@projectDescription">Description</mat-label>
@@ -284,30 +246,77 @@
 						</div>
 					}
 				</div>
-				@if (derError() && derTotal() < 1) {
-					<p class="function-form__error" role="alert" i18n="@@transactionDerRequired">Select or add at least one DER.</p>
-				}
 			</section>
-		}
-		@if (error()) {
-			<p class="function-form__error" role="alert">{{ error() }}</p>
 		}
 	</mat-dialog-content>
 
 	<mat-dialog-actions align="end">
-		@if (generationPartial()) {
-			<button mat-flat-button type="button" [mat-dialog-close]="true" i18n="@@close">Close</button>
-		} @else {
-			<button mat-button type="button" mat-dialog-close [disabled]="saving() || generationPartial()" i18n="@@cancel">Cancel</button>
-			<button mat-flat-button type="submit" [disabled]="saving() || (!dataType() && !referencesLoaded())">
-				@if (saving()) {
-					<span i18n="@@projectSaving">Saving…</span>
-				} @else if (record) {
-					<span i18n="@@saveProjectChanges">Save changes</span>
+		<div role="alert">
+			@if (error()) {
+				<p>{{ error() }}</p>
+			}
+			@if (form.controls.name.touched && form.controls.name.invalid) {
+				@if (form.controls.name.hasError('maxlength')) {
+					<p i18n="@@projectNameMaxLength">Use no more than 255 characters.</p>
 				} @else {
-					<span i18n="@@createFunction">Create function</span>
+					<p i18n="@@functionNameRequired">Enter the function name.</p>
 				}
-			</button>
-		}
+			}
+			@if (countError()) {
+				<p i18n="@@countScopeInvalid">Check the count action and previous function points.</p>
+			}
+			@if (dataType()) {
+				@if (form.controls.rlrs.hasError('duplicateNames')) {
+					<p i18n="@@duplicateLogicalRecords">Logical record names must be unique within this function.</p>
+				}
+				@if (invalidRecordName) {
+					<p i18n="@@logicalRecordNameRequired">Enter a name for each logical record.</p>
+				}
+				@if (duplicateElements) {
+					<p i18n="@@duplicateDataElements">Data element names must be unique within each record.</p>
+				}
+				@if (maintenanceRequired()) {
+					<p i18n="@@crudMaintenanceRequired">Select at least one maintenance operation for the ALI.</p>
+				}
+				@if (generationInvalid()) {
+					<p i18n="@@crudValidation">Select at least one data element for each selected operation. Generated function names must be no more than 255 characters.</p>
+				}
+			} @else {
+				@if (referencesError()) {
+					<p i18n="@@dataFunctionsLoadError">Could not load data functions.</p>
+				}
+				@if (referencesLoaded() && staleDers().length) {
+					<p i18n="@@staleDerHelp">Some previously selected elements no longer exist in the referenced files. Remove them and select their replacements before saving.</p>
+				}
+				@if (form.controls.specificDers.hasError('duplicateNames')) {
+					<p i18n="@@duplicateSpecificDers">Specific DER names must be unique.</p>
+				}
+				@if (derError() && derTotal() < 1) {
+					<p i18n="@@transactionDerRequired">Select or add at least one DER.</p>
+				}
+			}
+			@if (invalidElementName) {
+				<p i18n="@@elementNameRequired">Enter a name for each data element.</p>
+			}
+		</div>
+		<div class="dialog-buttons">
+			@if (!dataType() && referencesError()) {
+				<button mat-stroked-button type="button" (click)="loadReferences()" i18n="@@retry">Retry</button>
+			}
+			@if (generationPartial()) {
+				<button mat-flat-button type="button" [mat-dialog-close]="true" i18n="@@close">Close</button>
+			} @else {
+				<button mat-button type="button" mat-dialog-close [disabled]="saving() || generationPartial()" i18n="@@cancel">Cancel</button>
+				<button mat-flat-button type="submit" [disabled]="saving() || (!dataType() && !referencesLoaded())">
+					@if (saving()) {
+						<span i18n="@@projectSaving">Saving…</span>
+					} @else if (record) {
+						<span i18n="@@saveProjectChanges">Save changes</span>
+					} @else {
+						<span i18n="@@createFunction">Create function</span>
+					}
+				</button>
+			}
+		</div>
 	</mat-dialog-actions>
 </form>
