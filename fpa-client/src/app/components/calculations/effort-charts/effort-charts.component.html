@@ -1,0 +1,100 @@
+<section class="effort-charts" aria-labelledby="effort-charts-title">
+	<header class="charts-header">
+		<h3 id="effort-charts-title" i18n="@@effortChartsTitle">Effort analysis</h3>
+		@if (projectView() && measurements().length > 1) {
+			<label class="scope">
+				<span i18n="@@graphBoundaryFilter">Boundary</span>
+				<select (change)="selectedBoundary.set($any($event.target).value)">
+					<option value="" [selected]="selectedBoundary() === ''" i18n="@@graphAllBoundaries">All boundaries</option>
+					@for (result of measurements(); track result.boundary.frontier) {
+						<option [value]="result.boundary.frontier" [selected]="selectedBoundary() === result.boundary.frontier">{{ result.boundary.name }}</option>
+					}
+				</select>
+			</label>
+		}
+	</header>
+	@if (breakdown().pending > 0 || breakdown().disabled > 0) {
+		<p class="coverage" i18n="@@effortChartCoverage">{{ breakdown().estimated }} of {{ scope().length }} boundaries have an estimate. {{ breakdown().pending }} pending and {{ breakdown().disabled }} disabled.</p>
+	}
+	@if (breakdown().estimated === 0) {
+		<p class="empty" i18n="@@effortChartNoEstimate">No effort estimate is available for this selection.</p>
+	} @else {
+		<div class="chart-grid">
+			<article class="chart">
+				<h4 i18n="@@effortDistribution">Effort distribution</h4>
+				<div class="donut-content">
+					<div class="donut" [style.background]="gradient()">
+						<div class="donut-center">
+							<strong>{{ breakdown().total | number:'1.0-2' }}</strong>
+							<span i18n="@@effortHours">hours</span>
+						</div>
+					</div>
+					<ul class="activity-legend">
+						@for (activity of breakdown().activities; track activity.key) {
+							<li>
+								<i [style.background]="activity.color" aria-hidden="true"></i>
+								<span>{{ activity.label }}</span>
+								<b>{{ activity.percent | number:'1.0-1' }}%</b>
+							</li>
+						}
+					</ul>
+				</div>
+			</article>
+			<article class="chart">
+				<h4 i18n="@@effortByActivity">Hours by activity</h4>
+				<div class="activity-bars">
+					@for (activity of breakdown().activities; track activity.key) {
+						<div class="activity-row">
+							<div class="bar-label"><span>{{ activity.label }}</span><b>{{ activity.hours | number:'1.0-2' }} h</b></div>
+							<div class="track" aria-hidden="true">
+								<div class="activity-bar" [style.background]="activity.color" [style.width.%]="barWidth(activity.hours, maxActivity())"></div>
+							</div>
+						</div>
+					}
+				</div>
+				<div class="axis" aria-hidden="true"><span>0 h</span><span>{{ maxActivity() | number:'1.0-2' }} h</span></div>
+			</article>
+		</div>
+	}
+	@if (projectView() && comparison().rows.length) {
+		<article class="chart comparison">
+			<h4 i18n="@@effortBoundaryComparison">Effort by boundary</h4>
+			<ul class="comparison-legend">
+				@for (activity of breakdown().activities; track activity.key) {
+					<li><i [style.background]="activity.color" aria-hidden="true"></i>{{ activity.label }}</li>
+				}
+			</ul>
+			<div class="comparison-rows">
+				@for (row of comparison().rows; track row.boundary.frontier) {
+					<div class="comparison-row">
+						<button class="boundary-name" type="button" (click)="selectedBoundary.set(row.boundary.frontier)" [attr.aria-pressed]="selectedBoundary() === row.boundary.frontier">{{ row.boundary.name }}</button>
+						@if (row.breakdown; as values) {
+							<div class="track stacked-track" role="img"
+								[attr.aria-label]="row.boundary.name + ': ' + (values.total | number:'1.0-2') + ' h'">
+								@for (activity of values.activities; track activity.key) {
+									@if (activity.hours > 0) {
+										<div class="segment" [style.background]="activity.color" [style.width.%]="barWidth(activity.hours, comparison().max)"
+											[attr.title]="activity.label + ' · ' + (activity.hours | number:'1.0-2') + ' h'"></div>
+									}
+								}
+							</div>
+							<strong>{{ values.total | number:'1.0-2' }} h</strong>
+						} @else {
+							<span class="unavailable">
+								@if (row.boundary.use_empirical_factors) {
+									<span i18n="@@effortEstimatePending">Pending estimate</span>
+								} @else {
+									<span i18n="@@effortEstimateDisabled">Effort disabled</span>
+								}
+							</span>
+							<strong>—</strong>
+						}
+					</div>
+				}
+			</div>
+			@if (comparison().max > 0) {
+				<div class="comparison-axis" aria-hidden="true"><div class="axis"><span>0 h</span><span>{{ comparison().max | number:'1.0-2' }} h</span></div></div>
+			}
+		</article>
+	}
+</section>

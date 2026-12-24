@@ -1,10 +1,10 @@
 use axum::http::{Method, Uri};
-use chrono::{DateTime, Utc};
 use log::info;
 use serde::Serialize;
 
 use serde_json::json;
 use serde_with::skip_serializing_none;
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::ctx::Context;
@@ -13,7 +13,8 @@ use crate::ctx::Context;
 #[derive(Serialize)]
 pub struct LogRequest {
     id: Uuid,
-    time: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    time: OffsetDateTime,
     user: Option<Uuid>,
 
     request_path: String,
@@ -23,7 +24,7 @@ pub struct LogRequest {
 pub async fn log_request(uuid: Uuid, method: Method, uri: Uri, context: Option<Context>) {
     let line = LogRequest {
         id: uuid.clone(),
-        time: Utc::now(),
+        time: OffsetDateTime::now_utc(),
         user: context.map(|c| c.id().clone()),
 
         request_path: uri.to_string(),

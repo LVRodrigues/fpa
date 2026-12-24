@@ -1,7 +1,7 @@
-FROM postgres:17.2
+FROM postgres:18.6
 
 #ENV POSTGRES_PASSWORD='postgres'
-ENV POSTGRES_DB='fpa-management'
+ENV POSTGRES_DB='fpa'
 ENV POSTGRES_USER='fpa-admin'
 ENV POSTGRES_PASSWORD='fpa-pass'
 

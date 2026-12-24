@@ -1,0 +1,40 @@
+@use '@angular/material' as mat;
+
+@mixin codesolver-theme {
+	--codesolver-gold: #d7a41f;
+	--codesolver-gold-light: #e4c459;
+
+	@include mat.theme-overrides((
+		primary: #795900,
+		on-primary: #ffffff,
+		primary-container: #f7eea5,
+		on-primary-container: #2c292a,
+		secondary: #5a5a5a,
+		tertiary: #5a5a5a,
+		on-tertiary: #ffffff,
+		tertiary-container: #eeeeee,
+		on-tertiary-container: #2c292a,
+		background: #ffffff,
+		on-background: #2c292a,
+		surface: #ffffff,
+		surface-bright: #ffffff,
+		surface-container-lowest: #ffffff,
+		surface-container-low: #f8f8f8,
+		surface-container: #f3f3f3,
+		surface-container-high: #eeeeee,
+		surface-container-highest: #e8e8e8,
+		on-surface: #2c292a,
+		on-surface-variant: #5a5a5a,
+		inverse-surface: #2c292a,
+		inverse-on-surface: #ffffff,
+		inverse-primary: var(--codesolver-gold-light),
+		outline: #8d8d8d,
+		outline-variant: #d9d9d9,
+	));
+
+	@include mat.button-overrides((
+		filled-container-color: var(--codesolver-gold-light),
+		filled-label-text-color: var(--mat-sys-on-surface),
+		filled-state-layer-color: var(--mat-sys-on-surface),
+	));
+}

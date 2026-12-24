@@ -75,7 +75,7 @@ async fn by_id(token: &String, project: &Uuid, data: &Data) -> Result<()> {
 
 async fn list(token: &String, project: &Uuid) -> Result<()> {
     let response = reqwest::Client::new()
-        .get(format!("{}/{}/frontiers", URL, project))
+        .get(format!("{}/{}/frontiers?name=test", URL, project))
         .bearer_auth(token)
         .send()
         .await?;
@@ -88,6 +88,20 @@ async fn list(token: &String, project: &Uuid) -> Result<()> {
     assert_eq!(json["records"], json!(2));
     assert!(json["items"].is_array());
     assert_eq!(json["items"].as_array().unwrap().len(), 2);
+
+    let response = reqwest::Client::new()
+        .get(format!(
+            "{}/{}/frontiers?name=frontier%20test",
+            URL, project
+        ))
+        .bearer_auth(token)
+        .send()
+        .await?;
+    assert_eq!(response.status(), StatusCode::OK);
+
+    let json = response.json::<serde_json::Value>().await?;
+    assert_eq!(json["records"], json!(1));
+    assert_eq!(json["items"][0]["name"], json!(FRONTIER_NAME));
 
     Ok(())
 }
@@ -109,6 +123,17 @@ async fn update(token: &String, project: &Uuid, data: &Data) -> Result<()> {
     assert!(!json.frontier.is_nil());
     assert_eq!(json.name, FRONTIER_NAME);
     assert_eq!(json.description.unwrap(), FRONTIER_DESCRIPTION);
+
+    let response = reqwest::Client::new()
+        .get(format!("{}/{}/frontiers/{}", URL, project, data.frontier))
+        .bearer_auth(token)
+        .send()
+        .await?;
+    assert_eq!(response.status(), StatusCode::OK);
+
+    let persisted = response.json::<Data>().await?;
+    assert_eq!(persisted.name, FRONTIER_NAME);
+    assert_eq!(persisted.description.unwrap(), FRONTIER_DESCRIPTION);
 
     Ok(())
 }

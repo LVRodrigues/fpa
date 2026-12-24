@@ -23,7 +23,8 @@ pub struct Model {
     pub build: i32,
     /// Version update date and time.
     #[schema(value_type = String, format = DateTime)]
-    pub time: DateTimeWithTimeZone,
+    #[serde(with = "time::serde::rfc3339")]
+    pub time: TimeDateTimeWithTimeZone,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]

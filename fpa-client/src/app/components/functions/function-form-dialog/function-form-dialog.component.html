@@ -1,0 +1,322 @@
+<h2 mat-dialog-title>
+	@if (record) {
+		<span i18n="@@editFunction">Edit function</span>
+	} @else {
+		<span i18n="@@addFunction">Add function</span>
+	}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+	<mat-dialog-content class="function-form" [attr.aria-busy]="saving()">
+		<mat-form-field appearance="outline" subscriptSizing="dynamic">
+			<mat-label i18n="@@functionType">Function type</mat-label>
+			<mat-select formControlName="type">
+				@for (option of types; track option.type) {
+					<mat-option [value]="option.type">{{ option.type }} — {{ option.label }}</mat-option>
+				}
+			</mat-select>
+		</mat-form-field>
+
+		<mat-form-field appearance="outline" subscriptSizing="dynamic">
+			<mat-label i18n="@@functionName">Function name</mat-label>
+			<input matInput formControlName="name" maxlength="255" required>
+		</mat-form-field>
+
+		<mat-form-field appearance="outline" subscriptSizing="dynamic">
+			<mat-label i18n="@@projectDescription">Description</mat-label>
+			<textarea matInput formControlName="description" rows="2"></textarea>
+		</mat-form-field>
+
+		@if (countType !== 'application') {
+            @if (automaticComparison) { <p class="function-form__muted" i18n="@@automaticCountComparison">The baseline identifies added, deleted and structurally changed functions automatically. Mark a function as changed when its processing logic changed without a difference in its fields or references.</p> }
+			<mat-form-field appearance="outline">
+				<mat-label i18n="@@countAction">Function action</mat-label>
+				<mat-select formControlName="count_action">
+					@for (action of actions; track action) { <mat-option [value]="action">{{ actionLabels[action] }}</mat-option> }
+				</mat-select>
+			</mat-form-field>
+			@if (form.controls.count_action.value === 'changed') {
+				<mat-form-field appearance="outline">
+					<mat-label i18n="@@previousFunctionPoints">Function points before change</mat-label>
+					<mat-select formControlName="previous_points">
+						@for (points of pointOptions(); track points) { <mat-option [value]="points">{{ points }}</mat-option> }
+					</mat-select>
+				</mat-form-field>
+				<p class="function-form__muted" i18n="@@changedFunctionHelp">Register the function as it will be after the change, and enter its previous point value.</p>
+			} @else if (form.controls.count_action.value === 'deleted') {
+				<p class="function-form__muted" i18n="@@deletedFunctionHelp">Register the function as it existed before deletion. Its points contribute to the enhancement count.</p>
+			}
+		}
+
+		@if (dataType()) {
+			<section class="function-form__section" formArrayName="rlrs" aria-labelledby="records-title">
+				<div class="function-form__section-header">
+					<h3 id="records-title" i18n="@@logicalRecords">Referenced logical records (RLR)</h3>
+					<button mat-stroked-button type="button" (click)="addRecord()" [disabled]="saving() || generationPartial()">
+						<mat-icon>add</mat-icon><span i18n="@@addLogicalRecord">Add record</span>
+					</button>
+				</div>
+				@if (form.controls.rlrs.length === 0) {
+					<p class="function-form__muted" i18n="@@noLogicalRecords">No logical records added.</p>
+				}
+				@for (logicalRecord of form.controls.rlrs.controls; track logicalRecord; let i = $index) {
+					<section class="function-form__record" [formGroupName]="i">
+						<div class="function-form__section-header">
+							<h4 i18n="@@logicalRecordNumber">Record {{ i + 1 }}</h4>
+							<button mat-icon-button type="button" (click)="removeRecord(i)" [disabled]="saving() || generationPartial()"
+								aria-label="Remove record" i18n-aria-label="@@removeLogicalRecord"><mat-icon>delete_outline</mat-icon></button>
+						</div>
+						<div class="function-form__fields">
+							<mat-form-field appearance="outline" subscriptSizing="dynamic">
+								<mat-label i18n="@@logicalRecordName">Record name</mat-label>
+								<input matInput formControlName="name" maxlength="255" required>
+							</mat-form-field>
+							<mat-form-field appearance="outline" subscriptSizing="dynamic">
+								<mat-label i18n="@@projectDescription">Description</mat-label>
+								<textarea matInput formControlName="description" rows="1"></textarea>
+							</mat-form-field>
+						</div>
+						<div formArrayName="ders" class="function-form__elements">
+							<div class="function-form__section-header">
+								<h4 i18n="@@dataElements">Data element references (DER)</h4>
+								<button mat-stroked-button type="button" (click)="addElement(logicalRecord)" [disabled]="saving() || generationPartial()">
+									<mat-icon>add</mat-icon><span i18n="@@addDataElement">Add element</span>
+								</button>
+							</div>
+							@if (logicalRecord.controls.ders.length === 0) {
+								<p class="function-form__muted" i18n="@@noDataElements">No data elements added.</p>
+							}
+							@for (element of logicalRecord.controls.ders.controls; track element; let j = $index) {
+								<div class="function-form__element" [formGroupName]="j">
+									<div class="function-form__fields">
+										<mat-form-field appearance="outline" subscriptSizing="dynamic">
+											<mat-label i18n="@@dataElementName">Element name</mat-label>
+											<input matInput formControlName="name" maxlength="255" required>
+										</mat-form-field>
+										<mat-form-field appearance="outline" subscriptSizing="dynamic">
+											<mat-label i18n="@@projectDescription">Description</mat-label>
+											<textarea matInput formControlName="description" rows="1"></textarea>
+										</mat-form-field>
+									</div>
+									<button mat-icon-button type="button" (click)="removeElement(logicalRecord, j)" [disabled]="saving() || generationPartial()"
+										aria-label="Remove element" i18n-aria-label="@@removeDataElement"><mat-icon>delete_outline</mat-icon></button>
+								</div>
+							}
+						</div>
+					</section>
+				}
+			</section>
+			@if (canGenerate() && !generationPartial()) {
+				<section class="function-form__section" aria-labelledby="crud-title">
+					<div class="function-form__section-header">
+						<h3 id="crud-title" i18n="@@crudTitle">Associated transactions</h3>
+					</div>
+					<mat-checkbox [checked]="generateTransactions()" [disabled]="saving() || generationPartial()" (change)="generateTransactions.set($event.checked)" i18n="@@crudGenerate">Generate associated transactions</mat-checkbox>
+					@if (generateTransactions()) {
+						<p class="function-form__muted" i18n="@@crudHelp">Select the operations provided to the user and confirm which data elements cross the application boundary in each transaction.</p>
+						@if (type() === 'ALI') {
+							<p class="function-form__muted" i18n="@@crudMaintenanceHelp">Select at least one maintenance operation (include, update or delete). Consultation is optional.</p>
+						}
+						@for (operation of availableOperations(); track operation.label) {
+							<div class="function-form__crud-operation">
+								<mat-checkbox [checked]="operation.enabled()" [disabled]="saving() || generationPartial() || (operation.type === 'EE' && operation.enabled() && maintenanceOperationCount() === 1)" (change)="operation.enabled.set($event.checked)">{{ operation.label }} — {{ operation.type }}</mat-checkbox>
+								@if (operation.enabled()) {
+									<mat-form-field appearance="outline" subscriptSizing="dynamic">
+										<mat-label i18n="@@crudDerSelection">Data elements of this transaction</mat-label>
+										<mat-select multiple [value]="selectedGenerationFields(operation)" [disabled]="saving() || generationPartial()" (selectionChange)="operation.fields.set($event.value)">
+											@for (field of generationFields(); track field.key) {
+												<mat-option [value]="field.key">{{ field.rlr }} — {{ field.name }}</mat-option>
+											}
+										</mat-select>
+									</mat-form-field>
+								}
+							</div>
+						}
+					}
+				</section>
+			}
+		} @else {
+			<section class="function-form__section" aria-labelledby="references-title">
+				<div class="function-form__section-header">
+					<h3 id="references-title" i18n="@@logicalFileReferences">Referenced logical files (ALR)</h3>
+					<span class="function-form__muted" i18n="@@selectedReferences">{{ form.controls.alrs.value.length }} selected</span>
+				</div>
+				@if (referencesLoading()) {
+					<p role="status" i18n="@@loadingDataFunctions">Loading data functions…</p>
+				} @else if (referencesLoaded() && references().length === 0) {
+					<p class="function-form__muted" i18n="@@noDataFunctions">No data functions are available in this boundary.</p>
+				} @else if (referencesLoaded()) {
+					<mat-form-field appearance="outline" subscriptSizing="dynamic" class="function-form__reference-search">
+						<mat-label i18n="@@searchDataFunctions">Search data functions</mat-label>
+						<mat-icon matIconPrefix>search</mat-icon>
+						<input matInput #referenceInput [value]="referenceSearch()" (input)="referenceSearch.set(referenceInput.value)">
+					</mat-form-field>
+					<div class="function-form__references">
+						@for (reference of filteredReferences(); track reference.id) {
+							<mat-checkbox [checked]="form.controls.alrs.value.includes(reference.id)" [disabled]="saving() || generationPartial()"
+								(change)="toggleReference(reference.id, $event.checked)">{{ reference.type }} — {{ reference.name }}</mat-checkbox>
+						} @empty {
+							<p class="function-form__muted" i18n="@@noMatchingDataFunctions">No data functions match your search.</p>
+						}
+					</div>
+				}
+			</section>
+
+			<section class="function-form__section" aria-labelledby="transaction-ders-title">
+				<div class="function-form__section-header">
+					<h3 id="transaction-ders-title" i18n="@@transactionDers">Transaction data elements (DER)</h3>
+					<strong class="function-form__der-total" aria-live="polite" i18n="@@transactionDerTotal">{{ derTotal() }} DER</strong>
+				</div>
+				<p class="function-form__muted" i18n="@@transactionDerSelectionHelp">Select only the distinct elements that cross the application boundary during this transaction.</p>
+				<p class="function-form__muted" i18n="@@derLogicalKeyHelp">Elements with the same logical name are counted once across files and specific elements. Use a logical identifier to distinguish different information with the same name or group aliases of the same information.</p>
+				@if (duplicateDers().length) {
+					<div class="function-form__notice" role="status">
+						<strong i18n="@@duplicateDerGroups">Repeated logical elements counted once</strong>
+						<ul>@for (group of duplicateDers(); track group[0]) { <li>{{ group[0] }} ({{ group[1] }})</li> }</ul>
+					</div>
+				}
+				@if (legacyDerCount !== null) {
+					<p class="function-form__notice" i18n="@@legacyDerCountHelp">Previously recorded count: {{ legacyDerCount }} DER. Identify the individual elements to replace it with an automatic count.</p>
+				}
+				@if (referencesLoaded()) {
+					@if (staleDers().length) {
+						<div class="function-form__notice">
+							@for (der of staleDers(); track der) {
+								<div class="function-form__stale-row">
+									<span>{{ der.rlr }} / {{ der.name }}</span>
+									<button mat-icon-button type="button" (click)="toggleDer(der.function, der.rlr, der.name, false)" [disabled]="saving() || generationPartial()"
+										aria-label="Remove element" i18n-aria-label="@@removeDataElement"><mat-icon>delete_outline</mat-icon></button>
+								</div>
+							}
+						</div>
+					}
+					@for (file of selectedFiles(); track file.id) {
+						<details class="function-form__der-file" open>
+							<summary>{{ file.type }} — {{ file.name }}</summary>
+							@for (rlr of file.rlrs; track rlr.name) {
+								<div class="function-form__der-record">
+									<h4>{{ rlr.name }}</h4>
+									@for (der of rlr.ders; track der.name) {
+										<mat-checkbox [checked]="isDerSelected(file.id, rlr.name, der.name)" [disabled]="saving() || generationPartial()"
+											(change)="toggleDer(file.id, rlr.name, der.name, $event.checked)">{{ der.name }}</mat-checkbox>
+										@if (isDerSelected(file.id, rlr.name, der.name)) {
+											<mat-form-field appearance="outline" subscriptSizing="dynamic">
+												<mat-label i18n="@@derLogicalKey">Logical identifier (optional)</mat-label>
+												<input matInput maxlength="255" [value]="derLogicalKey(file.id, rlr.name, der.name)" (change)="setDerLogicalKey(file.id, rlr.name, der.name, $any($event.target).value)" [readonly]="saving()">
+											</mat-form-field>
+										}
+									} @empty {
+										<p class="function-form__muted" i18n="@@noDataElements">No data elements added.</p>
+									}
+								</div>
+							} @empty {
+								<p class="function-form__muted" i18n="@@noReferencedDers">No data elements are available in this file.</p>
+							}
+						</details>
+					} @empty {
+						<p class="function-form__muted" i18n="@@selectFileForDers">Select a referenced logical file above to see its DERs.</p>
+					}
+				}
+				<div class="function-form__section-header function-form__specific-header">
+					<h4 i18n="@@specificTransactionDers">Specific transaction DERs</h4>
+					<button mat-stroked-button type="button" (click)="addSpecificDer()" [disabled]="saving() || generationPartial()">
+						<mat-icon>add</mat-icon><span i18n="@@addSpecificDer">Add specific DER</span>
+					</button>
+				</div>
+				<p class="function-form__muted" i18n="@@specificDerHelp">Include additional inputs, calculated outputs, control actions or response messages according to the counting rules.</p>
+				<div formArrayName="specificDers">
+					@for (element of form.controls.specificDers.controls; track element; let i = $index) {
+						<div class="function-form__element" [formGroupName]="i">
+							<div class="function-form__fields">
+								<mat-form-field appearance="outline" subscriptSizing="dynamic">
+									<mat-label i18n="@@dataElementName">Element name</mat-label>
+									<input matInput formControlName="name" maxlength="255" required>
+								</mat-form-field>
+								<mat-form-field appearance="outline" subscriptSizing="dynamic">
+									<mat-label i18n="@@projectDescription">Description</mat-label>
+									<textarea matInput formControlName="description" rows="1"></textarea>
+								</mat-form-field>
+								<mat-form-field appearance="outline" subscriptSizing="dynamic">
+									<mat-label i18n="@@derLogicalKey">Logical identifier (optional)</mat-label>
+									<input matInput maxlength="255" formControlName="logical_key">
+								</mat-form-field>
+							</div>
+							<button mat-icon-button type="button" (click)="removeSpecificDer(i)" [disabled]="saving() || generationPartial()"
+								aria-label="Remove element" i18n-aria-label="@@removeDataElement"><mat-icon>delete_outline</mat-icon></button>
+						</div>
+					}
+				</div>
+			</section>
+		}
+	</mat-dialog-content>
+
+	<mat-dialog-actions align="end">
+		<div role="alert">
+			@if (error()) {
+				<p>{{ error() }}</p>
+			}
+			@if (form.controls.name.touched && form.controls.name.invalid) {
+				@if (form.controls.name.hasError('maxlength')) {
+					<p i18n="@@projectNameMaxLength">Use no more than 255 characters.</p>
+				} @else {
+					<p i18n="@@functionNameRequired">Enter the function name.</p>
+				}
+			}
+			@if (countError()) {
+				<p i18n="@@countScopeInvalid">Check the count action and previous function points.</p>
+			}
+			@if (dataType()) {
+				@if (form.controls.rlrs.hasError('duplicateNames')) {
+					<p i18n="@@duplicateLogicalRecords">Logical record names must be unique within this function.</p>
+				}
+				@if (invalidRecordName) {
+					<p i18n="@@logicalRecordNameRequired">Enter a name for each logical record.</p>
+				}
+				@if (duplicateElements) {
+					<p i18n="@@duplicateDataElements">Data element names must be unique within each record.</p>
+				}
+				@if (maintenanceRequired()) {
+					<p i18n="@@crudMaintenanceRequired">Select at least one maintenance operation for the ALI.</p>
+				}
+				@if (generationInvalid()) {
+					<p i18n="@@crudValidation">Select at least one data element for each selected operation. Generated function names must be no more than 255 characters.</p>
+				}
+			} @else {
+				@if (referencesError()) {
+					<p i18n="@@dataFunctionsLoadError">Could not load data functions.</p>
+				}
+				@if (referencesLoaded() && staleDers().length) {
+					<p i18n="@@staleDerHelp">Some previously selected elements no longer exist in the referenced files. Remove them and select their replacements before saving.</p>
+				}
+				@if (form.controls.specificDers.hasError('duplicateNames')) {
+					<p i18n="@@duplicateSpecificDers">Specific DER names must be unique.</p>
+				}
+				@if (derError() && derTotal() < 1) {
+					<p i18n="@@transactionDerRequired">Select or add at least one DER.</p>
+				}
+			}
+			@if (invalidElementName) {
+				<p i18n="@@elementNameRequired">Enter a name for each data element.</p>
+			}
+		</div>
+		<div class="dialog-buttons">
+			@if (!dataType() && referencesError()) {
+				<button mat-stroked-button type="button" (click)="loadReferences()" i18n="@@retry">Retry</button>
+			}
+			@if (generationPartial()) {
+				<button mat-flat-button type="button" [mat-dialog-close]="true" i18n="@@close">Close</button>
+			} @else {
+				<button mat-button type="button" mat-dialog-close [disabled]="saving() || generationPartial()" i18n="@@cancel">Cancel</button>
+				<button mat-flat-button type="submit" [disabled]="saving() || (!dataType() && !referencesLoaded())">
+					@if (saving()) {
+						<span i18n="@@projectSaving">Saving…</span>
+					} @else if (record) {
+						<span i18n="@@saveProjectChanges">Save changes</span>
+					} @else {
+						<span i18n="@@createFunction">Create function</span>
+					}
+				</button>
+			}
+		</div>
+	</mat-dialog-actions>
+</form>

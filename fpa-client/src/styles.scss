@@ -1,0 +1,82 @@
+@use '@angular/material' as mat;
+@use "./styles/theme-colors.scss" as theme-colors;
+@use "./styles/tokens.scss" as tokens;
+@use "./styles/resource-heading";
+@use "./styles/dialog-actions";
+
+:root {
+    --logo-size: 50px;
+    --title-size: 1.5rem;
+    --spacing-between: 5px;
+}
+
+
+html {
+    color-scheme: light;
+
+    @include mat.theme(
+        (
+            color: (
+                theme-type: light,
+                primary: theme-colors.$primary-palette,
+                tertiary: theme-colors.$tertiary-palette,
+            ),
+            typography: Roboto,
+            density: 0,
+        )
+    );
+    @include tokens.codesolver-theme;
+}
+
+html,
+body {
+    height: 100vh;
+    margin: 0;
+}
+
+body {
+    background: var(--mat-sys-background);
+    color: var(--mat-sys-on-background);
+    font-family: var(--mat-sys-body-medium-font, Roboto, sans-serif);
+}
+
+a {
+    color: var(--mat-sys-primary);
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap:  var(--spacing-between);
+}
+
+.full-width {
+    width: 100%;
+}
+
+.spacer {
+    flex: 1;
+}
+
+// .mat-mdc-card-header {
+//     margin: 0px;
+//     min-height: 40px;
+//     padding: 5px 20px !important;
+//     align-items: center; 
+//     font-weight: bolder;
+//     border-top-right-radius: var(--mat-sys-corner-medium);
+//     border-top-left-radius: var(--mat-sys-corner-medium);
+//     background-color: var(--mat-sys-primary);
+//     color: var(--mat-sys-on-primary);
+// }
+
+// .mat-mdc-card-content {
+//     margin-top: calc(var(--mat-sys-body-small-line-height) * 2);
+// }
+
+// .mat-mdc-card-actions {
+//     gap: var(--spacing-between);
+// }

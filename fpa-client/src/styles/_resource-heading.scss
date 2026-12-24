@@ -1,0 +1,28 @@
+.resource-heading {
+	align-items: center;
+	display: flex;
+	flex: 1 1 100%;
+	flex-wrap: wrap;
+	gap: 12px 20px;
+	min-width: 0;
+}
+
+.resource-heading__context {
+	align-items: center;
+	background: var(--mat-sys-primary-container);
+	border-radius: 10px;
+	color: var(--mat-sys-on-primary-container);
+	display: flex;
+	font-size: 1.125rem;
+	font-weight: 500;
+	gap: 10px;
+	margin: 0;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	padding: 8px 14px;
+
+	mat-icon {
+		color: var(--mat-sys-primary);
+		flex-shrink: 0;
+	}
+}

@@ -1,0 +1,33 @@
+import { inject, Injectable, LOCALE_ID } from '@angular/core';
+import { OidcSecurityService } from 'angular-auth-oidc-client';
+
+@Injectable({
+	providedIn: 'root'
+})
+export class AuthService {
+
+	private readonly locale = inject(LOCALE_ID);
+
+	constructor(
+		private readonly security: OidcSecurityService
+	) { }
+
+	login() {
+		this.security.authorize(undefined, { customParams: { ui_locales: this.locale } });
+	}
+
+	logout() {
+		this.security.logoff()
+			.subscribe((result) => console.log(result));
+	}
+
+	isAuthenticated(): boolean {
+		let authenticated = this.security.authenticated;
+		return authenticated().isAuthenticated;
+	}
+
+	username(): string | undefined {
+		let data = this.security.userData;
+		return data().userData?.name;
+	}
+}

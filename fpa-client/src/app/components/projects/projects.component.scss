@@ -1,0 +1,17 @@
+@use '../../../styles/resource-list' as list;
+
+@include list.resource-list('projects');
+
+.projects__link {
+	color: var(--mat-sys-primary);
+	text-decoration: none;
+
+	&:hover span,
+	&:focus-visible span {
+		text-decoration: underline;
+	}
+
+	.projects__open-icon {
+		margin-left: auto;
+	}
+}

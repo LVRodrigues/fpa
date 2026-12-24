@@ -1,0 +1,131 @@
+<section class="container">
+    <article class="diagram">
+        <img i18n-src="@@homeDiagramSource" src="blocks-diagram-en.dio.svg"
+            i18n-alt="@@homeDiagramAlt" alt="Function Point Analysis diagram"/>
+        <p i18n="@@homeDiagramDescription">A project can contain several application boundaries. Each boundary can have multiple counts with independent types, stages, functions and optional factors. Finalized counts preserve their history.</p>
+    </article>
+
+    <article class="infos">
+        <header>
+            <h2 i18n="@@fpa-intro-title">Introduction to Function Point Analysis</h2>
+        </header>
+
+        <p i18n="@@fpa-intro">
+            Function Point Analysis (FPA) measures the functional size of software from the user's requirements, independently of implementation technology. It provides a basis for estimating effort, cost and schedule. The IFPUG functional sizing method is standardized in ISO/IEC 20926:2009.
+        </p>
+
+        <section class="count-lifecycle" aria-labelledby="count-lifecycle-title">
+            <h2 id="count-lifecycle-title" i18n="@@countLifecycleTitle">Counting lifecycle by boundary</h2>
+            <p i18n="@@countLifecycleIntro">Choose the starting point according to whether the application already exists. Each boundary has its own history of finalized counts.</p>
+            <div class="count-lifecycle__starts">
+                <section>
+                    <h3 i18n="@@countLifecycleNew">New application</h3>
+                    <p class="count-lifecycle__path" i18n="@@countLifecycleDevelopmentPath">Development → finalize → application baseline (automatic)</p>
+                    <p i18n="@@countLifecycleDevelopmentDetails">Register the delivered functions and any conversion functions required for the first release. Finalization generates an application count containing the installed functions.</p>
+                </section>
+                <section>
+                    <h3 i18n="@@countLifecycleExisting">Existing application without a count</h3>
+                    <p class="count-lifecycle__path" i18n="@@countLifecycleApplicationPath">Application (manual) → finalize → application baseline</p>
+                    <p i18n="@@countLifecycleApplicationDetails">Inventory the functions available in the existing application and finalize the count to establish its functional size.</p>
+                </section>
+            </div>
+            <h3 i18n="@@countLifecycleEvolution">Evolving an application</h3>
+            <p class="count-lifecycle__path" i18n="@@countLifecycleEnhancementPath">Finalized application → enhancement → finalize → updated application (automatic)</p>
+            <ol>
+                <li i18n="@@countLifecycleSelect">Select a finalized application count as the mandatory baseline for the enhancement. Choose the version corresponding to the scope being modified, usually the latest one.</li>
+                <li i18n="@@countLifecycleChange">Register additions, changes and removals. The calculator compares structural changes with the baseline. Mark changes to processing logic that require analyst judgment.</li>
+                <li i18n="@@countLifecycleRepeat">Finalize the enhancement. The calculator preserves its result and generates a new finalized application count for the next enhancement. Previous application counts remain available in the boundary history.</li>
+            </ol>
+            <p i18n="@@countLifecycleExample">For example, an application of 22 FP with a 3 FP function changed without a size variation and 9 FP of deleted functions produces an enhancement of 12 FP and an updated application of 13 FP.</p>
+        </section>
+
+        <h3 i18n="@@fpa-steps">Steps of Function Point Analysis</h3>
+
+        <ol>
+            <li>
+                <b i18n="@@steps1">Define the purpose, scope and application boundaries.</b>
+                <p i18n="@@step1-desc">Identify the type of count (application, development or enhancement), the functions included in the scope and each application boundary from the user's business perspective. Choose the count type and stage for each measurement, then classify its functions within the boundary.</p>
+            </li>
+            <li>
+                <b i18n="@@step2">Identify data functions.</b>
+                <ul>
+                    <li i18n="@@step2-ilf"><b>Internal Logical File (ILF)</b>: a user-recognizable logical group of related data or control information maintained by the application being measured.</li>
+                    <li i18n="@@step2-eif"><b>External Interface File (EIF)</b>: a user-recognizable logical group of related data or control information referenced by the application and maintained by another application.</li>
+                </ul>
+                <p i18n="@@homeDataDetails">Register the logical record groups (RLR/RET) and distinct user-recognizable data elements (DER/DET) in each data function.</p>
+            </li>
+            <li>
+                <b i18n="@@step3">Identify transactional functions.</b>
+                <ul>
+                    <li i18n="@@step3-ei"><b>External Input (EI)</b>: an elementary process that receives data or control information from outside the boundary, primarily to maintain an ILF or change the application's behavior.</li>
+                    <li i18n="@@step3-eo"><b>External Output (EO)</b>: an elementary process that presents information outside the boundary and includes additional processing, such as calculating or deriving data, maintaining an ILF or changing application behavior.</li>
+                    <li i18n="@@step3-eq"><b>External Inquiry (EQ)</b>: an elementary process that retrieves and presents existing information without deriving data, performing calculations, maintaining an ILF or changing application behavior.</li>
+                </ul>
+                <p i18n="@@homeTransactionDetails">For each transaction, identify the logical files read or maintained (ALR/FTR) and the distinct data elements that cross the boundary. Select applicable elements from referenced files and add transaction-specific elements as needed. The calculator groups repeated logical elements by identifier across all selected files and specific fields.</p>
+                <p i18n="@@homeAnalystResponsibility">The analyst identifies unique elementary processes, classifies functions and confirms the logical identifiers: shared identifiers represent the same information, and distinct identifiers represent different information.</p>
+            </li>
+            <li>
+                <b i18n="@@step4">Determine complexity and function point weights.</b>
+                <p i18n="@@step4-desc">The calculator applies the IFPUG complexity matrices using RLR and DER for data functions, and ALR and DER for transactions. Each function is rated low, average or high.</p>
+                <table class="weights">
+                    <thead>
+                        <tr>
+                            <th scope="col" i18n="@@homeWeightType">Type</th>
+                            <th scope="col" i18n="@@complexityLow">Low</th>
+                            <th scope="col" i18n="@@complexityAverage">Average</th>
+                            <th scope="col" i18n="@@complexityHigh">High</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row" i18n="@@homeWeightIlf">ILF</th><td>7</td><td>10</td><td>15</td></tr>
+                        <tr><th scope="row" i18n="@@homeWeightEif">EIF</th><td>5</td><td>7</td><td>10</td></tr>
+                        <tr><th scope="row" i18n="@@homeWeightEi">EI</th><td>3</td><td>4</td><td>6</td></tr>
+                        <tr><th scope="row" i18n="@@homeWeightEo">EO</th><td>4</td><td>5</td><td>7</td></tr>
+                        <tr><th scope="row" i18n="@@homeWeightEq">EQ</th><td>3</td><td>4</td><td>6</td></tr>
+                    </tbody>
+                </table>
+            </li>
+            <li>
+                <b i18n="@@step5">Calculate unadjusted function points (UFP).</b>
+                <p i18n="@@step5-desc">The calculator sums the function point contributions according to each count type and consolidates compatible counts of the same type and stage, selecting one count per boundary. The application count measures the registered functional baseline. A development count includes delivered functions and conversion functions; the baseline excludes conversion. An enhancement count includes added functions, changed functions measured after the change, deleted functions measured before deletion, and conversion functions. When a baseline is reused, the calculator automatically compares the functions and retains deleted functions for measurement.</p>
+                <p i18n="@@step5-note"><i>When required data is missing, the calculator shows the counted points and flags the unavailable final total.</i></p>
+            </li>
+        </ol>
+
+        <h2 i18n="@@step6">Optional value adjustment</h2>
+        <p i18n="@@step6-desc">The current IFPUG functional sizing standard uses unadjusted points. For historical or contractual purposes, the calculator also supports the legacy value adjustment factor (VAF), which can be enabled separately for each count.</p>
+        <blockquote>
+            <b i18n="@@afp-formula">AFP = UFP × [0.65 + (0.01 × TDI)]</b>
+            <ul>
+                <li i18n="@@afp"><b>AFP</b>: adjusted function points.</li>
+                <li i18n="@@ufp"><b>UFP</b>: unadjusted function points.</li>
+                <li i18n="@@adjustment-factors"><b>TDI</b>: total degree of influence of the 14 general system characteristics. Each is rated from 0 to 5, giving a total from 0 to 70.</li>
+            </ul>
+        </blockquote>
+        <p i18n="@@formula-explanation">The adjustment multiplier ranges from 0.65 to 1.35. When adjustment is disabled, the calculator uses a multiplier of 1 and adjusted points equal unadjusted points. When enabled, all 14 factors are required.</p>
+        <p i18n="@@homeSnap">IFPUG provides SNAP as a complementary method for measuring non-functional requirements, with its own sizing rules.</p>
+
+        <h2 i18n="@@homeEffortTitle">Optional effort estimation</h2>
+        <p i18n="@@homeEffortIntro">The calculator uses a configurable empirical model for each count, based on productivity in hours per function point and additional percentages for planning, coordination, testing and deployment.</p>
+        <blockquote>
+            <p i18n="@@homeBaseEffortFormula"><b>Base effort</b> = points used in the calculation × productivity</p>
+            <p i18n="@@homeTotalEffortFormula"><b>Total effort</b> = base effort × (1 + sum of the additional percentages / 100)</p>
+        </blockquote>
+        <p i18n="@@homeEffortDetails">The points used are adjusted points when adjustment is enabled, otherwise unadjusted points. Effort is measured in hours, and depends on the empirical rates supplied. At project level, the calculator sums estimates for the selected compatible counts with effort estimation enabled once all of those estimates are available.</p>
+
+        <h2 i18n="@@benefits">Benefits of FPA</h2>
+        <ul>
+            <li i18n="@@benefit1"><b>Estimation support</b>: provides a quantitative basis for effort and cost estimates.</li>
+            <li i18n="@@benefit2"><b>Project comparison</b>: supports comparisons using consistent counting scopes and criteria.</li>
+            <li i18n="@@benefit3"><b>Productivity measurement</b>: enables analysis of effort per function point.</li>
+            <li i18n="@@benefit4"><b>Resource planning</b>: supports scheduling and allocation using calibrated productivity.</li>
+        </ul>
+        <h2 i18n="@@homeReferences">Methodological references</h2>
+        <ul>
+            <li><a href="https://ifpug.org/ifpug-standards/fpa" target="_blank" rel="noopener noreferrer" i18n="@@homeReferenceIfpug">IFPUG — Function Point Analysis and Counting Practices Manual (CPM)</a></li>
+            <li><a href="https://www.iso.org/standard/51717.html" target="_blank" rel="noopener noreferrer" i18n="@@homeReferenceIso">ISO/IEC 20926:2009 — Functional size measurement method</a></li>
+            <li><a href="https://ifpug.org/event/vaf-or-not-vaf-that-is-the-question" target="_blank" rel="noopener noreferrer" i18n="@@homeReferenceVaf">IFPUG — Historical value adjustment factor</a></li>
+            <li><a href="https://ifpug.org/ifpug-standards/snap" target="_blank" rel="noopener noreferrer" i18n="@@homeReferenceSnap">IFPUG — Non-functional measurement (SNAP)</a></li>
+        </ul>
+    </article>
+</section>

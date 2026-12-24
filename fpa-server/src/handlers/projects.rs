@@ -7,6 +7,7 @@ use crate::{
         page::{Page, PageParams},
         prelude::*,
         projects::{self, ActiveModel, Model},
+        sea_orm_active_enums::CountType,
     },
     state::AppState,
 };
@@ -16,14 +17,14 @@ use axum::{
     response::IntoResponse,
     Json,
 };
-use chrono::Utc;
 use log::{debug, trace};
 use sea_orm::{
     ActiveModelTrait, ColumnTrait, Condition, EntityTrait, ModelTrait, PaginatorTrait, QueryFilter,
-    Set,
+    QuerySelect, Set,
 };
 use serde_derive::Deserialize;
 use serde_json::json;
+use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
@@ -32,6 +33,7 @@ use uuid::Uuid;
     tag = "Projects",
     get,
     path = "/api/projects",
+    operation_id = "listProjects",
     responses(
         (status = OK, description = "Success.", body = Page<projects::Model>),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -49,7 +51,7 @@ pub async fn list(
 
     let mut conditions = Condition::all();
     if let Some(name) = params.name() {
-        conditions = conditions.add(projects::Column::Name.contains(&name));
+        conditions = conditions.add(projects::Column::Name.ilike(format!("%{name}%")));
     }
 
     let ctx = context.unwrap();
@@ -75,6 +77,7 @@ pub async fn list(
     tag = "Projects",
     get,
     path = "/api/projects/{project}",
+    operation_id = "getProject",
     responses(
         (status = OK, description = "Success.", body = projects::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -112,6 +115,8 @@ pub struct ProjectParam {
     pub name: String,
     /// Project's description.
     pub description: Option<String>,
+    /// Default count type for new boundaries. Defaults to application on creation. Omission preserves the current value on update.
+    pub count_type: Option<CountType>,
 }
 
 /// Create a new Project.
@@ -119,6 +124,7 @@ pub struct ProjectParam {
     tag = "Projects",
     post,
     path = "/api/projects",
+    operation_id = "createProject",
     responses(
         (status = CREATED, description = "Success.", body = projects::Model, headers(("Location", description = "New project address."))),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -142,15 +148,16 @@ pub async fn create(
         project: Set(Uuid::now_v7()),
         tenant: Set(ctx.tenant().clone()),
         user: Set(ctx.id().clone()),
-        time: Set(Utc::now().into()),
+        time: Set(OffsetDateTime::now_utc()),
         name: Set(params.name.to_owned()),
         description: Set(params.description.to_owned()),
+        count_type: Set(params.count_type.unwrap_or_default()),
     };
     let project: projects::Model = match project.insert(&db).await {
         Ok(v) => v,
         Err(e) => {
-            match e.sql_err().unwrap() {
-                sea_orm::SqlErr::UniqueConstraintViolation(_) => {
+            match e.sql_err() {
+                Some(sea_orm::SqlErr::UniqueConstraintViolation(_)) => {
                     return Err(Error::ProjectNameDuplicated)
                 }
                 _ => return Err(Error::ProjectCreate),
@@ -190,6 +197,7 @@ pub async fn create(
     tag = "Projects",
     put,
     path = "/api/projects/{project}",
+    operation_id = "updateProject",
     responses(
         (status = OK, description = "Success.", body = projects::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -216,20 +224,25 @@ pub async fn update(
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
 
-    let data: Option<Model> = Projects::find_by_id(project).one(&db).await?;
+    let data: Option<Model> = Projects::find_by_id(project)
+        .lock_exclusive()
+        .one(&db)
+        .await?;
     let data = match data {
         Some(v) => v,
         None => return Err(Error::NotFound),
     };
+    let count_type = params.count_type.unwrap_or(data.count_type);
     let mut data: ActiveModel = data.into();
+    data.count_type = Set(count_type);
     data.name = Set(params.name);
     data.description = Set(params.description);
 
     let data: Model = match data.update(&db).await {
         Ok(v) => v,
         Err(e) => {
-            match e.sql_err().unwrap() {
-                sea_orm::SqlErr::UniqueConstraintViolation(_) => {
+            match e.sql_err() {
+                Some(sea_orm::SqlErr::UniqueConstraintViolation(_)) => {
                     return Err(Error::ProjectNameDuplicated)
                 }
                 _ => return Err(Error::ProjectUpdate),
@@ -251,11 +264,13 @@ pub async fn update(
     tag = "Projects",
     delete,
     path = "/api/projects/{project}",
+    operation_id = "deleteProject",
     responses(
         (status = NO_CONTENT, description = "Success."),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = PRECONDITION_FAILED, description = "Project has related records.", body = ErrorResponse),
+        (status = CONFLICT, description = "An unexpected number of rows were affected.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse),
     ),
     params(

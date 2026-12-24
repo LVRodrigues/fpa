@@ -50,11 +50,23 @@
 				"bpruitt-goddard.mermaid-markdown-syntax-highlighting",
 				"mtxr.sqltools",
 				"mtxr.sqltools-driver-pg",
-				"fill-labs.dependi"
+				"fill-labs.dependi",
+				"rust-lang.rust-analyzer",
+				"vadimcn.vscode-lldb"
 			]
 		}
 	},
 
 	// Uncomment to connect as an existing user other than the container default. More info: https://aka.ms/dev-containers-non-root.
-	"remoteUser": "vscode"
+	"remoteUser": "vscode",
+
+	"portsAttributes": {
+		"8080": {
+			"label": "Keycloak",
+			"onAutoForward": "ignore"
+		},
+		"5000": {
+			"label": "fpa-server"
+		}
+	}
 }

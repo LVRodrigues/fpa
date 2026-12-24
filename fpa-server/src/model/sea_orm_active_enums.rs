@@ -153,3 +153,81 @@ pub enum FunctionType {
     #[sea_orm(string_value = "SE")]
     SE,
 }
+
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    Default,
+    PartialEq,
+    Eq,
+    EnumIter,
+    DeriveActiveEnum,
+    utoipa::ToSchema,
+    Serialize,
+    Deserialize,
+)]
+#[sea_orm(rs_type = "String", db_type = "String(StringLen::N(20))")]
+#[serde(rename_all = "snake_case")]
+pub enum CountType {
+    #[default]
+    #[sea_orm(string_value = "application")]
+    Application,
+    #[sea_orm(string_value = "development")]
+    Development,
+    #[sea_orm(string_value = "enhancement")]
+    Enhancement,
+}
+
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    Default,
+    PartialEq,
+    Eq,
+    EnumIter,
+    DeriveActiveEnum,
+    utoipa::ToSchema,
+    Serialize,
+    Deserialize,
+)]
+#[sea_orm(rs_type = "String", db_type = "String(StringLen::N(20))")]
+#[serde(rename_all = "snake_case")]
+pub enum CountAction {
+    #[default]
+    #[sea_orm(string_value = "regular")]
+    Regular,
+    #[sea_orm(string_value = "added")]
+    Added,
+    #[sea_orm(string_value = "changed")]
+    Changed,
+    #[sea_orm(string_value = "deleted")]
+    Deleted,
+    #[sea_orm(string_value = "conversion")]
+    Conversion,
+}
+
+impl CountType {
+    pub fn accepts(self, action: CountAction) -> bool {
+        match self {
+            Self::Application => action == CountAction::Regular,
+            Self::Development => matches!(
+                action,
+                CountAction::Regular | CountAction::Added | CountAction::Conversion
+            ),
+            Self::Enhancement => true,
+        }
+    }
+}
+
+impl FunctionType {
+    pub fn valid_points(&self, points: i32) -> bool {
+        match self {
+            Self::ALI => [7, 10, 15].contains(&points),
+            Self::AIE => [5, 7, 10].contains(&points),
+            Self::EE | Self::CE => [3, 4, 6].contains(&points),
+            Self::SE => [4, 5, 7].contains(&points),
+        }
+    }
+}

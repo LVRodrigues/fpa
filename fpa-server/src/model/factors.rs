@@ -14,8 +14,10 @@ use utoipa::ToSchema;
 pub struct Model {
     /// Frontier identifier.
     #[serde(skip)]
-    #[sea_orm(primary_key, auto_increment = false)]
     pub frontier: Uuid,
+    #[serde(skip)]
+    #[sea_orm(primary_key, auto_increment = false)]
+    pub count_id: Uuid,
     /// Adjustment Fator for the Project.
     #[sea_orm(primary_key, auto_increment = false)]
     pub factor: FactorType,

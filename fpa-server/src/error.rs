@@ -3,10 +3,10 @@ use axum::{
     response::{IntoResponse, Response},
     Json,
 };
-use chrono::{DateTime, Utc};
 use log::{debug, error};
 use serde::Serialize;
 use serde_json::json;
+use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
@@ -38,6 +38,12 @@ pub enum Error {
     FrontierConstraints,
     NotFunctionData,
     NotFunctionTransaction,
+    DerCountInvalid,
+    DerDetailsInvalid,
+    CountScopeInvalid,
+    CountClosed,
+    CountMetadataInvalid,
+    CountBaselineRequired,
     FunctionCreate,
     FunctionTypeUpdateError,
     FunctionNameDuplicated,
@@ -61,7 +67,8 @@ pub struct ErrorResponse<'a> {
     /// Error Unique Identifier
     id: Uuid,
     /// Error time.
-    time: DateTime<Utc>,
+    #[serde(with = "time::serde::rfc3339")]
+    time: OffsetDateTime,
     /// Error title.
     error: &'a str,
     /// Error message.
@@ -80,7 +87,7 @@ impl IntoResponse for Error {
                 StatusCode::UNAUTHORIZED,
                 ErrorResponse {
                     id: Uuid::now_v7(),
-                    time: Utc::now(),
+                    time: OffsetDateTime::now_utc(),
                     error: "AUTHENTICATION",
                     message: "Authentication error. Request a new Access Token.",
                 },
@@ -90,7 +97,7 @@ impl IntoResponse for Error {
             //         StatusCode::FORBIDDEN,
             //             ErrorResponse {
             //             id: Uuid::now_v7(),
-            //             time: Utc::now(),
+            //             time: OffsetDateTime::now_utc(),
             //             error: "AUTHORIZATION",
             //             message: "Não autorizado para esta operação."
             //         }
@@ -100,7 +107,7 @@ impl IntoResponse for Error {
                 StatusCode::NOT_FOUND,
                 ErrorResponse {
                     id: Uuid::now_v7(),
-                    time: Utc::now(),
+                    time: OffsetDateTime::now_utc(),
                     error: "NOT_FOUND",
                     message: "Resource not found with the specified parameters.",
                 },
@@ -109,7 +116,7 @@ impl IntoResponse for Error {
                 StatusCode::CONFLICT,
                 ErrorResponse {
                     id: Uuid::now_v7(),
-                    time: Utc::now(),
+                    time: OffsetDateTime::now_utc(),
                     error: "DATABASE_ERROR",
                     message: "Database in inconsistent state.",
                 },
@@ -119,7 +126,7 @@ impl IntoResponse for Error {
                     StatusCode::PRECONDITION_FAILED,
                     ErrorResponse {
                         id: Uuid::now_v7(),
-                        time: Utc::now(),
+                        time: OffsetDateTime::now_utc(),
                         error: "CONSTRAINT_ERROR",
                         message: "Registry has related data.",
                     },
@@ -129,7 +136,7 @@ impl IntoResponse for Error {
                 StatusCode::SERVICE_UNAVAILABLE,
                 ErrorResponse {
                     id: Uuid::now_v7(),
-                    time: Utc::now(),
+                    time: OffsetDateTime::now_utc(),
                     error: "SERVICE_ERROR",
                     message: "Service temporarily unavailable.",
                 },
@@ -138,16 +145,60 @@ impl IntoResponse for Error {
                 StatusCode::NOT_ACCEPTABLE,
                 ErrorResponse {
                     id: Uuid::now_v7(),
-                    time: Utc::now(),
+                    time: OffsetDateTime::now_utc(),
                     error: "NOT_ACCEPTABLE",
                     message: "Productivity must have a value between 1 and 50.",
+                },
+            ),
+            Error::CountClosed => (
+                StatusCode::CONFLICT,
+                ErrorResponse { id: Uuid::now_v7(), time: OffsetDateTime::now_utc(), error: "COUNT_CLOSED", message: "This count has been finalized." },
+            ),
+            Error::CountMetadataInvalid => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse { id: Uuid::now_v7(), time: OffsetDateTime::now_utc(), error: "COUNT_METADATA_INVALID", message: "Invalid count name, stage or source." },
+            ),
+            Error::CountBaselineRequired => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "COUNT_BASELINE_REQUIRED",
+                    message: "An enhancement count requires a finalized application count in the same frontier.",
+                },
+            ),
+            Error::CountScopeInvalid => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "COUNT_SCOPE_INVALID",
+                    message: "Function actions or previous points are incompatible with the count type.",
+                },
+            ),
+            Error::DerDetailsInvalid => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "NOT_ACCEPTABLE",
+                    message: "The selected DERs must belong to referenced files and specific DER names must be unique and valid.",
+                },
+            ),
+            Error::DerCountInvalid => (
+                StatusCode::NOT_ACCEPTABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "NOT_ACCEPTABLE",
+                    message: "The transaction DER count must be a positive integer.",
                 },
             ),
             Error::EmpiricalInvalid => (
                 StatusCode::NOT_ACCEPTABLE,
                 ErrorResponse {
                     id: Uuid::now_v7(),
-                    time: Utc::now(),
+                    time: OffsetDateTime::now_utc(),
                     error: "NOT_ACCEPTABLE",
                     message: "Empirical adjustment factors must have a value between 0 and 100.",
                 },
@@ -158,7 +209,7 @@ impl IntoResponse for Error {
                 StatusCode::CONFLICT,
                 ErrorResponse {
                     id: Uuid::now_v7(),
-                    time: Utc::now(),
+                    time: OffsetDateTime::now_utc(),
                     error: "NAME_DUPLICATED",
                     message: "The name must be unique for this scope.",
                 },
@@ -169,7 +220,7 @@ impl IntoResponse for Error {
                 StatusCode::NOT_ACCEPTABLE,
                 ErrorResponse {
                     id: Uuid::now_v7(),
-                    time: Utc::now(),
+                    time: OffsetDateTime::now_utc(),
                     error: "NOT_ACCEPTABLE",
                     message: "The Function Type is not valid for this scope.",
                 },
@@ -178,7 +229,7 @@ impl IntoResponse for Error {
                 StatusCode::INTERNAL_SERVER_ERROR,
                 ErrorResponse {
                     id: Uuid::now_v7(),
-                    time: Utc::now(),
+                    time: OffsetDateTime::now_utc(),
                     error: "SERVICE_ERROR",
                     message: "Internal service error.",
                 },

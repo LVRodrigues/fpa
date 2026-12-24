@@ -14,3 +14,74 @@ async fn unauth() -> Result<()> {
 
     Ok(())
 }
+
+#[tokio::test]
+async fn protected_routes_require_authentication() -> Result<()> {
+    use reqwest::Method;
+    let client = reqwest::Client::new();
+    let id = uuid::Uuid::new_v4();
+    let project = format!("projects/{id}");
+    let frontier = format!("{project}/frontiers/{id}");
+    let count = format!("{frontier}/counts/{id}");
+    let routes = [
+        ("health".to_owned(), vec![Method::GET]),
+        ("projects".to_owned(), vec![Method::GET, Method::POST]),
+        (
+            project.clone(),
+            vec![Method::GET, Method::PUT, Method::DELETE],
+        ),
+        (
+            format!("{project}/frontiers"),
+            vec![Method::GET, Method::POST],
+        ),
+        (
+            frontier.clone(),
+            vec![Method::GET, Method::PUT, Method::DELETE],
+        ),
+        (
+            format!("{frontier}/factors"),
+            vec![Method::GET, Method::PUT],
+        ),
+        (
+            format!("{frontier}/empiricals"),
+            vec![Method::GET, Method::PUT],
+        ),
+        (
+            format!("{frontier}/functions"),
+            vec![Method::GET, Method::POST],
+        ),
+        (
+            format!("{frontier}/functions/{id}"),
+            vec![Method::GET, Method::PUT, Method::DELETE],
+        ),
+        (
+            format!("{frontier}/counts"),
+            vec![Method::GET, Method::POST],
+        ),
+        (count.clone(), vec![Method::GET, Method::PUT]),
+        (format!("{count}/finalize"), vec![Method::POST]),
+        (format!("{count}/application"), vec![Method::POST]),
+        (format!("{count}/reconcile"), vec![Method::POST]),
+    ];
+    for (path, methods) in routes {
+        for method in methods {
+            for token in [None, Some("invalid-token")] {
+                let mut request =
+                    client.request(method.clone(), format!("http://localhost:5000/api/{path}"));
+                if let Some(value) = token {
+                    request = request.bearer_auth(value);
+                }
+                let reply = request.send().await?;
+                assert_eq!(
+                    reply.status(),
+                    StatusCode::UNAUTHORIZED,
+                    "{method} {path}, bearer present: {}",
+                    token.is_some()
+                );
+                let error: serde_json::Value = reply.json().await?;
+                assert_eq!(error["error"], "AUTHENTICATION", "{method} {path}");
+            }
+        }
+    }
+    Ok(())
+}

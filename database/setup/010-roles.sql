@@ -15,6 +15,7 @@ GRANT SELECT, INSERT, UPDATE            ON users                    TO "fpa-acce
 GRANT SELECT, INSERT                    ON versions                 TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON projects                 TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON frontiers                TO "fpa-access";
+GRANT SELECT, INSERT, UPDATE, DELETE    ON frontier_counts          TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON empiricals               TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON factors                  TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON functions                TO "fpa-access";
@@ -50,6 +51,10 @@ USING (tenant = current_setting('app.current_tenant')::UUID);
 
 ALTER TABLE frontiers ENABLE ROW LEVEL SECURITY;
 CREATE POLICY frontiers_policy ON frontiers
+USING (tenant = current_setting('app.current_tenant')::UUID);
+
+ALTER TABLE frontier_counts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY frontier_counts_policy ON frontier_counts
 USING (tenant = current_setting('app.current_tenant')::UUID);
 
 ALTER TABLE functions ENABLE ROW LEVEL SECURITY;

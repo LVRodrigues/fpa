@@ -10,7 +10,7 @@ pub struct Model {
     #[sea_orm(primary_key, auto_increment = false)]
     pub tenant: Uuid,
     pub name: String,
-    pub time: DateTimeWithTimeZone,
+    pub time: TimeDateTimeWithTimeZone,
     pub status: TenantStatus,
     pub tier: TenantTier,
 }

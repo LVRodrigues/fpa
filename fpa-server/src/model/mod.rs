@@ -6,6 +6,7 @@ pub mod alrs;
 pub mod ders;
 pub mod empiricals;
 pub mod factors;
+pub mod frontier_counts;
 pub mod frontiers;
 pub mod functions;
 pub mod functions_datas;

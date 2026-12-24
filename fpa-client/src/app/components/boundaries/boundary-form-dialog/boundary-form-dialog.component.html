@@ -1,0 +1,56 @@
+<h2 mat-dialog-title>
+	@if (boundary) {
+		<span i18n="@@editBoundary">Edit boundary</span>
+	} @else {
+		<span i18n="@@menuAddBoundary">Add Boundary</span>
+	}
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()">
+	<mat-dialog-content class="boundary-form" [attr.aria-busy]="saving()">
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@searchBoundaryName">Boundary name</mat-label>
+			<input matInput formControlName="name" maxlength="255" required [readonly]="saving()">
+		</mat-form-field>
+
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@projectDescription">Description</mat-label>
+			<textarea matInput formControlName="description" rows="4" [readonly]="saving()"></textarea>
+		</mat-form-field>
+
+		<fieldset class="boundary-form__adjustments">
+			<legend i18n="@@boundaryCalculationFactors">Default calculation factors</legend>
+			<mat-checkbox formControlName="use_adjustment_factors" i18n="@@useAdjustmentFactors">Use methodological adjustment factors</mat-checkbox>
+			<mat-checkbox formControlName="use_empirical_factors" i18n="@@useEmpiricalFactors">Use empirical factors</mat-checkbox>
+			<p i18n="@@boundaryFactorsHelp">These defaults are used for new counts. Set the individual values and enable factors within each count.</p>
+		</fieldset>
+
+	</mat-dialog-content>
+
+	<mat-dialog-actions align="end">
+		<div role="alert">
+			@if (form.controls.name.touched && form.controls.name.invalid) {
+				@if (form.controls.name.hasError('maxlength')) {
+					<p i18n="@@projectNameMaxLength">Use no more than 255 characters.</p>
+				} @else {
+					<p i18n="@@boundaryNameRequired">Enter the boundary name.</p>
+				}
+			}
+			@if (error()) {
+				<p>{{ error() }}</p>
+			}
+		</div>
+		<div class="dialog-buttons">
+			<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
+			<button mat-flat-button type="submit" [disabled]="saving()">
+				@if (saving()) {
+					<span i18n="@@projectSaving">Saving…</span>
+				} @else if (boundary) {
+					<span i18n="@@saveProjectChanges">Save changes</span>
+				} @else {
+					<span i18n="@@createBoundary">Create boundary</span>
+				}
+			</button>
+		</div>
+	</mat-dialog-actions>
+</form>

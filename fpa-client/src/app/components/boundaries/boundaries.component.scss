@@ -1,0 +1,21 @@
+@use '../../../styles/resource-list' as list;
+
+@include list.resource-list('boundaries');
+
+.boundaries__back {
+	margin-bottom: 16px;
+}
+
+.boundaries__link {
+	color: var(--mat-sys-primary);
+	text-decoration: none;
+
+	&:hover span,
+	&:focus-visible span {
+		text-decoration: underline;
+	}
+
+	.boundaries__open-icon {
+		margin-left: auto;
+	}
+}

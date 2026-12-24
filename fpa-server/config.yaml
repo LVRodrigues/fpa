@@ -1,15 +1,28 @@
 jwks: 
-  - http://oauth-2:8080/realms/default/protocol/openid-connect/certs
-  - http://oauth-2:8080/realms/tenant-01/protocol/openid-connect/certs
-  - http://oauth-2:8080/realms/tenant-02/protocol/openid-connect/certs
-  
+  - issuer: http://oauth-2:8080/realms/default
+    url: http://oauth-2:8080/realms/default/protocol/openid-connect/certs
+  - issuer: http://oauth-2:8080/realms/tenant-01
+    url: http://oauth-2:8080/realms/tenant-01/protocol/openid-connect/certs
+  - issuer: http://oauth-2:8080/realms/tenant-02
+    url: http://oauth-2:8080/realms/tenant-02/protocol/openid-connect/certs
+  - issuer: http://localhost:8080/realms/default
+    url: http://oauth-2:8080/realms/default/protocol/openid-connect/certs
+  - issuer: http://localhost:8080/realms/tenant-01
+    url: http://oauth-2:8080/realms/tenant-01/protocol/openid-connect/certs
+  - issuer: http://localhost:8080/realms/tenant-02
+    url: http://oauth-2:8080/realms/tenant-02/protocol/openid-connect/certs
+
+cors_origins:
+  - http://localhost
+  - http://localhost:4200
+
 database:
   engine: postgres
   server: database
   port: 5432
   username: fpa-user
   password: fpa-pass
-  name: fpa-management
+  name: fpa
   connections_max: 100
   connections_min: 5
   timeout_connect: 10
@@ -18,7 +31,7 @@ database:
   lifetime: 30
 
 scheme: HTTP
-authority: oauth-2
+authority: fpa-server
 port: 5000
 
 empiricals: 

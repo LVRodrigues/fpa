@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="311px" height="453px" viewBox="-0.5 -0.5 311 453" content='&lt;mxfile&gt;&lt;diagram name="Page-1"&gt;7Zldc6MgFIZ/jfcCxrqXTTbddmZ39iM7s9dEUGlVMkiaZH/9QtQIwXRyYdZOk5sOvIcPfZ9yIOihWbH9IvAq+8YJzT3ok62HPnsQohCov1rY1UIwCWohFYzUEuiEBftLG9Gv1RVOqdVMC4sY5676hxGZHU2r9UfK0kxa06O5h2aCc1mXiu2M5vqx20dqJvfgw4kGh+EFLeWZfVaCP9NY1s1ecb5uXuGHqVdy176a4OuSUN3Z99B0kzFJFysc6+hGea20TBa5qgFVxDlLS1WO1fNQoYRXKiRTPt03gYIRokeeJryUi2YW3TNheT7jORf7WRGZ0IgESq+k4C/UiERwicJQRZo3UBPQ7Uk7wMFn9a9BeUGl2KkmW8usnVXbGABb/pkBb9JouKrr6WFYy3hVaLzv57DUvuK2mwFiagWukkT0f1HEylh3QVyx/yA8EwAAcBACybqMJePlDUIHAfnwPAjRMKtA0Gqdu8vg116u9Egz6E3vVOGRVZJfdYIKwJlsggEzlGRSeXDMZ9Ylrw+D4pCQT+IANo87hwb81EMDBoPQqKQ+Dh6D+L1bUXOVLOpWnfAZSzoGKN8FlSQJjOM+UCRchhMNiuAq2z8XGJAatDPcxMUWhT3YwkGwYfK8rmRBe/b6eyPkJzhW6a26oTJQhe4KA0HPCkPD5DtarJjQbjmk5l3kBmrfaRKNSao9ufVvTg9NdBRGF9ygzPPquXtUT7Lr3aPQQCcGQn2Hx9PXh4+8Ws7DcrQJBQ6XILrYctFYgJvUnm5Y7vyRscAeLFdPBcBoZCzIxfL9hqU9Jo+GJXCx/Lx6LDAIRsRCSdpu+QYDrbZmcSEznvIS5/NOndqUDCK0JPdC8I2qLnMevxy80mOedKqRKr4WcdPK+uYgsUhp09a8BHddFTTHkr3aUw1gEniXJtkfBEyX3vgRcCmL3IvX92CRcVFv+vP22ryURehdWmTfpJsudfe7F/FIVbtPmfuY8SkWzf8B&lt;/diagram&gt;&lt;/mxfile&gt;'>
+<style>
+    svg {
+        --block: #f7eea5;
+        --accent: #795900;
+        --detail: #eeeeee;
+        --outline: #8d8d8d;
+        --ink: #2c292a;
+    }
+    @media (prefers-color-scheme: dark) {
+        svg {
+            --block: #5b4300;
+            --accent: #f5be3b;
+            --detail: #353026;
+            --outline: #b3aa9d;
+            --ink: #fff8f2;
+        }
+    }
+    rect { fill: var(--block); stroke: var(--accent); }
+    rect[stroke-dasharray] { fill: var(--detail); stroke: var(--outline); }
+    text, marker path { fill: var(--ink); }
+    g path { stroke: var(--ink); }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<g font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
+<rect x="0" y="0" width="310" height="50"/>
+<text x="155.0" y="29.0" font-weight="bold">Project</text>
+<rect x="0" y="80" width="310" height="50"/>
+<text x="155.0" y="109.0" font-weight="bold">Boundary</text>
+<rect x="0" y="160" width="310" height="112"/>
+<rect x="0" y="302" width="310" height="80"/>
+<rect x="0" y="412" width="310" height="40"/>
+<text x="155.0" y="436.0" font-weight="bold">Results · History</text>
+<path d="M155 50V78" fill="none" marker-end="url(#arrow)"/>
+<path d="M155 130V158" fill="none" marker-end="url(#arrow)"/>
+<path d="M155 272V300" fill="none" marker-end="url(#arrow)"/>
+<path d="M155 382V410" fill="none" marker-end="url(#arrow)"/>
+<text x="155" y="181" font-weight="bold">Count</text>
+<rect x="12" y="195" width="286" height="26" stroke-dasharray="4 3"/>
+<text x="155.0" y="212.0" font-weight="normal">Type · Stage · Date</text>
+<rect x="12" y="227" width="140" height="30" stroke-dasharray="4 3"/>
+<text x="82.0" y="246.0" font-weight="normal">Adjustment factors</text>
+<rect x="158" y="227" width="140" height="30" stroke-dasharray="4 3"/>
+<text x="228.0" y="246.0" font-weight="normal">Empirical factors</text>
+<text x="155" y="322" font-weight="bold">Functions</text>
+<rect x="12" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="36.0" y="355.0" font-weight="normal">ILF</text>
+<rect x="70" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="94.0" y="355.0" font-weight="normal">EIF</text>
+<rect x="128" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="152.0" y="355.0" font-weight="normal">EI</text>
+<rect x="186" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="210.0" y="355.0" font-weight="normal">EO</text>
+<rect x="244" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="268.0" y="355.0" font-weight="normal">EQ</text>
+</g></svg>

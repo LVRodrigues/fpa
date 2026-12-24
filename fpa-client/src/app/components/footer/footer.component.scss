@@ -1,0 +1,35 @@
+:host {
+	flex: 0 0 auto;
+	width: 100%;
+}
+
+footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	padding: 12px clamp(16px, 3vw, 40px);
+	border-top: 3px solid var(--codesolver-gold);
+	background: var(--mat-sys-inverse-surface);
+	color: var(--mat-sys-inverse-on-surface);
+}
+
+.container {
+	gap: 10px;
+}
+
+#codesolver-logo {
+	height: calc(var(--logo-size) * 0.8);
+}
+
+#codesolver-name {
+	height: calc(var(--logo-size) * 0.3);
+}
+
+#version {
+	margin: 0;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	text-align: right;
+}

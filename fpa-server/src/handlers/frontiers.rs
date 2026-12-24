@@ -38,10 +38,10 @@ use crate::{
     tag = "Frontiers",
     get,
     path = "/api/projects/{project}/frontiers",
+    operation_id = "listFrontiers",
     responses(
-        (status = OK, description = "Success", body = Page<frontiers::Model>),
+        (status = OK, description = "Page of frontiers, empty when none match.", body = Page<frontiers::Model>),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
-        (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
     params(
@@ -61,7 +61,7 @@ pub async fn list(
     let mut conditions = Condition::all();
     conditions = conditions.add(frontiers::Column::Project.eq(project));
     if let Some(name) = params.name() {
-        conditions = conditions.add(frontiers::Column::Name.contains(&name));
+        conditions = conditions.add(frontiers::Column::Name.ilike(format!("%{name}%")));
     }
 
     let ctx = context.unwrap();
@@ -87,6 +87,7 @@ pub async fn list(
     tag = "Frontiers",
     get,
     path = "/api/projects/{project}/frontiers/{frontier}",
+    operation_id = "getFrontier",
     responses(
         (status = OK, description = "Success.", body = frontiers::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -133,6 +134,10 @@ pub struct FrontierParam {
     pub name: String,
     /// Description for the Frontier.
     pub description: Option<String>,
+    /// Default methodological adjustment setting for new counts. Omission preserves the frontier setting on update.
+    pub use_adjustment_factors: Option<bool>,
+    /// Default empirical adjustment setting for new counts. Omission preserves the frontier setting on update.
+    pub use_empirical_factors: Option<bool>,
 }
 
 /// Create a new Frontier for a selected Project.
@@ -140,9 +145,12 @@ pub struct FrontierParam {
     tag = "Frontiers",
     post,
     path = "/api/projects/{project}/frontiers",
+    operation_id = "createFrontier",
+    description = "Creates the frontier and its initial count and factors. A project with enhancement as its default starts with an application inventory.",
     responses(
         (status = CREATED, description = "Success.", body = frontiers::Model, headers(("Location", description = "New Frontier address."))),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
+        (status = NOT_FOUND, description = "Project not found.", body = ErrorResponse),
         (status = CONFLICT, description = "The name must be unique for the selected project.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
@@ -172,12 +180,14 @@ pub async fn create(
         frontier: Set(Uuid::now_v7()),
         name: Set(params.name.to_owned()),
         description: Set(params.description.to_owned()),
+        use_adjustment_factors: Set(params.use_adjustment_factors.unwrap_or(false)),
+        use_empirical_factors: Set(params.use_empirical_factors.unwrap_or(false)),
     };
     let frontier = match frontier.insert(&db).await {
         Ok(v) => v,
         Err(e) => {
-            match e.sql_err().unwrap() {
-                sea_orm::SqlErr::UniqueConstraintViolation(_) => {
+            match e.sql_err() {
+                Some(sea_orm::SqlErr::UniqueConstraintViolation(_)) => {
                     return Err(Error::FrontierNameDuplicated)
                 }
                 _ => return Err(Error::FrontierCreate),
@@ -185,14 +195,27 @@ pub async fn create(
         }
     };
 
+    let project = model::projects::Entity::find_by_id(project)
+        .one(&db)
+        .await?
+        .ok_or(Error::NotFound)?;
+    let count = super::counts::initial(&frontier, project.count_type, &db).await?;
     trace!("Adding factors to the new Frontier.");
-    match add_factors(&db, frontier.frontier.clone(), ctx.tenant().clone()).await {
+    match add_factors(&db, frontier.frontier, count.count_id, *ctx.tenant()).await {
         Ok(_) => (),
         Err(_) => return Err(Error::ProjectFactorCreate),
     };
 
     trace!("Adding empiricals to the new Frontier.");
-    match add_empiricals(&db, frontier.frontier.clone(), ctx.tenant().clone(), config).await {
+    match add_empiricals(
+        &db,
+        frontier.frontier,
+        count.count_id,
+        *ctx.tenant(),
+        config,
+    )
+    .await
+    {
         Ok(_) => (),
         Err(_) => return Err(Error::ProjectEmpiricalCreate),
     };
@@ -227,10 +250,16 @@ pub async fn create(
     Ok((StatusCode::CREATED, header, Json(frontier)))
 }
 
-async fn add_factors(db: &DatabaseTransaction, frontier: Uuid, tenant: Uuid) -> Result<(), DbErr> {
+pub(crate) async fn add_factors(
+    db: &DatabaseTransaction,
+    frontier: Uuid,
+    count_id: Uuid,
+    tenant: Uuid,
+) -> Result<(), DbErr> {
     for factor_type in FactorType::iter() {
         let factor = factors::ActiveModel {
             frontier: Set(frontier),
+            count_id: Set(count_id),
             tenant: Set(tenant),
             factor: Set(factor_type),
             influence: Set(InfluenceType::Absent),
@@ -240,14 +269,16 @@ async fn add_factors(db: &DatabaseTransaction, frontier: Uuid, tenant: Uuid) -> 
     Ok(())
 }
 
-async fn add_empiricals(
+pub(crate) async fn add_empiricals(
     db: &DatabaseTransaction,
     frontier: Uuid,
+    count_id: Uuid,
     tenant: Uuid,
     config: &Configuration,
 ) -> Result<(), DbErr> {
     let coordination = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Coordination),
         value: Set(config.empiricals.coordination),
@@ -256,6 +287,7 @@ async fn add_empiricals(
 
     let deployment = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Deployment),
         value: Set(config.empiricals.deployment),
@@ -264,6 +296,7 @@ async fn add_empiricals(
 
     let planning = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Planning),
         value: Set(config.empiricals.planning),
@@ -272,6 +305,7 @@ async fn add_empiricals(
 
     let productivity = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Productivity),
         value: Set(config.empiricals.productivity),
@@ -280,6 +314,7 @@ async fn add_empiricals(
 
     let testing = model::empiricals::ActiveModel {
         frontier: Set(frontier),
+        count_id: Set(count_id),
         tenant: Set(tenant),
         empirical: Set(EmpiricalType::Testing),
         value: Set(config.empiricals.testing),
@@ -294,6 +329,7 @@ async fn add_empiricals(
     tag = "Frontiers",
     put,
     path = "/api/projects/{project}/frontiers/{frontier}",
+    operation_id = "updateFrontier",
     responses(
         (status = OK, description = "Success.", body = frontiers::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
@@ -334,17 +370,28 @@ pub async fn update(
     let mut data: ActiveModel = data.into();
     data.name = Set(params.name);
     data.description = Set(params.description);
+    if let Some(value) = params.use_adjustment_factors {
+        data.use_adjustment_factors = Set(value);
+    }
+    if let Some(value) = params.use_empirical_factors {
+        data.use_empirical_factors = Set(value);
+    }
 
     let data: Model = match data.update(&db).await {
         Ok(v) => v,
         Err(e) => {
-            match e.sql_err().unwrap() {
-                sea_orm::SqlErr::UniqueConstraintViolation(_) => {
+            match e.sql_err() {
+                Some(sea_orm::SqlErr::UniqueConstraintViolation(_)) => {
                     return Err(Error::FrontierNameDuplicated)
                 }
                 _ => return Err(Error::FrontierUpdate),
             };
         }
+    };
+
+    match db.commit().await {
+        Ok(it) => it,
+        Err(_) => return Err(Error::DatabaseTransaction),
     };
 
     trace!("::: {:?}", data);
@@ -356,11 +403,13 @@ pub async fn update(
     tag = "Frontiers",
     delete,
     path = "/api/projects/{project}/frontiers/{frontier}",
+    operation_id = "deleteFrontier",
     responses(
         (status = NO_CONTENT, description = "Success."),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project or Frontier not founded.", body = ErrorResponse),
         (status = PRECONDITION_FAILED, description = "Frontier has related records.", body = ErrorResponse),
+        (status = CONFLICT, description = "An unexpected number of rows were affected.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse),
     ),
     params(
@@ -392,6 +441,15 @@ pub async fn remove(
         None => return Err(Error::NotFound),
     };
 
+    if model::frontier_counts::Entity::find()
+        .filter(model::frontier_counts::Column::Frontier.eq(frontier))
+        .filter(model::frontier_counts::Column::ClosedAt.is_not_null())
+        .count(&db)
+        .await?
+        > 0
+    {
+        return Err(Error::FrontierConstraints);
+    }
     match data.delete(&db).await {
         Ok(v) => {
             if v.rows_affected != 1 {

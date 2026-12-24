@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>@if (data.count) { <span i18n="@@editCount">Edit count</span> } @else { <span i18n="@@newCount">New count</span> }</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+	<mat-dialog-content class="count-form">
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@countName">Count name</mat-label>
+			<input matInput formControlName="name" maxlength="255" required>
+		</mat-form-field>
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@countStage">Stage</mat-label>
+			<input matInput formControlName="stage" maxlength="255">
+		</mat-form-field>
+		<mat-form-field appearance="outline">
+			<mat-label i18n="@@countType">Count type</mat-label>
+			<mat-select formControlName="count_type">
+				@for (type of types; track type) { <mat-option [value]="type" [disabled]="!canSelectType(type)">{{ typeLabels[type] }}</mat-option> }
+			</mat-select>
+		</mat-form-field>
+		@if (!data.count && (sources().length || countType() === 'enhancement')) {
+			<mat-form-field appearance="outline">
+				<mat-label i18n="@@copyBaseline">Reuse finalized baseline</mat-label>
+				<mat-select formControlName="source_count" (selectionChange)="chooseSource($event.value)">
+					@if (countType() !== 'enhancement') {
+						<mat-option value="" i18n="@@emptyCount">Start empty</mat-option>
+					}
+					@for (source of sources(); track source.count_id) { <mat-option [value]="source.count_id">{{ countName(source) }} · {{ typeLabels[source.count_type] }} · {{ countStage(source) }} · {{ source.created_at | date:'short' }}</mat-option> }
+				</mat-select>
+			</mat-form-field>
+			@if (countType() === 'enhancement') {
+				<p i18n="@@enhancementBaselineHelp">An enhancement count must use a finalized application count as its baseline.</p>
+				@if (!sources().length) {
+					<p role="status" i18n="@@noApplicationBaseline">Create an application count, register the existing functions and finalize it before starting an enhancement.</p>
+				}
+			}
+			<p i18n="@@copyBaselineHelp">The new count copies retained functions and factors from the finalized source. Operations start as existing functions.</p>
+		}
+		<mat-checkbox formControlName="use_adjustment_factors" i18n="@@countUseAdjustment">Apply methodological adjustment factors</mat-checkbox>
+		<mat-checkbox formControlName="use_empirical_factors" i18n="@@countUseEmpirical">Estimate effort using empirical factors</mat-checkbox>
+	</mat-dialog-content>
+	<mat-dialog-actions align="end">
+		<div role="alert">
+			@if (form.controls.name.touched && form.controls.name.invalid) {
+				@if (form.controls.name.hasError('maxlength')) {
+					<p i18n="@@projectNameMaxLength">Use no more than 255 characters.</p>
+				} @else {
+					<p i18n="@@countNameRequired">Enter the count name.</p>
+				}
+			}
+			@if (form.controls.source_count.touched && form.controls.source_count.hasError('required')) {
+				<p i18n="@@enhancementBaselineRequired">Select a finalized application baseline.</p>
+			}
+			@if (error()) {
+				<p>{{ error() }}</p>
+			}
+		</div>
+		<div class="dialog-buttons">
+			<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
+			<button mat-flat-button type="submit" [disabled]="saving()" i18n="@@saveProjectChanges">Save changes</button>
+		</div>
+	</mat-dialog-actions>
+</form>
