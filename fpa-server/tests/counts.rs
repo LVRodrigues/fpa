@@ -199,8 +199,8 @@ async fn verify_addition(
     Ok(())
 }
 
-async fn fixture() -> Result<(Client, String)> {
-    let token = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_DEFAULT).await?;
+async fn fixture(tenant: Tenant) -> Result<(Client, String)> {
+    let token = tokens::request_token(USERNAME, PASSWORD, tenant).await?;
     let project = selects::project(&token).await?;
     let mut headers = reqwest::header::HeaderMap::new();
     headers.insert(
@@ -223,7 +223,7 @@ async fn fixture() -> Result<(Client, String)> {
 
 #[tokio::test]
 async fn development_to_enhancement() -> Result<()> {
-    let (client, url) = fixture().await?;
+    let (client, url) = fixture(Tenant::TENANT_DEFAULT).await?;
     lifecycle(&client, &url).await?;
 
     // Finalized counts protect the frontier from deletion. Use a disposable database.
@@ -238,7 +238,7 @@ async fn development_to_enhancement() -> Result<()> {
 
 #[tokio::test]
 async fn draft_transitions_require_a_valid_source() -> Result<()> {
-    let (client, frontier) = fixture().await?;
+    let (client, frontier) = fixture(Tenant::TENANT_DEFAULT).await?;
     let counts = format!("{frontier}/counts");
     let mut input = development();
     let draft = response(client.post(&counts).json(&input), StatusCode::CREATED).await?;
@@ -276,4 +276,122 @@ async fn draft_transitions_require_a_valid_source() -> Result<()> {
     ensure!(enhancement["source_count"] == inventory["count_id"]);
     ensure!(enhancement["closed_at"].is_null());
     Ok(())
+}
+
+async fn missing(request: RequestBuilder) -> Result<()> {
+    let error = response(request, StatusCode::NOT_FOUND).await?;
+    ensure!(error["error"] == "NOT_FOUND", "Unexpected error: {error}");
+    Ok(())
+}
+
+async fn inaccessible_count(client: &Client, url: &str) -> Result<()> {
+    missing(client.get(url)).await?;
+    missing(client.put(url).json(&development())).await?;
+    for action in ["finalize", "application", "reconcile"] {
+        missing(client.post(format!("{url}/{action}"))).await?;
+    }
+    Ok(())
+}
+
+async fn remove_draft_frontier(client: &Client, frontier: &str) -> Result<()> {
+    let reply = client.delete(frontier).send().await?;
+    ensure!(
+        reply.status() == StatusCode::NO_CONTENT,
+        "Cleanup failed for {frontier}: {}",
+        reply.status()
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn counts_are_private_to_their_tenant() -> Result<()> {
+    let (owner, first) = fixture(Tenant::TENANT_01).await?;
+    let (other, second) = fixture(Tenant::TENANT_02).await?;
+    for (client, local, outsider, remote) in [
+        (&owner, &first, &other, &second),
+        (&other, &second, &owner, &first),
+    ] {
+        let counts = format!("{local}/counts");
+        let draft = response(
+            client.post(&counts).json(&development()),
+            StatusCode::CREATED,
+        )
+        .await?;
+        let count = id(&draft)?;
+        let before = response(client.get(&counts), StatusCode::OK).await?;
+        missing(outsider.get(&counts)).await?;
+        missing(outsider.post(&counts).json(&development())).await?;
+        inaccessible_count(outsider, &format!("{counts}/{count}")).await?;
+
+        // A foreign identifier must also be invisible inside an accessible frontier.
+        let own = format!("{remote}/counts");
+        let visible = response(outsider.get(&own), StatusCode::OK).await?;
+        inaccessible_count(outsider, &format!("{own}/{count}")).await?;
+        let mut copy = development();
+        copy["source_count"] = json!(count);
+        missing(outsider.post(&own).json(&copy)).await?;
+        ensure!(response(outsider.get(&own), StatusCode::OK).await? == visible);
+        ensure!(response(client.get(&counts), StatusCode::OK).await? == before);
+    }
+    remove_draft_frontier(&owner, &first).await?;
+    remove_draft_frontier(&other, &second).await
+}
+
+#[tokio::test]
+async fn missing_frontier_count_and_source_return_not_found() -> Result<()> {
+    let (client, frontier) = fixture(Tenant::TENANT_DEFAULT).await?;
+    let counts = format!("{frontier}/counts");
+    let before = response(client.get(&counts), StatusCode::OK).await?;
+    let absent = Uuid::new_v4();
+    let parent = frontier.rsplit_once('/').unwrap().0;
+    let missing_counts = format!("{parent}/{absent}/counts");
+    missing(client.get(&missing_counts)).await?;
+    missing(client.post(&missing_counts).json(&development())).await?;
+    inaccessible_count(&client, &format!("{counts}/{absent}")).await?;
+    let mut input = development();
+    input["source_count"] = json!(absent);
+    missing(client.post(&counts).json(&input)).await?;
+    ensure!(response(client.get(&counts), StatusCode::OK).await? == before);
+    remove_draft_frontier(&client, &frontier).await
+}
+
+#[tokio::test]
+async fn invalid_inputs_do_not_create_or_modify_counts() -> Result<()> {
+    let (client, frontier) = fixture(Tenant::TENANT_DEFAULT).await?;
+    let counts = format!("{frontier}/counts");
+    let draft = response(
+        client.post(&counts).json(&development()),
+        StatusCode::CREATED,
+    )
+    .await?;
+    let url = format!("{counts}/{}", id(&draft)?);
+    let before = response(client.get(&counts), StatusCode::OK).await?;
+    for (key, value) in [
+        ("name", "  ".to_owned()),
+        ("name", "á".repeat(256)),
+        ("stage", "x".repeat(256)),
+    ] {
+        let mut input = development();
+        input[key] = json!(value);
+        invalid(client.post(&counts).json(&input), "COUNT_METADATA_INVALID").await?;
+        invalid(client.put(&url).json(&input), "COUNT_METADATA_INVALID").await?;
+    }
+    for (key, value) in [
+        ("count_type", json!("unknown")),
+        ("source_count", json!("invalid")),
+        ("use_adjustment_factors", json!("yes")),
+    ] {
+        let mut input = development();
+        input[key] = value;
+        for request in [client.post(&counts), client.put(&url)] {
+            let reply = request.json(&input).send().await?;
+            ensure!(
+                reply.status() == StatusCode::UNPROCESSABLE_ENTITY,
+                "{key}: {}",
+                reply.status()
+            );
+        }
+    }
+    ensure!(response(client.get(&counts), StatusCode::OK).await? == before);
+    remove_draft_frontier(&client, &frontier).await
 }

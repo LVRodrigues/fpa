@@ -75,7 +75,7 @@ async fn by_id(token: &String, project: &Uuid, data: &Data) -> Result<()> {
 
 async fn list(token: &String, project: &Uuid) -> Result<()> {
     let response = reqwest::Client::new()
-        .get(format!("{}/{}/frontiers", URL, project))
+        .get(format!("{}/{}/frontiers?name=test", URL, project))
         .bearer_auth(token)
         .send()
         .await?;
