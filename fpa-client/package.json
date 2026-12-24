@@ -14,19 +14,19 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^22.2.0",
-    "@angular/cdk": "^22.2.0",
-    "@angular/common": "^22.2.0",
-    "@angular/compiler": "^22.2.0",
-    "@angular/core": "^22.2.0",
-    "@angular/forms": "^22.2.0",
-    "@angular/material": "^22.2.0",
-    "@angular/platform-browser": "^22.2.0",
-    "@angular/platform-browser-dynamic": "^22.2.0",
-    "@angular/router": "^22.2.0",
+    "@angular/animations": "^22.3.4",
+    "@angular/cdk": "^22.3.5",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/material": "^22.3.5",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/platform-browser-dynamic": "^22.3.4",
+    "@angular/router": "^22.3.4",
     "@auth0/angular-jwt": "^5.2.0",
     "angular-auth-oidc-client": "19.0.0",
-    "mermaid": "^11.4.1",
+    "mermaid": "^13.0.0",
     "moment-timezone": "^0.5.47",
     "pdfmake": "0.3.16",
     "replace-in-file": "^8.3.0",
@@ -37,8 +37,8 @@
   "devDependencies": {
     "@angular/build": "^22.2.0",
     "@angular/cli": "^22.2.0",
-    "@angular/compiler-cli": "^22.2.0",
-    "@angular/localize": "^22.2.0",
+    "@angular/compiler-cli": "^22.3.4",
+    "@angular/localize": "^22.3.4",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^22.13.0",
     "@types/pdfmake": "0.3.6",
@@ -53,5 +53,11 @@
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true,
+    "lmdb@3.5.9": true,
+    "msgpackr-extract@3.0.7": true
   }
 }

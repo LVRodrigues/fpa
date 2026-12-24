@@ -25,7 +25,6 @@ h2 { font-size: 1.15rem; margin: 0 0 8px; font-weight: 600; }
 }
 .metrics span, .metrics small, th small { display: block; color: var(--mat-sys-on-surface-variant); font-size: .8rem; overflow-wrap: anywhere; }
 .metrics strong { display: block; font-size: 1.8rem; line-height: 1.3; font-weight: 600; }
-.positive { color: var(--application); }
 .negative { color: var(--mat-sys-error); }
 .panel { margin-bottom: 16px; }
 .legend { display: flex; gap: 12px 20px; flex-wrap: wrap; font-size: .8rem; margin: 16px 0 8px; }
@@ -47,10 +46,10 @@ h2 { font-size: 1.15rem; margin: 0 0 8px; font-weight: 600; }
 .history-point text { pointer-events: none; }
 .point-hit { fill: transparent; }
 .point-marker { fill: currentColor; stroke: var(--mat-sys-surface-container-lowest); stroke-width: 2; }
-.history-point.application { color: var(--application); }
+.positive, .history-point.application { color: var(--application); }
 .history-point.development { color: var(--development); }
 .history-point.enhancement { color: var(--enhancement); }
-.history-point.selected .point-hit, .history-point:focus-visible .point-hit { fill: none; stroke: var(--mat-sys-primary); stroke-width: 2; }
+.history-point:is(.selected, :focus-visible) .point-hit { fill: none; stroke: var(--mat-sys-primary); stroke-width: 2; }
 .history-point:focus-visible { outline: none; }
 .value { fill: var(--mat-sys-on-surface); font-size: 13px; font-weight: 700; }
 .type { fill: currentColor; font-size: 12px; font-weight: 700; }
@@ -59,11 +58,11 @@ h2 { font-size: 1.15rem; margin: 0 0 8px; font-weight: 600; }
 .selection, table { overflow-wrap: anywhere; }
 .selection header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .selected-values, .breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin: 12px 0 0; }
-.selected-values dt, .breakdown dt { color: var(--mat-sys-on-surface-variant); font-size: .8rem; }
-.selected-values dd, .breakdown dd { margin: 4px 0 0; font-size: 1.1rem; font-weight: 600; }
+dt { color: var(--mat-sys-on-surface-variant); font-size: .8rem; }
+dd { margin: 4px 0 0; font-size: 1.1rem; font-weight: 600; }
 .breakdown { padding-top: 12px; border-top: 1px solid var(--mat-sys-outline-variant); }
 .text-button { background: none; border: 0; padding: 0; color: var(--mat-sys-primary); text-align: left; cursor: pointer; font: inherit; }
-.text-button:hover, .text-button:focus-visible { text-decoration: underline; }
+.text-button:is(:hover, :focus-visible) { text-decoration: underline; }
 table { border-collapse: collapse; width: 100%; min-width: 770px; font-size: .84rem; }
 th, td { border-bottom: 1px solid var(--mat-sys-outline-variant); text-align: left; padding: 10px 8px; }
 thead th { color: var(--mat-sys-on-surface-variant); font-weight: 600; }

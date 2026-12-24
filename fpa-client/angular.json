@@ -45,6 +45,7 @@
 				"build": {
 					"builder": "@angular/build:application",
 					"options": {
+						"allowedCommonJsDependencies": ["pdfmake"],
 						"localize": true,
 						"outputPath": "dist/fpa-client",
 						"index": "src/index.html",
@@ -71,7 +72,7 @@
 							"budgets": [
 								{
 									"type": "initial",
-									"maximumWarning": "500kB",
+									"maximumWarning": "650kB",
 									"maximumError": "1MB"
 								},
 								{
