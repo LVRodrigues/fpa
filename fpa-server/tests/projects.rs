@@ -2,7 +2,7 @@ mod shared;
 
 use anyhow::Result;
 use reqwest::StatusCode;
-use sea_orm::prelude::DateTimeWithTimeZone;
+use sea_orm::prelude::TimeDateTimeWithTimeZone;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use shared::{
@@ -19,7 +19,8 @@ struct Data {
     project: Uuid,
     name: String,
     description: Option<String>,
-    time: DateTimeWithTimeZone,
+    #[serde(with = "time::serde::rfc3339")]
+    time: TimeDateTimeWithTimeZone,
     user: Uuid,
 }
 

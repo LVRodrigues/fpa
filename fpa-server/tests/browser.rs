@@ -19,7 +19,7 @@ async fn preflight_and_authenticated_requests_from_browser_origins() -> Result<(
         ])
         .finish();
     let token: Value = client
-        .post("http://localhost:8080/realms/default/protocol/openid-connect/token")
+        .post("http://oauth-2:8080/realms/default/protocol/openid-connect/token")
         .header(header::CONTENT_TYPE, "application/x-www-form-urlencoded")
         .body(body)
         .send()

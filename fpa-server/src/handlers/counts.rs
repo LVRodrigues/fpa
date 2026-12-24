@@ -6,12 +6,12 @@ use axum::{
     response::IntoResponse,
     Json,
 };
-use chrono::Utc;
 use sea_orm::{
     ActiveModelTrait, ColumnTrait, DatabaseTransaction, EntityTrait, QueryFilter, QueryOrder,
     QuerySelect, Set,
 };
 use serde::Deserialize;
+use time::OffsetDateTime;
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
@@ -191,7 +191,7 @@ pub async fn initial(
         name: Set("Initial count".to_string()),
         stage: Set(String::new()),
         count_type: Set(count_type),
-        created_at: Set(Utc::now().into()),
+        created_at: Set(OffsetDateTime::now_utc()),
         use_adjustment_factors: Set(boundary.use_adjustment_factors),
         use_empirical_factors: Set(boundary.use_empirical_factors),
         closed_at: Set(None),
@@ -291,7 +291,7 @@ pub async fn create(
         name: Set(input.name.trim().to_owned()),
         stage: Set(input.stage.trim().to_owned()),
         count_type: Set(input.count_type),
-        created_at: Set(Utc::now().into()),
+        created_at: Set(OffsetDateTime::now_utc()),
         use_adjustment_factors: Set(input.use_adjustment_factors),
         use_empirical_factors: Set(input.use_empirical_factors),
         closed_at: Set(None),
@@ -426,7 +426,7 @@ pub async fn finalize(
     data.frozen_functions = Set(Some(
         serde_json::to_value(records).map_err(|_| Error::DatabaseTransaction)?,
     ));
-    data.closed_at = Set(Some(Utc::now().into()));
+    data.closed_at = Set(Some(OffsetDateTime::now_utc()));
     let updated = data.update(&db).await?;
     if updated.count_type != CountType::Application {
         ensure_application(&updated, &db).await?;
@@ -616,7 +616,7 @@ pub async fn reconcile(
     updated.original_result = Set(original_result);
     updated.frozen_functions = Set(Some(snapshot));
     updated.result = Set(Some(result));
-    updated.reconciled_at = Set(Some(Utc::now().into()));
+    updated.reconciled_at = Set(Some(OffsetDateTime::now_utc()));
     let updated = updated.update(&db).await?;
     ensure_application(&updated, &db).await?;
     db.commit().await.map_err(|_| Error::DatabaseTransaction)?;

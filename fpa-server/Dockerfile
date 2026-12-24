@@ -18,7 +18,6 @@ RUN apt update \
 WORKDIR /usr/share/fpa
 COPY --from=builder /usr/local/cargo/bin/fpa-server .
 COPY config.yaml config.yaml
-COPY log4rs.yaml log4rs.yaml
 COPY assets ./assets
 RUN chmod +x /usr/share/fpa/fpa-server
 USER 1000

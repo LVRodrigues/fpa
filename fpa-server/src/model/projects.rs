@@ -25,7 +25,8 @@ pub struct Model {
     pub description: Option<String>,
     /// Project creation date and time.
     #[schema(value_type = String, format = DateTime)]
-    pub time: DateTimeWithTimeZone,
+    #[serde(with = "time::serde::rfc3339")]
+    pub time: TimeDateTimeWithTimeZone,
     /// User owner of the Project.
     pub user: Uuid,
 }

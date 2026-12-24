@@ -17,7 +17,6 @@ use axum::{
     response::IntoResponse,
     Json,
 };
-use chrono::Utc;
 use log::{debug, trace};
 use sea_orm::{
     ActiveModelTrait, ColumnTrait, Condition, EntityTrait, ModelTrait, PaginatorTrait, QueryFilter,
@@ -25,6 +24,7 @@ use sea_orm::{
 };
 use serde_derive::Deserialize;
 use serde_json::json;
+use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
@@ -148,7 +148,7 @@ pub async fn create(
         project: Set(Uuid::now_v7()),
         tenant: Set(ctx.tenant().clone()),
         user: Set(ctx.id().clone()),
-        time: Set(Utc::now().into()),
+        time: Set(OffsetDateTime::now_utc()),
         name: Set(params.name.to_owned()),
         description: Set(params.description.to_owned()),
         count_type: Set(params.count_type.unwrap_or_default()),

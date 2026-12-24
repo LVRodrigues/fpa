@@ -15,11 +15,11 @@ use axum::{
     middleware::Next,
     response::Response,
 };
-use chrono::Utc;
 use jsonwebtoken::{decode, decode_header, DecodingKey, Validation};
 use log::{debug, info};
 use sea_orm::{ActiveModelTrait, EntityTrait, Set};
 use serde::{Deserialize, Serialize};
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 const BEARER: &str = "Bearer ";
@@ -130,7 +130,7 @@ pub async fn user_register(
             user: Set(ctx.id().clone()),
             name: Set(ctx.name().to_string()),
             tenant: Set(ctx.tenant().clone()),
-            time: Set(Utc::now().into()),
+            time: Set(OffsetDateTime::now_utc()),
             email: Set(ctx.email().to_string()),
         };
         let _ = match u.insert(&db).await {
