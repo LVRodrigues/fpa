@@ -1,4 +1,3 @@
-#FROM mcr.microsoft.com/devcontainers/rust:1-1
 FROM rust:1.100.1-slim-trixie
 
 RUN apt update \

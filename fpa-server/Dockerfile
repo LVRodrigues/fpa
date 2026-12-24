@@ -1,4 +1,7 @@
-FROM rust:1.98.1 AS builder
+FROM rust:1.100.1-slim-trixie AS builder
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /usr/src
 RUN rustup target add x86_64-unknown-linux-gnu
 
