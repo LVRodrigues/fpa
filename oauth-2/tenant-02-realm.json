@@ -1,6 +1,7 @@
 {
   "id" : "ec1ced12-4799-4935-8f0a-74acfbce03a4",
   "realm" : "tenant-02",
+  "loginTheme" : "fpa",
   "displayName" : "FPA Calculator",
   "displayNameHtml" : "<h1>FPA Calculator - Tenant 02</h1>",
   "notBefore" : 0,
@@ -398,7 +399,11 @@
   "otpPolicyPeriod" : 30,
   "otpPolicyCodeReusable" : false,
   "otpSupportedApplications" : [ "totpAppFreeOTPName", "totpAppGoogleName", "totpAppMicrosoftAuthenticatorName" ],
-  "localizationTexts" : { },
+  "localizationTexts" : {
+    "pt" : {
+      "loginTitleHtml" : "<h1>Calculadora FPA - Tenant 02</h1>"
+    }
+  },
   "webAuthnPolicyRpEntityName" : "keycloak",
   "webAuthnPolicySignatureAlgorithms" : [ "ES256" ],
   "webAuthnPolicyRpId" : "",
