@@ -1,34 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="361px" height="454px" viewBox="-0.5 -0.5 361 454" content='&lt;mxfile&gt;&lt;diagram name="Page-1"&gt;7ZlBc6MgGIZ/jXcBY9xjYpNtZ3ZndjY7s2ciRGlVHMQm2V+/EDXBYjo5mNppcsngC4K+Tz4+BAeF2e67wEXykxOaOtAlOwc9OBAiH6hfLexrwZt4tRALRmoJnIQV+0cb0a3VAse000wLqwintvqXEZm8GVbrj5TFiewMjxYOCgXnsi5lu5Cm+rHbR2oGd+DyTINj94Lm8sJ7CsGfaSTrZq84rZpX+KV1yWu9lPv21QSvckL1za6D5tuESboqcKRrt8prpSUyS9UVUEWcsjhX5Ug9DxVKeKVCMuXTrKnIGCG65/mG53LVjKLv3LA0DXnKxWFURCY0IJ7SSyn4CzVqArhGvq9qmjdQA9DdWTvA0Wf116A8o1LsVZNdx6x952prAGz5Jwa8SaPhsr6Oj912jFeFxvt+DmvtK25vM0AshbKGMoFvGEXwsSwiZawdETfsP/AvBAAAHITApsojyXh+h3CCgFx4GYRgmCgQtKxSOwx+H2RMeKk7C6Ezn6rCIyulEyJnjgSLbjlreOBCSt6Ac5VkUnnwllSo3FErjeyL0TjOzmeJgC6SqQUEfusBAr1BgJTac4vFH1ZwM14WEhfYFB6wHCXDuzaozWYDo6gPFPHX/kSDIrhMDs8FBqQGu9PdxMYW+D3Y/EGwYfJclTKjPYl/iSVXk6H+XqB6IN2Q3lkZrHw7xIDXE2JomDmPZgUT2q13UKk2Oh/NHnQ+Km+c1iQYE1e7mOvPUssqP4CaHpYPEzoKqyumK3Mpe2nG6pn6ejMWGmgJQahrcZn9ePrKUXMZljcpybO4eMHVwkZjATaWp8XNY5m6I2OBFpbFnQqAwchYkIVldccC2kXzaFg8C0t4xwI9b0QslMRtyjcYaLU1iwuZ8JjnOF2c1HmXkkGE5mQmBN+qy3XKo5ejV7rPs041UskrETWtOucREouYNm3NDXLbVUFTLNlrd6gBTAKf0qTuYYHp0jsfA9eyyN6T/QwWGXv4pj/vx+a1LEKf0qLuJrvp0mnr9yoeOfpQqz3mPNQZx7Ro8R8=&lt;/diagram&gt;&lt;/mxfile&gt;'>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#333"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="311px" height="453px" viewBox="-0.5 -0.5 311 453" content='&lt;mxfile&gt;&lt;diagram name="Page-1"&gt;7ZlBc6MgGIZ/jXcBY9xjYpNtZ3ZndjY7s2ciRGlVHMQm2V+/EDXBYjo5mNppcsngC4K+Tz4+BAeF2e67wEXykxOaOtAlOwc9OBAiH6hfLexrwZt4tRALRmoJnIQV+0cb0a3VAse000wLqwintvqXEZm8GVbrj5TFiewMjxYOCgXnsi5lu5Cm+rHbR2oGd+DyTINj94Lm8sJ7CsGfaSTrZq84rZpX+KV1yWu9lPv21QSvckL1za6D5tuESboqcKRrt8prpSUyS9UVUEWcsjhX5Ug9DxVKeKVCMuXTrKnIGCG65/mG53LVjKLv3LA0DXnKxWFURCY0IJ7SSyn4CzVqArhGvq9qmjdQA9DdWTvA0Wf116A8o1LsVZNdx6x952prAGz5Jwa8SaPhsr6Oj912jFeFxvt+DmvtK25vM0AshbKGMoFvGEXwsSwiZawdETfsP/AvBAAAHITApsojyXh+h3CCgFx4GYRgmCgQtKxSOwx+H2RMeKk7C6Ezn6rCIyulEyJnjgSLbjlreOBCSt6Ac5VkUnnwllSo3FErjeyL0TjOzmeJgC6SqQUEfusBAr1BgJTac4vFH1ZwM14WEhfYFB6wHCXDuzaozWYDo6gPFPHX/kSDIrhMDs8FBqQGu9PdxMYW+D3Y/EGwYfJclTKjPYl/iSVXk6H+XqB6IN2Q3lkZrHw7xIDXE2JomDmPZgUT2q13UKk2Oh/NHnQ+Km+c1iQYE1e7mOvPUssqP4CaHpYPEzoKqyumK3Mpe2nG6pn6ejMWGmgJQahrcZn9ePrKUXMZljcpybO4eMHVwkZjATaWp8XNY5m6I2OBFpbFnQqAwchYkIVldccC2kXzaFg8C0t4xwI9b0QslMRtyjcYaLU1iwuZ8JjnOF2c1HmXkkGE5mQmBN+qy3XKo5ejV7rPs041UskrETWtOucREouYNm3NDXLbVUFTLNlrd6gBTAKf0qTuYYHp0jsfA9eyyN6T/QwWGXv4pj/vx+a1LEKf0qLuJrvp0mnr9yoeOfpQqz3mPNQZx7Ro8R8=&lt;/diagram&gt;&lt;/mxfile&gt;'>
+<style>
+    svg {
+        --block: #f7eea5;
+        --accent: #795900;
+        --detail: #eeeeee;
+        --outline: #8d8d8d;
+        --ink: #2c292a;
+    }
+    @media (prefers-color-scheme: dark) {
+        svg {
+            --block: #5b4300;
+            --accent: #f5be3b;
+            --detail: #353026;
+            --outline: #b3aa9d;
+            --ink: #fff8f2;
+        }
+    }
+    rect { fill: var(--block); stroke: var(--accent); }
+    rect[stroke-dasharray] { fill: var(--detail); stroke: var(--outline); }
+    text, marker path { fill: var(--ink); }
+    g path { stroke: var(--ink); }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>
 <g font-family="Arial, sans-serif" font-size="12" text-anchor="middle">
-<rect x="0" y="0" width="310" height="50" fill="#d5e8d4" stroke="#82b366"/>
-<text x="155.0" y="29.0" fill="#161616" font-weight="bold">Projeto</text>
-<rect x="0" y="80" width="310" height="50" fill="#d5e8d4" stroke="#82b366"/>
-<text x="155.0" y="109.0" fill="#161616" font-weight="bold">Fronteira</text>
-<rect x="0" y="160" width="310" height="112" fill="#d5e8d4" stroke="#82b366"/>
-<rect x="0" y="302" width="310" height="80" fill="#d5e8d4" stroke="#82b366"/>
-<rect x="0" y="412" width="310" height="40" fill="#d5e8d4" stroke="#82b366"/>
-<text x="155.0" y="436.0" fill="#161616" font-weight="bold">Resultados · Histórico</text>
-<path d="M155 50V78" stroke="#333" fill="none" marker-end="url(#arrow)"/>
-<path d="M155 130V158" stroke="#333" fill="none" marker-end="url(#arrow)"/>
-<path d="M155 272V300" stroke="#333" fill="none" marker-end="url(#arrow)"/>
-<path d="M155 382V410" stroke="#333" fill="none" marker-end="url(#arrow)"/>
+<rect x="0" y="0" width="310" height="50"/>
+<text x="155.0" y="29.0" font-weight="bold">Projeto</text>
+<rect x="0" y="80" width="310" height="50"/>
+<text x="155.0" y="109.0" font-weight="bold">Fronteira</text>
+<rect x="0" y="160" width="310" height="112"/>
+<rect x="0" y="302" width="310" height="80"/>
+<rect x="0" y="412" width="310" height="40"/>
+<text x="155.0" y="436.0" font-weight="bold">Resultados · Histórico</text>
+<path d="M155 50V78" fill="none" marker-end="url(#arrow)"/>
+<path d="M155 130V158" fill="none" marker-end="url(#arrow)"/>
+<path d="M155 272V300" fill="none" marker-end="url(#arrow)"/>
+<path d="M155 382V410" fill="none" marker-end="url(#arrow)"/>
 <text x="155" y="181" font-weight="bold">Contagem</text>
-<rect x="12" y="195" width="286" height="26" fill="#fff2cc" stroke="#d6b656" stroke-dasharray="4 3"/>
-<text x="155.0" y="212.0" fill="#161616" font-weight="normal">Tipo · Etapa · Data</text>
-<rect x="12" y="227" width="140" height="30" fill="#fff2cc" stroke="#d6b656" stroke-dasharray="4 3"/>
-<text x="82.0" y="246.0" fill="#161616" font-weight="normal">Fatores de ajuste</text>
-<rect x="158" y="227" width="140" height="30" fill="#fff2cc" stroke="#d6b656" stroke-dasharray="4 3"/>
-<text x="228.0" y="246.0" fill="#161616" font-weight="normal">Fatores empíricos</text>
+<rect x="12" y="195" width="286" height="26" stroke-dasharray="4 3"/>
+<text x="155.0" y="212.0" font-weight="normal">Tipo · Etapa · Data</text>
+<rect x="12" y="227" width="140" height="30" stroke-dasharray="4 3"/>
+<text x="82.0" y="246.0" font-weight="normal">Fatores de ajuste</text>
+<rect x="158" y="227" width="140" height="30" stroke-dasharray="4 3"/>
+<text x="228.0" y="246.0" font-weight="normal">Fatores empíricos</text>
 <text x="155" y="322" font-weight="bold">Funções</text>
-<rect x="12" y="336" width="48" height="30" fill="#fff2cc" stroke="#d6b656" stroke-dasharray="4 3"/>
-<text x="36.0" y="355.0" fill="#161616" font-weight="normal">ALI</text>
-<rect x="70" y="336" width="48" height="30" fill="#fff2cc" stroke="#d6b656" stroke-dasharray="4 3"/>
-<text x="94.0" y="355.0" fill="#161616" font-weight="normal">AIE</text>
-<rect x="128" y="336" width="48" height="30" fill="#fff2cc" stroke="#d6b656" stroke-dasharray="4 3"/>
-<text x="152.0" y="355.0" fill="#161616" font-weight="normal">EE</text>
-<rect x="186" y="336" width="48" height="30" fill="#fff2cc" stroke="#d6b656" stroke-dasharray="4 3"/>
-<text x="210.0" y="355.0" fill="#161616" font-weight="normal">SE</text>
-<rect x="244" y="336" width="48" height="30" fill="#fff2cc" stroke="#d6b656" stroke-dasharray="4 3"/>
-<text x="268.0" y="355.0" fill="#161616" font-weight="normal">CE</text>
+<rect x="12" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="36.0" y="355.0" font-weight="normal">ALI</text>
+<rect x="70" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="94.0" y="355.0" font-weight="normal">AIE</text>
+<rect x="128" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="152.0" y="355.0" font-weight="normal">EE</text>
+<rect x="186" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="210.0" y="355.0" font-weight="normal">SE</text>
+<rect x="244" y="336" width="48" height="30" stroke-dasharray="4 3"/>
+<text x="268.0" y="355.0" font-weight="normal">CE</text>
 </g></svg>
