@@ -9,6 +9,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { catchError, concatMap, from, map, of, switchMap, toArray } from 'rxjs';
 import { allowedCountActions, CountAction, countActionLabels, DataElement, DataFunction, FUNCTION_TYPES, FunctionInput, FunctionRecord, FunctionsService, FunctionType, isDataFunction, LogicalRecord, logicalDerKey, ReferencedDER } from '../../../services/functions.service';
 import { CountType } from '../../../services/projects.service';
 import { functionWeights, measureFunction } from '../../../services/function-points';
@@ -88,6 +89,18 @@ export class FunctionFormDialogComponent {
 	readonly dataType = computed(() => this.type() === 'ALI' || this.type() === 'AIE');
 	readonly saving = signal(false);
 	readonly error = signal('');
+	readonly generateTransactions = signal(false);
+	readonly generationPartial = signal(false);
+	readonly generationInvalid = signal(false);
+	readonly maintenanceRequired = signal(false);
+	readonly operations = [
+		{ label: $localize`:@@crudCreate:Include`, type: 'EE' as const, enabled: signal(true), fields: signal<string[] | null>(null) },
+		{ label: $localize`:@@crudRead:Consult`, type: 'CE' as const, enabled: signal(true), fields: signal<string[] | null>(null) },
+		{ label: $localize`:@@crudUpdate:Update`, type: 'EE' as const, enabled: signal(false), fields: signal<string[] | null>(null) },
+		{ label: $localize`:@@crudDelete:Delete`, type: 'EE' as const, enabled: signal(false), fields: signal<string[] | null>([]) },
+	];
+	readonly availableOperations = computed(() => this.operations.filter(operation => this.type() === 'ALI' || operation.type === 'CE'));
+	readonly maintenanceOperationCount = computed(() => this.availableOperations().filter(operation => operation.type === 'EE' && operation.enabled()).length);
 	readonly references = signal<DataFunction[]>(this.record && !isDataFunction(this.record) ? this.record.alrs.filter(item => item.count_action !== 'deleted') : []);
 	readonly referencesLoading = signal(false);
 	readonly referencesError = signal(false);
@@ -109,6 +122,16 @@ export class FunctionFormDialogComponent {
 		alrs: new FormControl<string[]>(this.record && !isDataFunction(this.record) ? this.record.alrs.map(reference => reference.id) : [], { nonNullable: true }),
 	});
 	private readonly formChanges = toSignal(this.form.valueChanges, { initialValue: this.form.value });
+	readonly canGenerate = computed(() => {
+		this.formChanges();
+		return !this.record && this.dataType() && ['regular', 'added'].includes(this.form.controls.count_action.value);
+	});
+	readonly generationFields = computed(() => {
+		this.formChanges();
+		return this.form.controls.rlrs.getRawValue().flatMap(record => record.ders
+			.filter(element => record.name.trim() && element.name.trim())
+			.map(element => ({ key: JSON.stringify([record.name.trim(), element.name.trim()]), rlr: record.name.trim(), name: element.name.trim() })));
+	});
 	readonly selectedFiles = computed(() => {
 		this.formChanges();
 		return this.references().filter(file => this.form.controls.alrs.value.includes(file.id));
@@ -242,14 +265,40 @@ export class FunctionFormDialogComponent {
 		return { name: element.name.trim(), description: element.description.trim() || null };
 	}
 
+	selectedGenerationFields(operation: typeof this.operations[number]): string[] {
+		const fields = operation.fields();
+		return this.generationFields().filter(field => fields === null || fields.includes(field.key)).map(field => field.key);
+	}
+
+	private generatedTransactions(file: DataFunction, action: CountAction): FunctionInput[] {
+		return this.availableOperations().filter(operation => operation.enabled()).map(operation => ({
+			type: operation.type,
+			name: `${operation.label} ${file.name}`,
+			description: null,
+			count_action: action,
+			previous_points: null,
+			alrs: [{ id: file.id }],
+			der_details: {
+				selected: this.generationFields().filter(field => this.selectedGenerationFields(operation).includes(field.key))
+					.map(field => ({ function: file.id, rlr: field.rlr, name: field.name })),
+				specific: [],
+			},
+		}));
+	}
+
 	save(): void {
-		if (this.saving() || (!this.dataType() && !this.referencesLoaded())) {
+		if (this.generationPartial() || this.saving() || (!this.dataType() && !this.referencesLoaded())) {
 			return;
 		}
 		const action = this.form.controls.count_action.value;
 		this.countError.set(!this.actions.includes(action) || (action === 'changed' && !this.pointOptions().includes(this.form.controls.previous_points.value ?? -1)));
 		this.derError.set(!this.dataType() && (this.derTotal() < 1 || this.staleDers().length > 0));
-		if (this.form.invalid || this.derError() || this.countError()) {
+		const generate = this.canGenerate() && this.generateTransactions();
+		const selectedOperations = this.availableOperations().filter(operation => operation.enabled());
+		this.maintenanceRequired.set(generate && this.type() === 'ALI' && this.maintenanceOperationCount() === 0);
+		this.generationInvalid.set(generate && selectedOperations.some(operation =>
+			!this.selectedGenerationFields(operation).length || `${operation.label} ${this.form.controls.name.value.trim()}`.length > 255));
+		if (this.form.invalid || this.derError() || this.countError() || this.maintenanceRequired() || this.generationInvalid()) {
 			this.form.markAllAsTouched();
 			return;
 		}
@@ -265,8 +314,29 @@ export class FunctionFormDialogComponent {
 		const request = this.record
 			? this.service.update(this.data.projectId, this.data.boundaryId, this.record.id, input, this.data.countId)
 			: this.service.create(this.data.projectId, this.data.boundaryId, input, this.data.countId);
-		request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
-			next: () => this.dialogRef.close(true),
+		request.pipe(
+			switchMap(saved => {
+				if (!generate || !isDataFunction(saved)) return of([] as string[]);
+				return from(this.generatedTransactions(saved, count_action)).pipe(
+					concatMap(transaction => this.service.create(this.data.projectId, this.data.boundaryId, transaction, this.data.countId).pipe(
+						map(() => ''),
+						catchError(() => of(transaction.name)),
+					)),
+					toArray(),
+					map(results => results.filter(Boolean)),
+				);
+			}),
+			takeUntilDestroyed(this.destroyRef),
+		).subscribe({
+			next: failed => {
+				if (!failed.length) {
+					this.dialogRef.close(true);
+					return;
+				}
+				this.saving.set(false);
+				this.generationPartial.set(true);
+				this.error.set($localize`:@@crudPartialFailure:The data function was saved. Check these transactions before creating them again: ${failed.join(', ')}:names:.`);
+			},
 			error: (response: HttpErrorResponse) => {
 				this.saving.set(false);
 				this.dialogRef.disableClose = false;

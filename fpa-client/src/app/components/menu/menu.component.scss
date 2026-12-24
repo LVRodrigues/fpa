@@ -2,10 +2,9 @@
 	display: block;
 
 	.mat-toolbar {
-		background-color: var(--mat-sys-secondary-container);
-		color: var(--mat-sys-on-secondary-container);
-		// background-color: var(----mat-sys-outline);
-		// color: var(--mat-sys-on-outline);
+		background-color: var(--mat-sys-surface-container-low);
+		border-bottom: 1px solid var(--mat-sys-outline-variant);
+		color: var(--mat-sys-on-surface);
 		gap: 5px;
 
 		@media (max-width: 600px) {

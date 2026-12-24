@@ -89,6 +89,20 @@ async fn list(token: &String, project: &Uuid) -> Result<()> {
     assert!(json["items"].is_array());
     assert_eq!(json["items"].as_array().unwrap().len(), 2);
 
+    let response = reqwest::Client::new()
+        .get(format!(
+            "{}/{}/frontiers?name=frontier%20test",
+            URL, project
+        ))
+        .bearer_auth(token)
+        .send()
+        .await?;
+    assert_eq!(response.status(), StatusCode::OK);
+
+    let json = response.json::<serde_json::Value>().await?;
+    assert_eq!(json["records"], json!(1));
+    assert_eq!(json["items"][0]["name"], json!(FRONTIER_NAME));
+
     Ok(())
 }
 

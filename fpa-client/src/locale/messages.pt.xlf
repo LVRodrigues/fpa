@@ -1633,6 +1633,110 @@
           <context context-type="linenumber">14,17</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="crudTitle" datatype="html">
+        <source>Associated transactions</source>
+        <target>Transações associadas</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">134,136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudGenerate" datatype="html">
+        <source>Generate associated transactions</source>
+        <target>Gerar transações associadas</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">136,137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudHelp" datatype="html">
+        <source>Select the operations provided to the user and confirm which data elements cross the application boundary in each transaction.</source>
+        <target>Selecione as operações oferecidas ao usuário e confirme quais elementos de dados cruzam a fronteira da aplicação em cada transação.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">138,139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudDerSelection" datatype="html">
+        <source>Data elements of this transaction</source>
+        <target>Elementos de dados desta transação</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">144,145</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudValidation" datatype="html">
+        <source>Select at least one data element for each selected operation. Generated function names must be no more than 255 characters.</source>
+        <target>Selecione pelo menos um elemento de dados para cada operação selecionada. Os nomes das funções geradas devem ter no máximo 255 caracteres.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">161,164</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="close" datatype="html">
+        <source>Close</source>
+        <target>Fechar</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">293,294</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudCreate" datatype="html">
+        <source>Include</source>
+        <target>Incluir</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">96</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudRead" datatype="html">
+        <source>Consult</source>
+        <target>Consultar</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudUpdate" datatype="html">
+        <source>Update</source>
+        <target>Alterar</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudDelete" datatype="html">
+        <source>Delete</source>
+        <target>Excluir</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudPartialFailure" datatype="html">
+        <source>The data function was saved. Check these transactions before creating them again: <x id="names" equiv-text="failed.join(&apos;, &apos;)"/>.</source>
+        <target>A função de dados foi salva. Verifique estas transações antes de criá-las novamente: <x id="names" equiv-text="failed.join(&apos;, &apos;)"/>.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">334</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudMaintenanceHelp" datatype="html">
+        <source>Select at least one maintenance operation (include, update or delete). Consultation is optional.</source>
+        <target>Selecione pelo menos uma operação de manutenção (incluir, alterar ou excluir). A consulta é opcional.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">140,142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudMaintenanceRequired" datatype="html">
+        <source>Select at least one maintenance operation for the ALI.</source>
+        <target>Selecione pelo menos uma operação de manutenção para o ALI.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">158,160</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

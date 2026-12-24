@@ -105,7 +105,7 @@ async fn find_by_id(token: &String, data: &Data) -> Result<()> {
 
 async fn find_by_name(token: &String, data: &Data) -> Result<()> {
     let response = reqwest::Client::new()
-        .get(format!("{}?name={}", URL, PROJECT_NAME))
+        .get(format!("{}?name={}", URL, PROJECT_NAME.to_lowercase()))
         .bearer_auth(token)
         .send()
         .await?;

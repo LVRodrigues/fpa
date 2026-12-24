@@ -58,7 +58,7 @@
 			<section class="function-form__section" formArrayName="rlrs" aria-labelledby="records-title">
 				<div class="function-form__section-header">
 					<h3 id="records-title" i18n="@@logicalRecords">Referenced logical records (RLR)</h3>
-					<button mat-stroked-button type="button" (click)="addRecord()" [disabled]="saving()">
+					<button mat-stroked-button type="button" (click)="addRecord()" [disabled]="saving() || generationPartial()">
 						<mat-icon>add</mat-icon><span i18n="@@addLogicalRecord">Add record</span>
 					</button>
 				</div>
@@ -72,7 +72,7 @@
 					<section class="function-form__record" [formGroupName]="i">
 						<div class="function-form__section-header">
 							<h4 i18n="@@logicalRecordNumber">Record {{ i + 1 }}</h4>
-							<button mat-icon-button type="button" (click)="removeRecord(i)" [disabled]="saving()"
+							<button mat-icon-button type="button" (click)="removeRecord(i)" [disabled]="saving() || generationPartial()"
 								aria-label="Remove record" i18n-aria-label="@@removeLogicalRecord"><mat-icon>delete_outline</mat-icon></button>
 						</div>
 						<div class="function-form__fields">
@@ -93,7 +93,7 @@
 						<div formArrayName="ders" class="function-form__elements">
 							<div class="function-form__section-header">
 								<h4 i18n="@@dataElements">Data element references (DER)</h4>
-								<button mat-stroked-button type="button" (click)="addElement(logicalRecord)" [disabled]="saving()">
+								<button mat-stroked-button type="button" (click)="addElement(logicalRecord)" [disabled]="saving() || generationPartial()">
 									<mat-icon>add</mat-icon><span i18n="@@addDataElement">Add element</span>
 								</button>
 							</div>
@@ -120,7 +120,7 @@
 											<textarea matInput formControlName="description" rows="1"></textarea>
 										</mat-form-field>
 									</div>
-									<button mat-icon-button type="button" (click)="removeElement(logicalRecord, j)" [disabled]="saving()"
+									<button mat-icon-button type="button" (click)="removeElement(logicalRecord, j)" [disabled]="saving() || generationPartial()"
 										aria-label="Remove element" i18n-aria-label="@@removeDataElement"><mat-icon>delete_outline</mat-icon></button>
 								</div>
 							}
@@ -128,6 +128,41 @@
 					</section>
 				}
 			</section>
+			@if (canGenerate() && !generationPartial()) {
+				<section class="function-form__section" aria-labelledby="crud-title">
+					<div class="function-form__section-header">
+						<h3 id="crud-title" i18n="@@crudTitle">Associated transactions</h3>
+					</div>
+					<mat-checkbox [checked]="generateTransactions()" [disabled]="saving() || generationPartial()" (change)="generateTransactions.set($event.checked)" i18n="@@crudGenerate">Generate associated transactions</mat-checkbox>
+					@if (generateTransactions()) {
+						<p class="function-form__muted" i18n="@@crudHelp">Select the operations provided to the user and confirm which data elements cross the application boundary in each transaction.</p>
+						@if (type() === 'ALI') {
+							<p class="function-form__muted" i18n="@@crudMaintenanceHelp">Select at least one maintenance operation (include, update or delete). Consultation is optional.</p>
+						}
+						@for (operation of availableOperations(); track operation.label) {
+							<div class="function-form__crud-operation">
+								<mat-checkbox [checked]="operation.enabled()" [disabled]="saving() || generationPartial() || (operation.type === 'EE' && operation.enabled() && maintenanceOperationCount() === 1)" (change)="operation.enabled.set($event.checked)">{{ operation.label }} — {{ operation.type }}</mat-checkbox>
+								@if (operation.enabled()) {
+									<mat-form-field appearance="outline" subscriptSizing="dynamic">
+										<mat-label i18n="@@crudDerSelection">Data elements of this transaction</mat-label>
+										<mat-select multiple [value]="selectedGenerationFields(operation)" [disabled]="saving() || generationPartial()" (selectionChange)="operation.fields.set($event.value)">
+											@for (field of generationFields(); track field.key) {
+												<mat-option [value]="field.key">{{ field.rlr }} — {{ field.name }}</mat-option>
+											}
+										</mat-select>
+									</mat-form-field>
+								}
+							</div>
+						}
+						@if (maintenanceRequired() && type() === 'ALI') {
+							<p class="function-form__error" role="alert" i18n="@@crudMaintenanceRequired">Select at least one maintenance operation for the ALI.</p>
+						}
+						@if (generationInvalid()) {
+							<p class="function-form__error" role="alert" i18n="@@crudValidation">Select at least one data element for each selected operation. Generated function names must be no more than 255 characters.</p>
+						}
+					}
+				</section>
+			}
 		} @else {
 			<section class="function-form__section" aria-labelledby="references-title">
 				<div class="function-form__section-header">
@@ -149,7 +184,7 @@
 					</mat-form-field>
 					<div class="function-form__references">
 						@for (reference of filteredReferences(); track reference.id) {
-							<mat-checkbox [checked]="form.controls.alrs.value.includes(reference.id)" [disabled]="saving()"
+							<mat-checkbox [checked]="form.controls.alrs.value.includes(reference.id)" [disabled]="saving() || generationPartial()"
 								(change)="toggleReference(reference.id, $event.checked)">{{ reference.type }} — {{ reference.name }}</mat-checkbox>
 						} @empty {
 							<p class="function-form__muted" i18n="@@noMatchingDataFunctions">No data functions match your search.</p>
@@ -181,7 +216,7 @@
 							@for (der of staleDers(); track der) {
 								<div class="function-form__stale-row">
 									<span>{{ der.rlr }} / {{ der.name }}</span>
-									<button mat-icon-button type="button" (click)="toggleDer(der.function, der.rlr, der.name, false)" [disabled]="saving()"
+									<button mat-icon-button type="button" (click)="toggleDer(der.function, der.rlr, der.name, false)" [disabled]="saving() || generationPartial()"
 										aria-label="Remove element" i18n-aria-label="@@removeDataElement"><mat-icon>delete_outline</mat-icon></button>
 								</div>
 							}
@@ -194,7 +229,7 @@
 								<div class="function-form__der-record">
 									<h4>{{ rlr.name }}</h4>
 									@for (der of rlr.ders; track der.name) {
-										<mat-checkbox [checked]="isDerSelected(file.id, rlr.name, der.name)" [disabled]="saving()"
+										<mat-checkbox [checked]="isDerSelected(file.id, rlr.name, der.name)" [disabled]="saving() || generationPartial()"
 											(change)="toggleDer(file.id, rlr.name, der.name, $event.checked)">{{ der.name }}</mat-checkbox>
 										@if (isDerSelected(file.id, rlr.name, der.name)) {
 											<mat-form-field appearance="outline" subscriptSizing="dynamic">
@@ -216,7 +251,7 @@
 				}
 				<div class="function-form__section-header function-form__specific-header">
 					<h4 i18n="@@specificTransactionDers">Specific transaction DERs</h4>
-					<button mat-stroked-button type="button" (click)="addSpecificDer()" [disabled]="saving()">
+					<button mat-stroked-button type="button" (click)="addSpecificDer()" [disabled]="saving() || generationPartial()">
 						<mat-icon>add</mat-icon><span i18n="@@addSpecificDer">Add specific DER</span>
 					</button>
 				</div>
@@ -244,7 +279,7 @@
 									<input matInput maxlength="255" formControlName="logical_key">
 								</mat-form-field>
 							</div>
-							<button mat-icon-button type="button" (click)="removeSpecificDer(i)" [disabled]="saving()"
+							<button mat-icon-button type="button" (click)="removeSpecificDer(i)" [disabled]="saving() || generationPartial()"
 								aria-label="Remove element" i18n-aria-label="@@removeDataElement"><mat-icon>delete_outline</mat-icon></button>
 						</div>
 					}
@@ -260,15 +295,19 @@
 	</mat-dialog-content>
 
 	<mat-dialog-actions align="end">
-		<button mat-button type="button" mat-dialog-close [disabled]="saving()" i18n="@@cancel">Cancel</button>
-		<button mat-flat-button type="submit" [disabled]="saving() || (!dataType() && !referencesLoaded())">
-			@if (saving()) {
-				<span i18n="@@projectSaving">Saving…</span>
-			} @else if (record) {
-				<span i18n="@@saveProjectChanges">Save changes</span>
-			} @else {
-				<span i18n="@@createFunction">Create function</span>
-			}
-		</button>
+		@if (generationPartial()) {
+			<button mat-flat-button type="button" [mat-dialog-close]="true" i18n="@@close">Close</button>
+		} @else {
+			<button mat-button type="button" mat-dialog-close [disabled]="saving() || generationPartial()" i18n="@@cancel">Cancel</button>
+			<button mat-flat-button type="submit" [disabled]="saving() || (!dataType() && !referencesLoaded())">
+				@if (saving()) {
+					<span i18n="@@projectSaving">Saving…</span>
+				} @else if (record) {
+					<span i18n="@@saveProjectChanges">Save changes</span>
+				} @else {
+					<span i18n="@@createFunction">Create function</span>
+				}
+			</button>
+		}
 	</mat-dialog-actions>
 </form>

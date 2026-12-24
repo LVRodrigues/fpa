@@ -1,37 +1,35 @@
-@use '@angular/material' as mat;
-
 :host {
 	flex: 0 0 auto;
 	width: 100%;
+}
 
-	box-shadow: 2px 0px 10px 2px var(--mat-sys-primary);
+footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	padding: 12px clamp(16px, 3vw, 40px);
+	border-top: 3px solid var(--codesolver-gold);
+	background: var(--mat-sys-inverse-surface);
+	color: var(--mat-sys-inverse-on-surface);
+}
 
-	footer {
-		display: flex;
-		flex-wrap: wrap;
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
-		padding: 5px 10px;
+.container {
+	gap: 10px;
+}
 
-		background-color: var(--mat-sys-outline);
-		color: var(--mat-sys-on-outline);
-	}
+#codesolver-logo {
+	height: calc(var(--logo-size) * 0.8);
+}
 
-	section {
-		flex: 0 0 auto;
-	}
+#codesolver-name {
+	height: calc(var(--logo-size) * 0.3);
+}
 
-    #codesolver-logo {
-        height: calc(var(--logo-size) * 0.7);
-    }
-
-    #codesolver-name {
-        height: calc(var(--logo-size) * 0.3);
-    }
-
-    #version {
-        font-size: 0.6em;
-        text-align: right;
-    }
+#version {
+	margin: 0;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	text-align: right;
 }

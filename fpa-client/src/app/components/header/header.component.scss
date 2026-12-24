@@ -1,28 +1,18 @@
-@use '@angular/material' as mat;
-
 :host {
 	flex: 0 0 auto;
 	width: 100%;
+}
 
-	box-shadow: 0px 2px 10px 2px var(--mat-sys-primary);
-
-	header {
-		display: flex;
-		flex-wrap: wrap;
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
-		padding: 5px 10px;
-
-		background-color: var(--mat-sys-inverse-primary);
-		color: var(--mat-sys-on-primary-container);
-
-		font-weight: bolder;
-	}
-
-	section {
-		flex: 0 0 auto;
-	}
+header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 24px;
+	padding: 10px clamp(16px, 3vw, 40px);
+	background: var(--mat-sys-surface);
+	color: var(--mat-sys-on-surface);
+	border-bottom: 2px solid var(--codesolver-gold);
 }
 
 #app-logo {
@@ -32,4 +22,33 @@
 
 #app-title {
 	font-size: var(--title-size);
+	font-weight: 500;
+}
+
+#user-info {
+	gap: 12px;
+	max-width: 100%;
+	color: var(--mat-sys-on-surface-variant);
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+	header {
+		padding: 8px 12px;
+		column-gap: 8px;
+	}
+
+	#app-logo {
+		width: 42px;
+		height: 42px;
+	}
+
+	#app-title {
+		font-size: 1.125rem;
+	}
+
+	#user-info {
+		justify-content: flex-start;
+	}
 }

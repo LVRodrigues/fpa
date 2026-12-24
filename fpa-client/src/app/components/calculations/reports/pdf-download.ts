@@ -21,8 +21,8 @@ async function loadReportImage(filename: string): Promise<string> {
 export async function downloadCalculationReport(data: CalculationReportData, locale: string): Promise<void> {
 	const [appLogo, companyLogo, companyName] = await Promise.all([
 		loadReportImage('app-logo.png'),
-		loadReportImage('codesolver-logo-gold.svg'),
-		loadReportImage('codesolver-name-gold.svg'),
+		loadReportImage('codesolver-logo-black.svg'),
+		loadReportImage('codesolver-name-black.svg'),
 	]);
 	await pdfMake.createPdf(buildCalculationReport(data, locale, { appLogo, companyLogo, companyName })).download(reportFilename(data));
 }

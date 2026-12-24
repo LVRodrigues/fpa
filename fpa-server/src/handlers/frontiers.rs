@@ -61,7 +61,7 @@ pub async fn list(
     let mut conditions = Condition::all();
     conditions = conditions.add(frontiers::Column::Project.eq(project));
     if let Some(name) = params.name() {
-        conditions = conditions.add(frontiers::Column::Name.contains(&name));
+        conditions = conditions.add(frontiers::Column::Name.ilike(format!("%{name}%")));
     }
 
     let ctx = context.unwrap();

@@ -48,7 +48,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">141,142</context>
+          <context context-type="linenumber">176,177</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
@@ -182,7 +182,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">263,264</context>
+          <context context-type="linenumber">301,302</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
@@ -205,7 +205,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">266,267</context>
+          <context context-type="linenumber">304,305</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
@@ -228,7 +228,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">268,270</context>
+          <context context-type="linenumber">306,308</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
@@ -417,7 +417,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">239,240</context>
+          <context context-type="linenumber">274,275</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/functions.component.html</context>
@@ -663,7 +663,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">282</context>
+          <context context-type="linenumber">351</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.ts</context>
@@ -1778,7 +1778,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">278</context>
+          <context context-type="linenumber">347</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionDeleteError" datatype="html">
@@ -1837,7 +1837,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">235,237</context>
+          <context context-type="linenumber">270,272</context>
         </context-group>
       </trans-unit>
       <trans-unit id="automaticCountComparison" datatype="html">
@@ -1869,7 +1869,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">280</context>
+          <context context-type="linenumber">349</context>
         </context-group>
       </trans-unit>
       <trans-unit id="logicalRecords" datatype="html">
@@ -1943,7 +1943,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">206,208</context>
+          <context context-type="linenumber">241,243</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duplicateDataElements" datatype="html">
@@ -1961,7 +1961,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">232,233</context>
+          <context context-type="linenumber">267,268</context>
         </context-group>
       </trans-unit>
       <trans-unit id="removeDataElement" datatype="html">
@@ -1972,197 +1972,288 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">185</context>
+          <context context-type="linenumber">220</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">248</context>
+          <context context-type="linenumber">283</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudTitle" datatype="html">
+        <source>Associated transactions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">134,136</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudGenerate" datatype="html">
+        <source>Generate associated transactions</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">136,137</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudHelp" datatype="html">
+        <source>Select the operations provided to the user and confirm which data elements cross the application boundary in each transaction.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">138,139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudMaintenanceHelp" datatype="html">
+        <source>Select at least one maintenance operation (include, update or delete). Consultation is optional.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">140,142</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudDerSelection" datatype="html">
+        <source>Data elements of this transaction</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">147,148</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudMaintenanceRequired" datatype="html">
+        <source>Select at least one maintenance operation for the ALI.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">158,160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudValidation" datatype="html">
+        <source>Select at least one data element for each selected operation. Generated function names must be no more than 255 characters.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">161,164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="logicalFileReferences" datatype="html">
         <source>Referenced logical files (ALR)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">134,135</context>
+          <context context-type="linenumber">169,170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selectedReferences" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ form.controls.alrs.value.length }}"/> selected</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">135,136</context>
+          <context context-type="linenumber">170,171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="loadingDataFunctions" datatype="html">
         <source>Loading data functions…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">138,139</context>
+          <context context-type="linenumber">173,174</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dataFunctionsLoadError" datatype="html">
         <source>Could not load data functions.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">140,141</context>
+          <context context-type="linenumber">175,176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noDataFunctions" datatype="html">
         <source>No data functions are available in this boundary.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">143,145</context>
+          <context context-type="linenumber">178,180</context>
         </context-group>
       </trans-unit>
       <trans-unit id="searchDataFunctions" datatype="html">
         <source>Search data functions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">146,147</context>
+          <context context-type="linenumber">181,182</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noMatchingDataFunctions" datatype="html">
         <source>No data functions match your search.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">155,159</context>
+          <context context-type="linenumber">190,194</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDers" datatype="html">
         <source>Transaction data elements (DER)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">163,164</context>
+          <context context-type="linenumber">198,199</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDerTotal" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ derTotal() }}"/> DER</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">164,165</context>
+          <context context-type="linenumber">199,200</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDerSelectionHelp" datatype="html">
         <source>Select only the distinct elements that cross the application boundary during this transaction.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">166,167</context>
+          <context context-type="linenumber">201,202</context>
         </context-group>
       </trans-unit>
       <trans-unit id="derLogicalKeyHelp" datatype="html">
         <source>Elements with the same logical name are counted once across files and specific elements. Use a logical identifier to distinguish different information with the same name or group aliases of the same information.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">167,168</context>
+          <context context-type="linenumber">202,203</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duplicateDerGroups" datatype="html">
         <source>Repeated logical elements counted once</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">170,171</context>
+          <context context-type="linenumber">205,206</context>
         </context-group>
       </trans-unit>
       <trans-unit id="legacyDerCountHelp" datatype="html">
         <source>Previously recorded count: <x id="INTERPOLATION" equiv-text="{{ legacyDerCount }}"/> DER. Identify the individual elements to replace it with an automatic count.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">175,177</context>
+          <context context-type="linenumber">210,212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="staleDerHelp" datatype="html">
         <source>Some previously selected elements no longer exist in the referenced files. Remove them and select their replacements before saving.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">180,181</context>
+          <context context-type="linenumber">215,216</context>
         </context-group>
       </trans-unit>
       <trans-unit id="derLogicalKey" datatype="html">
         <source>Logical identifier (optional)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">201,202</context>
+          <context context-type="linenumber">236,237</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">243,244</context>
+          <context context-type="linenumber">278,279</context>
         </context-group>
       </trans-unit>
       <trans-unit id="noReferencedDers" datatype="html">
         <source>No data elements are available in this file.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">210,213</context>
+          <context context-type="linenumber">245,248</context>
         </context-group>
       </trans-unit>
       <trans-unit id="selectFileForDers" datatype="html">
         <source>Select a referenced logical file above to see its DERs.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">214,217</context>
+          <context context-type="linenumber">249,252</context>
         </context-group>
       </trans-unit>
       <trans-unit id="specificTransactionDers" datatype="html">
         <source>Specific transaction DERs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">218,219</context>
+          <context context-type="linenumber">253,254</context>
         </context-group>
       </trans-unit>
       <trans-unit id="addSpecificDer" datatype="html">
         <source>Add specific DER</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">220,222</context>
+          <context context-type="linenumber">255,257</context>
         </context-group>
       </trans-unit>
       <trans-unit id="specificDerHelp" datatype="html">
         <source>Include additional inputs, calculated outputs, control actions or response messages according to the counting rules.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">223,224</context>
+          <context context-type="linenumber">258,259</context>
         </context-group>
       </trans-unit>
       <trans-unit id="duplicateSpecificDers" datatype="html">
         <source>Specific DER names must be unique.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">226,228</context>
+          <context context-type="linenumber">261,263</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDerRequired" datatype="html">
         <source>Select or add at least one DER.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">253,257</context>
+          <context context-type="linenumber">288,292</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="close" datatype="html">
+        <source>Close</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
+          <context context-type="linenumber">299,300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="createFunction" datatype="html">
         <source>Create function</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
-          <context context-type="linenumber">270,273</context>
+          <context context-type="linenumber">308,311</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudCreate" datatype="html">
+        <source>Include</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudRead" datatype="html">
+        <source>Consult</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudUpdate" datatype="html">
+        <source>Update</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudDelete" datatype="html">
+        <source>Delete</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="crudPartialFailure" datatype="html">
+        <source>The data function was saved. Check these transactions before creating them again: <x id="names" equiv-text="failed.join(&apos;, &apos;)"/>.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
+          <context context-type="linenumber">337</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionSaveConflict" datatype="html">
         <source>A function or reference with this name already exists.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">276</context>
+          <context context-type="linenumber">345</context>
         </context-group>
       </trans-unit>
       <trans-unit id="transactionDerSaveError" datatype="html">
         <source>Check the selected and specific DERs; the referenced fields must still exist.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">280</context>
+          <context context-type="linenumber">349</context>
         </context-group>
       </trans-unit>
       <trans-unit id="functionSaveError" datatype="html">
         <source>Could not save the function. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.ts</context>
-          <context context-type="linenumber">284</context>
+          <context context-type="linenumber">353</context>
         </context-group>
       </trans-unit>
       <trans-unit id="backToBoundaries" datatype="html">

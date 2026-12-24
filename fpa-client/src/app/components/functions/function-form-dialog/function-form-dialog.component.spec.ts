@@ -20,6 +20,15 @@ describe('FunctionFormDialogComponent', () => {
 		return fixture.componentInstance;
 	}
 
+	function fillDataFunction(component: FunctionFormDialogComponent): void {
+		component.form.controls.name.setValue('Inventory');
+		component.addRecord();
+		const record = component.form.controls.rlrs.at(0);
+		record.controls.name.setValue('Record');
+		component.addElement(record);
+		record.controls.ders.at(0).controls.name.setValue('Field');
+	}
+
 	beforeEach(async () => {
 		dialog = { close: jasmine.createSpy('close'), disableClose: false };
 		await TestBed.configureTestingModule({
@@ -50,6 +59,91 @@ describe('FunctionFormDialogComponent', () => {
 		const create = http.expectOne(url);
 		expect(create.request.body).toEqual({ ALI: { name: 'Inventory', description: null, count_action: 'regular', previous_points: null, rlrs: dataFunction.rlrs } });
 		create.flush({ ALI: dataFunction });
+		expect(dialog.close).toHaveBeenCalledOnceWith(true);
+	});
+
+	it('generates selected CRUD transactions referencing the saved ALI and their own DERs', () => {
+		const component = setup(null);
+		const http = TestBed.inject(HttpTestingController);
+		component.form.controls.name.setValue('Inventory');
+		component.addRecord();
+		const record = component.form.controls.rlrs.at(0);
+		record.controls.name.setValue('Record');
+		component.addElement(record);
+		record.controls.ders.at(0).controls.name.setValue('Field');
+		component.generateTransactions.set(true);
+		component.operations[3].enabled.set(true);
+		component.operations[0].enabled.set(false);
+		component.save();
+		expect(component.generationInvalid()).toBeTrue();
+		http.expectNone(url);
+		component.operations[3].fields.set([component.generationFields()[0].key]);
+		component.save();
+		http.expectOne(url).flush({ ALI: dataFunction });
+		const query = http.expectOne(url);
+		expect(query.request.body.CE).toEqual({ name: 'Consult Inventory', description: null, count_action: 'regular', previous_points: null,
+			alrs: [{ id: 'data-a' }], der_details: { selected: [{ function: 'data-a', rlr: 'Record', name: 'Field' }], specific: [] } });
+		query.flush({ CE: { ...query.request.body.CE, id: 'query', alrs: [{ ALI: dataFunction }] } });
+		const deletion = http.expectOne(url);
+		expect(deletion.request.body.EE.name).toBe('Delete Inventory');
+		expect(deletion.request.body.EE.der_details).toEqual(query.request.body.CE.der_details);
+		deletion.flush({ message: 'Conflict' }, { status: 409, statusText: 'Conflict' });
+		expect(component.generationPartial()).toBeTrue();
+		expect(component.error()).toContain('Delete Inventory');
+		component.save();
+		http.expectNone(url);
+		expect(dialog.close).not.toHaveBeenCalled();
+	});
+
+	it('preselects inclusion, requires maintenance and allows replacing inclusion with another operation', () => {
+		const component = setup(null);
+		const http = TestBed.inject(HttpTestingController);
+		fillDataFunction(component);
+		component.generateTransactions.set(true);
+		expect(component.operations[0].enabled()).toBeTrue();
+		expect(component.maintenanceOperationCount()).toBe(1);
+		component.operations[0].enabled.set(false);
+		component.save();
+		expect(component.maintenanceRequired()).toBeTrue();
+		http.expectNone(url);
+		component.operations[2].enabled.set(true);
+		component.operations[1].enabled.set(false);
+		component.save();
+		http.expectOne(url).flush({ ALI: dataFunction });
+		const maintenance = http.expectOne(url);
+		expect(maintenance.request.body.EE.name).toBe('Update Inventory');
+		maintenance.flush({ EE: { ...maintenance.request.body.EE, id: 'maintenance', alrs: [{ ALI: dataFunction }] } });
+		expect(dialog.close).toHaveBeenCalledOnceWith(true);
+	});
+
+	it('offers only consultation for an AIE even if maintenance was previously selected', () => {
+		const component = setup(null);
+		const http = TestBed.inject(HttpTestingController);
+		fillDataFunction(component);
+		component.operations[0].enabled.set(true);
+		component.form.controls.type.setValue('AIE');
+		component.generateTransactions.set(true);
+		expect(component.availableOperations().map(operation => operation.type)).toEqual(['CE']);
+		component.save();
+		const create = http.expectOne(url);
+		expect(create.request.body.AIE.name).toBe('Inventory');
+		create.flush({ AIE: dataFunction });
+		const query = http.expectOne(url);
+		expect(query.request.body.CE.alrs).toEqual([{ id: 'data-a' }]);
+		query.flush({ CE: { ...query.request.body.CE, id: 'query', alrs: [{ AIE: dataFunction }] } });
+		expect(dialog.close).toHaveBeenCalledOnceWith(true);
+	});
+
+	it('allows saving an AIE with no generated consultation', () => {
+		const component = setup(null);
+		const http = TestBed.inject(HttpTestingController);
+		fillDataFunction(component);
+		component.form.controls.type.setValue('AIE');
+		component.generateTransactions.set(true);
+		component.operations[1].enabled.set(false);
+		component.save();
+		http.expectOne(url).flush({ AIE: dataFunction });
+		http.expectNone(url);
 		expect(dialog.close).toHaveBeenCalledOnceWith(true);
 	});
 

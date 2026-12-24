@@ -53,10 +53,13 @@ const labels = {
 	noBoundaries: $localize`:@@noBoundaries:No boundaries in this project yet.`,
 };
 
-const GOLD = '#88650f';
-const INK = '#282620';
-const MUTED = '#66645e';
-const LINE = '#e1ddd4';
+const GOLD = '#795900';
+const BRAND_GOLD = '#d7a41f';
+const INK = '#2c292a';
+const MUTED = '#5a5a5a';
+const LINE = '#d9d9d9';
+const TABLE_HEADER = '#f7eea5';
+const METRIC_SURFACE = '#f3f3f3';
 const PAPER_WIDTH = 515;
 
 function reportTitle(data: CalculationReportData): string {
@@ -79,7 +82,7 @@ function table(headers: string[], widths: (number | '*' | 'auto')[], rows: Table
 	return {
 		table: {
 			headerRows: 1, widths, keepWithHeaderRows: rows.length ? 1 : 0,
-			body: [headers.map(text => ({ text, style: 'tableHeader', fillColor: '#f1eee6' })), ...rows],
+			body: [headers.map(text => ({ text, style: 'tableHeader', fillColor: TABLE_HEADER })), ...rows],
 		},
 		layout: 'lightHorizontalLines',
 		margin: [0, 4, 0, 12],
@@ -102,7 +105,7 @@ function metricRow(values: { label: string; value: string }[]): Content {
 				{ text: item.label, color: MUTED, fontSize: 9, margin: [0, 0, 0, 5] },
 				{ text: item.value, fontSize: 17, bold: true, color: GOLD },
 			],
-			fillColor: '#f6f3ec', margin: [6, 7, 6, 7],
+			fillColor: METRIC_SURFACE, margin: [6, 7, 6, 7],
 		}))] },
 		layout: 'noBorders',
 		margin: [0, 6, 0, 10],
@@ -286,25 +289,28 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 				{
 					columns: [
 						{ image: 'appLogo', width: 32 },
-						{ text: APP_TITLE, color: GOLD, bold: true, fontSize: 15, margin: [0, 7, 0, 0] },
+						{ text: APP_TITLE, color: INK, bold: true, fontSize: 15, margin: [0, 7, 0, 0] },
 						{ text: title, alignment: 'right', fontSize: 10, color: MUTED, margin: [0, 10, 0, 0] },
 					],
 					columnGap: 8,
 				},
-				{ canvas: [{ type: 'line', x1: 0, y1: 5, x2: PAPER_WIDTH, y2: 5, lineWidth: 1.2, lineColor: GOLD }], margin: [0, 7, 0, 0] },
+				{ canvas: [{ type: 'line', x1: 0, y1: 5, x2: PAPER_WIDTH, y2: 5, lineWidth: 1.2, lineColor: BRAND_GOLD }], margin: [0, 7, 0, 0] },
 			],
 		},
 		footer: (page, pages) => ({
-			margin: [40, 8, 40, 0],
+			margin: [40, 6, 40, 0],
 			stack: [
-				{ canvas: [{ type: 'line', x1: 0, y1: 0, x2: PAPER_WIDTH, y2: 0, lineWidth: 0.7, lineColor: LINE }] },
+				{ canvas: [{ type: 'line', x1: 0, y1: 0, x2: PAPER_WIDTH, y2: 0, lineWidth: 0.7, lineColor: BRAND_GOLD }] },
 				{
-					columns: [
-						{ image: 'companyLogo', width: 26 },
-						{ image: 'companyName', width: 120, margin: [0, 7, 0, 0] },
-						{ text: $localize`:@@pdfPageNumber:Page ${page}:page: of ${pages}:pages:`, alignment: 'right', color: MUTED, margin: [0, 8, 0, 0] },
-					],
-					columnGap: 5, fontSize: 9, margin: [0, 8, 0, 0],
+					table: {
+						widths: [26, 120, '*'],
+						body: [[
+							{ image: 'companyLogo', width: 26 },
+							{ image: 'companyName', width: 120, margin: [0, 7, 0, 0] },
+							{ text: $localize`:@@pdfPageNumber:Page ${page}:page: of ${pages}:pages:`, alignment: 'right', color: INK, margin: [0, 8, 4, 0] },
+						]],
+					},
+					layout: 'noBorders', fontSize: 9, margin: [0, 3, 0, 0],
 				},
 			],
 		}),
@@ -315,7 +321,7 @@ export function buildCalculationReport(data: CalculationReportData, locale: stri
 			section: { fontSize: 13, bold: true, color: GOLD, margin: [0, 12, 0, 4] },
 			tableHeader: { fontSize: 9, bold: true, color: INK, margin: [0, 4, 0, 4] },
 			caption: { color: MUTED, fontSize: 9, margin: [0, 4, 0, 6] },
-			notice: { color: '#765116', fontSize: 9, margin: [0, 3, 0, 8] },
+			notice: { color: GOLD, fontSize: 9, margin: [0, 3, 0, 8] },
 		},
 		content,
 	};

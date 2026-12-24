@@ -45,7 +45,7 @@ async fn list(token: &String, project: &Uuid, frontier: &Uuid) -> Result<()> {
 async fn list_by_name(token: &String, project: &Uuid, frontier: &Uuid) -> Result<()> {
     let response = reqwest::Client::new()
         .get(format!(
-            "{}/{}/frontiers/{}/functions?name=ALI",
+            "{}/{}/frontiers/{}/functions?name=aLi",
             URL, project, frontier
         ))
         .bearer_auth(token)

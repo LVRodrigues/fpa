@@ -508,7 +508,7 @@ pub async fn list(
     conditions = conditions.add(frontiers::Column::Project.eq(project));
     conditions = conditions.add(functions::Column::Frontier.eq(frontier));
     if let Some(name) = params.name() {
-        conditions = conditions.add(functions::Column::Name.contains(name));
+        conditions = conditions.add(functions::Column::Name.ilike(format!("%{name}%")));
     }
     if let Some(r#type) = params.r#type() {
         conditions = conditions.add(functions::Column::Type.eq(r#type));
@@ -521,9 +521,12 @@ pub async fn list(
         || (count.count_type == CountType::Enhancement && count.source_count.is_some())
     {
         let mut records = count_functions(&count, &db).await?;
+        let name_filter = params.name().map(|name| name.to_lowercase());
         records.retain(|record| {
             let (_, name, _, kind) = record.metadata();
-            params.name().is_none_or(|filter| name.contains(&filter))
+            name_filter
+                .as_deref()
+                .is_none_or(|filter| name.to_lowercase().contains(filter))
                 && params.r#type().is_none_or(|filter| kind == filter)
         });
         let mut page = Page::<Function>::new();

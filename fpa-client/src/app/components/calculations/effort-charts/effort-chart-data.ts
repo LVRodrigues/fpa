@@ -2,11 +2,11 @@ import { empiricalLabels } from '../../../services/adjustments.service';
 import { BoundaryMeasurement, EffortEstimate } from '../../../services/function-points';
 
 const activities = [
-	{ key: 'base', label: $localize`:@@effortDevelopment:Development (base)`, color: '#88650f' },
-	{ key: 'planning', label: empiricalLabels.Planning, color: '#3878a7' },
-	{ key: 'coordination', label: empiricalLabels.Coordination, color: '#158579' },
-	{ key: 'testing', label: empiricalLabels.Testing, color: '#8053ae' },
-	{ key: 'deployment', label: empiricalLabels.Deployment, color: '#c75b31' },
+	{ key: 'base', label: $localize`:@@effortDevelopment:Development (base)`, color: '#795900' },
+	{ key: 'planning', label: empiricalLabels.Planning, color: '#28618e' },
+	{ key: 'coordination', label: empiricalLabels.Coordination, color: '#14695e' },
+	{ key: 'testing', label: empiricalLabels.Testing, color: '#70439e' },
+	{ key: 'deployment', label: empiricalLabels.Deployment, color: '#a14423' },
 ] as const;
 
 export function effortBreakdown(estimates: EffortEstimate[]) {
