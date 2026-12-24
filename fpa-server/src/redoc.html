@@ -10,9 +10,25 @@
         nav { display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 24px; border-bottom: 1px solid #ddd; }
         nav a { color: #204c94; }
         .status { margin: 24px; }
+        html.dark #redoc-container img[src="/assets/logo.png"] {
+            filter: url(#fpa-logo-dark);
+        }
     </style>
 </head>
 <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+        <filter id="fpa-logo-dark" color-interpolation-filters="sRGB">
+            <!-- Select the brown areas by their lower red channel, preserving the gold. -->
+            <feColorMatrix in="SourceGraphic" result="brown" values="
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                -4 0 0 0 1.9"/>
+            <feFlood flood-color="#ece1d2"/>
+            <feComposite in2="brown" operator="in"/>
+            <feComposite in2="SourceGraphic" operator="atop"/>
+        </filter>
+    </svg>
     <nav aria-label="API documentation formats">
         <strong>FPA Server</strong>
         <a href="/doc/swagger/">Swagger UI</a>

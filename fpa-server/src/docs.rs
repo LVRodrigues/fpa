@@ -93,7 +93,7 @@ impl Modify for InfoModifier {
     fn modify(&self, openapi: &mut utoipa::openapi::OpenApi) {
         let value = json!({
             "url": "/assets/logo.png",
-            "backgroundColor": "#FFFFFF"
+            "backgroundColor": "transparent"
         });
         openapi.info.extensions = Some(Extensions::builder().add("x-logo", value).build());
 
@@ -210,6 +210,7 @@ mod tests {
     #[test]
     fn published_spec_covers_api_routes_and_count_contracts() {
         let spec = serde_json::to_value(ApiDoc::openapi()).unwrap();
+        assert_eq!(spec["info"]["x-logo"]["backgroundColor"], "transparent");
         let paths = spec["paths"].as_object().unwrap();
         let frontier = "/api/projects/{project}/frontiers/{frontier}";
         let counts = format!("{frontier}/counts");
