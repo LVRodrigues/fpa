@@ -996,19 +996,18 @@ async fn insert_function_data(
         ..Default::default()
     };
 
-    let mut rlrs = Vec::<RLR>::new();
-    match data {
+    let rlrs = match data {
         FunctionParam::ALI(data) => {
             function.r#type = Set(FunctionType::ALI);
             function.name = Set(data.name.to_owned());
             function.description = Set(data.description.to_owned());
-            rlrs = data.rlrs;
+            data.rlrs
         }
         FunctionParam::AIE(data) => {
             function.r#type = Set(FunctionType::AIE);
             function.name = Set(data.name.to_owned());
             function.description = Set(data.description.to_owned());
-            rlrs = data.rlrs;
+            data.rlrs
         }
         _ => return Err(Error::NotFunctionData),
     };

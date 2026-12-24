@@ -78,15 +78,22 @@ pub async fn require(
     let header = decode_header(&token)?;
 
     let kid = header.kid.ok_or(Error::TokenInvalid)?;
-    let unverified_issuer = token.split('.').nth(1)
+    let unverified_issuer = token
+        .split('.')
+        .nth(1)
         .and_then(|payload| {
             use base64::Engine;
-            base64::engine::general_purpose::URL_SAFE_NO_PAD.decode(payload).ok()
+            base64::engine::general_purpose::URL_SAFE_NO_PAD
+                .decode(payload)
+                .ok()
         })
         .and_then(|payload| serde_json::from_slice::<serde_json::Value>(&payload).ok())
         .and_then(|claims| claims.get("iss")?.as_str().map(str::to_owned))
         .ok_or(Error::TokenInvalid)?;
-    if !jwks::issuers(state.configuration()).iter().any(|issuer| issuer == &unverified_issuer) {
+    if !jwks::issuers(state.configuration())
+        .iter()
+        .any(|issuer| issuer == &unverified_issuer)
+    {
         return Err(Error::TokenInvalid);
     }
     let key = jwks::key(&unverified_issuer, &kid).await?;

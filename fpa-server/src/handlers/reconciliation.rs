@@ -409,7 +409,7 @@ pub async fn effective(
 mod tests {
     use super::*;
     use crate::handlers::functions::{
-        DER, FunctionAIE, FunctionALI, FunctionCE, FunctionEE, FunctionSE, RLR,
+        FunctionAIE, FunctionALI, FunctionCE, FunctionEE, FunctionSE, DER, RLR,
     };
     use crate::model::sea_orm_active_enums::FunctionType;
 
@@ -536,11 +536,9 @@ mod tests {
         delivery.push(Function::ALI(conversion));
         let baseline = application_baseline(delivery.clone(), &[]);
         assert_eq!(baseline.len(), 4);
-        assert!(
-            baseline
-                .iter()
-                .all(|f| f.metadata().2 == CountAction::Regular)
-        );
+        assert!(baseline
+            .iter()
+            .all(|f| f.metadata().2 == CountAction::Regular));
         assert_eq!(
             baseline
                 .iter()

@@ -25,11 +25,7 @@ pub async fn start() -> Result<(), Box<dyn Error + Send + Sync>> {
 
     let router = Router::new()
         .merge(SwaggerUi::new("/doc/swagger").url("/doc/openapi.json", docs::ApiDoc::openapi()))
-        //.merge(RapiDoc::new("/doc/openapi.json").path("/doc/rapidoc"))
-        .merge(
-            Redoc::with_url("/", "/doc/openapi.json")
-                .custom_html(include_str!("redoc.html")),
-        )
+        .merge(Redoc::with_url("/", "/doc/openapi.json").custom_html(include_str!("redoc.html")))
         .nest_service("/assets", get_service(ServeDir::new("./assets")))
         .merge(handlers::router(config.clone()).await?);
 
@@ -55,7 +51,9 @@ async fn shutdown_signal() {
     #[cfg(unix)]
     let terminate = async {
         match signal::unix::signal(signal::unix::SignalKind::terminate()) {
-            Ok(mut signal) => { signal.recv().await; }
+            Ok(mut signal) => {
+                signal.recv().await;
+            }
             Err(error) => {
                 ::log::error!("Failed to install termination handler: {error}");
                 std::future::pending::<()>().await;

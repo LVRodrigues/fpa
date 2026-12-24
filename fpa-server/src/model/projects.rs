@@ -3,7 +3,7 @@
 use super::sea_orm_active_enums::CountType;
 use sea_orm::entity::prelude::*;
 use serde_derive::Serialize;
-use utoipa::{schema, ToSchema};
+use utoipa::ToSchema;
 
 /// Project for analysis.
 #[derive(Clone, Debug, PartialEq, DeriveEntityModel, Eq, Serialize, ToSchema)]

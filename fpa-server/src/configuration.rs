@@ -86,10 +86,17 @@ pub fn prepare() -> Result<Configuration, Box<dyn Error + Send + Sync>> {
             testing: settings.get("empiricals.testing")?,
         },
     };
-    if configuration.port == 0 || configuration.database.connections_min > configuration.database.connections_max {
+    if configuration.port == 0
+        || configuration.database.connections_min > configuration.database.connections_max
+    {
         return Err("invalid server or database pool configuration".into());
     }
-    if configuration.jwks.is_empty() || configuration.jwks.iter().any(|j| j.issuer.is_empty() || j.url.is_empty()) {
+    if configuration.jwks.is_empty()
+        || configuration
+            .jwks
+            .iter()
+            .any(|j| j.issuer.is_empty() || j.url.is_empty())
+    {
         return Err("at least one valid JWKS issuer and URL must be configured".into());
     }
     Ok(configuration)

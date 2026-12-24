@@ -1,18 +1,21 @@
-pub mod counts;
 pub(crate) mod count_results;
-mod reconciliation;
+pub mod counts;
 pub mod empiricals;
 pub mod factors;
 pub mod frontiers;
 pub mod functions;
 pub mod projects;
+mod reconciliation;
 
 use std::{sync::Arc, time::Duration};
 
 use axum::{
     extract::State,
     http::{header, Method, StatusCode},
-    middleware, response::IntoResponse, routing::get, Router,
+    middleware,
+    response::IntoResponse,
+    routing::get,
+    Router,
 };
 use log::trace;
 use sea_orm::{ConnectOptions, Database, DatabaseConnection};
@@ -80,11 +83,26 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
                     .put(frontiers::update)
                     .delete(frontiers::remove),
             )
-            .route("/projects/{project}/frontiers/{frontier}/counts", get(counts::list).post(counts::create))
-            .route("/projects/{project}/frontiers/{frontier}/counts/{count}", get(counts::by_id).put(counts::update))
-            .route("/projects/{project}/frontiers/{frontier}/counts/{count}/finalize", axum::routing::post(counts::finalize))
-            .route("/projects/{project}/frontiers/{frontier}/counts/{count}/application", axum::routing::post(counts::application))
-            .route("/projects/{project}/frontiers/{frontier}/counts/{count}/reconcile", axum::routing::post(counts::reconcile))
+            .route(
+                "/projects/{project}/frontiers/{frontier}/counts",
+                get(counts::list).post(counts::create),
+            )
+            .route(
+                "/projects/{project}/frontiers/{frontier}/counts/{count}",
+                get(counts::by_id).put(counts::update),
+            )
+            .route(
+                "/projects/{project}/frontiers/{frontier}/counts/{count}/finalize",
+                axum::routing::post(counts::finalize),
+            )
+            .route(
+                "/projects/{project}/frontiers/{frontier}/counts/{count}/application",
+                axum::routing::post(counts::application),
+            )
+            .route(
+                "/projects/{project}/frontiers/{frontier}/counts/{count}/reconcile",
+                axum::routing::post(counts::reconcile),
+            )
             .route(
                 "/projects/{project}/frontiers/{frontier}/factors",
                 get(factors::list).put(factors::update),
