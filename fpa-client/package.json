@@ -29,7 +29,6 @@
     "mermaid": "^13.0.0",
     "moment-timezone": "^0.5.47",
     "pdfmake": "0.3.16",
-    "replace-in-file": "^8.3.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
