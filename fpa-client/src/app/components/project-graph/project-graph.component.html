@@ -2,11 +2,14 @@
 	<a mat-button [routerLink]="['/projects', projectId(), 'boundaries']">
 		<mat-icon>arrow_back</mat-icon><span i18n="@@backToBoundaries">Back to boundaries</span>
 	</a>
-	<header class="heading">
-		<div>
-			@if (project()) { <p class="context">{{ project()?.name }}</p> }
-			<h1 id="graph-title" i18n="@@projectGraphTitle">Project relationship graph</h1>
-		</div>
+	<header class="resource-heading">
+		@if (project(); as selected) {
+			<p class="resource-heading__context">
+				<mat-icon>folder</mat-icon>
+				<span>{{ selected.name }}</span>
+			</p>
+		}
+		<h1 id="graph-title" i18n="@@projectGraphTitle">Project relationship graph</h1>
 	</header>
 
 	@if (loading()) {

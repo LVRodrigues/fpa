@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { forkJoin, map, of, Subscription } from 'rxjs';
 import { BoundaryCounts, CountsService, FrontierCount, countName, countStage } from '../../services/counts.service';
@@ -23,7 +24,7 @@ export interface CalculationsDialogData {
 
 @Component({
 	selector: 'app-calculations-dialog',
-	imports: [DatePipe, DecimalPipe, MatButtonModule, MatDialogModule, MatProgressBarModule, EffortChartsComponent, MatSelectModule, MatFormFieldModule],
+	imports: [DatePipe, DecimalPipe, MatButtonModule, MatDialogModule, MatIconModule, MatProgressBarModule, EffortChartsComponent, MatSelectModule, MatFormFieldModule],
 	templateUrl: './calculations-dialog.component.html',
 	styleUrl: './calculations-dialog.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
