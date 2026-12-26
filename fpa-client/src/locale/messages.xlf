@@ -223,12 +223,20 @@
           <context context-type="linenumber">49,51</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.html</context>
+          <context context-type="linenumber">28,30</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/count-form-dialog/count-form-dialog.component.html</context>
           <context context-type="linenumber">57,59</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-form-dialog/function-form-dialog.component.html</context>
           <context context-type="linenumber">314,316</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
+          <context context-type="linenumber">34,35</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.html</context>
@@ -815,8 +823,12 @@
       <trans-unit id="personalClose" datatype="html">
         <source>Close</source>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.html</context>
+          <context context-type="linenumber">26,28</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">76,77</context>
+          <context context-type="linenumber">85,86</context>
         </context-group>
       </trans-unit>
       <trans-unit id="personalProfileDenied" datatype="html">
@@ -862,6 +874,10 @@
           <context context-type="linenumber">69</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/functions/function-delete-dialog/function-delete-dialog.component.ts</context>
           <context context-type="linenumber">49</context>
         </context-group>
@@ -870,12 +886,16 @@
           <context context-type="linenumber">373</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.ts</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">42</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="boundaryDeleteError" datatype="html">
@@ -2833,6 +2853,87 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header/header.component.html</context>
           <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="changePassword" datatype="html">
+        <source>Change password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.html</context>
+          <context context-type="linenumber">1,2</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/header/header.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordSaved" datatype="html">
+        <source>Password changed.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordCurrent" datatype="html">
+        <source>Current password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordNew" datatype="html">
+        <source>New password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordConfirm" datatype="html">
+        <source>Confirm new password</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordMismatch" datatype="html">
+        <source>The new passwords do not match.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordSame" datatype="html">
+        <source>Choose a password different from your current one.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordIncorrect" datatype="html">
+        <source>The current password is incorrect.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.ts</context>
+          <context context-type="linenumber">63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordForbidden" datatype="html">
+        <source>Password changes are unavailable for this account.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.ts</context>
+          <context context-type="linenumber">67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordInvalid" datatype="html">
+        <source>Choose another password that meets your organization’s requirements.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="passwordUnavailable" datatype="html">
+        <source>Could not confirm the password change.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/change-password/change-password.component.ts</context>
+          <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="signout" datatype="html">

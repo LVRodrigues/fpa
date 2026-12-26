@@ -51,6 +51,13 @@ export class PersonalDataService {
 		);
 	}
 
+	changePassword(currentPassword: string, newPassword: string) {
+		return this.http.put<void>(`${this.url}/password`, {
+			current_password: currentPassword,
+			new_password: newPassword,
+		});
+	}
+
 	exportData() {
 		return this.http.get(`${this.url}/export`, { responseType: 'blob' });
 	}

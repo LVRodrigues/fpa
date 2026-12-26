@@ -20,6 +20,20 @@
         </context-group>
         <note priority="1" from="description">Welcome user mesage</note>
       </trans-unit>
+      <trans-unit id="changePassword" datatype="html">
+        <source>Change password</source>
+        <target>Alterar senha</target>
+      </trans-unit>
+      <trans-unit id="passwordSaved" datatype="html"><source>Password changed.</source><target>Senha alterada.</target></trans-unit>
+      <trans-unit id="passwordCurrent" datatype="html"><source>Current password</source><target>Senha atual</target></trans-unit>
+      <trans-unit id="passwordNew" datatype="html"><source>New password</source><target>Nova senha</target></trans-unit>
+      <trans-unit id="passwordConfirm" datatype="html"><source>Confirm new password</source><target>Confirmar nova senha</target></trans-unit>
+      <trans-unit id="passwordMismatch" datatype="html"><source>The new passwords do not match.</source><target>As novas senhas não coincidem.</target></trans-unit>
+      <trans-unit id="passwordSame" datatype="html"><source>Choose a password different from your current one.</source><target>Escolha uma senha diferente da atual.</target></trans-unit>
+      <trans-unit id="passwordIncorrect" datatype="html"><source>The current password is incorrect.</source><target>A senha atual está incorreta.</target></trans-unit>
+      <trans-unit id="passwordForbidden" datatype="html"><source>Password changes are unavailable for this account.</source><target>A alteração de senha está indisponível para esta conta.</target></trans-unit>
+      <trans-unit id="passwordInvalid" datatype="html"><source>Choose another password that meets your organization’s requirements.</source><target>Escolha outra senha que atenda aos requisitos da sua organização.</target></trans-unit>
+      <trans-unit id="passwordUnavailable" datatype="html"><source>Could not confirm the password change.</source><target>Não foi possível confirmar a alteração da senha.</target></trans-unit>
       <trans-unit id="signout" datatype="html">
         <source>Sign out</source>
         <target>Sair</target>

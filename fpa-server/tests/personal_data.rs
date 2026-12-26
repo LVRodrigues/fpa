@@ -11,6 +11,43 @@ use uuid::Uuid;
 
 const ME: &str = "http://localhost:5000/api/me";
 
+#[tokio::test]
+async fn password_change_requires_the_current_password_and_uses_only_the_authenticated_account(
+) -> Result<()> {
+    let client = Client::new();
+    let token = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_02).await?;
+    let url = format!("{ME}/password");
+    let new_password = format!("Test-{}!", Uuid::new_v4());
+    let change = |current: &str, new: &str| {
+        client.put(&url).bearer_auth(&token).json(&json!({
+            "current_password": current,
+            "new_password": new,
+        }))
+    };
+    let invalid = client
+        .put(&url)
+        .bearer_auth(&token)
+        .json(&json!({
+            "user": Uuid::new_v4(),
+            "current_password": PASSWORD,
+            "new_password": new_password,
+        }))
+        .send()
+        .await?;
+    assert_eq!(invalid.status(), StatusCode::UNPROCESSABLE_ENTITY);
+    let incorrect = change("incorrect", &new_password).send().await?;
+    assert_eq!(incorrect.status(), StatusCode::BAD_REQUEST);
+    assert!(!incorrect.text().await?.contains(&new_password));
+    let updated = change(PASSWORD, &new_password).send().await?;
+    assert_eq!(updated.status(), StatusCode::NO_CONTENT);
+    let login = tokens::request_token(USERNAME, &new_password, Tenant::TENANT_02).await;
+    let restored = change(&new_password, PASSWORD).send().await?;
+    assert_eq!(restored.status(), StatusCode::NO_CONTENT);
+    login?;
+    tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_02).await?;
+    Ok(())
+}
+
 async fn profile(client: &Client, token: &str) -> Result<Value> {
     let response = client
         .get(ME)

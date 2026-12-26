@@ -5,13 +5,13 @@ use reqwest::{Client, Method, RequestBuilder, Response};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use crate::{ctx::Context, error::Error, state::AppState};
+use crate::{ctx::Context, error::Error, handlers::personal_data::PasswordChange, state::AppState};
 
 /// Use the internal URL for the validated issuer, including when the browser
 /// authenticated through its public alias. Never take the destination from a request body.
 pub struct AccountService<'a> {
     client: &'a Client,
-    url: String,
+    realm: String,
     host: String,
     authorization: header::HeaderValue,
     user: Uuid,
@@ -70,16 +70,16 @@ impl<'a> AccountService<'a> {
         authorization.set_sensitive(true);
         Ok(Self {
             client: &state.account_client,
-            url: format!("{realm}/account"),
+            realm: realm.to_owned(),
             host,
             authorization,
             user: *ctx.id(),
         })
     }
 
-    fn request(&self, method: Method) -> RequestBuilder {
+    fn request(&self, method: Method, path: &str) -> RequestBuilder {
         self.client
-            .request(method, &self.url)
+            .request(method, format!("{}/{}", self.realm, path))
             .header(header::HOST, &self.host)
             .header(header::AUTHORIZATION, self.authorization.clone())
             .header(header::ACCEPT, "application/json")
@@ -87,7 +87,7 @@ impl<'a> AccountService<'a> {
 
     pub async fn read(&self) -> Result<Account, Error> {
         let response = self
-            .request(Method::GET)
+            .request(Method::GET, "account")
             .send()
             .await
             .map_err(|_| Error::AccountUnavailable)?;
@@ -118,13 +118,30 @@ impl<'a> AccountService<'a> {
             attributes: &current.attributes,
         };
         let response = self
-            .request(Method::POST)
+            .request(Method::POST, "account")
             .json(&input)
             .send()
             .await
             .map_err(|_| Error::AccountUnavailable)?;
         checked(response)?;
         self.read().await
+    }
+
+    pub async fn change_password(&self, input: &PasswordChange) -> Result<(), Error> {
+        let response = self
+            .request(Method::POST, "fpa/password")
+            .json(input)
+            .send()
+            .await
+            .map_err(|_| Error::PasswordUnavailable)?;
+        match response.status() {
+            StatusCode::NO_CONTENT => Ok(()),
+            StatusCode::BAD_REQUEST => Err(Error::CurrentPasswordInvalid),
+            StatusCode::UNAUTHORIZED => Err(Error::Unauthorized),
+            StatusCode::FORBIDDEN => Err(Error::PasswordForbidden),
+            StatusCode::UNPROCESSABLE_ENTITY => Err(Error::PasswordInvalid),
+            _ => Err(Error::PasswordUnavailable),
+        }
     }
 }
 

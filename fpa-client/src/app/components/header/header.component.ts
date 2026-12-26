@@ -31,6 +31,11 @@ export class HeaderComponent {
 		this.auth.login();
 	}
 
+	async changePassword(): Promise<void> {
+		const { ChangePasswordComponent } = await import('../change-password/change-password.component');
+		this.dialog.open(ChangePasswordComponent, { width: '440px', maxWidth: 'calc(100vw - 24px)' });
+	}
+
 	signout(): void {
 		this.auth.logout();
 	}

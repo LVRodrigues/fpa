@@ -11,6 +11,10 @@
                 <mat-icon>person</mat-icon>
                 <span i18n="@@myPersonalData">My data</span>
             </button>
+            <button mat-button type="button" (click)="changePassword()">
+                <mat-icon>lock</mat-icon>
+                <span i18n="@@changePassword">Change password</span>
+            </button>
             <mat-divider [vertical]="true"></mat-divider>
             <button mat-flat-button (click)="signout()">
                 <mat-icon>logout</mat-icon>

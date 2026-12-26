@@ -25,6 +25,10 @@ pub enum Error {
     DatabaseTransaction,
     RegisterUser,
     PersonalDataInvalid,
+    CurrentPasswordInvalid,
+    PasswordInvalid,
+    PasswordForbidden,
+    PasswordUnavailable,
     AccountUnavailable,
     AccountForbidden,
     ProjectCreate,
@@ -140,6 +144,42 @@ impl IntoResponse for Error {
                     time: OffsetDateTime::now_utc(),
                     error: "SERVICE_ERROR",
                     message: "Service temporarily unavailable.",
+                },
+            ),
+            Error::CurrentPasswordInvalid => (
+                StatusCode::BAD_REQUEST,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "CURRENT_PASSWORD_INVALID",
+                    message: "The current password is incorrect.",
+                },
+            ),
+            Error::PasswordInvalid => (
+                StatusCode::UNPROCESSABLE_ENTITY,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PASSWORD_INVALID",
+                    message: "Check the password fields and choose a different new password.",
+                },
+            ),
+            Error::PasswordForbidden => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PASSWORD_FORBIDDEN",
+                    message: "Password changes are unavailable for this account.",
+                },
+            ),
+            Error::PasswordUnavailable => (
+                StatusCode::SERVICE_UNAVAILABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PASSWORD_UNAVAILABLE",
+                    message: "Could not confirm the password change.",
                 },
             ),
             Error::AccountUnavailable => (

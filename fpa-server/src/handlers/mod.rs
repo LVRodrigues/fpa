@@ -69,6 +69,10 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
         Router::new()
             .to_owned()
             .route("/me", get(personal_data::get).put(personal_data::update))
+            .route(
+                "/me/password",
+                axum::routing::put(personal_data::change_password),
+            )
             .route("/me/export", get(personal_data::export))
             .route(
                 "/me/deletion-request",

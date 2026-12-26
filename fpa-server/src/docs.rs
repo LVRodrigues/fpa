@@ -25,6 +25,7 @@ use utoipa::{
         crate::handlers::health,
         crate::handlers::personal_data::get,
         crate::handlers::personal_data::update,
+        crate::handlers::personal_data::change_password,
         crate::handlers::personal_data::export,
         crate::handlers::personal_data::request_deletion,
         crate::handlers::projects::list,
@@ -65,6 +66,7 @@ use utoipa::{
             crate::handlers::personal_data::ContactDetails,
             crate::handlers::personal_data::ProjectReference,
             crate::handlers::personal_data::Correction,
+            crate::handlers::personal_data::PasswordChange,
             crate::model::projects::Model,
             crate::model::empiricals::Model,
             crate::model::factors::Model,
@@ -228,6 +230,7 @@ mod tests {
         let expected = [
             ("/api/health".to_string(), vec!["get"]),
             ("/api/me".to_string(), vec!["get", "put"]),
+            ("/api/me/password".to_string(), vec!["put"]),
             ("/api/me/export".to_string(), vec!["get"]),
             ("/api/me/deletion-request".to_string(), vec!["post"]),
             ("/api/projects".to_string(), vec!["get", "post"]),
@@ -271,7 +274,7 @@ mod tests {
                 assert!(op["responses"]["500"].is_object());
             }
         }
-        assert_eq!(ids.len(), 31);
+        assert_eq!(ids.len(), 32);
         for (path, methods) in [
             (format!("{frontier}/factors"), vec!["get", "put"]),
             (format!("{frontier}/empiricals"), vec!["get", "put"]),

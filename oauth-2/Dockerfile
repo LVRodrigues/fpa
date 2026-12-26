@@ -1,4 +1,13 @@
-FROM quay.io/keycloak/keycloak:26.7.4
+FROM quay.io/keycloak/keycloak:26.7.4 AS keycloak
+
+FROM maven:3.9-eclipse-temurin-25 AS provider
+COPY --from=keycloak /opt/keycloak/lib/lib/main /libs
+COPY provider/ /src/
+RUN javac --release 21 -cp '/libs/*' -d /classes /src/*.java \
+    && jar --create --file /fpa-provider.jar -C /classes . -C /src META-INF
+
+FROM keycloak
+COPY --from=provider /fpa-provider.jar /opt/keycloak/providers/
 
 ENV KEYCLOAK_ADMIN=admin
 ENV KEYCLOAK_ADMIN_PASSWORD=admin

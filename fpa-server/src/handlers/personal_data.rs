@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use axum::{
-    extract::State,
+    extract::{rejection::JsonRejection, State},
     http::{header, HeaderMap, StatusCode},
     response::IntoResponse,
     Json,
@@ -244,6 +244,52 @@ pub async fn update(
     Ok((
         [(header::CACHE_CONTROL, "no-store")],
         Json(ContactDetails::from(account)),
+    ))
+}
+
+#[derive(Deserialize, Serialize, ToSchema)]
+#[serde(deny_unknown_fields)]
+pub struct PasswordChange {
+    #[schema(format = Password, min_length = 1, write_only)]
+    current_password: String,
+    #[schema(format = Password, min_length = 1, write_only)]
+    new_password: String,
+}
+
+/// Change the password of the authenticated account.
+#[utoipa::path(
+    tag = "Personal data", put, path = "/api/me/password", operation_id = "changePassword",
+    request_body = PasswordChange,
+    responses(
+        (status = NO_CONTENT, description = "Password changed."),
+        (status = BAD_REQUEST, description = "Incorrect current password.", body = ErrorResponse),
+        (status = UNAUTHORIZED, description = "Authentication required.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Password change unavailable for this account.", body = ErrorResponse),
+        (status = UNPROCESSABLE_ENTITY, description = "Invalid input or rejected new password.", body = ErrorResponse),
+        (status = SERVICE_UNAVAILABLE, description = "Password service unavailable.", body = ErrorResponse)
+    ),
+    security(("fpa-security" = []))
+)]
+pub async fn change_password(
+    ctx: Context,
+    State(state): State<Arc<AppState>>,
+    headers: HeaderMap,
+    input: Result<Json<PasswordChange>, JsonRejection>,
+) -> Result<impl IntoResponse, Error> {
+    // Never echo a deserialization error containing a submitted value.
+    let Json(input) = input.map_err(|_| Error::PasswordInvalid)?;
+    if input.current_password.is_empty()
+        || input.new_password.trim().is_empty()
+        || input.current_password == input.new_password
+    {
+        return Err(Error::PasswordInvalid);
+    }
+    AccountService::new(&state, &ctx, &headers)?
+        .change_password(&input)
+        .await?;
+    Ok((
+        StatusCode::NO_CONTENT,
+        [(header::CACHE_CONTROL, "no-store")],
     ))
 }
 
