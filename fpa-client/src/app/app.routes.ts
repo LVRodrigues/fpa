@@ -4,6 +4,7 @@ import { Step } from './services/breadcrumb.service';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
+    { path: 'privacy', loadComponent: () => import('./components/privacy/privacy.component').then(m => m.PrivacyComponent) },
     { path: 'home', loadComponent: () => import('./components/home/home.component').then(m => m.HomeComponent), data: { step: Step.NONE, title: 'Start' } },
     { path: 'projects', loadComponent: () => import('./components/projects/projects.component').then(m => m.ProjectsComponent), data: { step: Step.PROJECT, title: 'Project' }, canActivate: [isAuthenticated] },
     { path: 'projects/:projectId/boundaries', loadComponent: () => import('./components/boundaries/boundaries.component').then(m => m.BoundariesComponent), data: { step: Step.BOUNDARY, title: 'Boundary' }, canActivate: [isAuthenticated] },

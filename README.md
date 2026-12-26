@@ -40,6 +40,13 @@ A finalized application count is required for every new enhancement. The user se
 
 For example, an application of 22 FP undergoing a 3 FP change without a size variation and 9 FP of removal has a 12 FP enhancement and a resulting application size of 13 FP.
 
+## Privacy
+
+The public notice is available from the footer at `/en/privacy` and `/pt/privacy`.
+Before publication, review the [processing record and retention rules](docs/lgpd/tratamento.md)
+for the deployment and confirm the contact address. Follow the [incident response procedure](docs/lgpd/incidentes.md)
+for suspected exposure of personal data.
+
 # Useful Links
 
 * [![Static Badge](https://img.shields.io/badge/User_Manual-blue)](https://github.com/LVRodrigues/apf-calc/wiki/User-Manual)

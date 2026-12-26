@@ -19,6 +19,12 @@ footer {
 	gap: 10px;
 }
 
+a {
+	color: inherit;
+	padding-block: 12px;
+	text-underline-offset: 3px;
+}
+
 #codesolver-logo {
 	height: calc(var(--logo-size) * 0.8);
 }

@@ -1,0 +1,38 @@
+article {
+	max-width: 72ch;
+	margin: 0 auto;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+a {
+	color: var(--mat-sys-primary);
+	text-underline-offset: 3px;
+}
+
+h1 {
+	margin-block: 20px 12px;
+}
+
+h2 {
+	margin-block: 28px 8px;
+	font-size: 1.25rem;
+}
+
+p {
+	margin-block: 0 12px;
+}
+
+section {
+	padding: 16px 20px;
+	border-radius: 8px;
+	background: var(--mat-sys-surface-container);
+
+	h2 {
+		margin-top: 0;
+	}
+
+	p:last-of-type {
+		margin-bottom: 4px;
+	}
+}

@@ -1777,6 +1777,122 @@
           <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="privacyTitle" datatype="html">
+        <source>Privacy notice</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/footer/footer.component.html</context>
+          <context context-type="linenumber">7,10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyIntro" datatype="html">
+        <source>FPA uses personal data to manage access to your organization’s projects and keep a history of function point measurements.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">4,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyRightsTitle" datatype="html">
+        <source>Your data and your rights</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyAccount" datatype="html">
+        <source>After signing in, open My data in the header to view your account, correct your name and email, download your data in JSON format or request deletion. The download includes your profile, the projects you are responsible for and any pending deletion request.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyRequest" datatype="html">
+        <source>Keep your request ID to follow up. Your account and projects remain available while the request is reviewed. Your organization may need to assign another person to your projects to preserve the measurement history.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyContact" datatype="html">
+        <source>You can also ask about sharing, object to processing or request anonymization of unnecessary data. Contact your organization or email FPA, even if you cannot sign in.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyUseTitle" datatype="html">
+        <source>How we use your data</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyAccess" datatype="html">
+        <source>We use your name, email, account ID, organization, registration date and access permissions to identify you, verify your email and manage access. Your browser stores session information to keep you signed in.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">15,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyProjects" datatype="html">
+        <source>FPA links the person responsible for a project to its records. Members of the same organization can view project information. Only the person responsible or an organization administrator can edit or delete the project. Avoid entering personal details in descriptions unless they are needed for the measurement.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyLogs" datatype="html">
+        <source>For security and troubleshooting, access logs may include your IP address, user ID, time, request path and response status.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacySharingTitle" datatype="html">
+        <source>Who handles your data</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacySharing" datatype="html">
+        <source>Your organization decides how to use project data. Services that provide authentication, hosting and email process the information needed for those tasks. People who receive reports or exports can keep their own copies.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyBasis" datatype="html">
+        <source>The legal basis depends on the purpose and your relationship with the organization. It may include performing a contract with you, a legitimate interest in protecting the service or a legal obligation to respond to your requests.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyRetentionTitle" datatype="html">
+        <source>How long we keep your data</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyRetention" datatype="html">
+        <source>Account data is needed while you have access. Your organization sets the retention period for projects and their measurement history. Deletion requests remain on file during review. Records may be kept longer to comply with legal obligations or defend rights.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyCopies" datatype="html">
+        <source>Log and backup retention depends on the service configuration. If a backup is restored, previously completed deletion requests must be applied again.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">25,27</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="companyLogoAlt" datatype="html">
         <source>Code Solver logo</source>
         <context-group purpose="location">
