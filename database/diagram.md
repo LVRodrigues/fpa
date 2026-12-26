@@ -52,8 +52,6 @@ erDiagram
     users {
         id          user        PK
         id          tenant      FK
-        brief       name
-        brief       email
         datetime    time
     }
 

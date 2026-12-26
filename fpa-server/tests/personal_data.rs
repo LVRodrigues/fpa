@@ -36,9 +36,9 @@ async fn manage_only_the_authenticated_users_data() -> Result<()> {
     assert_ne!(initial["tenant"], foreign["tenant"]);
 
     for invalid in [
-        json!({"name": "Example", "email": "invalid"}),
-        json!({"name": "Example", "email": "user@example.org", "user": other["user"]}),
-        json!({"name": "Example", "email": "user@example.org", "tenant": foreign["tenant"]}),
+        json!({"first_name": "Example", "last_name": "User", "email": "invalid"}),
+        json!({"first_name": "Example", "last_name": "User", "email": "user@example.org", "user": other["user"]}),
+        json!({"first_name": "Example", "last_name": "User", "email": "user@example.org", "tenant": foreign["tenant"]}),
     ] {
         let response = client
             .put(ME)
@@ -48,7 +48,11 @@ async fn manage_only_the_authenticated_users_data() -> Result<()> {
             .await?;
         assert_eq!(response.status(), StatusCode::UNPROCESSABLE_ENTITY);
     }
-    let corrected = json!({"name": "Correção de teste", "email": "test@example.org"});
+    let corrected = json!({
+        "first_name": "Correção de teste",
+        "last_name": "Silva",
+        "email": initial["email"]
+    });
     client
         .put(ME)
         .bearer_auth(&token)
@@ -58,9 +62,26 @@ async fn manage_only_the_authenticated_users_data() -> Result<()> {
         .error_for_status()?;
     let refreshed = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_01).await?;
     let updated = profile(&client, &refreshed).await?;
-    assert_eq!(updated["name"], corrected["name"]);
+    assert_eq!(updated["first_name"], corrected["first_name"]);
+    assert_eq!(updated["last_name"], corrected["last_name"]);
+    assert_eq!(updated["name"], "Correção de teste Silva");
     assert_eq!(updated["email"], corrected["email"]);
     assert_eq!(updated["registered_at"], initial["registered_at"]);
+
+    // Restore the test account in Keycloak and verify that even the original
+    // token reads the current profile rather than the claims at sign-in.
+    client
+        .put(ME)
+        .bearer_auth(&token)
+        .json(&json!({
+            "first_name": initial["first_name"],
+            "last_name": initial["last_name"],
+            "email": initial["email"]
+        }))
+        .send()
+        .await?
+        .error_for_status()?;
+    assert_eq!(profile(&client, &refreshed).await?, initial);
 
     let project = client
         .post(URL)

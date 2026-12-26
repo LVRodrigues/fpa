@@ -11,7 +11,7 @@ GRANT "fpa-access" TO "fpa-user";
 --==============================================================================
 
 GRANT SELECT                            ON tenants                  TO "fpa-access";
-GRANT SELECT, INSERT, UPDATE            ON users                    TO "fpa-access";
+GRANT SELECT, INSERT                    ON users                    TO "fpa-access";
 GRANT SELECT, INSERT                    ON deletion_requests        TO "fpa-access";
 GRANT SELECT, INSERT                    ON versions                 TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON projects                 TO "fpa-access";

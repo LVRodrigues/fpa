@@ -49,6 +49,21 @@ SET app.current_tenant = '00000000-0000-0000-0000-000000000000';
 
 > Even during development, it is recommended to use the user **fpa-user**.
 
+## User identity
+
+Keycloak manages names and email addresses. The `users` table stores the
+Keycloak subject, tenant and registration time. For an existing installation,
+check that any corrections made to the previous FPA profile are reflected
+in Keycloak before removing the old columns. Coordinate the schema change
+with the API deployment so the old version no longer writes to those fields.
+
+```sql
+BEGIN;
+REVOKE UPDATE ON users FROM "fpa-access";
+ALTER TABLE users DROP COLUMN name, DROP COLUMN email;
+COMMIT;
+```
+
 ## Personal data deletion requests
 
 The database image creates the queue in [006-tables.sql](setup/006-tables.sql)

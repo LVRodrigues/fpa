@@ -73,16 +73,12 @@ COMMENT ON INDEX uq_tenants_tenant_name IS 'Exclusive name of Project in a Tenan
 CREATE TABLE users (
     "user"      id,
     tenant      id,
-    name        brief,
-    email       brief,
     time        datetime    NOT NULL
 );
 
 COMMENT ON TABLE users          IS 'User of the system.';
 COMMENT ON COLUMN users."user"  IS 'Unique User identifier.';
 COMMENT ON COLUMN users.tenant  IS 'Tenant owner of the User.';
-COMMENT ON COLUMN users.name    IS 'Name of the User.';
-COMMENT ON COLUMN users.email   IS 'E-Mail of the User.';
 COMMENT ON COLUMN users.time    IS 'User registration time.';
 
 ALTER TABLE users ADD

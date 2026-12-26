@@ -25,6 +25,8 @@ pub enum Error {
     DatabaseTransaction,
     RegisterUser,
     PersonalDataInvalid,
+    AccountUnavailable,
+    AccountForbidden,
     ProjectCreate,
     ProjectNameDuplicated,
     ProjectFactorCreate,
@@ -140,13 +142,31 @@ impl IntoResponse for Error {
                     message: "Service temporarily unavailable.",
                 },
             ),
+            Error::AccountUnavailable => (
+                StatusCode::SERVICE_UNAVAILABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "ACCOUNT_UNAVAILABLE",
+                    message: "Your profile is temporarily unavailable. Please try again later.",
+                },
+            ),
+            Error::AccountForbidden => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "ACCOUNT_FORBIDDEN",
+                    message: "Your account does not have permission to access this profile.",
+                },
+            ),
             Error::PersonalDataInvalid => (
                 StatusCode::UNPROCESSABLE_ENTITY,
                 ErrorResponse {
                     id: Uuid::now_v7(),
                     time: OffsetDateTime::now_utc(),
                     error: "PERSONAL_DATA_INVALID",
-                    message: "Provide a valid name and email address of up to 255 characters each.",
+                    message: "Check your first name, last name and email address.",
                 },
             ),
             Error::ProductivityInvalid => (

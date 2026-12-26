@@ -11,18 +11,16 @@ use crate::error::Error;
 pub struct Context {
     id: Uuid,
     tenant: Uuid,
-    name: String,
-    email: String,
+    issuer: String,
     administrator: bool,
 }
 
 impl Context {
-    pub fn new(id: Uuid, tenant: Uuid, name: String, email: String, administrator: bool) -> Self {
+    pub fn new(id: Uuid, tenant: Uuid, issuer: String, administrator: bool) -> Self {
         Self {
             id,
             tenant,
-            name,
-            email,
+            issuer,
             administrator,
         }
     }
@@ -39,12 +37,8 @@ impl Context {
         self.administrator
     }
 
-    pub fn name(&self) -> &str {
-        &self.name.as_str()
-    }
-
-    pub fn email(&self) -> &str {
-        &self.email.as_str()
+    pub fn issuer(&self) -> &str {
+        &self.issuer
     }
 }
 

@@ -11,14 +11,24 @@ use crate::{configuration::Configuration, error::Error};
 pub struct AppState {
     configuration: Configuration,
     connection: DatabaseConnection,
+    pub account_client: reqwest::Client,
 }
 
 impl AppState {
-    pub fn new(configuration: Configuration, connection: DatabaseConnection) -> Self {
-        Self {
+    pub fn new(
+        configuration: Configuration,
+        connection: DatabaseConnection,
+    ) -> Result<Self, Error> {
+        let account_client = reqwest::Client::builder()
+            .timeout(std::time::Duration::from_secs(10))
+            .redirect(reqwest::redirect::Policy::none())
+            .build()
+            .map_err(|_| Error::AccountUnavailable)?;
+        Ok(Self {
             configuration,
             connection,
-        }
+            account_client,
+        })
     }
 
     pub async fn connection(&self, tenant: &Uuid) -> Result<DatabaseTransaction, Error> {

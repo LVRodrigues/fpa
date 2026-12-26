@@ -8,7 +8,8 @@ import { PersonalDataComponent } from './personal-data.component';
 const url = `${environment.apiBaseUrl}/me`;
 const profile = {
 	user: 'user-id', tenant: 'tenant-id', organization: 'Example', registered_at: '2026-02-20T12:00:00Z',
-	name: 'Example User', email: 'user@example.org', projects: [{ project: 'one', name: 'Inventory' }],
+	name: 'Example User', first_name: 'Example', last_name: 'User', email: 'user@example.org', email_verified: true,
+	projects: [{ project: 'one', name: 'Inventory' }],
 	deletion_request: null,
 };
 
@@ -32,16 +33,19 @@ describe('PersonalDataComponent', () => {
 	it('shows the profile and sends only valid contact fields for correction', () => {
 		const component = fixture.componentInstance;
 		expect(fixture.nativeElement.textContent).toContain('Inventory');
-		expect(component.form.controls.name.value).toBe(profile.name);
+		expect(component.form.controls.first_name.value).toBe(profile.first_name);
+		expect(component.form.controls.last_name.value).toBe(profile.last_name);
 		component.form.controls.email.setValue('invalid');
 		component.form.markAsDirty();
 		component.save();
 		http.expectNone(url);
-		component.form.setValue({ name: '  New Name  ', email: 'new@example.org' });
+		component.form.setValue({ first_name: '  New Name  ', last_name: ' Silva ', email: 'new@example.org' });
 		component.save();
 		const request = http.expectOne({ method: 'PUT', url });
-		expect(request.request.body).toEqual({ name: 'New Name', email: 'new@example.org' });
-		request.flush(request.request.body);
+		expect(request.request.body).toEqual({ first_name: 'New Name', last_name: 'Silva', email: 'new@example.org' });
+		request.flush({ ...request.request.body, name: 'New Name Silva', email_verified: false });
+		expect(component.profile()?.name).toBe('New Name Silva');
+		expect(component.profile()?.email_verified).toBeFalse();
 		expect(component.form.pristine).toBeTrue();
 		expect(component.saved()).toBeTrue();
 	});

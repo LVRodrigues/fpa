@@ -62,7 +62,7 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
         .allow_headers([header::AUTHORIZATION, header::CONTENT_TYPE])
         .expose_headers([header::LOCATION]);
     trace!("Preparing application state...");
-    let state = Arc::new(AppState::new(config, connection));
+    let state = Arc::new(AppState::new(config, connection)?);
     trace!("Creating router...");
     Ok(Router::new().nest(
         "/api",

@@ -347,7 +347,7 @@ mod tests {
         let other_user = Uuid::now_v7();
         let other_tenant = Uuid::now_v7();
         let allowed = |user, tenant, admin| {
-            let ctx = Context::new(user, tenant, String::new(), String::new(), admin);
+            let ctx = Context::new(user, tenant, String::new(), admin);
             can_manage(&ctx, &project)
         };
         assert!(allowed(project.user, project.tenant, false));

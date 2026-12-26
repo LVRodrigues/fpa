@@ -60,9 +60,9 @@ use utoipa::{
             crate::model::sea_orm_active_enums::FactorType,
             crate::model::sea_orm_active_enums::InfluenceType,
             crate::model::sea_orm_active_enums::FunctionType,
-            crate::model::users::Model,
             crate::model::deletion_requests::Model,
             crate::handlers::personal_data::PersonalData,
+            crate::handlers::personal_data::ContactDetails,
             crate::handlers::personal_data::ProjectReference,
             crate::handlers::personal_data::Correction,
             crate::model::projects::Model,
@@ -120,7 +120,7 @@ Actual API requests continue to require a valid access token.
 
 # Authentication
 
-Obtain an OAuth 2.0 access token from a configured Keycloak realm and send it
+Obtain an OAuth 2.0 access token from a configured authentication realm and send it
 in the `Authorization: Bearer <access_token>` header. The API validates the token's
 issuer, audience and tenant. Swagger UI exposes the default realm's OAuth 2.0 flow.
 

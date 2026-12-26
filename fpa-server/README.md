@@ -60,6 +60,12 @@ refreshes are serialized. Failed or invalid responses preserve the last valid
 keys; successful refreshes replace the key set, including removal of old keys.
 Only configured issuers and URLs are used.
 
+For `/api/me` and `/api/me/export`, the API reads the current Keycloak account
+with the user's access token. The internal account URL is derived from the
+matching realm's JWKS URL by replacing `/protocol/openid-connect/certs` with
+`/account`. The token needs the account client's `view-profile` or
+`manage-account` role for reads and `manage-account` for updates.
+
 Pagination accepts page sizes from 1 to 50. Page indices are limited to
 184467440737095517 so that the offset fits PostgreSQL's signed 64-bit range for
 any supported page size. Invalid pagination parameters return HTTP 400.

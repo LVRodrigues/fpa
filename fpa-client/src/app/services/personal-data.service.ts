@@ -1,10 +1,17 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { tap } from 'rxjs';
 import { environment } from '../../environments/environment';
 
-export interface ContactDetails {
-	name: string;
+export interface ContactInput {
+	first_name: string;
+	last_name: string;
 	email: string;
+}
+
+export interface ContactDetails extends ContactInput {
+	name: string;
+	email_verified: boolean;
 }
 
 export interface DeletionRequest {
@@ -25,13 +32,23 @@ export interface PersonalData extends ContactDetails {
 export class PersonalDataService {
 	private readonly http = inject(HttpClient);
 	private readonly url = `${environment.apiBaseUrl}/me`;
+	private readonly displayName = signal<{ user: string; name: string } | null>(null);
 
-	read() {
-		return this.http.get<PersonalData>(this.url);
+	nameFor(user: string): string | undefined {
+		const profile = this.displayName();
+		return profile?.user === user ? profile.name : undefined;
 	}
 
-	correct(details: ContactDetails) {
-		return this.http.put<ContactDetails>(this.url, details);
+	read() {
+		return this.http.get<PersonalData>(this.url).pipe(
+			tap(({ user, name }) => this.displayName.set({ user, name })),
+		);
+	}
+
+	correct(details: ContactInput) {
+		return this.http.put<ContactDetails>(this.url, details).pipe(
+			tap(({ name }) => this.displayName.update(profile => profile && { ...profile, name })),
+		);
 	}
 
 	exportData() {

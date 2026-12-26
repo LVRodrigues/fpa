@@ -32,8 +32,6 @@ const AUDIENCE: &str = "account";
 struct Claims {
     sub: Uuid,
     tenant: Uuid,
-    name: String,
-    email: String,
     iss: String,
     #[serde(default)]
     realm_access: RealmAccess,
@@ -50,8 +48,7 @@ impl Claims {
         Context::new(
             self.sub,
             self.tenant,
-            self.name.to_owned(),
-            self.email.to_owned(),
+            self.iss.clone(),
             self.realm_access
                 .roles
                 .iter()
@@ -132,8 +129,6 @@ mod tests {
         let mut claims = json!({
             "sub": Uuid::now_v7(),
             "tenant": Uuid::now_v7(),
-            "name": "Example",
-            "email": "user@example.org",
             "iss": "https://example.org",
             "resource_access": {"account": {"roles": ["administrator"]}}
         });
@@ -172,10 +167,8 @@ pub async fn user_register(
     if user.is_none() {
         let u = users::ActiveModel {
             user: Set(ctx.id().clone()),
-            name: Set(ctx.name().to_string()),
             tenant: Set(ctx.tenant().clone()),
             time: Set(OffsetDateTime::now_utc()),
-            email: Set(ctx.email().to_string()),
         };
         let result = Users::insert(u)
             .on_conflict_do_nothing()

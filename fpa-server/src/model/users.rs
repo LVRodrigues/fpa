@@ -16,10 +16,6 @@ pub struct Model {
     /// Tenant owner of the User.
     #[serde(skip)]
     pub tenant: Uuid,
-    /// User name.
-    pub name: String,
-    /// User e-mail.
-    pub email: String,
     /// User creation date and time.
     #[schema(value_type = String, format = DateTime)]
     #[serde(with = "time::serde::rfc3339")]

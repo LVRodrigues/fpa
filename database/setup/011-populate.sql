@@ -20,5 +20,5 @@ INSERT INTO tenants (tenant, name, time, status, tier) VALUES
 -- Users
 --===============================================================================
 
-INSERT INTO users ("user", tenant, name, email, time) VALUES
-    (uuid_nil(), uuid_nil(), 'Administrator', 'lvrodriguesline@gmail.com', CURRENT_TIMESTAMP);
+INSERT INTO users ("user", tenant, time) VALUES
+    (uuid_nil(), uuid_nil(), CURRENT_TIMESTAMP);

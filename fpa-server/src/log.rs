@@ -45,13 +45,7 @@ mod tests {
     #[test]
     fn request_log_keeps_only_user_id_and_path_without_query() {
         let user = Uuid::now_v7();
-        let context = Context::new(
-            user,
-            Uuid::now_v7(),
-            "Example User".into(),
-            "user@example.org".into(),
-            false,
-        );
+        let context = Context::new(user, Uuid::now_v7(), "https://example.org".into(), false);
         let uri = "/projects?name=Example%20User&email=user%40example.org&page=2"
             .parse()
             .unwrap();
