@@ -17,7 +17,7 @@ use axum::{
 };
 use jsonwebtoken::{decode, decode_header, DecodingKey, Validation};
 use log::{debug, info};
-use sea_orm::{ActiveModelTrait, EntityTrait, Set};
+use sea_orm::{ColumnTrait, EntityTrait, QueryFilter, Set, TryInsertResult};
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -161,7 +161,11 @@ pub async fn user_register(
     let ctx = context.ok_or(Error::ContextInvalid)?;
 
     let db = state.connection(ctx.tenant()).await?;
-    let user = match Users::find_by_id(*ctx.id()).one(&db).await {
+    let user = match Users::find_by_id(*ctx.id())
+        .filter(users::Column::Tenant.eq(*ctx.tenant()))
+        .one(&db)
+        .await
+    {
         Ok(u) => u,
         Err(_) => return Err(Error::DatabaseConnection),
     };
@@ -173,12 +177,18 @@ pub async fn user_register(
             time: Set(OffsetDateTime::now_utc()),
             email: Set(ctx.email().to_string()),
         };
-        u.insert(&db).await.map_err(|_| Error::RegisterUser)?;
+        let result = Users::insert(u)
+            .on_conflict_do_nothing()
+            .exec_without_returning(&db)
+            .await
+            .map_err(|_| Error::RegisterUser)?;
         match db.commit().await {
             Ok(it) => it,
             Err(_) => return Err(Error::DatabaseTransaction),
         };
-        info!("New user registered: {}", ctx.id());
+        if matches!(result, TryInsertResult::Inserted(_)) {
+            info!("New user registered: {}", ctx.id());
+        }
     }
 
     Ok(next.run(request).await)

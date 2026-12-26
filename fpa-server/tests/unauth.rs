@@ -25,6 +25,9 @@ async fn protected_routes_require_authentication() -> Result<()> {
     let count = format!("{frontier}/counts/{id}");
     let routes = [
         ("health".to_owned(), vec![Method::GET]),
+        ("me".to_owned(), vec![Method::GET, Method::PUT]),
+        ("me/export".to_owned(), vec![Method::GET]),
+        ("me/deletion-request".to_owned(), vec![Method::POST]),
         ("projects".to_owned(), vec![Method::GET, Method::POST]),
         (
             project.clone(),

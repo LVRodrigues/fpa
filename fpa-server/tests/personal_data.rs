@@ -1,0 +1,114 @@
+mod shared;
+
+use anyhow::Result;
+use reqwest::{header, Client, StatusCode};
+use serde_json::{json, Value};
+use shared::{
+    tokens::{self, Tenant},
+    PASSWORD, URL, USERNAME,
+};
+use uuid::Uuid;
+
+const ME: &str = "http://localhost:5000/api/me";
+
+async fn profile(client: &Client, token: &str) -> Result<Value> {
+    let response = client
+        .get(ME)
+        .bearer_auth(token)
+        .send()
+        .await?
+        .error_for_status()?;
+    assert_eq!(response.headers()[header::CACHE_CONTROL], "no-store");
+    Ok(response.json().await?)
+}
+
+#[tokio::test]
+async fn manage_only_the_authenticated_users_data() -> Result<()> {
+    let client = Client::new();
+    let token = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_01).await?;
+    let admin = tokens::request_token("admin", PASSWORD, Tenant::TENANT_01).await?;
+    let outsider = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_02).await?;
+    let initial = profile(&client, &token).await?;
+    let other = profile(&client, &admin).await?;
+    let foreign = profile(&client, &outsider).await?;
+    assert_ne!(initial["user"], other["user"]);
+    assert_eq!(initial["tenant"], other["tenant"]);
+    assert_ne!(initial["tenant"], foreign["tenant"]);
+
+    for invalid in [
+        json!({"name": "Example", "email": "invalid"}),
+        json!({"name": "Example", "email": "user@example.org", "user": other["user"]}),
+        json!({"name": "Example", "email": "user@example.org", "tenant": foreign["tenant"]}),
+    ] {
+        let response = client
+            .put(ME)
+            .bearer_auth(&token)
+            .json(&invalid)
+            .send()
+            .await?;
+        assert_eq!(response.status(), StatusCode::UNPROCESSABLE_ENTITY);
+    }
+    let corrected = json!({"name": "Correção de teste", "email": "test@example.org"});
+    client
+        .put(ME)
+        .bearer_auth(&token)
+        .json(&corrected)
+        .send()
+        .await?
+        .error_for_status()?;
+    let refreshed = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_01).await?;
+    let updated = profile(&client, &refreshed).await?;
+    assert_eq!(updated["name"], corrected["name"]);
+    assert_eq!(updated["email"], corrected["email"]);
+    assert_eq!(updated["registered_at"], initial["registered_at"]);
+
+    let project = client
+        .post(URL)
+        .bearer_auth(&token)
+        .json(&json!({"name": format!("Profile-{}", Uuid::now_v7()), "description": "Internal"}))
+        .send()
+        .await?
+        .error_for_status()?
+        .json::<Value>()
+        .await?;
+
+    let request = || {
+        client
+            .post(format!("{ME}/deletion-request"))
+            .bearer_auth(&token)
+            .send()
+    };
+    let (first, retry) = tokio::try_join!(request(), request())?;
+    assert_eq!(first.status(), StatusCode::ACCEPTED);
+    assert_eq!(retry.status(), StatusCode::ACCEPTED);
+    let receipt = first.json::<Value>().await?;
+    assert_eq!(receipt, retry.json::<Value>().await?);
+    assert!(receipt["request_id"].is_string());
+    assert!(receipt["requested_at"].is_string());
+
+    let export = client
+        .get(format!("{ME}/export"))
+        .bearer_auth(&token)
+        .send()
+        .await?
+        .error_for_status()?;
+    assert_eq!(export.headers()[header::CACHE_CONTROL], "no-store");
+    assert!(export.headers()[header::CONTENT_DISPOSITION]
+        .to_str()?
+        .starts_with("attachment;"));
+    let exported = export.json::<Value>().await?;
+    assert_eq!(exported["deletion_request"], receipt);
+    assert!(exported["projects"].as_array().unwrap().contains(&json!({
+        "project": project["project"], "name": project["name"]
+    })));
+    assert_eq!(exported, profile(&client, &token).await?);
+    assert_eq!(profile(&client, &admin).await?, other);
+    assert_eq!(profile(&client, &outsider).await?, foreign);
+    client
+        .delete(format!("{URL}/{}", project["project"].as_str().unwrap()))
+        .bearer_auth(&token)
+        .send()
+        .await?
+        .error_for_status()?;
+    Ok(())
+}

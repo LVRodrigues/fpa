@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,12 +10,13 @@ import { MenuComponent } from "../menu/menu.component";
 
 @Component({
 	selector: 'app-header',
-	imports: [MatToolbarModule, MatButtonModule, MatIconModule, MatDividerModule, MenuComponent, MenuComponent],
+	imports: [MatToolbarModule, MatButtonModule, MatIconModule, MatDividerModule, MatDialogModule, MenuComponent],
 	templateUrl: './header.component.html',
 	styleUrl: './header.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
+	private readonly dialog = inject(MatDialog);
 
 	title: String | undefined = "";
 
@@ -31,6 +33,11 @@ export class HeaderComponent {
 
 	signout(): void {
 		this.auth.logout();
+	}
+
+	async openPersonalData(): Promise<void> {
+		const { PersonalDataComponent } = await import('../personal-data/personal-data.component');
+		this.dialog.open(PersonalDataComponent, { width: '640px', maxWidth: 'calc(100vw - 24px)' });
 	}
 
 	isAuthenticated(): boolean {

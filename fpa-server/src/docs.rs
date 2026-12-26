@@ -13,6 +13,7 @@ use utoipa::{
 #[openapi(
     tags(
         [name = "Status", description = "Check service health."],
+        [name = "Personal data", description = "Manage the authenticated user's FPA data."],
         [name = "Projects", description = "FPA Projects management."],
         [name = "Frontiers", description = "Application boundaries."],
         [name = "Counts", description = "Independent counts, finalized measurements and application baseline history."],
@@ -22,6 +23,10 @@ use utoipa::{
     ),
     paths(
         crate::handlers::health,
+        crate::handlers::personal_data::get,
+        crate::handlers::personal_data::update,
+        crate::handlers::personal_data::export,
+        crate::handlers::personal_data::request_deletion,
         crate::handlers::projects::list,
         crate::handlers::projects::by_id,
         crate::handlers::projects::create,
@@ -56,6 +61,10 @@ use utoipa::{
             crate::model::sea_orm_active_enums::InfluenceType,
             crate::model::sea_orm_active_enums::FunctionType,
             crate::model::users::Model,
+            crate::model::deletion_requests::Model,
+            crate::handlers::personal_data::PersonalData,
+            crate::handlers::personal_data::ProjectReference,
+            crate::handlers::personal_data::Correction,
             crate::model::projects::Model,
             crate::model::empiricals::Model,
             crate::model::factors::Model,
@@ -218,6 +227,9 @@ mod tests {
         let functions = format!("{frontier}/functions");
         let expected = [
             ("/api/health".to_string(), vec!["get"]),
+            ("/api/me".to_string(), vec!["get", "put"]),
+            ("/api/me/export".to_string(), vec!["get"]),
+            ("/api/me/deletion-request".to_string(), vec!["post"]),
             ("/api/projects".to_string(), vec!["get", "post"]),
             (
                 "/api/projects/{project}".to_string(),
@@ -259,7 +271,7 @@ mod tests {
                 assert!(op["responses"]["500"].is_object());
             }
         }
-        assert_eq!(ids.len(), 27);
+        assert_eq!(ids.len(), 31);
         for (path, methods) in [
             (format!("{frontier}/factors"), vec!["get", "put"]),
             (format!("{frontier}/empiricals"), vec!["get", "put"]),

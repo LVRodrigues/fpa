@@ -3,6 +3,7 @@
 pub mod prelude;
 
 pub mod alrs;
+pub mod deletion_requests;
 pub mod ders;
 pub mod empiricals;
 pub mod factors;

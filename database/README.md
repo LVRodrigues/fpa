@@ -48,3 +48,24 @@ SET app.current_tenant = '00000000-0000-0000-0000-000000000000';
 ```
 
 > Even during development, it is recommended to use the user **fpa-user**.
+
+## Personal data deletion requests
+
+The database image creates the queue in [006-tables.sql](setup/006-tables.sql)
+and applies its permissions and tenant policy in [010-roles.sql](setup/010-roles.sql).
+The queue holds one pending request per user. The application can submit requests
+and read receipts within the current tenant. The database owner can review the
+queue for an organization with a parameterized query using the tenant UUID as `$1`.
+
+```sql
+SELECT request_id, requested_at, "user"
+FROM deletion_requests
+WHERE tenant = $1
+ORDER BY requested_at;
+```
+
+The receipt remains visible to the user while the request is pending. Review
+project ownership and retention obligations before processing the request.
+Coordinate any account removal with Keycloak because signing in automatically
+creates a missing FPA profile. The request references the user, so processing
+must account for that reference and any linked projects.

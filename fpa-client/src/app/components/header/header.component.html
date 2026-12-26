@@ -7,6 +7,10 @@
     @if (isAuthenticated()) {
         <section id="user-info" class="container">
             <span i18n="@@welcome">Welcome {{ username() }}</span>
+            <button mat-button type="button" (click)="openPersonalData()">
+                <mat-icon>person</mat-icon>
+                <span i18n="@@myPersonalData">My data</span>
+            </button>
             <mat-divider [vertical]="true"></mat-divider>
             <button mat-flat-button (click)="signout()">
                 <mat-icon>logout</mat-icon>

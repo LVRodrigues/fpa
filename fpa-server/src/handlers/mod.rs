@@ -4,6 +4,7 @@ pub mod empiricals;
 pub mod factors;
 pub mod frontiers;
 pub mod functions;
+pub mod personal_data;
 pub mod projects;
 mod reconciliation;
 
@@ -67,6 +68,12 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
         "/api",
         Router::new()
             .to_owned()
+            .route("/me", get(personal_data::get).put(personal_data::update))
+            .route("/me/export", get(personal_data::export))
+            .route(
+                "/me/deletion-request",
+                axum::routing::post(personal_data::request_deletion),
+            )
             .route("/projects", get(projects::list).post(projects::create))
             .route(
                 "/projects/{project}",

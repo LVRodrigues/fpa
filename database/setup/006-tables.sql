@@ -100,6 +100,29 @@ CREATE INDEX ix_users_tenant ON users (tenant);
 
 COMMENT ON INDEX ix_users_tenant IS 'Index to management access on tenant scope.';
 
+ALTER TABLE users ADD
+    CONSTRAINT uq_users_tenant_user
+    UNIQUE (tenant, "user");
+
+-- One pending deletion request per user.
+CREATE TABLE deletion_requests (
+    "user"       id PRIMARY KEY,
+    tenant       id,
+    request_id   id UNIQUE,
+    requested_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+COMMENT ON TABLE deletion_requests IS 'Pending personal data deletion requests.';
+COMMENT ON COLUMN deletion_requests."user" IS 'User who submitted the request.';
+COMMENT ON COLUMN deletion_requests.tenant IS 'Tenant of the requesting user.';
+COMMENT ON COLUMN deletion_requests.request_id IS 'Unique receipt identifier.';
+COMMENT ON COLUMN deletion_requests.requested_at IS 'Request submission time.';
+
+ALTER TABLE deletion_requests ADD
+    CONSTRAINT fk_deletion_requests_user
+    FOREIGN KEY (tenant, "user")
+    REFERENCES users (tenant, "user");
+
 --==============================================================================
 -- Projetos de Análise por Pontos de Função (Multi Tenant)
 --==============================================================================

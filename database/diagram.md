@@ -16,6 +16,7 @@ erDiagram
     tenants                 ||..o{ ders: fk_ders_tenant
 
     users                   ||..o{ projects: fk_projects_user
+    users                   ||--o| deletion_requests: fk_deletion_requests_user
 
     projects                ||..o{ frontiers: fk_frontiers_project
 
@@ -54,6 +55,13 @@ erDiagram
         brief       name
         brief       email
         datetime    time
+    }
+
+    deletion_requests {
+        id          user         PK, FK
+        id          tenant       FK
+        id          request_id   UK
+        datetime    requested_at
     }
 
     versions {
@@ -171,6 +179,10 @@ erDiagram
         id          tenant      FK
     }
 ```
+
+Each user may have one pending deletion request. The composite foreign key
+`(tenant, user)` references `uq_users_tenant_user` in `users`, ensuring the
+request belongs to the user's tenant.
 
 The `INHERITS` relationships represent PostgreSQL table inheritance. Both
 `functions_datas` and `functions_transactions` inherit all columns from

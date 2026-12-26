@@ -54,14 +54,11 @@ impl<S: Send + Sync> FromRequestParts<S> for Context {
     async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Error> {
         trace!("Extracting the Context.");
 
-        let context = parts
+        parts
             .extensions
             .get::<Context>()
+            .cloned()
             .ok_or(Error::ContextInvalid)
-            .unwrap()
-            .clone();
-
-        Ok(context)
     }
 }
 

@@ -24,6 +24,7 @@ pub enum Error {
     DatabaseConnection,
     DatabaseTransaction,
     RegisterUser,
+    PersonalDataInvalid,
     ProjectCreate,
     ProjectNameDuplicated,
     ProjectFactorCreate,
@@ -137,6 +138,15 @@ impl IntoResponse for Error {
                     time: OffsetDateTime::now_utc(),
                     error: "SERVICE_ERROR",
                     message: "Service temporarily unavailable.",
+                },
+            ),
+            Error::PersonalDataInvalid => (
+                StatusCode::UNPROCESSABLE_ENTITY,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PERSONAL_DATA_INVALID",
+                    message: "Provide a valid name and email address of up to 255 characters each.",
                 },
             ),
             Error::ProductivityInvalid => (
