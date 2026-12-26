@@ -33,6 +33,7 @@ export class ProjectsComponent implements OnInit {
 	private readonly destroyRef = inject(DestroyRef);
 	private request?: Subscription;
 	readonly countTypeLabels = countTypeLabels;
+	readonly canManage = signal(false);
 	readonly projects = signal<Project[]>([]);
 	readonly totalRecords = signal(0);
 	readonly pageIndex = signal(0);
@@ -77,6 +78,7 @@ export class ProjectsComponent implements OnInit {
 	}
 
 	openProjectForm(project: Project | null = null): void {
+		if (!project && !this.canManage()) return;
 		const dialog = this.dialog.open<ProjectFormDialogComponent, Project | null, boolean>(ProjectFormDialogComponent, {
 			data: project,
 			width: '480px',
@@ -94,6 +96,7 @@ export class ProjectsComponent implements OnInit {
 	}
 
 	confirmDelete(project: Project): void {
+		if (!this.canManage()) return;
 		const dialog = this.dialog.open<ProjectDeleteDialogComponent, Project, boolean>(ProjectDeleteDialogComponent, {
 			data: project,
 			width: '440px',
@@ -123,6 +126,7 @@ export class ProjectsComponent implements OnInit {
 					this.loadPage(lastPageIndex, size);
 					return;
 				}
+				this.canManage.set(result.can_manage);
 				this.projects.set(result.items);
 				this.totalRecords.set(result.records);
 				this.pageIndex.set(result.records === 0 ? 0 : result.index - 1);

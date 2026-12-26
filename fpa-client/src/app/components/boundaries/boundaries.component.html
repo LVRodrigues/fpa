@@ -38,10 +38,12 @@
 			<button mat-stroked-button type="button" (click)="openCalculations()">
 				<mat-icon>calculate</mat-icon><span i18n="@@viewCalculations">View calculations</span>
 			</button>
-			<button mat-flat-button class="boundaries__add" type="button" (click)="openBoundaryForm()">
-				<mat-icon>add</mat-icon>
-				<span i18n="@@menuAddBoundary">Add Boundary</span>
-			</button>
+			@if (project()?.can_manage) {
+				<button mat-flat-button class="boundaries__add" type="button" (click)="openBoundaryForm()">
+					<mat-icon>add</mat-icon>
+					<span i18n="@@menuAddBoundary">Add Boundary</span>
+				</button>
+			}
 		}
 	</header>
 
@@ -119,11 +121,13 @@
 											[attr.aria-label]="editLabel(boundary)">
 											<mat-icon>edit</mat-icon>
 										</button>
-										<button mat-icon-button class="boundaries__delete" type="button" (click)="confirmDelete(boundary)"
-											matTooltip="Delete boundary" i18n-matTooltip="@@deleteBoundary"
-											[attr.aria-label]="deleteLabel(boundary)">
-											<mat-icon>delete_outline</mat-icon>
-										</button>
+										@if (project()?.can_manage) {
+											<button mat-icon-button class="boundaries__delete" type="button" (click)="confirmDelete(boundary)"
+												matTooltip="Delete boundary" i18n-matTooltip="@@deleteBoundary"
+												[attr.aria-label]="deleteLabel(boundary)">
+												<mat-icon>delete_outline</mat-icon>
+											</button>
+										}
 									</td>
 								</tr>
 							}

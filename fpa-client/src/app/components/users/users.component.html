@@ -1,0 +1,102 @@
+<section class="users" aria-labelledby="users-title">
+	<header class="users__header">
+		<h1 id="users-title" i18n="@@manageUsers">Manage users</h1>
+		<form class="users__search" (submit)="$event.preventDefault(); search()">
+			<mat-form-field appearance="outline" subscriptSizing="dynamic">
+				<mat-label i18n="@@userSearch">Name, username or email</mat-label>
+				<input #term matInput [value]="searchTerm()" (input)="searchTerm.set(term.value)" [disabled]="loading() || !!selected()">
+				@if (searchTerm()) {
+					<button mat-icon-button matIconSuffix type="button" [disabled]="loading() || !!selected()"
+						(click)="clearSearch()" aria-label="Clear search" i18n-aria-label="@@clearProjectSearch">
+						<mat-icon>close</mat-icon>
+					</button>
+				}
+			</mat-form-field>
+			<button mat-flat-button type="submit" [disabled]="loading() || !!selected()">
+				<mat-icon>search</mat-icon>
+				<span i18n="@@searchProjects">Search</span>
+			</button>
+		</form>
+	</header>
+
+	<div class="users__panel" [attr.aria-busy]="loading() || saving()">
+		@if (loading() || saving()) {
+			<mat-progress-bar mode="indeterminate"></mat-progress-bar>
+		}
+		@if (members().length) {
+			<div class="users__table-wrap">
+				<table aria-labelledby="users-title">
+					<thead>
+						<tr>
+							<th scope="col" i18n="@@directoryUser">User</th>
+							<th scope="col" i18n="@@personalEmail">Email</th>
+							<th scope="col" i18n="@@directoryGroups">Groups</th>
+							<th scope="col" class="users__actions" i18n="@@projectActions">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						@for (member of members(); track member.id) {
+							<tr>
+								<th scope="row">
+									{{ member.name || member.username }}
+									@if (member.name) {
+										<small>{{ member.username }}</small>
+									}
+								</th>
+								<td>{{ member.email || '—' }}</td>
+								<td>
+									<span class="users__mobile-label" i18n="@@directoryGroups">Groups</span>
+									{{ groupNames(member) || '—' }}
+								</td>
+								<td class="users__actions">
+									@if (member.self) {
+										<span i18n="@@currentMember">You</span>
+									} @else {
+										<button mat-stroked-button type="button" (click)="select(member)"
+											[disabled]="loading() || !!selected()">
+											@if (member.administrator) {
+												<span i18n="@@demoteUser">Demote</span>
+											} @else {
+												<span i18n="@@promoteUser">Promote</span>
+											}
+										</button>
+									}
+								</td>
+							</tr>
+							@if (selected() === member) {
+								<tr class="confirmation">
+									<td colspan="4">
+										@if (member.administrator) {
+											<p i18n="@@confirmDemotion">Move <strong>{{ member.username }}</strong> to Users and revoke administrator access?</p>
+										} @else {
+											<p i18n="@@confirmPromotion">Move <strong>{{ member.username }}</strong> to Administrators? Access takes effect when the session refreshes.</p>
+										}
+										<button mat-button type="button" (click)="select(null)" [disabled]="saving()" i18n="@@cancel">Cancel</button>
+										<button mat-flat-button type="button" (click)="confirm()" [disabled]="saving()" i18n="@@confirmGroupChange">Confirm</button>
+									</td>
+								</tr>
+							}
+						}
+					</tbody>
+				</table>
+			</div>
+		} @else if (!loading() && !error()) {
+			<div class="users__status" role="status">
+				<mat-icon>search_off</mat-icon>
+				<p i18n="@@noUsersFound">No users found.</p>
+			</div>
+		}
+		@if (error()) {
+			<div class="feedback" role="alert">
+				<p>{{ error() }}</p>
+				<button mat-stroked-button type="button" (click)="select(null); load()" i18n="@@reloadUsers">Reload list</button>
+			</div>
+		} @else if (success()) {
+			<p class="feedback" role="status">{{ success() }}</p>
+		}
+		<mat-paginator [length]="records()" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+			[pageSizeOptions]="[10, 25, 50]" [disabled]="loading() || !!selected()"
+			(page)="changePage($event)" aria-label="User pages" i18n-aria-label="@@userPagesLabel">
+		</mat-paginator>
+	</div>
+</section>

@@ -65,6 +65,8 @@ export class BoundaryFormDialogComponent {
 					this.error.set($localize`:@@boundaryNameDuplicated:A boundary with this name already exists in this project.`);
 				} else if (response.status === 404) {
 					this.error.set($localize`:@@boundaryNotFound:This boundary no longer exists.`);
+				} else if (response.status === 403) {
+					this.error.set($localize`:@@projectForbidden:Only organization administrators can perform this action.`);
 				} else if (response.status === 401) {
 					this.error.set($localize`:@@projectSessionExpired:Your session has expired. Sign in again.`);
 				} else {

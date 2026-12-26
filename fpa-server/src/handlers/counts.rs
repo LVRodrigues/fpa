@@ -251,6 +251,7 @@ async fn enhancement_baseline(
     responses(
         (status = CREATED, description = "Success.", body = Model),
         (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
         (status = NOT_ACCEPTABLE, description = "Invalid metadata, count scope or required application baseline.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
@@ -269,6 +270,7 @@ pub async fn create(
 ) -> Result<impl IntoResponse, Error> {
     input.validate()?;
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
     let boundary = boundary(project, frontier, &db).await?;
     let source = if input.count_type == CountType::Enhancement {
@@ -388,6 +390,7 @@ pub async fn update(
     responses(
         (status = OK, description = "Success.", body = Model),
         (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
         (status = NOT_ACCEPTABLE, description = "Required application baseline is missing or invalid.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
@@ -405,11 +408,12 @@ pub async fn finalize(
     state: State<Arc<AppState>>,
 ) -> Result<impl IntoResponse, Error> {
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
     let selected = lock_count(project, frontier, count, &db).await?;
     if selected.closed_at.is_some() {
         if selected.count_type != CountType::Application {
-            ensure_application(&selected, &db).await?;
+            ensure_application(&selected, &db, &ctx).await?;
         }
         db.commit().await.map_err(|_| Error::DatabaseTransaction)?;
         return Ok(Json(selected));
@@ -429,7 +433,7 @@ pub async fn finalize(
     data.closed_at = Set(Some(OffsetDateTime::now_utc()));
     let updated = data.update(&db).await?;
     if updated.count_type != CountType::Application {
-        ensure_application(&updated, &db).await?;
+        ensure_application(&updated, &db, &ctx).await?;
     }
     db.commit().await.map_err(|_| Error::DatabaseTransaction)?;
     Ok(Json(updated))
@@ -450,7 +454,11 @@ async fn lock_count(
         .ok_or(Error::NotFound)
 }
 
-async fn ensure_application(source: &Model, db: &DatabaseTransaction) -> Result<Model, Error> {
+async fn ensure_application(
+    source: &Model,
+    db: &DatabaseTransaction,
+    ctx: &Context,
+) -> Result<Model, Error> {
     let closed_at = source.closed_at.ok_or(Error::CountMetadataInvalid)?;
     if source.count_type == CountType::Application {
         return Err(Error::CountMetadataInvalid);
@@ -460,6 +468,9 @@ async fn ensure_application(source: &Model, db: &DatabaseTransaction) -> Result<
         .filter(frontier_counts::Column::GeneratedApplication.eq(true))
         .one(db)
         .await?;
+    if existing.is_none() {
+        ctx.require_administrator()?;
+    }
     if let Some(existing) = &existing {
         // A reconciliation of a legacy source may also require correcting its derived snapshot.
         if source.reconciled_at.is_none() || existing.reconciled_at == source.reconciled_at {
@@ -527,6 +538,7 @@ async fn ensure_application(source: &Model, db: &DatabaseTransaction) -> Result<
     responses(
         (status = OK, description = "Success.", body = Model),
         (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
         (status = NOT_ACCEPTABLE, description = "The source is an application count or is not finalized.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
@@ -546,7 +558,7 @@ pub async fn application(
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
     let source = lock_count(project, frontier, count, &db).await?;
-    let generated = ensure_application(&source, &db).await?;
+    let generated = ensure_application(&source, &db, &ctx).await?;
     db.commit().await.map_err(|_| Error::DatabaseTransaction)?;
     Ok(Json(generated))
 }
@@ -562,6 +574,7 @@ pub async fn application(
     responses(
         (status = OK, description = "Success.", body = Model),
         (status = UNAUTHORIZED, description = "Invalid or missing access token.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project, frontier, count or source was not found.", body = ErrorResponse),
         (status = NOT_ACCEPTABLE, description = "The count is not a finalized enhancement with a source baseline.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "Service temporarily unavailable.", body = ErrorResponse),
@@ -618,7 +631,7 @@ pub async fn reconcile(
     updated.result = Set(Some(result));
     updated.reconciled_at = Set(Some(OffsetDateTime::now_utc()));
     let updated = updated.update(&db).await?;
-    ensure_application(&updated, &db).await?;
+    ensure_application(&updated, &db, &ctx).await?;
     db.commit().await.map_err(|_| Error::DatabaseTransaction)?;
     Ok(Json(updated))
 }

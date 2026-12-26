@@ -77,12 +77,26 @@ impl<'a> AccountService<'a> {
         })
     }
 
-    fn request(&self, method: Method, path: &str) -> RequestBuilder {
+    pub(crate) fn request(&self, method: Method, path: &str) -> RequestBuilder {
         self.client
             .request(method, format!("{}/{}", self.realm, path))
             .header(header::HOST, &self.host)
             .header(header::AUTHORIZATION, self.authorization.clone())
             .header(header::ACCEPT, "application/json")
+    }
+
+    pub async fn is_administrator(&self) -> Result<bool, Error> {
+        let response = self
+            .request(Method::GET, "fpa/users/administrator")
+            .send()
+            .await
+            .map_err(|_| Error::DirectoryUnavailable)?;
+        match response.status() {
+            StatusCode::NO_CONTENT => Ok(true),
+            StatusCode::FORBIDDEN => Ok(false),
+            StatusCode::UNAUTHORIZED => Err(Error::Unauthorized),
+            _ => Err(Error::DirectoryUnavailable),
+        }
     }
 
     pub async fn read(&self) -> Result<Account, Error> {

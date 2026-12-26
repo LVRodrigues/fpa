@@ -7,6 +7,7 @@ pub mod functions;
 pub mod personal_data;
 pub mod projects;
 mod reconciliation;
+pub mod users;
 
 use std::{sync::Arc, time::Duration};
 
@@ -79,6 +80,11 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
                 axum::routing::post(personal_data::request_deletion),
             )
             .route("/projects", get(projects::list).post(projects::create))
+            .route("/users", get(users::list))
+            .route(
+                "/users/{user}/group",
+                axum::routing::put(users::change_group),
+            )
             .route(
                 "/projects/{project}",
                 get(projects::by_id)

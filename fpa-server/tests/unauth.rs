@@ -28,6 +28,8 @@ async fn protected_routes_require_authentication() -> Result<()> {
         ("me".to_owned(), vec![Method::GET, Method::PUT]),
         ("me/export".to_owned(), vec![Method::GET]),
         ("me/deletion-request".to_owned(), vec![Method::POST]),
+        ("users".to_owned(), vec![Method::GET]),
+        (format!("users/{id}/group"), vec![Method::PUT]),
         ("projects".to_owned(), vec![Method::GET, Method::POST]),
         (
             project.clone(),

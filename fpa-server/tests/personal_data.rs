@@ -62,11 +62,11 @@ async fn profile(client: &Client, token: &str) -> Result<Value> {
 #[tokio::test]
 async fn manage_only_the_authenticated_users_data() -> Result<()> {
     let client = Client::new();
-    let token = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_01).await?;
-    let admin = tokens::request_token("admin", PASSWORD, Tenant::TENANT_01).await?;
+    let token = tokens::request_token("admin", PASSWORD, Tenant::TENANT_01).await?;
+    let member = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_01).await?;
     let outsider = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_02).await?;
     let initial = profile(&client, &token).await?;
-    let other = profile(&client, &admin).await?;
+    let other = profile(&client, &member).await?;
     let foreign = profile(&client, &outsider).await?;
     assert_ne!(initial["user"], other["user"]);
     assert_eq!(initial["tenant"], other["tenant"]);
@@ -97,7 +97,7 @@ async fn manage_only_the_authenticated_users_data() -> Result<()> {
         .send()
         .await?
         .error_for_status()?;
-    let refreshed = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_01).await?;
+    let refreshed = tokens::request_token("admin", PASSWORD, Tenant::TENANT_01).await?;
     let updated = profile(&client, &refreshed).await?;
     assert_eq!(updated["first_name"], corrected["first_name"]);
     assert_eq!(updated["last_name"], corrected["last_name"]);
@@ -160,7 +160,7 @@ async fn manage_only_the_authenticated_users_data() -> Result<()> {
         "project": project["project"], "name": project["name"]
     })));
     assert_eq!(exported, profile(&client, &token).await?);
-    assert_eq!(profile(&client, &admin).await?, other);
+    assert_eq!(profile(&client, &member).await?, other);
     assert_eq!(profile(&client, &outsider).await?, foreign);
     client
         .delete(format!("{URL}/{}", project["project"].as_str().unwrap()))

@@ -128,7 +128,7 @@ export class BoundariesComponent implements OnInit {
 
 	openBoundaryForm(boundary: Boundary | null = null): void {
 		const project = this.project();
-		if (!project) {
+		if (!project || (!boundary && !project.can_manage)) {
 			return;
 		}
 		const dialog = this.dialog.open<BoundaryFormDialogComponent, BoundaryFormDialogData, boolean>(BoundaryFormDialogComponent, {
@@ -180,7 +180,7 @@ export class BoundariesComponent implements OnInit {
 
 	confirmDelete(boundary: Boundary): void {
 		const project = this.project();
-		if (!project) {
+		if (!project?.can_manage) {
 			return;
 		}
 		const dialog = this.dialog.open<BoundaryDeleteDialogComponent, BoundaryDeleteDialogData, boolean>(BoundaryDeleteDialogComponent, {

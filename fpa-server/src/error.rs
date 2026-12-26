@@ -31,6 +31,8 @@ pub enum Error {
     PasswordUnavailable,
     AccountUnavailable,
     AccountForbidden,
+    DirectoryUnavailable,
+    GroupConflict,
     ProjectCreate,
     ProjectNameDuplicated,
     ProjectFactorCreate,
@@ -105,7 +107,7 @@ impl IntoResponse for Error {
                     id: Uuid::now_v7(),
                     time: OffsetDateTime::now_utc(),
                     error: "AUTHORIZATION",
-                    message: "Only the project owner or an organization administrator may modify this project.",
+                    message: "Only organization administrators may perform this action.",
                 },
             ),
             Error::NotFound => (
@@ -180,6 +182,24 @@ impl IntoResponse for Error {
                     time: OffsetDateTime::now_utc(),
                     error: "PASSWORD_UNAVAILABLE",
                     message: "Could not confirm the password change.",
+                },
+            ),
+            Error::DirectoryUnavailable => (
+                StatusCode::SERVICE_UNAVAILABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "DIRECTORY_UNAVAILABLE",
+                    message: "The user directory is temporarily unavailable.",
+                },
+            ),
+            Error::GroupConflict => (
+                StatusCode::CONFLICT,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "GROUP_CONFLICT",
+                    message: "Check the user's group and role assignments in Keycloak.",
                 },
             ),
             Error::AccountUnavailable => (

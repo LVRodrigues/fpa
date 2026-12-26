@@ -4,6 +4,7 @@ use crate::{
     ctx::Context,
     error::Error,
     jwks,
+    keycloak::AccountService,
     model::{prelude::Users, users},
     state::AppState,
 };
@@ -114,7 +115,16 @@ pub async fn require(
     validation.set_required_spec_claims(&["exp", "iss", "aud", "sub"]);
 
     let claims = decode::<Claims>(&token, &key, &validation)?.claims;
-    request.extensions_mut().insert(claims.to_context());
+    let mut ctx = claims.to_context();
+    // A demoted administrator may still have an unexpired access token.
+    if ctx.is_administrator()
+        && !AccountService::new(&state, &ctx, request.headers())?
+            .is_administrator()
+            .await?
+    {
+        ctx.revoke_administration();
+    }
+    request.extensions_mut().insert(ctx);
 
     Ok(next.run(request).await)
 }

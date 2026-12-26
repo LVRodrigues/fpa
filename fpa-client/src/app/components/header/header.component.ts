@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,7 +11,7 @@ import { MenuComponent } from "../menu/menu.component";
 
 @Component({
 	selector: 'app-header',
-	imports: [MatToolbarModule, MatButtonModule, MatIconModule, MatDividerModule, MatDialogModule, MenuComponent],
+	imports: [MatToolbarModule, MatButtonModule, MatIconModule, MatDividerModule, MatDialogModule, MenuComponent, RouterLink, RouterLinkActive],
 	templateUrl: './header.component.html',
 	styleUrl: './header.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,7 +23,7 @@ export class HeaderComponent {
 
 	constructor(
 		private app: AppComponent,
-		private auth: AuthService
+		readonly auth: AuthService
 	) {
 		this.title = app.title;
 	}

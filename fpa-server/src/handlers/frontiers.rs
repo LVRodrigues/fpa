@@ -148,6 +148,7 @@ pub struct FrontierParam {
     responses(
         (status = CREATED, description = "Success.", body = frontiers::Model, headers(("Location", description = "New Frontier address."))),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not found.", body = ErrorResponse),
         (status = CONFLICT, description = "The name must be unique for the selected project.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
@@ -166,6 +167,7 @@ pub async fn create(
     debug!("Create a new Frontier (project: {}).", project);
 
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
     let config = state.configuration();
 
@@ -400,6 +402,7 @@ pub async fn update(
     responses(
         (status = NO_CONTENT, description = "Success."),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project or Frontier not founded.", body = ErrorResponse),
         (status = PRECONDITION_FAILED, description = "Frontier has related records.", body = ErrorResponse),
         (status = CONFLICT, description = "An unexpected number of rows were affected.", body = ErrorResponse),
@@ -422,6 +425,7 @@ pub async fn remove(
     );
 
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
 
     let mut conditions = Condition::all();

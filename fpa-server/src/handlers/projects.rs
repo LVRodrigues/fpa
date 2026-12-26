@@ -31,12 +31,16 @@ use uuid::Uuid;
 pub struct ProjectListItem {
     #[serde(flatten)]
     project: Model,
-    /// Whether the authenticated user may edit or delete this project.
+    /// Whether the authenticated user may perform administrative operations.
     can_manage: bool,
 }
 
-fn can_manage(ctx: &Context, project: &Model) -> bool {
-    project.tenant == *ctx.tenant() && (project.user == *ctx.id() || ctx.is_administrator())
+#[derive(Serialize, ToSchema)]
+pub struct ProjectPage {
+    #[serde(flatten)]
+    page: Page<ProjectListItem>,
+    /// Administrative permissions are available even when no projects match.
+    can_manage: bool,
 }
 
 async fn project_for_write(
@@ -44,16 +48,12 @@ async fn project_for_write(
     ctx: &Context,
     project: Uuid,
 ) -> Result<Model, Error> {
-    let data = Projects::find_by_id(project)
+    Projects::find_by_id(project)
         .filter(projects::Column::Tenant.eq(*ctx.tenant()))
         .lock_exclusive()
         .one(db)
         .await?
-        .ok_or(Error::NotFound)?;
-    if !can_manage(ctx, &data) {
-        return Err(Error::Forbidden);
-    }
-    Ok(data)
+        .ok_or(Error::NotFound)
 }
 
 /// Search for a set of Projects.
@@ -63,7 +63,7 @@ async fn project_for_write(
     path = "/api/projects",
     operation_id = "listProjects",
     responses(
-        (status = OK, description = "Success.", body = Page<ProjectListItem>),
+        (status = OK, description = "Success.", body = ProjectPage),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
@@ -97,12 +97,15 @@ pub async fn list(
     page.items = items
         .into_iter()
         .map(|project| ProjectListItem {
-            can_manage: can_manage(&ctx, &project),
+            can_manage: ctx.is_administrator(),
             project,
         })
         .collect();
 
-    Ok(Json(page))
+    Ok(Json(ProjectPage {
+        page,
+        can_manage: ctx.is_administrator(),
+    }))
 }
 
 /// Select a specific Project.
@@ -112,7 +115,7 @@ pub async fn list(
     path = "/api/projects/{project}",
     operation_id = "getProject",
     responses(
-        (status = OK, description = "Success.", body = projects::Model),
+        (status = OK, description = "Success.", body = ProjectListItem),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
@@ -137,7 +140,10 @@ pub async fn by_id(
         None => return Err(Error::NotFound),
     };
 
-    Ok(Json(data))
+    Ok(Json(ProjectListItem {
+        project: data,
+        can_manage: ctx.is_administrator(),
+    }))
 }
 
 /// Project's properties.
@@ -160,6 +166,7 @@ pub struct ProjectParam {
     responses(
         (status = CREATED, description = "Success.", body = projects::Model, headers(("Location", description = "New project address."))),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = CONFLICT, description = "The project name must be unique.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
@@ -173,6 +180,7 @@ pub async fn create(
     debug!("Create a new project");
 
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
     let config = state.configuration();
 
@@ -232,7 +240,6 @@ pub async fn create(
     responses(
         (status = OK, description = "Success.", body = projects::Model),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
-        (status = FORBIDDEN, description = "Only the project owner or an organization administrator may edit this project.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = CONFLICT, description = "The project name must be unique.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
@@ -289,7 +296,7 @@ pub async fn update(
     responses(
         (status = NO_CONTENT, description = "Success."),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
-        (status = FORBIDDEN, description = "Only the project owner or an organization administrator may delete this project.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = PRECONDITION_FAILED, description = "Project has related records.", body = ErrorResponse),
         (status = CONFLICT, description = "An unexpected number of rows were affected.", body = ErrorResponse),
@@ -308,6 +315,7 @@ pub async fn remove(
     debug!("Remove a existing project (project: {:?})", project);
 
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
 
     let data = project_for_write(&db, &ctx, project).await?;
@@ -334,26 +342,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn project_management_requires_ownership_or_administration_in_the_same_tenant() {
-        let project = Model {
-            project: Uuid::now_v7(),
-            tenant: Uuid::now_v7(),
-            user: Uuid::now_v7(),
-            name: "Example".into(),
-            count_type: CountType::Application,
-            description: None,
-            time: OffsetDateTime::now_utc(),
-        };
-        let other_user = Uuid::now_v7();
-        let other_tenant = Uuid::now_v7();
-        let allowed = |user, tenant, admin| {
-            let ctx = Context::new(user, tenant, String::new(), admin);
-            can_manage(&ctx, &project)
-        };
-        assert!(allowed(project.user, project.tenant, false));
-        assert!(allowed(other_user, project.tenant, true));
-        assert!(!allowed(other_user, project.tenant, false));
-        assert!(!allowed(other_user, other_tenant, true));
-        assert!(!allowed(project.user, other_tenant, false));
+    fn only_administrators_can_perform_administrative_operations() {
+        let user = Uuid::now_v7();
+        let tenant = Uuid::now_v7();
+        let member = Context::new(user, tenant, String::new(), false);
+        let admin = Context::new(user, tenant, String::new(), true);
+        assert!(matches!(
+            member.require_administrator(),
+            Err(Error::Forbidden)
+        ));
+        assert!(admin.require_administrator().is_ok());
     }
 }

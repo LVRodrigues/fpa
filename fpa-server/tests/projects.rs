@@ -153,36 +153,52 @@ async fn project_write_permissions_are_tenant_scoped() -> Result<()> {
         .error_for_status()?
         .json::<serde_json::Value>()
         .await?;
+    assert_eq!(page["can_manage"], false);
     assert_eq!(page["items"][0]["can_manage"], false);
+    let empty = client
+        .get(format!("{URL}?name={}", Uuid::new_v4()))
+        .bearer_auth(&admin)
+        .send()
+        .await?
+        .json::<serde_json::Value>()
+        .await?;
+    assert_eq!(empty["can_manage"], true);
+    assert_eq!(empty["items"], json!([]));
 
-    for (token, expected) in [
-        (&member, StatusCode::FORBIDDEN),
-        (&outsider, StatusCode::NOT_FOUND),
-    ] {
-        let update = client
-            .put(&url)
-            .bearer_auth(token)
-            .json(&json!({"name": "Unauthorized change"}))
-            .send()
-            .await?;
-        assert_eq!(update.status(), expected);
-        let deletion = client.delete(&url).bearer_auth(token).send().await?;
-        assert_eq!(deletion.status(), expected);
-    }
-    find_by_id(&member, &data).await?;
-    remove(&admin, &data).await?;
-
-    let data = client
+    let denied = client
         .post(URL)
         .bearer_auth(&member)
-        .json(&json!({"name": name}))
+        .json(&json!({"name": Uuid::new_v4()}))
+        .send()
+        .await?;
+    assert_eq!(denied.status(), StatusCode::FORBIDDEN);
+    let edited = client
+        .put(&url)
+        .bearer_auth(&member)
+        .json(&json!({"name": name, "description": "Edited by a member"}))
         .send()
         .await?
         .error_for_status()?
         .json::<Data>()
         .await?;
-    let data = update(&admin, &data).await?;
-    remove(&admin, &data).await?;
+    assert_eq!(edited.user, data.user);
+    assert_eq!(edited.description.as_deref(), Some("Edited by a member"));
+    let update = client
+        .put(&url)
+        .bearer_auth(&outsider)
+        .json(&json!({"name": "Unauthorized change"}))
+        .send()
+        .await?;
+    assert_eq!(update.status(), StatusCode::NOT_FOUND);
+    for (token, expected) in [
+        (&member, StatusCode::FORBIDDEN),
+        (&outsider, StatusCode::NOT_FOUND),
+    ] {
+        let deletion = client.delete(&url).bearer_auth(token).send().await?;
+        assert_eq!(deletion.status(), expected);
+    }
+    find_by_id(&member, &edited).await?;
+    remove(&admin, &edited).await?;
     Ok(())
 }
 
@@ -250,7 +266,7 @@ async fn not_found(token: &String, data: &Data) -> Result<()> {
 
 #[tokio::test]
 async fn execute() -> Result<()> {
-    let token = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_DEFAULT).await?;
+    let token = tokens::request_token("admin", PASSWORD, Tenant::TENANT_DEFAULT).await?;
     assert!(!token.is_empty());
 
     list(&token).await?;

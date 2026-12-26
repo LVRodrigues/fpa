@@ -23,7 +23,9 @@ export interface Project extends ProjectInput {
 	time: string;
 }
 
-export type ProjectPage = Page<Project>;
+export interface ProjectPage extends Page<Project> {
+	can_manage: boolean;
+}
 
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {

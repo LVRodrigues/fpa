@@ -37,6 +37,18 @@ impl Context {
         self.administrator
     }
 
+    pub fn revoke_administration(&mut self) {
+        self.administrator = false;
+    }
+
+    pub fn require_administrator(&self) -> Result<(), Error> {
+        if self.is_administrator() {
+            Ok(())
+        } else {
+            Err(Error::Forbidden)
+        }
+    }
+
     pub fn issuer(&self) -> &str {
         &self.issuer
     }

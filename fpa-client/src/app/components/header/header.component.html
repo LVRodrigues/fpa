@@ -15,6 +15,12 @@
                 <mat-icon>lock</mat-icon>
                 <span i18n="@@changePassword">Change password</span>
             </button>
+            @if (auth.isAdministrator()) {
+                <a mat-button routerLink="/users" routerLinkActive="active" ariaCurrentWhenActive="page">
+                    <mat-icon>group</mat-icon>
+                    <span i18n="@@manageUsers">Manage users</span>
+                </a>
+            }
             <mat-divider [vertical]="true"></mat-divider>
             <button mat-flat-button (click)="signout()">
                 <mat-icon>logout</mat-icon>

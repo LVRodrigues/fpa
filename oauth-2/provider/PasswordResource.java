@@ -28,13 +28,22 @@ public final class PasswordResource {
         public String new_password;
     }
 
+    @Path("users")
+    public UsersResource users() {
+        return new UsersResource(session, authenticate());
+    }
+
+    private AppAuthManager.AuthResult authenticate() {
+        return new AppAuthManager.BearerTokenAuthenticator(session)
+                .setAudience("account")
+                .authenticate();
+    }
+
     @POST
     @Path("password")
     @Consumes(MediaType.APPLICATION_JSON)
     public Response change(PasswordChange input) {
-        var auth = new AppAuthManager.BearerTokenAuthenticator(session)
-                .setAudience("account")
-                .authenticate();
+        var auth = authenticate();
         if (auth == null) {
             return Response.status(401).build();
         }

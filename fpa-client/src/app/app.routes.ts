@@ -1,11 +1,12 @@
 import { Routes } from '@angular/router';
-import { isAuthenticated } from './guards/auth.guard';
+import { isAdministrator, isAuthenticated } from './guards/auth.guard';
 import { Step } from './services/breadcrumb.service';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
     { path: 'privacy', loadComponent: () => import('./components/privacy/privacy.component').then(m => m.PrivacyComponent) },
     { path: 'home', loadComponent: () => import('./components/home/home.component').then(m => m.HomeComponent), data: { step: Step.NONE, title: 'Start' } },
+    { path: 'users', loadComponent: () => import('./components/users/users.component').then(m => m.UsersComponent), data: { step: Step.NONE, title: 'Users' }, canActivate: [isAdministrator] },
     { path: 'projects', loadComponent: () => import('./components/projects/projects.component').then(m => m.ProjectsComponent), data: { step: Step.PROJECT, title: 'Project' }, canActivate: [isAuthenticated] },
     { path: 'projects/:projectId/boundaries', loadComponent: () => import('./components/boundaries/boundaries.component').then(m => m.BoundariesComponent), data: { step: Step.BOUNDARY, title: 'Boundary' }, canActivate: [isAuthenticated] },
     { path: 'projects/:projectId/graph', loadComponent: () => import('./components/project-graph/project-graph.component').then(m => m.ProjectGraphComponent), data: { step: Step.BOUNDARY, title: 'Graph' }, canActivate: [isAuthenticated] },

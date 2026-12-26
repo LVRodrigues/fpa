@@ -14,6 +14,7 @@ use utoipa::{
     tags(
         [name = "Status", description = "Check service health."],
         [name = "Personal data", description = "Manage the authenticated user's FPA data."],
+        [name = "Users", description = "Manage group membership within the authenticated organization."],
         [name = "Projects", description = "FPA Projects management."],
         [name = "Frontiers", description = "Application boundaries."],
         [name = "Counts", description = "Independent counts, finalized measurements and application baseline history."],
@@ -28,6 +29,8 @@ use utoipa::{
         crate::handlers::personal_data::change_password,
         crate::handlers::personal_data::export,
         crate::handlers::personal_data::request_deletion,
+        crate::handlers::users::list,
+        crate::handlers::users::change_group,
         crate::handlers::projects::list,
         crate::handlers::projects::by_id,
         crate::handlers::projects::create,
@@ -67,6 +70,9 @@ use utoipa::{
             crate::handlers::personal_data::ProjectReference,
             crate::handlers::personal_data::Correction,
             crate::handlers::personal_data::PasswordChange,
+            crate::handlers::users::Member,
+            crate::handlers::users::GroupChange,
+            crate::handlers::users::Group,
             crate::model::projects::Model,
             crate::model::empiricals::Model,
             crate::model::factors::Model,
@@ -78,6 +84,7 @@ use utoipa::{
             crate::error::ErrorResponse,
             crate::handlers::projects::ProjectParam,
             crate::handlers::projects::ProjectListItem,
+            crate::handlers::projects::ProjectPage,
             crate::handlers::empiricals::EmpiricalParam,
             crate::handlers::factors::FactorParam,
             crate::handlers::frontiers::FrontierParam,
@@ -233,6 +240,8 @@ mod tests {
             ("/api/me/password".to_string(), vec!["put"]),
             ("/api/me/export".to_string(), vec!["get"]),
             ("/api/me/deletion-request".to_string(), vec!["post"]),
+            ("/api/users".to_string(), vec!["get"]),
+            ("/api/users/{user}/group".to_string(), vec!["put"]),
             ("/api/projects".to_string(), vec!["get", "post"]),
             (
                 "/api/projects/{project}".to_string(),
@@ -274,7 +283,7 @@ mod tests {
                 assert!(op["responses"]["500"].is_object());
             }
         }
-        assert_eq!(ids.len(), 32);
+        assert_eq!(ids.len(), 34);
         for (path, methods) in [
             (format!("{frontier}/factors"), vec!["get", "put"]),
             (format!("{frontier}/empiricals"), vec!["get", "put"]),

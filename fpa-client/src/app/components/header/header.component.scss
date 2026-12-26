@@ -32,6 +32,11 @@ header {
 	color: var(--mat-sys-on-surface-variant);
 	font-size: 0.875rem;
 	overflow-wrap: anywhere;
+
+	.active {
+		background: var(--mat-sys-secondary-container);
+		color: var(--mat-sys-on-secondary-container);
+	}
 }
 
 @media (max-width: 600px) {
