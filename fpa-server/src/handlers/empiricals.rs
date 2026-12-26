@@ -19,10 +19,9 @@ use axum::{
     response::IntoResponse,
     Json,
 };
-use log::{debug, trace};
+use log::debug;
 use sea_orm::{ActiveModelTrait, ColumnTrait, Condition, EntityTrait, QueryFilter, Set};
 use serde::Deserialize;
-use serde_json::json;
 use utoipa::ToSchema;
 use uuid::Uuid;
 
@@ -71,7 +70,6 @@ pub async fn list(
     page.records = items.len() as u64;
     page.items = items;
 
-    trace!("::: {:?}", json!(page));
     Ok(Json(page))
 }
 
@@ -113,8 +111,8 @@ pub async fn update(
     Json(params): Json<EmpiricalParam>,
 ) -> Result<impl IntoResponse, Error> {
     debug!(
-        "Update a Empirical Factor (project: {} - frontier: {} - params: {:?})",
-        project, frontier, params
+        "Update a Empirical Factor (project: {} - frontier: {})",
+        project, frontier
     );
 
     if params.empirical == EmpiricalType::Productivity {
@@ -156,6 +154,5 @@ pub async fn update(
         Err(_) => return Err(Error::DatabaseTransaction),
     };
 
-    trace!("::: {:?}", json!(data));
     Ok((StatusCode::OK, Json(data)))
 }

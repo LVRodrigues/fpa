@@ -304,6 +304,7 @@
       <trans-unit id="deleteProjectAction" datatype="html"><source>Delete</source><target>Excluir</target></trans-unit>
       <trans-unit id="projectDeleteConstraints" datatype="html"><source>This project has related records and cannot be deleted.</source><target>Este projeto possui registros relacionados e não pode ser excluído.</target></trans-unit>
       <trans-unit id="projectNotFound" datatype="html"><source>This project no longer exists.</source><target>Este projeto não existe mais.</target></trans-unit>
+      <trans-unit id="projectForbidden" datatype="html"><source>Only the project owner or an organization administrator can edit or delete this project.</source><target>Somente o responsável pelo projeto ou um administrador da organização pode editar ou excluir este projeto.</target></trans-unit>
       <trans-unit id="projectSessionExpired" datatype="html"><source>Your session has expired. Sign in again.</source><target>Sua sessão expirou. Entre novamente.</target></trans-unit>
       <trans-unit id="projectDeleteError" datatype="html"><source>Could not delete the project. Please try again.</source><target>Não foi possível excluir o projeto. Tente novamente.</target></trans-unit>
       <trans-unit id="editProject" datatype="html"><source>Edit project</source><target>Editar projeto</target></trans-unit>

@@ -38,6 +38,7 @@ async fn prepare_connection(config: &Configuration) -> Result<DatabaseConnection
     );
     let mut options = ConnectOptions::new(dburl);
     options
+        .sqlx_logging(false)
         .max_connections(config.database.connections_max)
         .min_connections(config.database.connections_min)
         .connect_timeout(Duration::from_secs(config.database.timeout_connect))

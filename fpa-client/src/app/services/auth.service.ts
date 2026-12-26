@@ -17,8 +17,9 @@ export class AuthService {
 	}
 
 	logout() {
-		this.security.logoff()
-			.subscribe((result) => console.log(result));
+		this.security.logoff().subscribe({
+			error: () => console.error('Logout failed.'),
+		});
 	}
 
 	isAuthenticated(): boolean {

@@ -1,8 +1,9 @@
-import { PassedInitialConfig } from 'angular-auth-oidc-client';
+import { LogLevel, PassedInitialConfig } from 'angular-auth-oidc-client';
 import { environment } from '../environments/environment';
 
 export const authConfig: PassedInitialConfig = {
 	config: {
+		logLevel: LogLevel.None,
 		authority: 'http://localhost:8080/realms/default', 
 		redirectUrl: document.baseURI,
 		postLogoutRedirectUri: document.baseURI,

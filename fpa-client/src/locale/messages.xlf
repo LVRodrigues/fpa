@@ -647,6 +647,17 @@
           <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="projectForbidden" datatype="html">
+        <source>Only the project owner or an organization administrator can edit or delete this project.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.ts</context>
+          <context context-type="linenumber">40</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/projects/project-form-dialog/project-form-dialog.component.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="projectSessionExpired" datatype="html">
         <source>Your session has expired. Sign in again.</source>
         <context-group purpose="location">

@@ -78,7 +78,6 @@ pub async fn list(
     page.records = paginator.num_items().await?;
     page.items = items;
 
-    trace!("::: {:?}", page);
     Ok(Json(page))
 }
 
@@ -123,7 +122,6 @@ pub async fn by_id(
         None => return Err(Error::NotFound),
     };
 
-    trace!("::: {:?}", data);
     Ok(data)
 }
 
@@ -165,10 +163,7 @@ pub async fn create(
     state: State<Arc<AppState>>,
     Json(params): Json<FrontierParam>,
 ) -> Result<impl IntoResponse, Error> {
-    debug!(
-        "Create a new Frontier (project: {} - params: {:?}).",
-        project, params
-    );
+    debug!("Create a new Frontier (project: {}).", project);
 
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
@@ -246,7 +241,6 @@ pub async fn create(
     let mut header = HeaderMap::new();
     header.insert("Location", location);
 
-    trace!("::: {:?}", frontier);
     Ok((StatusCode::CREATED, header, Json(frontier)))
 }
 
@@ -350,8 +344,8 @@ pub async fn update(
     Json(params): Json<FrontierParam>,
 ) -> Result<impl IntoResponse, Error> {
     debug!(
-        "Update a existing Frontier (project: {} - frontier: {} - params: {:?}).",
-        project, frontier, params
+        "Update a existing Frontier (project: {} - frontier: {}).",
+        project, frontier
     );
 
     let ctx = context.unwrap();
@@ -394,7 +388,6 @@ pub async fn update(
         Err(_) => return Err(Error::DatabaseTransaction),
     };
 
-    trace!("::: {:?}", data);
     Ok((StatusCode::OK, Json(data)))
 }
 

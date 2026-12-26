@@ -12,8 +12,8 @@ import { ProjectFormDialogComponent } from './project-form-dialog/project-form-d
 import { ProjectDeleteDialogComponent } from './project-delete-dialog/project-delete-dialog.component';
 
 const projects = [
-	{ project: 'project-a', name: 'Inventory', description: 'Stock control', time: '2026-01-15T12:00:00Z' },
-	{ project: 'project-b', name: 'Billing', description: null, time: '2026-02-20T12:00:00Z' },
+	{ project: 'project-a', name: 'Inventory', description: 'Stock control', time: '2026-01-15T12:00:00Z', can_manage: true },
+	{ project: 'project-b', name: 'Billing', description: null, time: '2026-02-20T12:00:00Z', can_manage: false },
 ];
 
 describe('ProjectsComponent', () => {
@@ -59,6 +59,8 @@ describe('ProjectsComponent', () => {
 		expect(rows[0].querySelector('a').getAttribute('href')).toBe('/projects/project-a/boundaries');
 		expect(rows[0].textContent).toContain('Stock control');
 		expect(rows[1].textContent).toContain('—');
+		expect(rows[1].querySelector('a')).not.toBeNull();
+		expect(rows[1].querySelector('.projects__actions button')).toBeNull();
 		expect(component.totalRecords()).toBe(100);
 	});
 

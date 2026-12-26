@@ -13,7 +13,7 @@ use uuid::Uuid;
 #[derive(Clone, Debug, Serialize, strum_macros::AsRefStr)]
 pub enum Error {
     Unauthorized,
-    // Forbidden,
+    Forbidden,
     // ParamInvalid,
     NotFound,
     MultipleRowsAffected,
@@ -92,17 +92,15 @@ impl IntoResponse for Error {
                     message: "Authentication error. Request a new Access Token.",
                 },
             ),
-            // Error::Forbidden => {
-            //     (
-            //         StatusCode::FORBIDDEN,
-            //             ErrorResponse {
-            //             id: Uuid::now_v7(),
-            //             time: OffsetDateTime::now_utc(),
-            //             error: "AUTHORIZATION",
-            //             message: "Não autorizado para esta operação."
-            //         }
-            //     )
-            // }
+            Error::Forbidden => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "AUTHORIZATION",
+                    message: "Only the project owner or an organization administrator may modify this project.",
+                },
+            ),
             Error::NotFound => (
                 StatusCode::NOT_FOUND,
                 ErrorResponse {
@@ -256,8 +254,8 @@ impl From<jsonwebtoken::errors::Error> for Error {
 }
 
 impl From<sea_orm::DbErr> for Error {
-    fn from(value: sea_orm::DbErr) -> Self {
-        error!("{}", value);
+    fn from(_: sea_orm::DbErr) -> Self {
+        // Database errors can include submitted values, such as duplicate names.
         Error::DatabaseTransaction
     }
 }

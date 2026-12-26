@@ -13,15 +13,17 @@ pub struct Context {
     tenant: Uuid,
     name: String,
     email: String,
+    administrator: bool,
 }
 
 impl Context {
-    pub fn new(id: Uuid, tenant: Uuid, name: String, email: String) -> Self {
+    pub fn new(id: Uuid, tenant: Uuid, name: String, email: String, administrator: bool) -> Self {
         Self {
             id,
             tenant,
             name,
             email,
+            administrator,
         }
     }
 
@@ -31,6 +33,10 @@ impl Context {
 
     pub fn tenant(&self) -> &Uuid {
         &self.tenant
+    }
+
+    pub fn is_administrator(&self) -> bool {
+        self.administrator
     }
 
     pub fn name(&self) -> &str {

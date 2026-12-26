@@ -121,9 +121,68 @@ async fn find_by_name(token: &String, data: &Data) -> Result<()> {
     assert_eq!(json["items"].as_array().unwrap().len(), 1);
 
     let value = &json["items"][0];
+    assert_eq!(value["can_manage"], true);
     let other: Data = serde_json::from_value(value.clone()).unwrap();
     assert_eq!(*data, other);
 
+    Ok(())
+}
+
+#[tokio::test]
+async fn project_write_permissions_are_tenant_scoped() -> Result<()> {
+    let admin = tokens::request_token("admin", PASSWORD, Tenant::TENANT_01).await?;
+    let member = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_01).await?;
+    let outsider = tokens::request_token("admin", PASSWORD, Tenant::TENANT_02).await?;
+    let client = reqwest::Client::new();
+    let name = format!("Permissions-{}", Uuid::now_v7());
+    let data = client
+        .post(URL)
+        .bearer_auth(&admin)
+        .json(&json!({"name": name}))
+        .send()
+        .await?
+        .error_for_status()?
+        .json::<Data>()
+        .await?;
+    let url = format!("{URL}/{}", data.project);
+    let page = client
+        .get(format!("{URL}?name={name}"))
+        .bearer_auth(&member)
+        .send()
+        .await?
+        .error_for_status()?
+        .json::<serde_json::Value>()
+        .await?;
+    assert_eq!(page["items"][0]["can_manage"], false);
+
+    for (token, expected) in [
+        (&member, StatusCode::FORBIDDEN),
+        (&outsider, StatusCode::NOT_FOUND),
+    ] {
+        let update = client
+            .put(&url)
+            .bearer_auth(token)
+            .json(&json!({"name": "Unauthorized change"}))
+            .send()
+            .await?;
+        assert_eq!(update.status(), expected);
+        let deletion = client.delete(&url).bearer_auth(token).send().await?;
+        assert_eq!(deletion.status(), expected);
+    }
+    find_by_id(&member, &data).await?;
+    remove(&admin, &data).await?;
+
+    let data = client
+        .post(URL)
+        .bearer_auth(&member)
+        .json(&json!({"name": name}))
+        .send()
+        .await?
+        .error_for_status()?
+        .json::<Data>()
+        .await?;
+    let data = update(&admin, &data).await?;
+    remove(&admin, &data).await?;
     Ok(())
 }
 

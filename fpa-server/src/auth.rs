@@ -35,6 +35,14 @@ struct Claims {
     name: String,
     email: String,
     iss: String,
+    #[serde(default)]
+    realm_access: RealmAccess,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+struct RealmAccess {
+    #[serde(default)]
+    roles: Vec<String>,
 }
 
 impl Claims {
@@ -44,6 +52,10 @@ impl Claims {
             self.tenant,
             self.name.to_owned(),
             self.email.to_owned(),
+            self.realm_access
+                .roles
+                .iter()
+                .any(|role| role == "administrator"),
         )
     }
 }
@@ -110,6 +122,34 @@ pub async fn require(
     Ok(next.run(request).await)
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn only_the_administrator_realm_role_grants_administration() {
+        let mut claims = json!({
+            "sub": Uuid::now_v7(),
+            "tenant": Uuid::now_v7(),
+            "name": "Example",
+            "email": "user@example.org",
+            "iss": "https://example.org",
+            "resource_access": {"account": {"roles": ["administrator"]}}
+        });
+        let context = |value| {
+            serde_json::from_value::<Claims>(value)
+                .unwrap()
+                .to_context()
+        };
+        assert!(!context(claims.clone()).is_administrator());
+        claims["realm_access"] = json!({"roles": ["user", "realm-admin"]});
+        assert!(!context(claims.clone()).is_administrator());
+        claims["realm_access"] = json!({"roles": ["user", "administrator"]});
+        assert!(context(claims).is_administrator());
+    }
+}
+
 pub async fn user_register(
     context: Option<Context>,
     State(state): State<Arc<AppState>>,
@@ -133,14 +173,12 @@ pub async fn user_register(
             time: Set(OffsetDateTime::now_utc()),
             email: Set(ctx.email().to_string()),
         };
-        let _ = match u.insert(&db).await {
-            Ok(v) => info!("New User: {:?}", v),
-            Err(_) => return Err(Error::RegisterUser),
-        };
+        u.insert(&db).await.map_err(|_| Error::RegisterUser)?;
         match db.commit().await {
             Ok(it) => it,
             Err(_) => return Err(Error::DatabaseTransaction),
         };
+        info!("New user registered: {}", ctx.id());
     }
 
     Ok(next.run(request).await)

@@ -75,16 +75,18 @@
 									<time [attr.datetime]="project.time">{{ project.time | date: 'mediumDate' }}</time>
 								</td>
 								<td role="cell" class="projects__actions">
-									<button mat-icon-button type="button" (click)="openProjectForm(project)"
-										matTooltip="Edit project" i18n-matTooltip="@@editProject"
-										[attr.aria-label]="editLabel(project)">
-										<mat-icon>edit</mat-icon>
-									</button>
-									<button mat-icon-button class="projects__delete" type="button" (click)="confirmDelete(project)"
-										matTooltip="Delete project" i18n-matTooltip="@@deleteProject"
-										[attr.aria-label]="deleteLabel(project)">
-										<mat-icon>delete_outline</mat-icon>
-									</button>
+									@if (project.can_manage) {
+										<button mat-icon-button type="button" (click)="openProjectForm(project)"
+											matTooltip="Edit project" i18n-matTooltip="@@editProject"
+											[attr.aria-label]="editLabel(project)">
+											<mat-icon>edit</mat-icon>
+										</button>
+										<button mat-icon-button class="projects__delete" type="button" (click)="confirmDelete(project)"
+											matTooltip="Delete project" i18n-matTooltip="@@deleteProject"
+											[attr.aria-label]="deleteLabel(project)">
+											<mat-icon>delete_outline</mat-icon>
+										</button>
+									}
 								</td>
 							</tr>
 						}

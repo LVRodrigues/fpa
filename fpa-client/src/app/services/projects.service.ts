@@ -18,6 +18,7 @@ export interface ProjectInput {
 }
 
 export interface Project extends ProjectInput {
+	can_manage?: boolean;
 	project: string;
 	time: string;
 }

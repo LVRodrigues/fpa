@@ -2,6 +2,7 @@
   "id" : "7b876820-5edc-4840-a942-112768515657",
   "realm" : "tenant-01",
   "loginTheme" : "fpa",
+  "emailTheme" : "fpa",
   "displayName" : "FPA Calculator",
   "displayNameHtml" : "<h1>FPA Calculator - Tenant 01</h1>",
   "notBefore" : 0,

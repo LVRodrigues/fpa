@@ -66,6 +66,7 @@ use utoipa::{
             crate::model::versions::Model,
             crate::error::ErrorResponse,
             crate::handlers::projects::ProjectParam,
+            crate::handlers::projects::ProjectListItem,
             crate::handlers::empiricals::EmpiricalParam,
             crate::handlers::factors::FactorParam,
             crate::handlers::frontiers::FrontierParam,
