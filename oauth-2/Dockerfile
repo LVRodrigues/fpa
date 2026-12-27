@@ -1,4 +1,4 @@
-FROM quay.io/keycloak/keycloak:26.7.4 AS keycloak
+FROM quay.io/keycloak/keycloak:26.8.4 AS keycloak
 
 FROM maven:3.9-eclipse-temurin-25 AS provider
 COPY --from=keycloak /opt/keycloak/lib/lib/main /libs
@@ -20,12 +20,6 @@ COPY --chown=1000:0 \
     tenant-01-realm.json \
     tenant-02-realm.json \
     /opt/keycloak/data/import/
-
-# The default realm is supplied separately from the tracked tenant exports.
-RUN sed -i \
-    -e '/"loginTheme"[[:space:]]*:/d; /"emailTheme"[[:space:]]*:/d' \
-    -e '/"realm"[[:space:]]*:[[:space:]]*"default"/a\  "loginTheme" : "fpa",\n  "emailTheme" : "fpa",' \
-    /opt/keycloak/data/import/default-realm.json
 
 EXPOSE 8080
 EXPOSE 8443
