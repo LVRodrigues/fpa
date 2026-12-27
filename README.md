@@ -8,7 +8,7 @@ Project Management using Function Points Analysis.
 ![Static Badge](https://img.shields.io/badge/RLS-yellow)
 ![Static Badge](https://img.shields.io/badge/Multi_Tennant-yellow)
 
-![Static Badge](https://img.shields.io/badge/keycloak-26.7.4-blue?logo=openid)
+![Static Badge](https://img.shields.io/badge/keycloak-26.8.4-blue?logo=openid)
 ![Static Badge](https://img.shields.io/badge/SSO-yellow)
 ![Static Badge](https://img.shields.io/badge/OAuth_2.0-yellow)
 ![Static Badge](https://img.shields.io/badge/OpenID_Connect-yellow)
