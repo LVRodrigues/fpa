@@ -4,7 +4,7 @@ use anyhow::Result;
 use reqwest::{Client, StatusCode};
 use serde_json::{json, Value};
 use shared::{
-    tokens::{raw_token, Tenant},
+    tokens::{accept_terms, raw_token, Tenant},
     PASSWORD, USERNAME,
 };
 
@@ -24,6 +24,7 @@ async fn public_notice_and_private_acknowledgment_history() -> Result<()> {
     assert!(public["acknowledged_at"].is_null());
 
     let token = raw_token(USERNAME, PASSWORD, Tenant::TENANT_01).await?;
+    let terms = accept_terms(&client, &token).await?;
     let member = raw_token("admin", PASSWORD, Tenant::TENANT_01).await?;
     let foreign = raw_token(USERNAME, PASSWORD, Tenant::TENANT_02).await?;
     let current = |token: &str, locale: &str| {
@@ -38,6 +39,32 @@ async fn public_notice_and_private_acknowledgment_history() -> Result<()> {
         .json()
         .await?;
     assert_eq!(before["text_id"], public["text_id"]);
+    assert_eq!(
+        terms["privacy_acknowledgment_required"],
+        before["acknowledged_at"].is_null()
+    );
+    if before["acknowledged_at"].is_null() {
+        for path in ["projects", "users"] {
+            let blocked = client
+                .get(format!("{API}/{path}"))
+                .bearer_auth(&token)
+                .send()
+                .await?;
+            assert_eq!(blocked.status(), StatusCode::FORBIDDEN);
+            assert_eq!(
+                blocked.json::<Value>().await?["error"],
+                "PRIVACY_ACKNOWLEDGMENT_REQUIRED"
+            );
+        }
+        for path in ["me", "me/export"] {
+            client
+                .get(format!("{API}/{path}"))
+                .bearer_auth(&token)
+                .send()
+                .await?
+                .error_for_status()?;
+        }
+    }
     let other = current(&member, "pt")
         .await?
         .error_for_status()?
@@ -73,6 +100,15 @@ async fn public_notice_and_private_acknowledgment_history() -> Result<()> {
     assert_eq!(first.status(), StatusCode::NO_CONTENT);
     assert_eq!(retry.status(), StatusCode::NO_CONTENT);
 
+    client
+        .get(format!("{API}/projects"))
+        .bearer_auth(&token)
+        .send()
+        .await?
+        .error_for_status()?;
+    let decisions = accept_terms(&client, &token).await?;
+    assert_eq!(decisions["acceptance_required"], false);
+    assert_eq!(decisions["privacy_acknowledgment_required"], false);
     let en: Value = current(&token, "en")
         .await?
         .error_for_status()?

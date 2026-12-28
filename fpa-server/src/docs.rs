@@ -147,6 +147,17 @@ Obtain an OAuth 2.0 access token from a configured authentication realm and send
 in the `Authorization: Bearer <access_token>` header. The API validates the token's
 issuer, audience and tenant. Swagger UI exposes the default realm's OAuth 2.0 flow.
 
+# Required decisions
+
+Before using project or user management routes, read `GET /api/me/legal-documents`.
+If `acceptance_required` is true, submit the displayed terms' text ID with
+`action: accept` to `POST /api/me/legal-events`. If `privacy_acknowledgment_required`
+is true, read `GET /api/me/privacy-policy` and submit that text ID with
+`action: acknowledge`. Both reads require a locale. Protected routes return
+`403` with `TERMS_ACCEPTANCE_REQUIRED` or `PRIVACY_ACKNOWLEDGMENT_REQUIRED`
+when the corresponding decision is pending. The API checks the current versions
+on every protected request.
+
 # Count lifecycle
 
 Each frontier starts with an initial count. Finalizing development or enhancement

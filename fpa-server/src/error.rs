@@ -15,6 +15,7 @@ pub enum Error {
     Unauthorized,
     Forbidden,
     TermsAcceptanceRequired,
+    PrivacyAcknowledgmentRequired,
     TermsChanged,
     PrivacyPolicyChanged,
     // ParamInvalid,
@@ -111,6 +112,15 @@ impl IntoResponse for Error {
                     time: OffsetDateTime::now_utc(),
                     error: "TERMS_ACCEPTANCE_REQUIRED",
                     message: "Accept the current terms of service to continue.",
+                },
+            ),
+            Error::PrivacyAcknowledgmentRequired => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PRIVACY_ACKNOWLEDGMENT_REQUIRED",
+                    message: "Acknowledge the current privacy notice to continue.",
                 },
             ),
             Error::PrivacyPolicyChanged => (

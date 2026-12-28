@@ -23,17 +23,25 @@ export const isAuthenticated = () => {
     );
 };
 
-export const checkServiceTerms: CanActivateFn = (_route, state) => {
+export const checkLegalDocuments: CanActivateFn = (_route, state) => {
 	const security = inject(OidcSecurityService);
 	const router = inject(Router);
 	const terms = inject(ServiceTermsService);
-	const review = router.createUrlTree(['/terms'], { queryParams: { returnTo: state.url } });
+	const review = (path: string) => router.createUrlTree([path], { queryParams: { returnTo: state.url } });
 
 	return security.isAuthenticated$.pipe(
 		take(1),
 		switchMap(({ isAuthenticated }) => isAuthenticated ? terms.current().pipe(
-			map(document => document.acceptance_required ? review : true),
-			catchError(() => of(review)),
+			map(document => {
+				if (document.acceptance_required) {
+					return review('/terms');
+				}
+				if (document.privacy_acknowledgment_required) {
+					return review('/privacy');
+				}
+				return true;
+			}),
+			catchError(() => of(review('/terms'))),
 		) : of(true)),
 	);
 };

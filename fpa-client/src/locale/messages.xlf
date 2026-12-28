@@ -3444,7 +3444,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">39,43</context>
+          <context context-type="linenumber">45,49</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
@@ -3490,32 +3490,50 @@
           <context context-type="linenumber">9,11</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="privacyRequired" datatype="html">
+        <source>Acknowledge this privacy notice to access your organization’s projects.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="privacyAcknowledged" datatype="html">
         <source>You acknowledged this version on <x id="INTERPOLATION" equiv-text="{{ document.acknowledged_at | date: &apos;medium&apos; }}"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">28,29</context>
+          <context context-type="linenumber">31,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="serviceTermsContinue" datatype="html">
+        <source>Continue</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">33,36</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">26,28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyAcknowledge" datatype="html">
         <source>I have read the privacy notice</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">30,33</context>
+          <context context-type="linenumber">36,39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="privacyLoading" datatype="html">
         <source>Loading privacy notice…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">34,37</context>
+          <context context-type="linenumber">40,43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="serviceTermsFailed" datatype="html">
         <source>The request failed. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">37,39</context>
+          <context context-type="linenumber">43,45</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
@@ -3876,13 +3894,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
           <context context-type="linenumber">24,26</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="serviceTermsContinue" datatype="html">
-        <source>Continue</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
-          <context context-type="linenumber">26,28</context>
         </context-group>
       </trans-unit>
       <trans-unit id="serviceTermsLoading" datatype="html">

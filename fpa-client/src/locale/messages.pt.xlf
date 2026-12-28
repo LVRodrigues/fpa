@@ -1817,6 +1817,7 @@
       <trans-unit id="serviceTermsFailed" datatype="html"><source>The request failed. Please try again.</source><target>Não foi possível concluir a solicitação. Tente novamente.</target></trans-unit>
       <trans-unit id="privacyHistory" datatype="html"><source>Privacy notice acknowledgment history</source><target>Histórico de ciência do aviso de privacidade</target></trans-unit>
       <trans-unit id="privacyChanged" datatype="html"><source>The privacy notice has changed. Please review the new version.</source><target>O aviso de privacidade foi alterado. Leia a nova versão.</target></trans-unit>
+      <trans-unit id="privacyRequired" datatype="html"><source>Acknowledge this privacy notice to access your organization’s projects.</source><target>Declare ciência deste aviso de privacidade para acessar os projetos da sua organização.</target></trans-unit>
       <trans-unit id="privacyAcknowledged" datatype="html"><source>You acknowledged this version on <x id="INTERPOLATION" equiv-text="{{ document.acknowledged_at | date: &apos;medium&apos; }}"/>.</source><target>Você registrou ciência desta versão em <x id="INTERPOLATION" equiv-text="{{ document.acknowledged_at | date: &apos;medium&apos; }}"/>.</target></trans-unit>
       <trans-unit id="privacyAcknowledge" datatype="html"><source>I have read the privacy notice</source><target>Declaro ciência do aviso de privacidade</target></trans-unit>
       <trans-unit id="privacyLoading" datatype="html"><source>Loading privacy notice…</source><target>Carregando o aviso de privacidade…</target></trans-unit>

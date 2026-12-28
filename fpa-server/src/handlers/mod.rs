@@ -134,7 +134,7 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
             )
             .route_layer(middleware::from_fn_with_state(
                 state.clone(),
-                service_terms::require,
+                legal_documents::require,
             ))
             .route("/health", get(health))
             .route("/me/privacy-policy", get(privacy_policy::current))

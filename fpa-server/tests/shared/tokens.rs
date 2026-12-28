@@ -32,7 +32,7 @@ pub enum Tenant {
 
 pub async fn request_token(user: &str, password: &str, tenant: Tenant) -> Result<String> {
     let token = raw_token(user, password, tenant).await?;
-    accept_terms(&token).await?;
+    complete_legal_documents(&token).await?;
     Ok(token)
 }
 
@@ -70,8 +70,24 @@ pub async fn raw_token(user: &str, password: &str, tenant: Tenant) -> Result<Str
     Ok(response.access_token)
 }
 
-pub async fn accept_terms(token: &str) -> Result<()> {
+pub async fn complete_legal_documents(token: &str) -> Result<()> {
     let client = reqwest::Client::new();
+    let terms = accept_terms(&client, token).await?;
+    if terms["privacy_acknowledgment_required"] == true {
+        let policy: Value = client
+            .get("http://localhost:5000/api/me/privacy-policy?locale=en")
+            .bearer_auth(token)
+            .send()
+            .await?
+            .error_for_status()?
+            .json()
+            .await?;
+        record(&client, token, &policy["text_id"], "acknowledge").await?;
+    }
+    Ok(())
+}
+
+pub async fn accept_terms(client: &reqwest::Client, token: &str) -> Result<Value> {
     let current: Value = client
         .get("http://localhost:5000/api/me/legal-documents?locale=en")
         .bearer_auth(token)
@@ -81,13 +97,23 @@ pub async fn accept_terms(token: &str) -> Result<()> {
         .json()
         .await?;
     if current["acceptance_required"] == true {
-        client
-            .post("http://localhost:5000/api/me/legal-events")
-            .bearer_auth(token)
-            .json(&serde_json::json!({"text_id": current["text_id"], "action": "accept"}))
-            .send()
-            .await?
-            .error_for_status()?;
+        record(client, token, &current["text_id"], "accept").await?;
     }
+    Ok(current)
+}
+
+async fn record(
+    client: &reqwest::Client,
+    token: &str,
+    text_id: &Value,
+    action: &str,
+) -> Result<()> {
+    client
+        .post("http://localhost:5000/api/me/legal-events")
+        .bearer_auth(token)
+        .json(&serde_json::json!({"text_id": text_id, "action": action}))
+        .send()
+        .await?
+        .error_for_status()?;
     Ok(())
 }

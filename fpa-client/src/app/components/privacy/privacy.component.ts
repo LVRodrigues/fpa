@@ -3,8 +3,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
+import { ActivatedRoute, Router } from '@angular/router';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { catchError, combineLatest, distinctUntilChanged, EMPTY, map, startWith, Subject, switchMap } from 'rxjs';
+import { returnDestination } from '../../guards/legal-documents';
 import { PrivacyPolicy, PrivacyPolicyService } from '../../services/privacy-policy.service';
 
 @Component({
@@ -18,6 +20,8 @@ export class PrivacyComponent {
 	private readonly service = inject(PrivacyPolicyService);
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly reload = new Subject<void>();
+	private readonly router = inject(Router);
+	readonly destination = returnDestination(inject(ActivatedRoute));
 	readonly authenticated = signal(false);
 	readonly policy = signal<PrivacyPolicy | null>(null);
 	readonly busy = signal(true);
@@ -73,7 +77,11 @@ export class PrivacyComponent {
 		this.service.acknowledge(policy.text_id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
 			next: () => {
 				this.changed.set(false);
-				this.load();
+				if (this.destination) {
+					this.continue();
+				} else {
+					this.load();
+				}
 			},
 			error: (error: HttpErrorResponse) => {
 				if (error.status === 409) {
@@ -84,6 +92,10 @@ export class PrivacyComponent {
 				}
 			},
 		});
+	}
+
+	continue(): void {
+		void this.router.navigateByUrl(this.destination ?? '/home', { replaceUrl: true });
 	}
 
 	private showError(): void {

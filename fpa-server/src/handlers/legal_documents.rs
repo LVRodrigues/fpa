@@ -1,6 +1,12 @@
 use std::sync::Arc;
 
-use axum::{extract::State, http::StatusCode, Json};
+use axum::{
+    extract::{Request, State},
+    http::StatusCode,
+    middleware::Next,
+    response::Response,
+    Json,
+};
 use sea_orm::{ConnectionTrait, DbBackend, Statement, Value};
 use serde::Deserialize;
 use utoipa::ToSchema;
@@ -50,6 +56,38 @@ pub fn statement(ctx: &Context, sql: &str, extra: impl IntoIterator<Item = Value
         ctx.issuer().into(),
     ];
     Statement::from_sql_and_values(DbBackend::Postgres, sql, identity.into_iter().chain(extra))
+}
+
+// Both the navigation check and protected requests use the same version rules.
+// Acknowledging either translation covers the version, regardless of the UI language.
+pub const REQUIRED_DECISIONS: &str = r#"
+    service_terms_pending($1, $2, $3) AS acceptance_required,
+    NOT EXISTS (
+        SELECT 1 FROM current_privacy_policy p
+        JOIN privacy_policy_acknowledgments a USING (version)
+        WHERE a.tenant = $1 AND a."user" = $2 AND a.issuer = $3
+    ) AS privacy_acknowledgment_required
+"#;
+
+pub async fn require(
+    ctx: Context,
+    State(state): State<Arc<AppState>>,
+    request: Request,
+    next: Next,
+) -> Result<Response, Error> {
+    let db = state.connection(ctx.tenant()).await?;
+    let row = db
+        .query_one_raw(statement(&ctx, &format!("SELECT {REQUIRED_DECISIONS}"), []))
+        .await?
+        .ok_or(Error::DatabaseTransaction)?;
+    db.commit().await?;
+    if row.try_get::<bool>("", "acceptance_required")? {
+        return Err(Error::TermsAcceptanceRequired);
+    }
+    if row.try_get::<bool>("", "privacy_acknowledgment_required")? {
+        return Err(Error::PrivacyAcknowledgmentRequired);
+    }
+    Ok(next.run(request).await)
 }
 
 /// Accept the terms of service or acknowledge the privacy notice using the displayed text ID.

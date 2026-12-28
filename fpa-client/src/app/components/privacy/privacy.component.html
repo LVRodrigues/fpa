@@ -8,6 +8,9 @@
 			<span i18n="@@serviceTermsVersion">Version {{ document.version }}</span>
 			<span i18n="@@serviceTermsEffective">Effective from {{ document.effective_at | date: 'medium' }}</span>
 		</p>
+		@if (authenticated() && !document.acknowledged_at) {
+			<p i18n="@@privacyRequired">Acknowledge this privacy notice to access your organization’s projects.</p>
+		}
 		<div [attr.lang]="document.locale">
 			<p>{{ sections().intro }}</p>
 			@for (section of sections().items; track $index) {
@@ -26,6 +29,9 @@
 		@if (authenticated()) {
 			@if (document.acknowledged_at) {
 				<p role="status" i18n="@@privacyAcknowledged">You acknowledged this version on {{ document.acknowledged_at | date: 'medium' }}.</p>
+				@if (destination) {
+					<button mat-flat-button type="button" (click)="continue()" i18n="@@serviceTermsContinue">Continue</button>
+				}
 			} @else {
 				<button mat-flat-button type="button" [disabled]="busy()" (click)="acknowledge(document)" i18n="@@privacyAcknowledge">I have read the privacy notice</button>
 			}

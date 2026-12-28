@@ -25,7 +25,7 @@
 			} @else {
 				<button mat-flat-button type="button" (click)="continue()" i18n="@@serviceTermsContinue">Continue</button>
 			}
-			<a mat-button routerLink="/privacy" i18n="@@privacyTitle">Privacy notice</a>
+			<a mat-button routerLink="/privacy" [queryParams]="{ returnTo: destination }" i18n="@@privacyTitle">Privacy notice</a>
 		</div>
 	} @else if (busy()) {
 		<p role="status" i18n="@@serviceTermsLoading">Loading terms of service…</p>

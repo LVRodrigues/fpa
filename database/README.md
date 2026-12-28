@@ -108,9 +108,10 @@ SELECT publish_privacy_policy($1::text, $2::timestamptz, $3::text, $4::text);
 
 Start each text with an introduction. Separate sections with a blank line.
 Use the first line of each section for its heading and one line per paragraph.
-The public page displays the effective version. Signed-in users can explicitly
-acknowledge it once per tenant, user, issuer and version. A later version has
-its own acknowledgment. **My data** and its JSON export include the original
+The public page displays the effective version. Signed-in users must explicitly
+acknowledge the effective version before accessing projects or managing users.
+The API checks each protected request. A new version requires a new acknowledgment
+per tenant, user and issuer. **My data** and its JSON export include the original
 language, text and date of each acknowledgment.
 
 ## Personal data deletion requests

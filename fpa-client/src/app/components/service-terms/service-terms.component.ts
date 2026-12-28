@@ -4,6 +4,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { returnDestination } from '../../guards/legal-documents';
 import { ServiceTerms, ServiceTermsService } from '../../services/service-terms.service';
 
 @Component({
@@ -15,7 +16,7 @@ import { ServiceTerms, ServiceTermsService } from '../../services/service-terms.
 export class ServiceTermsComponent {
 	private readonly service = inject(ServiceTermsService);
 	private readonly router = inject(Router);
-	private readonly route = inject(ActivatedRoute);
+	readonly destination = returnDestination(inject(ActivatedRoute));
 	private readonly destroyRef = inject(DestroyRef);
 	readonly terms = signal<ServiceTerms | null>(null);
 	readonly busy = signal(false);
@@ -59,9 +60,7 @@ export class ServiceTermsComponent {
 	}
 
 	continue(): void {
-		const destination = this.route.snapshot.queryParamMap.get('returnTo') ?? '';
-		const target = /^\/(home|users|projects)(?:[/?#]|$)/.test(destination) ? destination : '/home';
-		void this.router.navigateByUrl(target, { replaceUrl: true });
+		void this.router.navigateByUrl(this.destination ?? '/home', { replaceUrl: true });
 	}
 
 	private showError(): void {

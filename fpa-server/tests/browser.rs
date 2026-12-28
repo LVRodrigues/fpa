@@ -32,7 +32,7 @@ async fn preflight_and_authenticated_requests_from_browser_origins() -> Result<(
         .await?;
     let token = token["access_token"].as_str().expect("access token");
 
-    shared::tokens::accept_terms(token).await?;
+    shared::tokens::complete_legal_documents(token).await?;
 
     for origin in ["http://localhost", "http://localhost:4200"] {
         let preflight = client
