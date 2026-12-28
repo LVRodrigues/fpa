@@ -7,6 +7,7 @@ import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { BehaviorSubject, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AppComponent } from '../../app.component';
+import { ServiceTermsService } from '../../services/service-terms.service';
 import { routes } from '../../app.routes';
 
 describe('User management navigation', () => {
@@ -22,7 +23,8 @@ describe('User management navigation', () => {
 		TestBed.configureTestingModule({
 			imports: [AppComponent],
 			providers: [provideRouter(routes), provideNoopAnimations(), provideHttpClient(), provideHttpClientTesting(),
-				{ provide: OidcSecurityService, useValue: security }],
+				{ provide: OidcSecurityService, useValue: security },
+				{ provide: ServiceTermsService, useValue: { current: () => of({ acceptance_required: false }) } }],
 		});
 		const fixture = TestBed.createComponent(AppComponent);
 		const router = TestBed.inject(Router);

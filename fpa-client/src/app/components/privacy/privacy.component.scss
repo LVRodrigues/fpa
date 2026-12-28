@@ -23,7 +23,7 @@ p {
 	margin-block: 0 12px;
 }
 
-section {
+section:first-of-type {
 	padding: 16px 20px;
 	border-radius: 8px;
 	background: var(--mat-sys-surface-container);
@@ -35,4 +35,19 @@ section {
 	p:last-of-type {
 		margin-bottom: 4px;
 	}
+}
+
+.version {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+	color: var(--mat-sys-on-surface-variant);
+}
+
+button, [role='status'], [role='alert'] {
+	margin-top: 20px;
+}
+
+[role='alert'] {
+	color: var(--mat-sys-error);
 }

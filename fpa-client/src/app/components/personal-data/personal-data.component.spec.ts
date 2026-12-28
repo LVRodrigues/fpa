@@ -10,6 +10,14 @@ const profile = {
 	user: 'user-id', tenant: 'tenant-id', organization: 'Example', registered_at: '2026-02-20T12:00:00Z',
 	name: 'Example User', first_name: 'Example', last_name: 'User', email: 'user@example.org', email_verified: true,
 	projects: [{ project: 'one', name: 'Inventory' }],
+	service_terms_acceptances: [{
+		version: '1.0', accepted_at: '2026-02-20T12:00:00Z', text_id: 'one', locale: 'pt',
+		body: 'Texto aceito', issuer: 'realm', sha256: 'hash',
+	}],
+	privacy_policy_acknowledgments: [{
+		version: '2.0', acknowledged_at: '2026-03-20T12:00:00Z', text_id: 'two', locale: 'en',
+		body: 'Original notice', issuer: 'realm', sha256: 'hash',
+	}],
 	deletion_request: null,
 };
 
@@ -48,6 +56,20 @@ describe('PersonalDataComponent', () => {
 		expect(component.profile()?.email_verified).toBeFalse();
 		expect(component.form.pristine).toBeTrue();
 		expect(component.saved()).toBeTrue();
+	});
+
+	it('shows the original terms and version in the acceptance history', () => {
+		const entry = fixture.nativeElement.querySelector('details details');
+		expect(entry.querySelector('summary').textContent).toContain('1.0');
+		expect(entry.querySelector('p').textContent).toBe('Texto aceito');
+		expect(entry.querySelector('p').lang).toBe('pt');
+	});
+
+	it('displays the acknowledged notice independently of the terms of service', () => {
+		const entry = fixture.nativeElement.querySelectorAll('details details')[1];
+		expect(entry.querySelector('summary').textContent).toContain('2.0');
+		expect(entry.querySelector('p').textContent).toBe('Original notice');
+		expect(entry.querySelector('p').lang).toBe('en');
 	});
 
 	it('downloads the exported JSON without including personal data in the filename', () => {

@@ -1,0 +1,39 @@
+<article [attr.aria-busy]="busy()">
+	<h1 i18n="@@serviceTermsTitle">Terms of service</h1>
+	@if (changed()) {
+		<p role="alert" i18n="@@serviceTermsChanged">The terms have changed. Please review the new version.</p>
+	}
+	@if (terms(); as document) {
+		<p class="version">
+			<span i18n="@@serviceTermsVersion">Version {{ document.version }}</span>
+			<span i18n="@@serviceTermsEffective">Effective from {{ document.effective_at | date: 'medium' }}</span>
+		</p>
+		@if (document.acceptance_required) {
+			<p i18n="@@serviceTermsRequired">Accept these terms to access your organization’s projects.</p>
+		}
+		<div [attr.lang]="document.locale">
+			@for (section of document.body.split('\n\n'); track $index) {
+				<section>
+					<h2>{{ section.split('\n')[0] }}</h2>
+					<p>{{ section.substring(section.indexOf('\n') + 1) }}</p>
+				</section>
+			}
+		</div>
+		<div class="actions">
+			@if (document.acceptance_required) {
+				<button mat-flat-button type="button" [disabled]="busy()" (click)="accept(document)" i18n="@@serviceTermsAccept">I accept the terms of service</button>
+			} @else {
+				<button mat-flat-button type="button" (click)="continue()" i18n="@@serviceTermsContinue">Continue</button>
+			}
+			<a mat-button routerLink="/privacy" i18n="@@privacyTitle">Privacy notice</a>
+		</div>
+	} @else if (busy()) {
+		<p role="status" i18n="@@serviceTermsLoading">Loading terms of service…</p>
+	}
+	@if (failed()) {
+		<p role="alert" i18n="@@serviceTermsFailed">The request failed. Please try again.</p>
+		@if (!terms()) {
+			<button mat-button type="button" (click)="load()" i18n="@@personalRetry">Try again</button>
+		}
+	}
+</article>

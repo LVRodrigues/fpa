@@ -43,6 +43,8 @@ For example, an application of 22 FP undergoing a 3 FP change without a size var
 ## Privacy
 
 The public notice is available from the footer at `/en/privacy` and `/pt/privacy`.
+Signed-in users can acknowledge each version and review the history in **My data**.
+See [privacy policy publication](database/README.md#privacy-policy) for database setup and updates.
 Before publication, review the [processing record and retention rules](docs/lgpd/tratamento.md)
 for the deployment and confirm the contact address. Follow the [incident response procedure](docs/lgpd/incidentes.md)
 for suspected exposure of personal data.

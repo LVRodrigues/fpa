@@ -51,6 +51,31 @@
 				</ul>
 			</details>
 		}
+		@if (data.service_terms_acceptances?.length) {
+			<details>
+				<summary i18n="@@serviceTermsHistory">Terms of service acceptance history</summary>
+				@for (event of data.service_terms_acceptances; track event.text_id) {
+					<ng-container [ngTemplateOutlet]="record" [ngTemplateOutletContext]="{ $implicit: event, date: event.accepted_at }" />
+				}
+			</details>
+		}
+		@if (data.privacy_policy_acknowledgments?.length) {
+			<details>
+				<summary i18n="@@privacyHistory">Privacy notice acknowledgment history</summary>
+				@for (event of data.privacy_policy_acknowledgments; track event.text_id) {
+					<ng-container [ngTemplateOutlet]="record" [ngTemplateOutletContext]="{ $implicit: event, date: event.acknowledged_at }" />
+				}
+			</details>
+		}
+		<ng-template #record let-event let-date="date">
+			<details>
+				<summary>
+					<span i18n="@@serviceTermsVersion">Version {{ event.version }}</span>
+					<span> · {{ date | date: 'medium' }}</span>
+				</summary>
+				<p class="terms-text" [attr.lang]="event.locale">{{ event.body }}</p>
+			</details>
+		</ng-template>
 		<section>
 			@if (data.deletion_request; as receipt) {
 				<div role="status">

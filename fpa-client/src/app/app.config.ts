@@ -4,6 +4,7 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
+import { termsInterceptor } from './services/service-terms.service';
 import { authConfig } from './auth.config';
 import { authInterceptor, provideAuth, withAppInitializerAuthCheck } from 'angular-auth-oidc-client';
 
@@ -13,6 +14,6 @@ export const appConfig: ApplicationConfig = {
 		provideRouter(routes),
 		provideAnimationsAsync(),
 		provideAuth(authConfig, withAppInitializerAuthCheck()),
-		provideHttpClient(withXhr(), withInterceptors([authInterceptor()])),
+		provideHttpClient(withXhr(), withInterceptors([authInterceptor(), termsInterceptor])),
 	]
 };

@@ -4,7 +4,12 @@
         <img id="codesolver-name" src="./codesolver-name-gold.svg" alt="Code Solver"/>
     </section>
 
-    <a routerLink="/privacy" i18n="@@privacyTitle">Privacy notice</a>
+	<section class="container">
+		@if (auth.isAuthenticated()) {
+			<a routerLink="/terms" i18n="@@serviceTermsTitle">Terms of service</a>
+		}
+		<a routerLink="/privacy" i18n="@@privacyTitle">Privacy notice</a>
+	</section>
 
     <section>
         <p id="version">

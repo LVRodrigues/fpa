@@ -17,6 +17,7 @@ use uuid::Uuid;
 use crate::{
     ctx::Context,
     error::{Error, ErrorResponse},
+    handlers::{privacy_policy, service_terms},
     keycloak::{Account, AccountService},
     model::{deletion_requests, projects, tenants, users},
     state::AppState,
@@ -33,6 +34,8 @@ pub struct PersonalData {
     #[serde(with = "time::serde::rfc3339")]
     pub registered_at: OffsetDateTime,
     pub projects: Vec<ProjectReference>,
+    pub privacy_policy_acknowledgments: Vec<privacy_policy::Acknowledgment>,
+    pub service_terms_acceptances: Vec<service_terms::Acceptance>,
     pub deletion_request: Option<deletion_requests::Model>,
 }
 
@@ -164,6 +167,8 @@ async fn read(state: &AppState, ctx: &Context, headers: &HeaderMap) -> Result<Pe
         contact,
         registered_at: profile.time,
         projects,
+        privacy_policy_acknowledgments: privacy_policy::history(&db, ctx).await?,
+        service_terms_acceptances: service_terms::history(&db, ctx).await?,
         deletion_request: pending_request(&db, ctx).await?,
     })
 }

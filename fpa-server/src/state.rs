@@ -61,6 +61,10 @@ impl AppState {
         Ok(trx)
     }
 
+    pub fn public_connection(&self) -> &DatabaseConnection {
+        &self.connection
+    }
+
     pub fn configuration(&self) -> &Configuration {
         &self.configuration
     }
