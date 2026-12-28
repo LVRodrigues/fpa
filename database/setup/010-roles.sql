@@ -13,6 +13,11 @@ GRANT "fpa-access" TO "fpa-user";
 GRANT SELECT                            ON tenants                  TO "fpa-access";
 GRANT SELECT, INSERT                    ON users                    TO "fpa-access";
 GRANT SELECT, INSERT                    ON deletion_requests        TO "fpa-access";
+GRANT SELECT                            ON service_terms_versions, service_terms_texts TO "fpa-access";
+GRANT SELECT, INSERT                    ON service_terms_acceptances TO "fpa-access";
+GRANT SELECT                            ON privacy_policy_versions, privacy_policy_texts TO "fpa-access";
+GRANT SELECT, INSERT                    ON privacy_policy_acknowledgments TO "fpa-access";
+GRANT SELECT                            ON current_privacy_policy TO "fpa-access";
 GRANT SELECT, INSERT                    ON versions                 TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON projects                 TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON frontiers                TO "fpa-access";
@@ -25,6 +30,14 @@ GRANT SELECT, INSERT, UPDATE, DELETE    ON functions_transactions   TO "fpa-acce
 GRANT SELECT, INSERT, UPDATE, DELETE    ON alrs                     TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON rlrs                     TO "fpa-access";
 GRANT SELECT, INSERT, UPDATE, DELETE    ON ders                     TO "fpa-access";
+
+--==============================================================================
+-- Legal document publication
+--==============================================================================
+
+REVOKE EXECUTE ON FUNCTION publish_service_terms(uuid, text, timestamptz, boolean, text, text) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION seed_service_terms(uuid) FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION publish_privacy_policy(text, timestamptz, text, text) FROM PUBLIC;
 
 --==============================================================================
 -- Policies (Multi-Tenant)
@@ -40,6 +53,22 @@ USING (tenant = current_setting('app.current_tenant')::UUID);
 
 ALTER TABLE deletion_requests ENABLE ROW LEVEL SECURITY;
 CREATE POLICY deletion_requests_policy ON deletion_requests
+USING (tenant = current_setting('app.current_tenant')::UUID);
+
+ALTER TABLE service_terms_versions ENABLE ROW LEVEL SECURITY;
+CREATE POLICY service_terms_versions_policy ON service_terms_versions
+USING (tenant = current_setting('app.current_tenant')::UUID);
+
+ALTER TABLE service_terms_texts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY service_terms_texts_policy ON service_terms_texts
+USING (tenant = current_setting('app.current_tenant')::UUID);
+
+ALTER TABLE service_terms_acceptances ENABLE ROW LEVEL SECURITY;
+CREATE POLICY service_terms_acceptances_policy ON service_terms_acceptances
+USING (tenant = current_setting('app.current_tenant')::UUID);
+
+ALTER TABLE privacy_policy_acknowledgments ENABLE ROW LEVEL SECURITY;
+CREATE POLICY privacy_policy_acknowledgments_policy ON privacy_policy_acknowledgments
 USING (tenant = current_setting('app.current_tenant')::UUID);
 
 ALTER TABLE projects ENABLE ROW LEVEL SECURITY;

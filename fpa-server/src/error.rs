@@ -14,6 +14,10 @@ use uuid::Uuid;
 pub enum Error {
     Unauthorized,
     Forbidden,
+    TermsAcceptanceRequired,
+    PrivacyAcknowledgmentRequired,
+    TermsChanged,
+    PrivacyPolicyChanged,
     // ParamInvalid,
     NotFound,
     MultipleRowsAffected,
@@ -99,6 +103,42 @@ impl IntoResponse for Error {
                     time: OffsetDateTime::now_utc(),
                     error: "AUTHENTICATION",
                     message: "Authentication error. Request a new Access Token.",
+                },
+            ),
+            Error::TermsAcceptanceRequired => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "TERMS_ACCEPTANCE_REQUIRED",
+                    message: "Accept the current terms of service to continue.",
+                },
+            ),
+            Error::PrivacyAcknowledgmentRequired => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PRIVACY_ACKNOWLEDGMENT_REQUIRED",
+                    message: "Acknowledge the current privacy notice to continue.",
+                },
+            ),
+            Error::PrivacyPolicyChanged => (
+                StatusCode::CONFLICT,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PRIVACY_POLICY_CHANGED",
+                    message: "The privacy notice has changed. Review the current version.",
+                },
+            ),
+            Error::TermsChanged => (
+                StatusCode::CONFLICT,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "TERMS_CHANGED",
+                    message: "The terms of service have changed. Review the current version.",
                 },
             ),
             Error::Forbidden => (

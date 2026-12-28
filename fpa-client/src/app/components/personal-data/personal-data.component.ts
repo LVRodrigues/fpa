@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -15,7 +15,7 @@ const nameValidators = [Validators.required, Validators.pattern(/\S/), Validator
 
 @Component({
 	selector: 'app-personal-data',
-	imports: [DatePipe, ReactiveFormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatIconModule, MatInputModule],
+	imports: [DatePipe, NgTemplateOutlet, ReactiveFormsModule, MatButtonModule, MatDialogModule, MatFormFieldModule, MatIconModule, MatInputModule],
 	templateUrl: './personal-data.component.html',
 	styleUrl: './personal-data.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

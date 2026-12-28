@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { tap } from 'rxjs';
+import { PrivacyAcknowledgment } from './privacy-policy.service';
+import { TermsAcceptance } from './service-terms.service';
 import { environment } from '../../environments/environment';
 
 export interface ContactInput {
@@ -25,6 +27,8 @@ export interface PersonalData extends ContactDetails {
 	organization: string;
 	registered_at: string;
 	projects: { project: string; name: string }[];
+	privacy_policy_acknowledgments: PrivacyAcknowledgment[];
+	service_terms_acceptances: TermsAcceptance[];
 	deletion_request: DeletionRequest | null;
 }
 

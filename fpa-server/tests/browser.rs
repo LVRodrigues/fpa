@@ -19,7 +19,10 @@ async fn preflight_and_authenticated_requests_from_browser_origins() -> Result<(
         ])
         .finish();
     let token: Value = client
-        .post("http://oauth-2:8080/realms/default/protocol/openid-connect/token")
+        .post(format!(
+            "{}/realms/default/protocol/openid-connect/token",
+            shared::tokens::keycloak()
+        ))
         .header(header::CONTENT_TYPE, "application/x-www-form-urlencoded")
         .body(body)
         .send()
@@ -28,6 +31,8 @@ async fn preflight_and_authenticated_requests_from_browser_origins() -> Result<(
         .json()
         .await?;
     let token = token["access_token"].as_str().expect("access token");
+
+    shared::tokens::complete_legal_documents(token).await?;
 
     for origin in ["http://localhost", "http://localhost:4200"] {
         let preflight = client

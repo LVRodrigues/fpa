@@ -186,7 +186,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">68,69</context>
+          <context context-type="linenumber">93,94</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/project-delete-dialog/project-delete-dialog.component.html</context>
@@ -1513,7 +1513,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">85,86</context>
+          <context context-type="linenumber">110,111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="passwordMismatch" datatype="html">
@@ -1735,15 +1735,30 @@
           <context context-type="linenumber">3</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="serviceTermsTitle" datatype="html">
+        <source>Terms of service</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/footer/footer.component.html</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="privacyTitle" datatype="html">
         <source>Privacy notice</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/footer/footer.component.html</context>
-          <context context-type="linenumber">7,10</context>
+          <context context-type="linenumber">11,14</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">2,3</context>
+          <context context-type="linenumber">2,4</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">28,30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="accessDenied" datatype="html">
@@ -3343,60 +3358,97 @@
           <context context-type="linenumber">46,47</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="serviceTermsHistory" datatype="html">
+        <source>Terms of service acceptance history</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
+          <context context-type="linenumber">56,57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="privacyHistory" datatype="html">
+        <source>Privacy notice acknowledgment history</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="serviceTermsVersion" datatype="html">
+        <source>Version <x id="INTERPOLATION" equiv-text="{{ event.version }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
+          <context context-type="linenumber">73,74</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="personalPending" datatype="html">
         <source>Deletion request pending review</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">57,59</context>
+          <context context-type="linenumber">82,84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="personalReceipt" datatype="html">
         <source>Request ID</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">59,60</context>
+          <context context-type="linenumber">84,85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="personalRequestedAt" datatype="html">
         <source>Submitted on</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">61,62</context>
+          <context context-type="linenumber">86,87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="personalConfirmDeletion" datatype="html">
         <source>Submit a request to delete your personal data? Your account and projects will remain available during review.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">66,68</context>
+          <context context-type="linenumber">91,93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="personalSubmitDeletion" datatype="html">
         <source>Submit request</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">69,72</context>
+          <context context-type="linenumber">94,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="personalRequestDeletion" datatype="html">
         <source>Request deletion of my data</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">72,75</context>
+          <context context-type="linenumber">97,100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="personalLoading" datatype="html">
         <source>Loading your data…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">76,78</context>
+          <context context-type="linenumber">101,103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="personalRetry" datatype="html">
         <source>Try again</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/personal-data/personal-data.component.html</context>
-          <context context-type="linenumber">78,80</context>
+          <context context-type="linenumber">103,105</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
+          <context context-type="linenumber">45,49</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">36,40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="personalProfileDenied" datatype="html">
@@ -3420,109 +3472,72 @@
           <context context-type="linenumber">107</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="privacyIntro" datatype="html">
-        <source>FPA uses personal data to manage access to your organization’s projects and keep a history of function point measurements.</source>
+      <trans-unit id="privacyChanged" datatype="html">
+        <source>The privacy notice has changed. Please review the new version.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">3,6</context>
+          <context context-type="linenumber">4,6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="privacyRightsTitle" datatype="html">
-        <source>Your data and your rights</source>
+      <trans-unit id="serviceTermsEffective" datatype="html">
+        <source>Effective from <x id="INTERPOLATION" equiv-text="{{ document.effective_at | date: &apos;medium&apos; }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">6,7</context>
+          <context context-type="linenumber">9,11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">9,11</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="privacyAccount" datatype="html">
-        <source>After signing in, open My data in the header to view your account, correct your name and email, download your data in JSON format or request deletion. The download includes your profile, the projects you are responsible for and any pending deletion request.</source>
+      <trans-unit id="privacyRequired" datatype="html">
+        <source>Acknowledge this privacy notice to access your organization’s projects.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">7,8</context>
+          <context context-type="linenumber">12,14</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="privacyRequest" datatype="html">
-        <source>Keep your request ID to follow up. Your account and projects remain available while the request is reviewed. Your organization may need to assign another person to your projects to preserve the measurement history.</source>
+      <trans-unit id="privacyAcknowledged" datatype="html">
+        <source>You acknowledged this version on <x id="INTERPOLATION" equiv-text="{{ document.acknowledged_at | date: &apos;medium&apos; }}"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">8,9</context>
+          <context context-type="linenumber">31,32</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="privacyContact" datatype="html">
-        <source>You can also ask about sharing, object to processing or request anonymization of unnecessary data. Contact your organization or email FPA, even if you cannot sign in.</source>
+      <trans-unit id="serviceTermsContinue" datatype="html">
+        <source>Continue</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">9,10</context>
+          <context context-type="linenumber">33,36</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">26,28</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="privacyUseTitle" datatype="html">
-        <source>How we use your data</source>
+      <trans-unit id="privacyAcknowledge" datatype="html">
+        <source>I have read the privacy notice</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">13,14</context>
+          <context context-type="linenumber">36,39</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="privacyAccess" datatype="html">
-        <source>We use your name, email, account ID, organization, registration date and access permissions to identify you, verify your email and manage access. Your browser stores session information to keep you signed in.</source>
+      <trans-unit id="privacyLoading" datatype="html">
+        <source>Loading privacy notice…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">14,15</context>
+          <context context-type="linenumber">40,43</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="privacyProjects" datatype="html">
-        <source>FPA links the person responsible for a project to its records. Members of the same organization can view and edit projects. Only organization administrators can create or delete projects and boundaries, or create or finalize counts. Avoid entering personal details in descriptions unless they are needed for the measurement.</source>
+      <trans-unit id="serviceTermsFailed" datatype="html">
+        <source>The request failed. Please try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">15,16</context>
+          <context context-type="linenumber">43,45</context>
         </context-group>
-      </trans-unit>
-      <trans-unit id="privacyLogs" datatype="html">
-        <source>For security and troubleshooting, access logs may include your IP address, user ID, time, request path and response status.</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">16,18</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="privacySharingTitle" datatype="html">
-        <source>Who handles your data</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">18,19</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="privacySharing" datatype="html">
-        <source>Your organization decides how to use project data. Services that provide authentication, hosting and email process the information needed for those tasks. People who receive reports or exports can keep their own copies.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">19,20</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="privacyBasis" datatype="html">
-        <source>The legal basis depends on the purpose and your relationship with the organization. It may include performing a contract with you, a legitimate interest in protecting the service or a legal obligation to respond to your requests.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">20,22</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="privacyRetentionTitle" datatype="html">
-        <source>How long we keep your data</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">22,23</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="privacyRetention" datatype="html">
-        <source>Account data is needed while you have access. Your organization sets the retention period for projects and their measurement history. Deletion requests remain on file during review. Records may be kept longer to comply with legal obligations or defend rights.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">23,24</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="privacyCopies" datatype="html">
-        <source>Log and backup retention depends on the service configuration. If a backup is restored, previously completed deletion requests must be applied again.</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/privacy/privacy.component.html</context>
-          <context context-type="linenumber">24,26</context>
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">34,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="projectGraphTitle" datatype="html">
@@ -3858,6 +3873,34 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/projects/projects.component.ts</context>
           <context context-type="linenumber">107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="serviceTermsChanged" datatype="html">
+        <source>The terms have changed. Please review the new version.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">4,6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="serviceTermsRequired" datatype="html">
+        <source>Accept these terms to access your organization’s projects.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="serviceTermsAccept" datatype="html">
+        <source>I accept the terms of service</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">24,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="serviceTermsLoading" datatype="html">
+        <source>Loading terms of service…</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/service-terms/service-terms.component.html</context>
+          <context context-type="linenumber">31,34</context>
         </context-group>
       </trans-unit>
       <trans-unit id="userSearch" datatype="html">

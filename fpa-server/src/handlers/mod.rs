@@ -4,9 +4,12 @@ pub mod empiricals;
 pub mod factors;
 pub mod frontiers;
 pub mod functions;
+pub mod legal_documents;
 pub mod personal_data;
+pub mod privacy_policy;
 pub mod projects;
 mod reconciliation;
+pub mod service_terms;
 pub mod users;
 
 use std::{sync::Arc, time::Duration};
@@ -69,16 +72,6 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
         "/api",
         Router::new()
             .to_owned()
-            .route("/me", get(personal_data::get).put(personal_data::update))
-            .route(
-                "/me/password",
-                axum::routing::put(personal_data::change_password),
-            )
-            .route("/me/export", get(personal_data::export))
-            .route(
-                "/me/deletion-request",
-                axum::routing::post(personal_data::request_deletion),
-            )
             .route("/projects", get(projects::list).post(projects::create))
             .route("/users", get(users::list))
             .route(
@@ -139,13 +132,34 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
                     .put(functions::update)
                     .delete(functions::remove),
             )
+            .route_layer(middleware::from_fn_with_state(
+                state.clone(),
+                legal_documents::require,
+            ))
             .route("/health", get(health))
+            .route("/me/privacy-policy", get(privacy_policy::current))
+            .route("/me/legal-documents", get(service_terms::current))
+            .route(
+                "/me/legal-events",
+                axum::routing::post(legal_documents::record),
+            )
+            .route("/me", get(personal_data::get).put(personal_data::update))
+            .route(
+                "/me/password",
+                axum::routing::put(personal_data::change_password),
+            )
+            .route("/me/export", get(personal_data::export))
+            .route(
+                "/me/deletion-request",
+                axum::routing::post(personal_data::request_deletion),
+            )
             .layer(middleware::map_response(response_mapper))
             .route_layer(middleware::from_fn_with_state(
                 state.clone(),
                 auth::user_register,
             ))
             .route_layer(middleware::from_fn_with_state(state.clone(), auth::require))
+            .route("/privacy-policy", get(privacy_policy::public))
             .layer(cors)
             .with_state(state),
     ))

@@ -31,6 +31,16 @@ pub enum Tenant {
 }
 
 pub async fn request_token(user: &str, password: &str, tenant: Tenant) -> Result<String> {
+    let token = raw_token(user, password, tenant).await?;
+    complete_legal_documents(&token).await?;
+    Ok(token)
+}
+
+pub fn keycloak() -> String {
+    std::env::var("FPA_TEST_KEYCLOAK_URL").unwrap_or_else(|_| "http://oauth-2:8080".into())
+}
+
+pub async fn raw_token(user: &str, password: &str, tenant: Tenant) -> Result<String> {
     let (realm, secret) = match tenant {
         Tenant::TENANT_DEFAULT => ("default", "ogIzFgW9nY8kbptdREn5cw2rrn0Cihpv"),
         Tenant::TENANT_01 => ("tenant-01", "jKQO0Pxb1gFrSz64iUgqlgsoANs86d31"),
@@ -47,7 +57,8 @@ pub async fn request_token(user: &str, password: &str, tenant: Tenant) -> Result
         .finish();
     let response: AccessTokenResponse = reqwest::Client::new()
         .post(format!(
-            "http://oauth-2:8080/realms/{realm}/protocol/openid-connect/token"
+            "{}/realms/{realm}/protocol/openid-connect/token",
+            keycloak()
         ))
         .header("Content-Type", "application/x-www-form-urlencoded")
         .body(body)
@@ -57,4 +68,52 @@ pub async fn request_token(user: &str, password: &str, tenant: Tenant) -> Result
         .await?;
 
     Ok(response.access_token)
+}
+
+pub async fn complete_legal_documents(token: &str) -> Result<()> {
+    let client = reqwest::Client::new();
+    let terms = accept_terms(&client, token).await?;
+    if terms["privacy_acknowledgment_required"] == true {
+        let policy: Value = client
+            .get("http://localhost:5000/api/me/privacy-policy?locale=en")
+            .bearer_auth(token)
+            .send()
+            .await?
+            .error_for_status()?
+            .json()
+            .await?;
+        record(&client, token, &policy["text_id"], "acknowledge").await?;
+    }
+    Ok(())
+}
+
+pub async fn accept_terms(client: &reqwest::Client, token: &str) -> Result<Value> {
+    let current: Value = client
+        .get("http://localhost:5000/api/me/legal-documents?locale=en")
+        .bearer_auth(token)
+        .send()
+        .await?
+        .error_for_status()?
+        .json()
+        .await?;
+    if current["acceptance_required"] == true {
+        record(client, token, &current["text_id"], "accept").await?;
+    }
+    Ok(current)
+}
+
+async fn record(
+    client: &reqwest::Client,
+    token: &str,
+    text_id: &Value,
+    action: &str,
+) -> Result<()> {
+    client
+        .post("http://localhost:5000/api/me/legal-events")
+        .bearer_auth(token)
+        .json(&serde_json::json!({"text_id": text_id, "action": action}))
+        .send()
+        .await?
+        .error_for_status()?;
+    Ok(())
 }

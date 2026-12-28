@@ -1,25 +1,48 @@
-<article>
+<article [attr.aria-busy]="busy()">
 	<h1 #heading tabindex="-1" i18n="@@privacyTitle">Privacy notice</h1>
-	<p i18n="@@privacyIntro">FPA uses personal data to manage access to your organization’s projects and keep a history of function point measurements.</p>
-
-	<section>
-		<h2 i18n="@@privacyRightsTitle">Your data and your rights</h2>
-		<p i18n="@@privacyAccount">After signing in, open My data in the header to view your account, correct your name and email, download your data in JSON format or request deletion. The download includes your profile, the projects you are responsible for and any pending deletion request.</p>
-		<p i18n="@@privacyRequest">Keep your request ID to follow up. Your account and projects remain available while the request is reviewed. Your organization may need to assign another person to your projects to preserve the measurement history.</p>
-		<p i18n="@@privacyContact">You can also ask about sharing, object to processing or request anonymization of unnecessary data. Contact your organization or email FPA, even if you cannot sign in.</p>
-		<a [href]="'mailto:' + contact">{{ contact }}</a>
-	</section>
-
-	<h2 i18n="@@privacyUseTitle">How we use your data</h2>
-	<p i18n="@@privacyAccess">We use your name, email, account ID, organization, registration date and access permissions to identify you, verify your email and manage access. Your browser stores session information to keep you signed in.</p>
-	<p i18n="@@privacyProjects">FPA links the person responsible for a project to its records. Members of the same organization can view and edit projects. Only organization administrators can create or delete projects and boundaries, or create or finalize counts. Avoid entering personal details in descriptions unless they are needed for the measurement.</p>
-	<p i18n="@@privacyLogs">For security and troubleshooting, access logs may include your IP address, user ID, time, request path and response status.</p>
-
-	<h2 i18n="@@privacySharingTitle">Who handles your data</h2>
-	<p i18n="@@privacySharing">Your organization decides how to use project data. Services that provide authentication, hosting and email process the information needed for those tasks. People who receive reports or exports can keep their own copies.</p>
-	<p i18n="@@privacyBasis">The legal basis depends on the purpose and your relationship with the organization. It may include performing a contract with you, a legitimate interest in protecting the service or a legal obligation to respond to your requests.</p>
-
-	<h2 i18n="@@privacyRetentionTitle">How long we keep your data</h2>
-	<p i18n="@@privacyRetention">Account data is needed while you have access. Your organization sets the retention period for projects and their measurement history. Deletion requests remain on file during review. Records may be kept longer to comply with legal obligations or defend rights.</p>
-	<p i18n="@@privacyCopies">Log and backup retention depends on the service configuration. If a backup is restored, previously completed deletion requests must be applied again.</p>
+	@if (changed()) {
+		<p role="alert" i18n="@@privacyChanged">The privacy notice has changed. Please review the new version.</p>
+	}
+	@if (policy(); as document) {
+		<p class="version">
+			<span i18n="@@serviceTermsVersion">Version {{ document.version }}</span>
+			<span i18n="@@serviceTermsEffective">Effective from {{ document.effective_at | date: 'medium' }}</span>
+		</p>
+		@if (authenticated() && !document.acknowledged_at) {
+			<p i18n="@@privacyRequired">Acknowledge this privacy notice to access your organization’s projects.</p>
+		}
+		<div [attr.lang]="document.locale">
+			<p>{{ sections().intro }}</p>
+			@for (section of sections().items; track $index) {
+				<section>
+					<h2>{{ section.title }}</h2>
+					@for (paragraph of section.paragraphs; track $index) {
+						@if (paragraph.includes('@') && !paragraph.includes(' ')) {
+							<a [href]="'mailto:' + paragraph">{{ paragraph }}</a>
+						} @else {
+							<p>{{ paragraph }}</p>
+						}
+					}
+				</section>
+			}
+		</div>
+		@if (authenticated()) {
+			@if (document.acknowledged_at) {
+				<p role="status" i18n="@@privacyAcknowledged">You acknowledged this version on {{ document.acknowledged_at | date: 'medium' }}.</p>
+				@if (destination) {
+					<button mat-flat-button type="button" (click)="continue()" i18n="@@serviceTermsContinue">Continue</button>
+				}
+			} @else {
+				<button mat-flat-button type="button" [disabled]="busy()" (click)="acknowledge(document)" i18n="@@privacyAcknowledge">I have read the privacy notice</button>
+			}
+		}
+	} @else if (busy()) {
+		<p role="status" i18n="@@privacyLoading">Loading privacy notice…</p>
+	}
+	@if (failed()) {
+		<p role="alert" i18n="@@serviceTermsFailed">The request failed. Please try again.</p>
+		@if (!policy()) {
+			<button mat-button type="button" (click)="load()" i18n="@@personalRetry">Try again</button>
+		}
+	}
 </article>
