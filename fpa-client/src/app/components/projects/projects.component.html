@@ -18,10 +18,12 @@
 				<span i18n="@@searchProjects">Search</span>
 			</button>
 		</form>
-		<button mat-flat-button class="projects__add" type="button" (click)="openProjectForm()">
-			<mat-icon>add</mat-icon>
-			<span i18n="@@menuAddProject">Add Project</span>
-		</button>
+		@if (canManage()) {
+			<button mat-flat-button class="projects__add" type="button" (click)="openProjectForm()">
+				<mat-icon>add</mat-icon>
+				<span i18n="@@menuAddProject">Add Project</span>
+			</button>
+		}
 	</header>
 
 	<div class="projects__panel" [attr.aria-busy]="loading()">
@@ -80,11 +82,13 @@
 										[attr.aria-label]="editLabel(project)">
 										<mat-icon>edit</mat-icon>
 									</button>
-									<button mat-icon-button class="projects__delete" type="button" (click)="confirmDelete(project)"
-										matTooltip="Delete project" i18n-matTooltip="@@deleteProject"
-										[attr.aria-label]="deleteLabel(project)">
-										<mat-icon>delete_outline</mat-icon>
-									</button>
+									@if (canManage()) {
+										<button mat-icon-button class="projects__delete" type="button" (click)="confirmDelete(project)"
+											matTooltip="Delete project" i18n-matTooltip="@@deleteProject"
+											[attr.aria-label]="deleteLabel(project)">
+											<mat-icon>delete_outline</mat-icon>
+										</button>
+									}
 								</td>
 							</tr>
 						}

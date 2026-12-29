@@ -1,0 +1,38 @@
+article {
+	max-width: 72ch;
+	margin: 0 auto;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+h1 {
+	margin-bottom: 8px;
+}
+
+h2 {
+	font-size: 1.125rem;
+	margin: 24px 0 4px;
+}
+
+p {
+	margin: 0 0 12px;
+	white-space: pre-wrap;
+}
+
+.version, .actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 20px;
+}
+
+.version {
+	color: var(--mat-sys-on-surface-variant);
+}
+
+.actions {
+	margin: 24px 0 16px;
+}
+
+[role='alert'] {
+	color: var(--mat-sys-error);
+}

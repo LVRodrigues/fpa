@@ -22,6 +22,12 @@ services:
       retries: 15
       start_period: 20s
 
+  fpa-admin:
+    build: ./fpa-admin
+    depends_on:
+      database:
+        condition: service_healthy
+
   fpa-server:
     build: ./fpa-server
     depends_on:

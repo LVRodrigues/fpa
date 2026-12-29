@@ -13,6 +13,11 @@ use utoipa::{
 #[openapi(
     tags(
         [name = "Status", description = "Check service health."],
+        [name = "Privacy policy", description = "Read the privacy notice and check its acknowledgment status."],
+        [name = "Legal documents", description = "Record explicit decisions about the displayed text."],
+        [name = "Service terms", description = "Read and accept the current terms of service."],
+        [name = "Personal data", description = "Manage the authenticated user's FPA data."],
+        [name = "Users", description = "Manage group membership within the authenticated organization."],
         [name = "Projects", description = "FPA Projects management."],
         [name = "Frontiers", description = "Application boundaries."],
         [name = "Counts", description = "Independent counts, finalized measurements and application baseline history."],
@@ -22,6 +27,17 @@ use utoipa::{
     ),
     paths(
         crate::handlers::health,
+        crate::handlers::service_terms::current,
+        crate::handlers::legal_documents::record,
+        crate::handlers::privacy_policy::public,
+        crate::handlers::privacy_policy::current,
+        crate::handlers::personal_data::get,
+        crate::handlers::personal_data::update,
+        crate::handlers::personal_data::change_password,
+        crate::handlers::personal_data::export,
+        crate::handlers::personal_data::request_deletion,
+        crate::handlers::users::list,
+        crate::handlers::users::change_group,
         crate::handlers::projects::list,
         crate::handlers::projects::by_id,
         crate::handlers::projects::create,
@@ -55,7 +71,22 @@ use utoipa::{
             crate::model::sea_orm_active_enums::FactorType,
             crate::model::sea_orm_active_enums::InfluenceType,
             crate::model::sea_orm_active_enums::FunctionType,
-            crate::model::users::Model,
+            crate::model::deletion_requests::Model,
+            crate::handlers::privacy_policy::PrivacyPolicy,
+            crate::handlers::privacy_policy::Acknowledgment,
+            crate::handlers::service_terms::ServiceTerms,
+            crate::handlers::service_terms::Acceptance,
+            crate::handlers::legal_documents::Decision,
+            crate::handlers::legal_documents::Action,
+            crate::handlers::legal_documents::Locale,
+            crate::handlers::personal_data::PersonalData,
+            crate::handlers::personal_data::ContactDetails,
+            crate::handlers::personal_data::ProjectReference,
+            crate::handlers::personal_data::Correction,
+            crate::handlers::personal_data::PasswordChange,
+            crate::handlers::users::Member,
+            crate::handlers::users::GroupChange,
+            crate::handlers::users::Group,
             crate::model::projects::Model,
             crate::model::empiricals::Model,
             crate::model::factors::Model,
@@ -66,6 +97,8 @@ use utoipa::{
             crate::model::versions::Model,
             crate::error::ErrorResponse,
             crate::handlers::projects::ProjectParam,
+            crate::handlers::projects::ProjectListItem,
+            crate::handlers::projects::ProjectPage,
             crate::handlers::empiricals::EmpiricalParam,
             crate::handlers::factors::FactorParam,
             crate::handlers::frontiers::FrontierParam,
@@ -110,9 +143,20 @@ Actual API requests continue to require a valid access token.
 
 # Authentication
 
-Obtain an OAuth 2.0 access token from a configured Keycloak realm and send it
+Obtain an OAuth 2.0 access token from a configured authentication realm and send it
 in the `Authorization: Bearer <access_token>` header. The API validates the token's
 issuer, audience and tenant. Swagger UI exposes the default realm's OAuth 2.0 flow.
+
+# Required decisions
+
+Before using project or user management routes, read `GET /api/me/legal-documents`.
+If `acceptance_required` is true, submit the displayed terms' text ID with
+`action: accept` to `POST /api/me/legal-events`. If `privacy_acknowledgment_required`
+is true, read `GET /api/me/privacy-policy` and submit that text ID with
+`action: acknowledge`. Both reads require a locale. Protected routes return
+`403` with `TERMS_ACCEPTANCE_REQUIRED` or `PRIVACY_ACKNOWLEDGMENT_REQUIRED`
+when the corresponding decision is pending. The API checks the current versions
+on every protected request.
 
 # Count lifecycle
 
@@ -217,6 +261,15 @@ mod tests {
         let functions = format!("{frontier}/functions");
         let expected = [
             ("/api/health".to_string(), vec!["get"]),
+            ("/api/me".to_string(), vec!["get", "put"]),
+            ("/api/me/privacy-policy".to_string(), vec!["get"]),
+            ("/api/me/legal-documents".to_string(), vec!["get"]),
+            ("/api/me/legal-events".to_string(), vec!["post"]),
+            ("/api/me/password".to_string(), vec!["put"]),
+            ("/api/me/export".to_string(), vec!["get"]),
+            ("/api/me/deletion-request".to_string(), vec!["post"]),
+            ("/api/users".to_string(), vec!["get"]),
+            ("/api/users/{user}/group".to_string(), vec!["put"]),
             ("/api/projects".to_string(), vec!["get", "post"]),
             (
                 "/api/projects/{project}".to_string(),
@@ -240,8 +293,11 @@ mod tests {
                 vec!["get", "put", "delete"],
             ),
         ];
-        assert_eq!(paths.len(), expected.len());
-        let mut ids = HashSet::new();
+        let public = &paths["/api/privacy-policy"]["get"];
+        assert!(public["security"].is_null());
+        assert!(public["responses"]["200"].is_object());
+        assert_eq!(paths.len(), expected.len() + 1);
+        let mut ids = HashSet::from([public["operationId"].as_str().unwrap()]);
         for (path, methods) in expected {
             let item = paths.get(&path).expect(&path);
             for method in methods {
@@ -258,7 +314,7 @@ mod tests {
                 assert!(op["responses"]["500"].is_object());
             }
         }
-        assert_eq!(ids.len(), 27);
+        assert_eq!(ids.len(), 38);
         for (path, methods) in [
             (format!("{frontier}/factors"), vec!["get", "put"]),
             (format!("{frontier}/empiricals"), vec!["get", "put"]),

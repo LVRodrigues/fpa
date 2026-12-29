@@ -73,16 +73,12 @@ COMMENT ON INDEX uq_tenants_tenant_name IS 'Exclusive name of Project in a Tenan
 CREATE TABLE users (
     "user"      id,
     tenant      id,
-    name        brief,
-    email       brief,
     time        datetime    NOT NULL
 );
 
 COMMENT ON TABLE users          IS 'User of the system.';
 COMMENT ON COLUMN users."user"  IS 'Unique User identifier.';
 COMMENT ON COLUMN users.tenant  IS 'Tenant owner of the User.';
-COMMENT ON COLUMN users.name    IS 'Name of the User.';
-COMMENT ON COLUMN users.email   IS 'E-Mail of the User.';
 COMMENT ON COLUMN users.time    IS 'User registration time.';
 
 ALTER TABLE users ADD
@@ -100,8 +96,99 @@ CREATE INDEX ix_users_tenant ON users (tenant);
 
 COMMENT ON INDEX ix_users_tenant IS 'Index to management access on tenant scope.';
 
+ALTER TABLE users ADD
+    CONSTRAINT uq_users_tenant_user
+    UNIQUE (tenant, "user");
+
+-- One pending deletion request per user.
+CREATE TABLE deletion_requests (
+    "user"       id PRIMARY KEY,
+    tenant       id,
+    request_id   id UNIQUE,
+    requested_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+COMMENT ON TABLE deletion_requests IS 'Pending personal data deletion requests.';
+COMMENT ON COLUMN deletion_requests."user" IS 'User who submitted the request.';
+COMMENT ON COLUMN deletion_requests.tenant IS 'Tenant of the requesting user.';
+COMMENT ON COLUMN deletion_requests.request_id IS 'Unique receipt identifier.';
+COMMENT ON COLUMN deletion_requests.requested_at IS 'Request submission time.';
+
+ALTER TABLE deletion_requests ADD
+    CONSTRAINT fk_deletion_requests_user
+    FOREIGN KEY (tenant, "user")
+    REFERENCES users (tenant, "user");
+
 --==============================================================================
--- Projetos de Análise por Pontos de Função (Multi Tenant)
+-- Terms of service and privacy policy
+--==============================================================================
+
+-- The legal catalog is global. Only the decisions belong to a tenant.
+CREATE TABLE legal.service_terms_versions (
+    version text PRIMARY KEY CHECK (btrim(version) <> ''),
+    effective_at timestamptz NOT NULL UNIQUE,
+    requires_acceptance boolean NOT NULL
+);
+
+CREATE TABLE legal.service_terms_texts (
+    version text NOT NULL REFERENCES legal.service_terms_versions (version),
+    text_id uuid NOT NULL DEFAULT gen_random_uuid(),
+    locale text NOT NULL CHECK (locale IN ('en', 'pt')),
+    body text NOT NULL CHECK (btrim(body) <> ''),
+    sha256 text NOT NULL CHECK (sha256 = encode(sha256(convert_to(body, 'UTF8')), 'hex')),
+    PRIMARY KEY (version, text_id),
+    UNIQUE (version, locale),
+    UNIQUE (text_id)
+);
+
+CREATE TABLE service_terms_acceptances (
+    tenant uuid NOT NULL,
+    "user" uuid NOT NULL,
+    issuer text NOT NULL,
+    version text NOT NULL,
+    text_id uuid NOT NULL,
+    -- Earlier installations issued a separate text ID to each organization.
+    original_text_id uuid,
+    accepted_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+    PRIMARY KEY (tenant, "user", issuer, version),
+    FOREIGN KEY (tenant, "user") REFERENCES users (tenant, "user"),
+    FOREIGN KEY (version, text_id) REFERENCES legal.service_terms_texts (version, text_id)
+);
+
+CREATE INDEX service_terms_acceptances_user ON service_terms_acceptances ("user");
+
+CREATE TABLE legal.privacy_policy_versions (
+    version text PRIMARY KEY CHECK (btrim(version) <> ''),
+    effective_at timestamptz NOT NULL UNIQUE
+);
+
+CREATE TABLE legal.privacy_policy_texts (
+    version text NOT NULL REFERENCES legal.privacy_policy_versions (version),
+    text_id uuid NOT NULL DEFAULT gen_random_uuid(),
+    locale text NOT NULL CHECK (locale IN ('en', 'pt')),
+    body text NOT NULL CHECK (btrim(body) <> ''),
+    sha256 text NOT NULL CHECK (sha256 = encode(sha256(convert_to(body, 'UTF8')), 'hex')),
+    PRIMARY KEY (version, text_id),
+    UNIQUE (version, locale),
+    UNIQUE (text_id)
+);
+
+CREATE TABLE privacy_policy_acknowledgments (
+    tenant uuid NOT NULL,
+    "user" uuid NOT NULL,
+    issuer text NOT NULL,
+    version text NOT NULL,
+    text_id uuid NOT NULL,
+    acknowledged_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+    PRIMARY KEY (tenant, "user", issuer, version),
+    FOREIGN KEY (tenant, "user") REFERENCES users (tenant, "user"),
+    FOREIGN KEY (version, text_id) REFERENCES legal.privacy_policy_texts (version, text_id)
+);
+
+CREATE INDEX privacy_policy_acknowledgments_user ON privacy_policy_acknowledgments ("user");
+
+--==============================================================================
+-- Function Point Analysis Projects (Multi-Tenant)
 --==============================================================================
 
 CREATE TABLE projects (
@@ -426,7 +513,7 @@ ALTER TABLE functions_datas ADD
 
 CREATE INDEX ix_functions_datas_count ON functions_datas(count_id);
 
-CREATE INDEX ix_functions_datas_frontier ON functions (frontier);
+CREATE INDEX ix_functions_datas_frontier ON functions_datas (frontier);
 
 COMMENT ON INDEX ix_functions_datas_frontier IS 'Reference index to the Functions`s owning Frontier.';
 
@@ -435,11 +522,11 @@ ALTER TABLE functions_datas ADD
     FOREIGN KEY (tenant)
     REFERENCES tenants (tenant);
 
-CREATE INDEX ix_functions_datas_tenant ON functions (tenant);
+CREATE INDEX ix_functions_datas_tenant ON functions_datas (tenant);
 
 COMMENT ON INDEX ix_functions_datas_tenant IS 'Index to management access on tenant scope.';
 
-CREATE INDEX ix_functions_datas_type ON functions (type);
+CREATE INDEX ix_functions_datas_type ON functions_datas (type);
 
 COMMENT ON INDEX ix_functions_datas_type IS 'Reference index to the functions`s type.';
 
@@ -475,7 +562,7 @@ ALTER TABLE functions_transactions ADD
 
 CREATE INDEX ix_functions_transactions_count ON functions_transactions(count_id);
 
-CREATE INDEX ix_functions_transactions_frontier ON functions (frontier);
+CREATE INDEX ix_functions_transactions_frontier ON functions_transactions (frontier);
 
 COMMENT ON INDEX ix_functions_transactions_frontier IS 'Reference index to the Function`s owning Frontier.';
 
@@ -484,11 +571,11 @@ ALTER TABLE functions_transactions ADD
     FOREIGN KEY (tenant)
     REFERENCES tenants (tenant);
 
-CREATE INDEX ix_functions_transactions_tenant ON functions (tenant);
+CREATE INDEX ix_functions_transactions_tenant ON functions_transactions (tenant);
 
 COMMENT ON INDEX ix_functions_transactions_tenant IS 'Index to management access on tenant scope.';
 
-CREATE INDEX ix_functions_transactions_type ON functions (type);
+CREATE INDEX ix_functions_transactions_type ON functions_transactions (type);
 
 COMMENT ON INDEX ix_functions_transactions_type IS 'Reference index to the functions`s type.';
 
@@ -576,7 +663,7 @@ ALTER TABLE rlrs ADD
     FOREIGN KEY (tenant)
     REFERENCES tenants (tenant);
 
-CREATE INDEX ix_rlrs_tenant ON alrs (tenant);
+CREATE INDEX ix_rlrs_tenant ON rlrs (tenant);
 
 COMMENT ON INDEX ix_rlrs_tenant IS 'Index to management access on tenant scope.';
 
@@ -616,5 +703,5 @@ ALTER TABLE ders ADD
     FOREIGN KEY (tenant)
     REFERENCES tenants (tenant);
 
-CREATE INDEX ix_ders_tenant ON alrs (tenant);
+CREATE INDEX ix_ders_tenant ON ders (tenant);
 COMMENT ON INDEX ix_ders_tenant IS 'Index to management access on tenant scope.';

@@ -12,8 +12,8 @@ import { ProjectFormDialogComponent } from './project-form-dialog/project-form-d
 import { ProjectDeleteDialogComponent } from './project-delete-dialog/project-delete-dialog.component';
 
 const projects = [
-	{ project: 'project-a', name: 'Inventory', description: 'Stock control', time: '2026-01-15T12:00:00Z' },
-	{ project: 'project-b', name: 'Billing', description: null, time: '2026-02-20T12:00:00Z' },
+	{ project: 'project-a', name: 'Inventory', description: 'Stock control', time: '2026-01-15T12:00:00Z', can_manage: true },
+	{ project: 'project-b', name: 'Billing', description: null, time: '2026-02-20T12:00:00Z', can_manage: true },
 ];
 
 describe('ProjectsComponent', () => {
@@ -33,7 +33,7 @@ describe('ProjectsComponent', () => {
 	function respond(req: TestRequest, index = 1, records = 100): void {
 		const items = records ? projects : [];
 		const pageSize = Number(req.request.params.get('size'));
-		req.flush({ pages: Math.ceil(records / pageSize), index, size: items.length, records, items });
+		req.flush({ pages: Math.ceil(records / pageSize), index, size: items.length, records, items, can_manage: true });
 		fixture.detectChanges();
 	}
 
@@ -59,7 +59,18 @@ describe('ProjectsComponent', () => {
 		expect(rows[0].querySelector('a').getAttribute('href')).toBe('/projects/project-a/boundaries');
 		expect(rows[0].textContent).toContain('Stock control');
 		expect(rows[1].textContent).toContain('—');
+		expect(rows[1].querySelector('a')).not.toBeNull();
+		expect(rows[1].querySelector('.projects__delete')).not.toBeNull();
+		expect(fixture.nativeElement.textContent).not.toContain('Manage users');
 		expect(component.totalRecords()).toBe(100);
+	});
+
+	it('allows members to edit projects without offering creation or deletion', () => {
+		request().flush({ pages: 1, index: 1, size: 1, records: 1, can_manage: false, items: [{ ...projects[0], can_manage: false }] });
+		fixture.detectChanges();
+		expect(fixture.nativeElement.querySelector('.projects__add')).toBeNull();
+		expect(fixture.nativeElement.querySelector('.projects__delete')).toBeNull();
+		expect(fixture.nativeElement.querySelector('[aria-label="Edit Inventory"]')).not.toBeNull();
 	});
 
 	it('uses the selected page and page size', () => {

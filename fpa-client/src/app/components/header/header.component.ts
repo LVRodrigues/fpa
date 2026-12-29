@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,18 +11,19 @@ import { MenuComponent } from "../menu/menu.component";
 
 @Component({
 	selector: 'app-header',
-	imports: [MatToolbarModule, MatButtonModule, MatIconModule, MatDividerModule, MenuComponent, MenuComponent],
+	imports: [MatToolbarModule, MatButtonModule, MatIconModule, MatDividerModule, MatDialogModule, MenuComponent, RouterLink, RouterLinkActive],
 	templateUrl: './header.component.html',
 	styleUrl: './header.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
+	private readonly dialog = inject(MatDialog);
 
 	title: String | undefined = "";
 
 	constructor(
 		private app: AppComponent,
-		private auth: AuthService
+		readonly auth: AuthService
 	) {
 		this.title = app.title;
 	}
@@ -29,8 +32,18 @@ export class HeaderComponent {
 		this.auth.login();
 	}
 
+	async changePassword(): Promise<void> {
+		const { ChangePasswordComponent } = await import('../change-password/change-password.component');
+		this.dialog.open(ChangePasswordComponent, { width: '440px', maxWidth: 'calc(100vw - 24px)' });
+	}
+
 	signout(): void {
 		this.auth.logout();
+	}
+
+	async openPersonalData(): Promise<void> {
+		const { PersonalDataComponent } = await import('../personal-data/personal-data.component');
+		this.dialog.open(PersonalDataComponent, { width: '640px', maxWidth: 'calc(100vw - 24px)' });
 	}
 
 	isAuthenticated(): boolean {

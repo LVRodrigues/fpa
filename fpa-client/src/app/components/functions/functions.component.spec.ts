@@ -12,7 +12,7 @@ import { FunctionsComponent } from './functions.component';
 import { FunctionDeleteDialogComponent } from './function-delete-dialog/function-delete-dialog.component';
 
 const url = `${environment.apiBaseUrl}/projects/project-a`;
-const project = { project: 'project-a', name: 'Inventory', description: null, time: '2026-01-15T12:00:00Z' };
+const project = { project: 'project-a', name: 'Inventory', description: null, time: '2026-01-15T12:00:00Z', can_manage: false };
 const body = { id: 'data-a', name: 'Stock', description: null, rlrs: [] };
 
 describe('FunctionsComponent', () => {
@@ -59,6 +59,13 @@ describe('FunctionsComponent', () => {
 		expect(harness.routeNativeElement?.textContent).toContain('Inventory');
 		expect(harness.routeNativeElement?.textContent).toContain('Warehouse');
 		expect(harness.routeNativeElement?.textContent).toContain('Stock');
+		expect(harness.routeNativeElement?.textContent).toContain('Edit count');
+		expect(harness.routeNativeElement?.textContent).not.toContain('New count');
+		expect(harness.routeNativeElement?.textContent).not.toContain('Finalize count');
+		component.project.set({ ...project, can_manage: true });
+		harness.detectChanges();
+		expect(harness.routeNativeElement?.textContent).toContain('New count');
+		expect(harness.routeNativeElement?.textContent).toContain('Finalize count');
 	});
 
 	it('restarts the scoped list when changing boundaries and cancels the old request', async () => {

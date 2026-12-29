@@ -4,8 +4,13 @@ pub mod empiricals;
 pub mod factors;
 pub mod frontiers;
 pub mod functions;
+pub mod legal_documents;
+pub mod personal_data;
+pub mod privacy_policy;
 pub mod projects;
 mod reconciliation;
+pub mod service_terms;
+pub mod users;
 
 use std::{sync::Arc, time::Duration};
 
@@ -38,6 +43,7 @@ async fn prepare_connection(config: &Configuration) -> Result<DatabaseConnection
     );
     let mut options = ConnectOptions::new(dburl);
     options
+        .sqlx_logging(false)
         .max_connections(config.database.connections_max)
         .min_connections(config.database.connections_min)
         .connect_timeout(Duration::from_secs(config.database.timeout_connect))
@@ -60,13 +66,18 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
         .allow_headers([header::AUTHORIZATION, header::CONTENT_TYPE])
         .expose_headers([header::LOCATION]);
     trace!("Preparing application state...");
-    let state = Arc::new(AppState::new(config, connection));
+    let state = Arc::new(AppState::new(config, connection)?);
     trace!("Creating router...");
     Ok(Router::new().nest(
         "/api",
         Router::new()
             .to_owned()
             .route("/projects", get(projects::list).post(projects::create))
+            .route("/users", get(users::list))
+            .route(
+                "/users/{user}/group",
+                axum::routing::put(users::change_group),
+            )
             .route(
                 "/projects/{project}",
                 get(projects::by_id)
@@ -121,13 +132,34 @@ pub async fn router(config: Configuration) -> Result<Router, Error> {
                     .put(functions::update)
                     .delete(functions::remove),
             )
+            .route_layer(middleware::from_fn_with_state(
+                state.clone(),
+                legal_documents::require,
+            ))
             .route("/health", get(health))
+            .route("/me/privacy-policy", get(privacy_policy::current))
+            .route("/me/legal-documents", get(service_terms::current))
+            .route(
+                "/me/legal-events",
+                axum::routing::post(legal_documents::record),
+            )
+            .route("/me", get(personal_data::get).put(personal_data::update))
+            .route(
+                "/me/password",
+                axum::routing::put(personal_data::change_password),
+            )
+            .route("/me/export", get(personal_data::export))
+            .route(
+                "/me/deletion-request",
+                axum::routing::post(personal_data::request_deletion),
+            )
             .layer(middleware::map_response(response_mapper))
             .route_layer(middleware::from_fn_with_state(
                 state.clone(),
                 auth::user_register,
             ))
             .route_layer(middleware::from_fn_with_state(state.clone(), auth::require))
+            .route("/privacy-policy", get(privacy_policy::public))
             .layer(cors)
             .with_state(state),
     ))

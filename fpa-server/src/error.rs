@@ -13,7 +13,11 @@ use uuid::Uuid;
 #[derive(Clone, Debug, Serialize, strum_macros::AsRefStr)]
 pub enum Error {
     Unauthorized,
-    // Forbidden,
+    Forbidden,
+    TermsAcceptanceRequired,
+    PrivacyAcknowledgmentRequired,
+    TermsChanged,
+    PrivacyPolicyChanged,
     // ParamInvalid,
     NotFound,
     MultipleRowsAffected,
@@ -24,6 +28,15 @@ pub enum Error {
     DatabaseConnection,
     DatabaseTransaction,
     RegisterUser,
+    PersonalDataInvalid,
+    CurrentPasswordInvalid,
+    PasswordInvalid,
+    PasswordForbidden,
+    PasswordUnavailable,
+    AccountUnavailable,
+    AccountForbidden,
+    DirectoryUnavailable,
+    GroupConflict,
     ProjectCreate,
     ProjectNameDuplicated,
     ProjectFactorCreate,
@@ -92,17 +105,51 @@ impl IntoResponse for Error {
                     message: "Authentication error. Request a new Access Token.",
                 },
             ),
-            // Error::Forbidden => {
-            //     (
-            //         StatusCode::FORBIDDEN,
-            //             ErrorResponse {
-            //             id: Uuid::now_v7(),
-            //             time: OffsetDateTime::now_utc(),
-            //             error: "AUTHORIZATION",
-            //             message: "Não autorizado para esta operação."
-            //         }
-            //     )
-            // }
+            Error::TermsAcceptanceRequired => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "TERMS_ACCEPTANCE_REQUIRED",
+                    message: "Accept the current terms of service to continue.",
+                },
+            ),
+            Error::PrivacyAcknowledgmentRequired => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PRIVACY_ACKNOWLEDGMENT_REQUIRED",
+                    message: "Acknowledge the current privacy notice to continue.",
+                },
+            ),
+            Error::PrivacyPolicyChanged => (
+                StatusCode::CONFLICT,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PRIVACY_POLICY_CHANGED",
+                    message: "The privacy notice has changed. Review the current version.",
+                },
+            ),
+            Error::TermsChanged => (
+                StatusCode::CONFLICT,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "TERMS_CHANGED",
+                    message: "The terms of service have changed. Review the current version.",
+                },
+            ),
+            Error::Forbidden => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "AUTHORIZATION",
+                    message: "Only organization administrators may perform this action.",
+                },
+            ),
             Error::NotFound => (
                 StatusCode::NOT_FOUND,
                 ErrorResponse {
@@ -139,6 +186,87 @@ impl IntoResponse for Error {
                     time: OffsetDateTime::now_utc(),
                     error: "SERVICE_ERROR",
                     message: "Service temporarily unavailable.",
+                },
+            ),
+            Error::CurrentPasswordInvalid => (
+                StatusCode::BAD_REQUEST,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "CURRENT_PASSWORD_INVALID",
+                    message: "The current password is incorrect.",
+                },
+            ),
+            Error::PasswordInvalid => (
+                StatusCode::UNPROCESSABLE_ENTITY,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PASSWORD_INVALID",
+                    message: "Check the password fields and choose a different new password.",
+                },
+            ),
+            Error::PasswordForbidden => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PASSWORD_FORBIDDEN",
+                    message: "Password changes are unavailable for this account.",
+                },
+            ),
+            Error::PasswordUnavailable => (
+                StatusCode::SERVICE_UNAVAILABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PASSWORD_UNAVAILABLE",
+                    message: "Could not confirm the password change.",
+                },
+            ),
+            Error::DirectoryUnavailable => (
+                StatusCode::SERVICE_UNAVAILABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "DIRECTORY_UNAVAILABLE",
+                    message: "The user directory is temporarily unavailable.",
+                },
+            ),
+            Error::GroupConflict => (
+                StatusCode::CONFLICT,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "GROUP_CONFLICT",
+                    message: "Check the user's group and role assignments in Keycloak.",
+                },
+            ),
+            Error::AccountUnavailable => (
+                StatusCode::SERVICE_UNAVAILABLE,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "ACCOUNT_UNAVAILABLE",
+                    message: "Your profile is temporarily unavailable. Please try again later.",
+                },
+            ),
+            Error::AccountForbidden => (
+                StatusCode::FORBIDDEN,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "ACCOUNT_FORBIDDEN",
+                    message: "Your account does not have permission to access this profile.",
+                },
+            ),
+            Error::PersonalDataInvalid => (
+                StatusCode::UNPROCESSABLE_ENTITY,
+                ErrorResponse {
+                    id: Uuid::now_v7(),
+                    time: OffsetDateTime::now_utc(),
+                    error: "PERSONAL_DATA_INVALID",
+                    message: "Check your first name, last name and email address.",
                 },
             ),
             Error::ProductivityInvalid => (
@@ -256,8 +384,8 @@ impl From<jsonwebtoken::errors::Error> for Error {
 }
 
 impl From<sea_orm::DbErr> for Error {
-    fn from(value: sea_orm::DbErr) -> Self {
-        error!("{}", value);
+    fn from(_: sea_orm::DbErr) -> Self {
+        // Database errors can include submitted values, such as duplicate names.
         Error::DatabaseTransaction
     }
 }

@@ -1,7 +1,6 @@
 .project-graph { font-family: var(--mat-sys-body-medium-font, Roboto, sans-serif); max-width: 1250px; margin: 0 auto; padding-bottom: 24px; }
-.heading { display: flex; align-items: center; margin: 16px 0; }
+.resource-heading { margin: 16px 0; }
 h1 { margin: 0; font-size: 1.75rem; font-weight: 500; }
-.context { color: var(--mat-sys-on-surface-variant); font-size: .875rem; margin: 4px 0; overflow-wrap: anywhere; }
 .toolbar, .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 12px; }
 .toolbar { justify-content: space-between; }
 .filter { display: flex; align-items: center; gap: 8px; font-size: .875rem; max-width: 100%; }
@@ -17,7 +16,7 @@ select { background: var(--mat-sys-surface); color: var(--mat-sys-on-surface); b
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--mat-sys-outline-variant); border-radius: 12px; overflow: hidden; background: var(--mat-sys-surface-container-lowest); }
 .workspace.has-selection { grid-template-columns: minmax(0, 1fr) minmax(220px, 295px); }
 .graph-viewport { overflow: auto; min-height: 340px; max-height: min(72vh, 750px); background: var(--mat-sys-surface-container-low); }
-.graph-viewport svg { display: block; margin: 0 auto; font-family: var(--mat-sys-body-medium-font, Roboto, sans-serif); }
+.graph-viewport svg { display: block; margin: 0 auto; }
 .group > rect { fill: var(--mat-sys-surface-container-lowest); stroke: var(--mat-sys-outline-variant); stroke-width: 1.3; }
 .group.external > rect { stroke-dasharray: 6 4; }
 .group-title { font-size: 17px; font-weight: 600; fill: var(--mat-sys-on-surface); }

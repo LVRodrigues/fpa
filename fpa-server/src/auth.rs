@@ -4,6 +4,7 @@ use crate::{
     ctx::Context,
     error::Error,
     jwks,
+    keycloak::AccountService,
     model::{prelude::Users, users},
     state::AppState,
 };
@@ -17,7 +18,7 @@ use axum::{
 };
 use jsonwebtoken::{decode, decode_header, DecodingKey, Validation};
 use log::{debug, info};
-use sea_orm::{ActiveModelTrait, EntityTrait, Set};
+use sea_orm::{ColumnTrait, EntityTrait, QueryFilter, Set, TryInsertResult};
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -32,9 +33,15 @@ const AUDIENCE: &str = "account";
 struct Claims {
     sub: Uuid,
     tenant: Uuid,
-    name: String,
-    email: String,
     iss: String,
+    #[serde(default)]
+    realm_access: RealmAccess,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+struct RealmAccess {
+    #[serde(default)]
+    roles: Vec<String>,
 }
 
 impl Claims {
@@ -42,8 +49,11 @@ impl Claims {
         Context::new(
             self.sub,
             self.tenant,
-            self.name.to_owned(),
-            self.email.to_owned(),
+            self.iss.clone(),
+            self.realm_access
+                .roles
+                .iter()
+                .any(|role| role == "administrator"),
         )
     }
 }
@@ -105,9 +115,44 @@ pub async fn require(
     validation.set_required_spec_claims(&["exp", "iss", "aud", "sub"]);
 
     let claims = decode::<Claims>(&token, &key, &validation)?.claims;
-    request.extensions_mut().insert(claims.to_context());
+    let mut ctx = claims.to_context();
+    // A demoted administrator may still have an unexpired access token.
+    if ctx.is_administrator()
+        && !AccountService::new(&state, &ctx, request.headers())?
+            .is_administrator()
+            .await?
+    {
+        ctx.revoke_administration();
+    }
+    request.extensions_mut().insert(ctx);
 
     Ok(next.run(request).await)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn only_the_administrator_realm_role_grants_administration() {
+        let mut claims = json!({
+            "sub": Uuid::now_v7(),
+            "tenant": Uuid::now_v7(),
+            "iss": "https://example.org",
+            "resource_access": {"account": {"roles": ["administrator"]}}
+        });
+        let context = |value| {
+            serde_json::from_value::<Claims>(value)
+                .unwrap()
+                .to_context()
+        };
+        assert!(!context(claims.clone()).is_administrator());
+        claims["realm_access"] = json!({"roles": ["user", "realm-admin"]});
+        assert!(!context(claims.clone()).is_administrator());
+        claims["realm_access"] = json!({"roles": ["user", "administrator"]});
+        assert!(context(claims).is_administrator());
+    }
 }
 
 pub async fn user_register(
@@ -121,26 +166,32 @@ pub async fn user_register(
     let ctx = context.ok_or(Error::ContextInvalid)?;
 
     let db = state.connection(ctx.tenant()).await?;
-    let user = match Users::find_by_id(*ctx.id()).one(&db).await {
+    let user = match Users::find_by_id(*ctx.id())
+        .filter(users::Column::Tenant.eq(*ctx.tenant()))
+        .one(&db)
+        .await
+    {
         Ok(u) => u,
         Err(_) => return Err(Error::DatabaseConnection),
     };
     if user.is_none() {
         let u = users::ActiveModel {
             user: Set(ctx.id().clone()),
-            name: Set(ctx.name().to_string()),
             tenant: Set(ctx.tenant().clone()),
             time: Set(OffsetDateTime::now_utc()),
-            email: Set(ctx.email().to_string()),
         };
-        let _ = match u.insert(&db).await {
-            Ok(v) => info!("New User: {:?}", v),
-            Err(_) => return Err(Error::RegisterUser),
-        };
+        let result = Users::insert(u)
+            .on_conflict_do_nothing()
+            .exec_without_returning(&db)
+            .await
+            .map_err(|_| Error::RegisterUser)?;
         match db.commit().await {
             Ok(it) => it,
             Err(_) => return Err(Error::DatabaseTransaction),
         };
+        if matches!(result, TryInsertResult::Inserted(_)) {
+            info!("New user registered: {}", ctx.id());
+        }
     }
 
     Ok(next.run(request).await)

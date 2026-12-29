@@ -4,11 +4,11 @@ Project Management using Function Points Analysis.
 
 ![GitHub](https://img.shields.io/github/license/LVRodrigues/apf-calc?logo=readdotcv)
 
-![Static Badge](https://img.shields.io/badge/postgresql-18.6-blue?logo=postgresql)
+![Static Badge](https://img.shields.io/badge/postgresql-19.0-blue?logo=postgresql)
 ![Static Badge](https://img.shields.io/badge/RLS-yellow)
 ![Static Badge](https://img.shields.io/badge/Multi_Tennant-yellow)
 
-![Static Badge](https://img.shields.io/badge/keycloak-26.7.4-blue?logo=openid)
+![Static Badge](https://img.shields.io/badge/keycloak-26.8.4-blue?logo=openid)
 ![Static Badge](https://img.shields.io/badge/SSO-yellow)
 ![Static Badge](https://img.shields.io/badge/OAuth_2.0-yellow)
 ![Static Badge](https://img.shields.io/badge/OpenID_Connect-yellow)
@@ -39,6 +39,21 @@ Each application boundary has its own history of measurements.
 A finalized application count is required for every new enhancement. The user selects the corresponding baseline version from the same boundary. Historical measurements remain available independently.
 
 For example, an application of 22 FP undergoing a 3 FP change without a size variation and 9 FP of removal has a 12 FP enhancement and a resulting application size of 13 FP.
+
+## Legal documents
+
+Code Solver publishes one set of terms of service and one privacy policy for
+all organizations. The `legal` schema holds the versions and translations.
+Organization administrators and users read the same documents. Each person
+records their own decisions within their tenant.
+
+The public notice is available from the footer at `/en/privacy` and `/pt/privacy`.
+Signed-in users must acknowledge the current notice and accept the required terms
+of service before accessing projects or managing users. **My data** includes both histories.
+See [legal document setup](database/README.md#legal-documents) for publication and migration.
+Before publication, review the [processing record and retention rules](docs/lgpd/tratamento.md)
+for the deployment and confirm the contact address. Follow the [incident response procedure](docs/lgpd/incidentes.md)
+for suspected exposure of personal data.
 
 # Useful Links
 

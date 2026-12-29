@@ -1,28 +1,22 @@
-import { replaceInFileSync } from 'replace-in-file'
+import { readFileSync, writeFileSync } from 'node:fs';
 import moment from 'moment-timezone';
 
-const stamp: string = moment.tz('America/Sao_Paulo').format();
-const options = {
-	files: [
-		'src/environments/environment.ts',
-		'src/environments/environment.development.ts',
-	],
-	from: /releaseStamp: '(.*)'/g,
-	to: "releaseStamp: '" + stamp + "'",
-	allowEmptyPaths: false,
-};
+const stamp = moment.tz('America/Sao_Paulo').format();
+const files = [
+	'src/environments/environment.ts',
+	'src/environments/environment.development.ts',
+];
 
-try {
-	const files = replaceInFileSync(options);
-	if (files.length === 0) {
-		throw new Error(
-			'Tenha certeza que o arquivo "' +
-			options.files +
-			'" possua a propriedade "releaseStamp: "'
-		);
+const updates = files.map(file => {
+	const content = readFileSync(file, 'utf8');
+	const release = /release: '[^']*'/;
+	if (!release.test(content)) {
+		throw new Error(`O arquivo "${file}" deve conter a propriedade "release".`);
 	}
-	console.log('Data de distribuição: ' + stamp);
-} catch (error) {
-	console.error("Erro:", error);
-	throw error;
+	return { file, content: content.replace(release, `release: '${stamp}'`) };
+});
+
+for (const { file, content } of updates) {
+	writeFileSync(file, content);
 }
+console.log('Data de distribuição: ' + stamp);

@@ -13,7 +13,6 @@ use sea_orm::{
     PaginatorTrait, QueryFilter, QueryOrder, Set,
 };
 use serde::{Deserialize, Serialize};
-use serde_json::json;
 use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
@@ -500,8 +499,8 @@ pub async fn list(
     state: State<Arc<AppState>>,
 ) -> Result<impl IntoResponse, Error> {
     debug!(
-        "List a set of functions (project: {} - frontier: {} - params: {:?})",
-        project, frontier, params
+        "List a set of functions (project: {} - frontier: {})",
+        project, frontier
     );
 
     let mut conditions = Condition::all();
@@ -559,7 +558,6 @@ pub async fn list(
         page.items.push(translate(item, &db).await?);
     }
 
-    trace!("::: {:?}", json!(page));
     Ok(Json(page))
 }
 
@@ -626,12 +624,11 @@ pub async fn by_id(
 
     let data = Json(translate(data, &db).await?);
 
-    trace!("::: {:?}", data);
     Ok(data)
 }
 
 async fn translate(func: Model, db: &DatabaseTransaction) -> Result<Function, Error> {
-    trace!("Translate Function: {:?}", func);
+    trace!("Translate Function");
     let result = match func.r#type {
         FunctionType::ALI => Function::ALI(FunctionALI {
             id: func.function,
@@ -811,8 +808,8 @@ pub async fn create(
     Json(params): Json<FunctionParam>,
 ) -> Result<impl IntoResponse, Error> {
     debug!(
-        "Create a new function (project: {} - frontier: {} - params: {:?})",
-        project, frontier, params
+        "Create a new function (project: {} - frontier: {})",
+        project, frontier
     );
 
     let ctx = context.unwrap();
@@ -892,7 +889,6 @@ pub async fn create(
     let mut header = HeaderMap::new();
     header.insert("Location", location);
 
-    trace!("::: {:?}", json!(function));
     Ok((StatusCode::CREATED, header, Json(function)))
 }
 
@@ -905,7 +901,7 @@ async fn insert_function_transaction(
     db: &DatabaseTransaction,
     ctx: &Context,
 ) -> Result<(Uuid, Function), Error> {
-    trace!("Insert Function Transaction: {:?}", data);
+    trace!("Insert Function Transaction");
 
     let mut function = functions_transactions::ActiveModel {
         function: Set(Uuid::now_v7()),
@@ -984,7 +980,7 @@ async fn insert_function_data(
     db: &DatabaseTransaction,
     ctx: &Context,
 ) -> Result<(Uuid, Function), Error> {
-    trace!("Insert Function Data: {:?}", data);
+    trace!("Insert Function Data");
 
     let mut function = functions_datas::ActiveModel {
         function: Set(Uuid::now_v7()),
@@ -1089,8 +1085,8 @@ pub async fn update(
     Json(params): Json<FunctionParam>,
 ) -> Result<impl IntoResponse, Error> {
     debug!(
-        "Update a existing function (project: {} - frontier: {} - function: {} - params: {:?})",
-        project, frontier, function, params
+        "Update a existing function (project: {} - frontier: {} - function: {})",
+        project, frontier, function
     );
 
     let mut conditions = Condition::all();
@@ -1219,7 +1215,6 @@ pub async fn update(
         Err(_) => return Err(Error::DatabaseTransaction),
     };
 
-    trace!("::: {:?}", json!(data));
     Ok(Json(data))
 }
 
@@ -1232,7 +1227,7 @@ async fn update_function_data(
     previous: Option<i32>,
     db: &DatabaseTransaction,
 ) -> Result<Function, Error> {
-    trace!("Update Function Data: {:?}", function);
+    trace!("Update Function Data");
 
     let data = FunctionsDatas::find()
         .filter(functions_datas::Column::Function.eq(function))
@@ -1304,7 +1299,7 @@ async fn update_function_transaction(
     previous: Option<i32>,
     db: &DatabaseTransaction,
 ) -> Result<Function, Error> {
-    trace!("Update Function Transaction: {:?}", function);
+    trace!("Update Function Transaction");
 
     let data: functions_transactions::Model = FunctionsTransactions::find()
         .filter(functions_transactions::Column::Function.eq(function))

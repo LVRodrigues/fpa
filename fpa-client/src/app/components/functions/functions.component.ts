@@ -156,7 +156,7 @@ export class FunctionsComponent implements OnInit {
 
 	openCountForm(count: FrontierCount | null = null): void {
 		const project = this.project(); const boundary = this.boundary();
-		if (!project || !boundary || count?.closed_at) return;
+		if (!project || !boundary || count?.closed_at || (!count && !project.can_manage)) return;
 		this.dialog.open(CountFormDialogComponent, { data: { project: project.project, boundary, defaultType: project.count_type ?? 'application', count, counts: this.counts() }, width: '520px', maxWidth: 'calc(100vw - 32px)' }).afterClosed().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(result => {
 			if (!result || this.boundary()?.frontier !== boundary.frontier) return;
 			const selected = this.selectedCount()?.count_id === result.count_id;
@@ -167,7 +167,7 @@ export class FunctionsComponent implements OnInit {
 
 	finalizeCount(): void {
 		const project = this.project(); const boundary = this.boundary(); const count = this.selectedCount();
-		if (!project || !boundary || !count || count.closed_at || this.countBusy() || this.missingEnhancementBaseline()) return;
+		if (!project?.can_manage || !boundary || !count || count.closed_at || this.countBusy() || this.missingEnhancementBaseline()) return;
 		this.dialog.open(FinalizeCountDialogComponent, { width: '440px' }).afterClosed().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(confirmed => {
 			if (confirmed !== true || this.selectedCount()?.count_id !== count.count_id) return;
 			this.countBusy.set(true);
@@ -181,7 +181,7 @@ export class FunctionsComponent implements OnInit {
 	// Reconcile old finalized counts against their original baseline, retaining the original result for audit.
 	reconcileCount(): void {
 		const project = this.project(); const boundary = this.boundary(); const count = this.selectedCount();
-		if (!project || !boundary || !count?.closed_at || !count.source_count || count.count_type !== 'enhancement' || count.reconciled_at || this.countBusy()) return;
+		if (!project || (!project.can_manage && !this.generatedApplication()) || !boundary || !count?.closed_at || !count.source_count || count.count_type !== 'enhancement' || count.reconciled_at || this.countBusy()) return;
 		this.countBusy.set(true);
 		this.countsService.reconcile(project.project, boundary.frontier, count.count_id).pipe(switchMap(() => this.countsService.list(project.project, boundary.frontier)), takeUntilDestroyed(this.destroyRef)).subscribe({
 			next: items => this.refreshCountHistory(items, count.count_id),
@@ -202,6 +202,7 @@ export class FunctionsComponent implements OnInit {
 		if (!project || !boundary || !count?.closed_at || count.count_type === 'application' || this.countBusy()) return;
 		const generated = this.generatedApplication();
 		if (generated) { this.selectCount(generated.count_id); return; }
+		if (!project.can_manage) return;
 		this.countBusy.set(true);
 		this.countsService.application(project.project, boundary.frontier, count.count_id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
 			next: result => {

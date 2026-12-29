@@ -1,0 +1,60 @@
+@use '../../../styles/resource-list' as list;
+
+@include list.resource-list('users');
+
+small {
+	display: block;
+	font-weight: 400;
+	color: var(--mat-sys-on-surface-variant);
+}
+
+.confirmation td {
+	background: var(--mat-sys-surface-container-low);
+	text-align: right;
+
+	p {
+		text-align: left;
+		margin: 0 0 12px;
+	}
+
+	button {
+		margin-left: 8px;
+	}
+}
+
+.feedback {
+	padding: 16px 20px;
+	margin: 0;
+
+	p {
+		margin-top: 0;
+	}
+}
+
+[role="alert"] {
+	color: var(--mat-sys-error);
+}
+
+@media (max-width: 600px) {
+	.users__search {
+		flex-wrap: wrap;
+
+		mat-form-field {
+			flex-basis: 240px;
+		}
+
+		button[type='submit'] {
+			margin-left: auto;
+		}
+	}
+
+	tbody td {
+		margin-left: 0;
+	}
+
+	.users__mobile-label {
+		color: var(--mat-sys-on-surface);
+		margin-right: 8px;
+		font-weight: 500;
+	}
+}

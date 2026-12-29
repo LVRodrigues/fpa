@@ -45,7 +45,9 @@
 					}
 				</mat-select>
 			</mat-form-field>
-			<button mat-stroked-button type="button" (click)="openCountForm()" [disabled]="countBusy()"><mat-icon>add</mat-icon><span i18n="@@newCount">New count</span></button>
+			@if (project()?.can_manage) {
+				<button mat-stroked-button type="button" (click)="openCountForm()" [disabled]="countBusy()"><mat-icon>add</mat-icon><span i18n="@@newCount">New count</span></button>
+			}
 			<div class="functions__count-details">
 				<span>{{ countTypeLabels[count.count_type] }} · {{ countStage(count) }} · {{ count.created_at | date:'short' }}</span>
 				@if (count.closed_at) {
@@ -62,15 +64,15 @@
 			@if (count.closed_at) {
 				@if (count.generated_application && count.source_count) {
 					<button mat-stroked-button type="button" (click)="selectCount(count.source_count)" [disabled]="countBusy()" i18n="@@viewApplicationSource">View source count</button>
-				} @else if (count.count_type !== 'application') {
+				} @else if (count.count_type !== 'application' && (generatedApplication() || project()?.can_manage)) {
 					<button mat-stroked-button type="button" (click)="openApplication()" [disabled]="countBusy()">
 						<mat-icon>inventory_2</mat-icon>
 						@if (generatedApplication()) { <span i18n="@@viewApplicationBaseline">View application baseline</span> } @else { <span i18n="@@generateApplicationBaseline">Generate application baseline</span> }
 					</button>
 				}
 				@if (count.reconciled_at && count.original_result) { <span i18n="@@countReconciledOn">Reconciled on {{ count.reconciled_at | date:'mediumDate' }}</span> }
-				@else if (count.count_type === 'enhancement' && count.source_count) { <button mat-stroked-button type="button" (click)="reconcileCount()" [disabled]="countBusy()" i18n="@@reconcileCount">Reconcile with baseline</button> }
-			} @else {
+				@else if (count.count_type === 'enhancement' && count.source_count && (generatedApplication() || project()?.can_manage)) { <button mat-stroked-button type="button" (click)="reconcileCount()" [disabled]="countBusy()" i18n="@@reconcileCount">Reconcile with baseline</button> }
+			} @else if (project()?.can_manage) {
 				<button mat-stroked-button type="button" (click)="finalizeCount()" [disabled]="countBusy() || missingEnhancementBaseline()" i18n="@@finalizeCount">Finalize count</button>
 				@if (missingEnhancementBaseline()) {
 					<span role="status" i18n="@@legacyEnhancementBaselineRequired">This draft lacks a finalized application baseline. Create a new enhancement from a finalized application count.</span>
@@ -94,7 +96,7 @@
 					}
 				</mat-select>
 			</mat-form-field>
-			<button mat-stroked-button type="submit">
+			<button mat-flat-button type="submit">
 				<mat-icon>search</mat-icon>
 				<span i18n="@@searchProjects">Search</span>
 			</button>
@@ -122,10 +124,14 @@
 			@if (!selectedCount()) {
 				<div class="functions__status">
 					<mat-icon>calculate</mat-icon>
-					<p i18n="@@firstBoundaryCount">Create a count to register functions for this boundary.</p>
-					<button mat-flat-button type="button" (click)="openCountForm()" [disabled]="countBusy()">
-						<mat-icon>add</mat-icon><span i18n="@@newCount">New count</span>
-					</button>
+					@if (project()?.can_manage) {
+						<p i18n="@@firstBoundaryCount">Create a count to register functions for this boundary.</p>
+						<button mat-flat-button type="button" (click)="openCountForm()" [disabled]="countBusy()">
+							<mat-icon>add</mat-icon><span i18n="@@newCount">New count</span>
+						</button>
+					} @else {
+						<p i18n="@@noBoundaryCounts">An administrator must create the first count for this boundary.</p>
+					}
 				</div>
 			} @else if (loading()) {
 				<mat-progress-bar mode="indeterminate" aria-hidden="true"></mat-progress-bar>

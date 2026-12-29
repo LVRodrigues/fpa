@@ -1,0 +1,16 @@
+[package]
+name = "fpa-admin"
+version = "0.7.0"
+edition = "2024"
+description = "Management of Terms of Use and Privacy Policies."
+authors = ["Luciano Vieira Rodrigues <luciano@codesolver.com.br>"]
+
+[dependencies]
+config = "0.15.27"
+gpui = "0.3.0"
+gpui_platform = { version = "0.3.0", features = ["font-kit", "wayland", "x11"] }
+sea-orm = { version = "2.0.4", default-features = false, features = ["macros", "with-json", "with-uuid", "with-time", "stream", "sqlx-postgres", "runtime-tokio-rustls"] }
+time = { version = "0.3.55", features = ["serde-well-known", "macros"] }
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
+unicode-segmentation = "1.14.0"
+uuid = { version = "1.30.0", features = ["serde", "v4", "v7"] }

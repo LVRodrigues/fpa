@@ -1,6 +1,18 @@
 <h2 mat-dialog-title i18n="@@calculationsTitle">Function point calculations</h2>
 <mat-dialog-content [attr.aria-busy]="loading()">
-	<p class="context">{{ data.project.name }}@if (data.boundary) { / {{ data.boundary.name }} } · {{ countTypeLabels[countType()] }}</p>
+	<div class="resource-heading">
+		<p class="resource-heading__context">
+			<mat-icon>folder</mat-icon>
+			<span>{{ data.project.name }}</span>
+		</p>
+		@if (data.boundary; as boundary) {
+			<p class="resource-heading__context">
+				<mat-icon>select_all</mat-icon>
+				<span>{{ boundary.name }}</span>
+			</p>
+		}
+		<span class="count-type">{{ countTypeLabels[countType()] }}</span>
+	</div>
 	@if (countSets().length) {
 		<div class="count-selection">
 			@if (!data.boundary) {

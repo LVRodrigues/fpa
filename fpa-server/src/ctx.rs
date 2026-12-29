@@ -11,17 +11,17 @@ use crate::error::Error;
 pub struct Context {
     id: Uuid,
     tenant: Uuid,
-    name: String,
-    email: String,
+    issuer: String,
+    administrator: bool,
 }
 
 impl Context {
-    pub fn new(id: Uuid, tenant: Uuid, name: String, email: String) -> Self {
+    pub fn new(id: Uuid, tenant: Uuid, issuer: String, administrator: bool) -> Self {
         Self {
             id,
             tenant,
-            name,
-            email,
+            issuer,
+            administrator,
         }
     }
 
@@ -33,12 +33,24 @@ impl Context {
         &self.tenant
     }
 
-    pub fn name(&self) -> &str {
-        &self.name.as_str()
+    pub fn is_administrator(&self) -> bool {
+        self.administrator
     }
 
-    pub fn email(&self) -> &str {
-        &self.email.as_str()
+    pub fn revoke_administration(&mut self) {
+        self.administrator = false;
+    }
+
+    pub fn require_administrator(&self) -> Result<(), Error> {
+        if self.is_administrator() {
+            Ok(())
+        } else {
+            Err(Error::Forbidden)
+        }
+    }
+
+    pub fn issuer(&self) -> &str {
+        &self.issuer
     }
 }
 
@@ -48,14 +60,11 @@ impl<S: Send + Sync> FromRequestParts<S> for Context {
     async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Error> {
         trace!("Extracting the Context.");
 
-        let context = parts
+        parts
             .extensions
             .get::<Context>()
+            .cloned()
             .ok_or(Error::ContextInvalid)
-            .unwrap()
-            .clone();
-
-        Ok(context)
     }
 }
 

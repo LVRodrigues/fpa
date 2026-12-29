@@ -20,6 +20,20 @@
         </context-group>
         <note priority="1" from="description">Welcome user mesage</note>
       </trans-unit>
+      <trans-unit id="changePassword" datatype="html">
+        <source>Change password</source>
+        <target>Alterar senha</target>
+      </trans-unit>
+      <trans-unit id="passwordSaved" datatype="html"><source>Password changed.</source><target>Senha alterada.</target></trans-unit>
+      <trans-unit id="passwordCurrent" datatype="html"><source>Current password</source><target>Senha atual</target></trans-unit>
+      <trans-unit id="passwordNew" datatype="html"><source>New password</source><target>Nova senha</target></trans-unit>
+      <trans-unit id="passwordConfirm" datatype="html"><source>Confirm new password</source><target>Confirmar nova senha</target></trans-unit>
+      <trans-unit id="passwordMismatch" datatype="html"><source>The new passwords do not match.</source><target>As novas senhas não coincidem.</target></trans-unit>
+      <trans-unit id="passwordSame" datatype="html"><source>Choose a password different from your current one.</source><target>Escolha uma senha diferente da atual.</target></trans-unit>
+      <trans-unit id="passwordIncorrect" datatype="html"><source>The current password is incorrect.</source><target>A senha atual está incorreta.</target></trans-unit>
+      <trans-unit id="passwordForbidden" datatype="html"><source>Password changes are unavailable for this account.</source><target>A alteração de senha está indisponível para esta conta.</target></trans-unit>
+      <trans-unit id="passwordInvalid" datatype="html"><source>Choose another password that meets your organization’s requirements.</source><target>Escolha outra senha que atenda aos requisitos da sua organização.</target></trans-unit>
+      <trans-unit id="passwordUnavailable" datatype="html"><source>Could not confirm the password change.</source><target>Não foi possível confirmar a alteração da senha.</target></trans-unit>
       <trans-unit id="signout" datatype="html">
         <source>Sign out</source>
         <target>Sair</target>
@@ -304,6 +318,34 @@
       <trans-unit id="deleteProjectAction" datatype="html"><source>Delete</source><target>Excluir</target></trans-unit>
       <trans-unit id="projectDeleteConstraints" datatype="html"><source>This project has related records and cannot be deleted.</source><target>Este projeto possui registros relacionados e não pode ser excluído.</target></trans-unit>
       <trans-unit id="projectNotFound" datatype="html"><source>This project no longer exists.</source><target>Este projeto não existe mais.</target></trans-unit>
+      <trans-unit id="myPersonalData" datatype="html"><source>My data</source><target>Meus dados</target></trans-unit>
+      <trans-unit id="personalOrganization" datatype="html"><source>Organization</source><target>Organização</target></trans-unit>
+      <trans-unit id="personalUserId" datatype="html"><source>User ID</source><target>ID do usuário</target></trans-unit>
+      <trans-unit id="personalRegistered" datatype="html"><source>Registered on</source><target>Data de cadastro</target></trans-unit>
+      <trans-unit id="personalName" datatype="html"><source>First name</source><target>Nome</target></trans-unit>
+      <trans-unit id="personalNameInvalid" datatype="html"><source>Enter your name.</source><target>Informe seu nome.</target></trans-unit>
+      <trans-unit id="personalLastName" datatype="html"><source>Last name</source><target>Sobrenome</target></trans-unit>
+      <trans-unit id="personalLastNameInvalid" datatype="html"><source>Enter your last name.</source><target>Informe seu sobrenome.</target></trans-unit>
+      <trans-unit id="personalEmail" datatype="html"><source>Email</source><target>E-mail</target></trans-unit>
+      <trans-unit id="personalEmailInvalid" datatype="html"><source>Enter a valid email address.</source><target>Informe um e-mail válido.</target></trans-unit>
+      <trans-unit id="personalEmailChange" datatype="html"><source>If you change your email address, you’ll need to verify it the next time you sign in.</source><target>Ao alterar seu e-mail, você precisará confirmá-lo no próximo acesso.</target></trans-unit>
+      <trans-unit id="personalEmailPending" datatype="html"><source>Your email address is unverified. Follow the instructions to verify it the next time you sign in.</source><target>Seu e-mail ainda não foi verificado. Siga as instruções para confirmá-lo no próximo acesso.</target></trans-unit>
+      <trans-unit id="personalExport" datatype="html"><source>Export data (JSON)</source><target>Exportar dados (JSON)</target></trans-unit>
+      <trans-unit id="personalSaved" datatype="html"><source>Changes saved.</source><target>Dados salvos.</target></trans-unit>
+      <trans-unit id="personalProjects" datatype="html"><source>Projects you are responsible for (<x id="INTERPOLATION" equiv-text="{{ data.projects.length }}"/>)</source><target>Projetos sob sua responsabilidade (<x id="INTERPOLATION" equiv-text="{{ data.projects.length }}"/>)</target></trans-unit>
+      <trans-unit id="personalPending" datatype="html"><source>Deletion request pending review</source><target>Solicitação de exclusão em análise</target></trans-unit>
+      <trans-unit id="personalReceipt" datatype="html"><source>Request ID</source><target>Protocolo</target></trans-unit>
+      <trans-unit id="personalRequestedAt" datatype="html"><source>Submitted on</source><target>Data da solicitação</target></trans-unit>
+      <trans-unit id="personalConfirmDeletion" datatype="html"><source>Submit a request to delete your personal data? Your account and projects will remain available during review.</source><target>Solicitar a exclusão dos seus dados pessoais? Sua conta e seus projetos continuarão disponíveis durante a análise.</target></trans-unit>
+      <trans-unit id="personalSubmitDeletion" datatype="html"><source>Submit request</source><target>Enviar solicitação</target></trans-unit>
+      <trans-unit id="personalRequestDeletion" datatype="html"><source>Request deletion of my data</source><target>Solicitar exclusão dos meus dados</target></trans-unit>
+      <trans-unit id="personalLoading" datatype="html"><source>Loading your data…</source><target>Carregando seus dados…</target></trans-unit>
+      <trans-unit id="personalRetry" datatype="html"><source>Try again</source><target>Tentar novamente</target></trans-unit>
+      <trans-unit id="personalClose" datatype="html"><source>Close</source><target>Fechar</target></trans-unit>
+      <trans-unit id="personalProfileDenied" datatype="html"><source>You don’t have permission to access this profile.</source><target>Você não tem permissão para acessar este perfil.</target></trans-unit>
+      <trans-unit id="personalDataInvalid" datatype="html"><source>Check your name and email address. The email address may already be in use.</source><target>Confira seu nome, sobrenome e e-mail. O e-mail pode já estar em uso.</target></trans-unit>
+      <trans-unit id="personalDataError" datatype="html"><source>Could not complete the request. Please try again.</source><target>Não foi possível concluir a solicitação. Tente novamente.</target></trans-unit>
+      <trans-unit id="projectForbidden" datatype="html"><source>Only organization administrators can perform this action.</source><target>Somente administradores da organização podem realizar esta ação.</target></trans-unit>
       <trans-unit id="projectSessionExpired" datatype="html"><source>Your session has expired. Sign in again.</source><target>Sua sessão expirou. Entre novamente.</target></trans-unit>
       <trans-unit id="projectDeleteError" datatype="html"><source>Could not delete the project. Please try again.</source><target>Não foi possível excluir o projeto. Tente novamente.</target></trans-unit>
       <trans-unit id="editProject" datatype="html"><source>Edit project</source><target>Editar projeto</target></trans-unit>
@@ -396,6 +438,7 @@
       <trans-unit id="functionsLoadError" datatype="html"><source>Could not load functions. Please try again.</source><target>Não foi possível carregar as funções. Tente novamente.</target></trans-unit>
       <trans-unit id="noMatchingFunctions" datatype="html"><source>No functions match your filters.</source><target>Nenhuma função corresponde aos filtros.</target></trans-unit>
       <trans-unit id="countNameRequired" datatype="html"><source>Enter the count name.</source><target>Informe o nome da contagem.</target></trans-unit>
+      <trans-unit id="noBoundaryCounts" datatype="html"><source>An administrator must create the first count for this boundary.</source><target>Um administrador precisa criar a primeira contagem desta fronteira.</target></trans-unit>
       <trans-unit id="firstBoundaryCount" datatype="html"><source>Create a count to register functions for this boundary.</source><target>Crie uma contagem para cadastrar funções nesta fronteira.</target></trans-unit>
       <trans-unit id="noCountFunctions" datatype="html"><source>No functions in this count yet.</source><target>Nenhuma função cadastrada nesta contagem.</target></trans-unit>
       <trans-unit id="incompleteFunction" datatype="html"><source>Missing data</source><target>Dados incompletos</target></trans-unit>
@@ -564,6 +607,7 @@
       <trans-unit id="homeDiagramSource" datatype="html"><source>blocks-diagram-en.dio.svg</source><target>blocks-diagram-pt.dio.svg</target></trans-unit>
       <trans-unit id="homeDiagramAlt" datatype="html"><source>Function Point Analysis diagram</source><target>Diagrama da Análise de Pontos de Função</target></trans-unit>
       <trans-unit id="appLogoAlt" datatype="html"><source>Application logo</source><target>Logotipo do sistema</target></trans-unit>
+      <trans-unit id="privacyTitle" datatype="html"><source>Privacy notice</source><target>Aviso de privacidade</target></trans-unit>
       <trans-unit id="companyLogoAlt" datatype="html"><source>Code Solver logo</source><target>Logotipo da Code Solver</target></trans-unit>
       <trans-unit id="accessDenied" datatype="html"><source>Access denied.</source><target>Acesso negado.</target></trans-unit>
       <trans-unit id="homeDiagramDescription" datatype="html">
@@ -1742,6 +1786,41 @@
           <context context-type="linenumber">158,160</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="manageUsers" datatype="html"><source>Manage users</source><target>Gerenciar usuários</target></trans-unit>
+      <trans-unit id="userSearch" datatype="html"><source>Name, username or email</source><target>Nome, login ou e-mail</target></trans-unit>
+      <trans-unit id="directoryUser" datatype="html"><source>User</source><target>Usuário</target></trans-unit>
+      <trans-unit id="directoryGroups" datatype="html"><source>Groups</source><target>Grupos</target></trans-unit>
+      <trans-unit id="currentMember" datatype="html"><source>You</source><target>Você</target></trans-unit>
+      <trans-unit id="demoteUser" datatype="html"><source>Demote</source><target>Rebaixar</target></trans-unit>
+      <trans-unit id="promoteUser" datatype="html"><source>Promote</source><target>Promover</target></trans-unit>
+      <trans-unit id="confirmDemotion" datatype="html"><source>Move <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ member.username }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to Users and revoke administrator access?</source><target>Mover <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ member.username }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para o grupo Usuários e revogar o acesso administrativo?</target></trans-unit>
+      <trans-unit id="confirmPromotion" datatype="html"><source>Move <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ member.username }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> to Administrators? Access takes effect when the session refreshes.</source><target>Mover <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/><x id="INTERPOLATION" equiv-text="{{ member.username }}"/><x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> para o grupo Administradores? O acesso será liberado quando a sessão for renovada.</target></trans-unit>
+      <trans-unit id="confirmGroupChange" datatype="html"><source>Confirm</source><target>Confirmar</target></trans-unit>
+      <trans-unit id="noUsersFound" datatype="html"><source>No users found.</source><target>Nenhum usuário encontrado.</target></trans-unit>
+      <trans-unit id="reloadUsers" datatype="html"><source>Reload list</source><target>Recarregar lista</target></trans-unit>
+      <trans-unit id="userPagesLabel" datatype="html"><source>User pages</source><target>Páginas de usuários</target></trans-unit>
+      <trans-unit id="usersGroup" datatype="html"><source>Users</source><target>Usuários</target></trans-unit>
+      <trans-unit id="administratorsGroup" datatype="html"><source>Administrators</source><target>Administradores</target></trans-unit>
+      <trans-unit id="usersLoadError" datatype="html"><source>Could not load users. Please try again.</source><target>Não foi possível carregar os usuários. Tente novamente.</target></trans-unit>
+      <trans-unit id="userGroupChanged" datatype="html"><source>Group updated for <x id="username" equiv-text="updated.username"/>.</source><target>Grupo de <x id="username" equiv-text="updated.username"/> atualizado.</target></trans-unit>
+      <trans-unit id="userGroupConflict" datatype="html"><source>Check this user’s group and role assignments in Keycloak.</source><target>Verifique os grupos e as funções atribuídos a este usuário no Keycloak.</target></trans-unit>
+      <trans-unit id="userGroupError" datatype="html"><source>Could not confirm the change. Reload the list to check the current group.</source><target>Não foi possível confirmar a alteração. Recarregue a lista para verificar o grupo atual.</target></trans-unit>
+      <trans-unit id="serviceTermsTitle" datatype="html"><source>Terms of service</source><target>Termos de serviço</target></trans-unit>
+      <trans-unit id="serviceTermsHistory" datatype="html"><source>Terms of service acceptance history</source><target>Histórico de aceites dos termos de serviço</target></trans-unit>
+      <trans-unit id="serviceTermsVersion" datatype="html"><source>Version <x id="INTERPOLATION" equiv-text="{{ event.version }}"/></source><target>Versão <x id="INTERPOLATION" equiv-text="{{ event.version }}"/></target></trans-unit>
+      <trans-unit id="serviceTermsChanged" datatype="html"><source>The terms have changed. Please review the new version.</source><target>Os termos foram alterados. Leia a nova versão.</target></trans-unit>
+      <trans-unit id="serviceTermsEffective" datatype="html"><source>Effective from <x id="INTERPOLATION" equiv-text="{{ document.effective_at | date: &apos;medium&apos; }}"/></source><target>Em vigor desde <x id="INTERPOLATION" equiv-text="{{ document.effective_at | date: &apos;medium&apos; }}"/></target></trans-unit>
+      <trans-unit id="serviceTermsRequired" datatype="html"><source>Accept these terms to access your organization’s projects.</source><target>Aceite estes termos para acessar os projetos da sua organização.</target></trans-unit>
+      <trans-unit id="serviceTermsAccept" datatype="html"><source>I accept the terms of service</source><target>Aceito os termos de serviço</target></trans-unit>
+      <trans-unit id="serviceTermsContinue" datatype="html"><source>Continue</source><target>Continuar</target></trans-unit>
+      <trans-unit id="serviceTermsLoading" datatype="html"><source>Loading terms of service…</source><target>Carregando os termos de serviço…</target></trans-unit>
+      <trans-unit id="serviceTermsFailed" datatype="html"><source>The request failed. Please try again.</source><target>Não foi possível concluir a solicitação. Tente novamente.</target></trans-unit>
+      <trans-unit id="privacyHistory" datatype="html"><source>Privacy notice acknowledgment history</source><target>Histórico de ciência do aviso de privacidade</target></trans-unit>
+      <trans-unit id="privacyChanged" datatype="html"><source>The privacy notice has changed. Please review the new version.</source><target>O aviso de privacidade foi alterado. Leia a nova versão.</target></trans-unit>
+      <trans-unit id="privacyRequired" datatype="html"><source>Acknowledge this privacy notice to access your organization’s projects.</source><target>Declare ciência deste aviso de privacidade para acessar os projetos da sua organização.</target></trans-unit>
+      <trans-unit id="privacyAcknowledged" datatype="html"><source>You acknowledged this version on <x id="INTERPOLATION" equiv-text="{{ document.acknowledged_at | date: &apos;medium&apos; }}"/>.</source><target>Você registrou ciência desta versão em <x id="INTERPOLATION" equiv-text="{{ document.acknowledged_at | date: &apos;medium&apos; }}"/>.</target></trans-unit>
+      <trans-unit id="privacyAcknowledge" datatype="html"><source>I have read the privacy notice</source><target>Declaro ciência do aviso de privacidade</target></trans-unit>
+      <trans-unit id="privacyLoading" datatype="html"><source>Loading privacy notice…</source><target>Carregando o aviso de privacidade…</target></trans-unit>
     </body>
   </file>
 </xliff>

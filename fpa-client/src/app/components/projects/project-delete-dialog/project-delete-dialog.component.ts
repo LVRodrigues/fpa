@@ -36,6 +36,8 @@ export class ProjectDeleteDialogComponent {
 					this.error.set($localize`:@@projectDeleteConstraints:This project has related records and cannot be deleted.`);
 				} else if (response.status === 404) {
 					this.error.set($localize`:@@projectNotFound:This project no longer exists.`);
+				} else if (response.status === 403) {
+					this.error.set($localize`:@@projectForbidden:Only organization administrators can perform this action.`);
 				} else if (response.status === 401) {
 					this.error.set($localize`:@@projectSessionExpired:Your session has expired. Sign in again.`);
 				} else {

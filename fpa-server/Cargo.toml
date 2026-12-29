@@ -1,7 +1,7 @@
 [package]
 name = "fpa-server"
-version = "0.6.0"
-edition = "2021"
+version = "0.7.0"
+edition = "2024"
 description = "Project Management using Function Points Analysis."
 authors = ["Luciano Vieira Rodrigues <luciano@codesolver.com.br>"]
 

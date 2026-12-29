@@ -14,6 +14,7 @@ mod docs;
 mod error;
 mod handlers;
 mod jwks;
+mod keycloak;
 mod log;
 mod mapper;
 mod model;

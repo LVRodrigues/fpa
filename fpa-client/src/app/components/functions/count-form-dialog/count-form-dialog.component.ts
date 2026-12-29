@@ -101,10 +101,12 @@ export class CountFormDialogComponent {
 		const request = count ? this.service.update(project, boundary.frontier, count.count_id, input) : this.service.create(project, boundary.frontier, input);
 		request.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
 			next: result => this.dialog.close(result),
-			error: () => {
+			error: response => {
 				this.saving.set(false);
 				this.dialog.disableClose = false;
-				this.error.set($localize`:@@countSaveError:Could not save the count. Check the count type, source and function references.`);
+				this.error.set(response.status === 403
+					? $localize`:@@projectForbidden:Only organization administrators can perform this action.`
+					: $localize`:@@countSaveError:Could not save the count. Check the count type, source and function references.`);
 			},
 		});
 	}

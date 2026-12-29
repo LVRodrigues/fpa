@@ -1,0 +1,60 @@
+mat-dialog-content {
+	overflow-wrap: anywhere;
+}
+
+dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 6px 16px;
+	margin: 0;
+	font-size: 0.875rem;
+
+	dd {
+		margin: 0;
+		color: var(--mat-sys-on-surface);
+	}
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	margin-top: 16px;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+details, section {
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid var(--mat-sys-outline-variant);
+}
+
+summary {
+	cursor: pointer;
+}
+
+.error, .delete[mat-button]:not(:disabled) {
+	color: var(--mat-sys-error);
+}
+
+.delete[mat-flat-button]:not(:disabled) {
+	background-color: var(--mat-sys-error);
+}
+
+@media (max-width: 500px) {
+	dl {
+		grid-template-columns: 1fr;
+
+		dd {
+			margin-bottom: 8px;
+		}
+	}
+}
+
+.terms-text {
+	white-space: pre-wrap;
+}

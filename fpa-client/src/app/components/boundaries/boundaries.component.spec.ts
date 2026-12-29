@@ -13,7 +13,7 @@ import { BoundaryFormDialogComponent } from './boundary-form-dialog/boundary-for
 import { BoundaryDeleteDialogComponent } from './boundary-delete-dialog/boundary-delete-dialog.component';
 
 const url = `${environment.apiBaseUrl}/projects`;
-const project = { project: 'project-a', name: 'Inventory', description: null, time: '2026-01-15T12:00:00Z' };
+const project = { project: 'project-a', name: 'Inventory', description: null, time: '2026-01-15T12:00:00Z', can_manage: true };
 const boundary = { frontier: 'boundary-a', name: 'Warehouse', description: 'Storage' };
 
 describe('BoundariesComponent', () => {
@@ -57,6 +57,15 @@ describe('BoundariesComponent', () => {
 		page();
 		expect(harness.routeNativeElement?.textContent).toContain('Inventory');
 		expect(harness.routeNativeElement?.textContent).toContain('Warehouse');
+	});
+
+	it('allows members to edit boundaries without offering creation or deletion', async () => {
+		await open();
+		http.expectOne(`${url}/${project.project}`).flush({ ...project, can_manage: false });
+		page();
+		expect(harness.routeNativeElement?.querySelector('.boundaries__add')).toBeNull();
+		expect(harness.routeNativeElement?.querySelector('.boundaries__delete')).toBeNull();
+		expect(harness.routeNativeElement?.querySelector('[aria-label="Edit Warehouse"]')).not.toBeNull();
 	});
 
 	it('does not list or offer to create boundaries for a missing project', async () => {

@@ -1,3 +1,5 @@
+.resource-heading { gap: 8px 12px; margin-bottom: 16px; }
+.count-type { color: var(--mat-sys-on-surface-variant); font-size: .875rem; }
 .context { color: var(--mat-sys-on-surface-variant); font-size: .875rem; margin: 0 0 12px; }
 .summary, .metrics {
 	display: grid;

@@ -78,7 +78,6 @@ pub async fn list(
     page.records = paginator.num_items().await?;
     page.items = items;
 
-    trace!("::: {:?}", page);
     Ok(Json(page))
 }
 
@@ -123,7 +122,6 @@ pub async fn by_id(
         None => return Err(Error::NotFound),
     };
 
-    trace!("::: {:?}", data);
     Ok(data)
 }
 
@@ -150,6 +148,7 @@ pub struct FrontierParam {
     responses(
         (status = CREATED, description = "Success.", body = frontiers::Model, headers(("Location", description = "New Frontier address."))),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not found.", body = ErrorResponse),
         (status = CONFLICT, description = "The name must be unique for the selected project.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
@@ -165,12 +164,10 @@ pub async fn create(
     state: State<Arc<AppState>>,
     Json(params): Json<FrontierParam>,
 ) -> Result<impl IntoResponse, Error> {
-    debug!(
-        "Create a new Frontier (project: {} - params: {:?}).",
-        project, params
-    );
+    debug!("Create a new Frontier (project: {}).", project);
 
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
     let config = state.configuration();
 
@@ -246,7 +243,6 @@ pub async fn create(
     let mut header = HeaderMap::new();
     header.insert("Location", location);
 
-    trace!("::: {:?}", frontier);
     Ok((StatusCode::CREATED, header, Json(frontier)))
 }
 
@@ -350,8 +346,8 @@ pub async fn update(
     Json(params): Json<FrontierParam>,
 ) -> Result<impl IntoResponse, Error> {
     debug!(
-        "Update a existing Frontier (project: {} - frontier: {} - params: {:?}).",
-        project, frontier, params
+        "Update a existing Frontier (project: {} - frontier: {}).",
+        project, frontier
     );
 
     let ctx = context.unwrap();
@@ -394,7 +390,6 @@ pub async fn update(
         Err(_) => return Err(Error::DatabaseTransaction),
     };
 
-    trace!("::: {:?}", data);
     Ok((StatusCode::OK, Json(data)))
 }
 
@@ -407,6 +402,7 @@ pub async fn update(
     responses(
         (status = NO_CONTENT, description = "Success."),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project or Frontier not founded.", body = ErrorResponse),
         (status = PRECONDITION_FAILED, description = "Frontier has related records.", body = ErrorResponse),
         (status = CONFLICT, description = "An unexpected number of rows were affected.", body = ErrorResponse),
@@ -429,6 +425,7 @@ pub async fn remove(
     );
 
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
 
     let mut conditions = Condition::all();

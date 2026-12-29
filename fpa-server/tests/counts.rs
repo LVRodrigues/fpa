@@ -200,7 +200,7 @@ async fn verify_addition(
 }
 
 async fn fixture(tenant: Tenant) -> Result<(Client, String)> {
-    let token = tokens::request_token(USERNAME, PASSWORD, tenant).await?;
+    let token = tokens::request_token("admin", PASSWORD, tenant).await?;
     let project = selects::project(&token).await?;
     let mut headers = reqwest::header::HeaderMap::new();
     headers.insert(
@@ -219,6 +219,56 @@ async fn fixture(tenant: Tenant) -> Result<(Client, String)> {
     let frontier: Uuid = serde_json::from_value(created["frontier"].clone())?;
     let url = format!("{frontiers}/{frontier}");
     Ok((client, url))
+}
+
+#[tokio::test]
+async fn members_can_edit_but_cannot_create_or_finalize_counts_or_manage_frontiers() -> Result<()> {
+    let (admin, frontier) = fixture(Tenant::TENANT_01).await?;
+    let token = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_01).await?;
+    let member = Client::new();
+    let frontiers = frontier.rsplit_once('/').unwrap().0;
+    let counts = format!("{frontier}/counts");
+    let draft = response(
+        admin.post(&counts).json(&development()),
+        StatusCode::CREATED,
+    )
+    .await?;
+    let url = format!("{counts}/{}", id(&draft)?);
+    for request in [
+        member.post(frontiers).json(&json!({"name": "Denied"})),
+        member.delete(&frontier),
+        member.post(&counts).json(&development()),
+        member.post(format!("{url}/finalize")),
+    ] {
+        let error = response(request.bearer_auth(&token), StatusCode::FORBIDDEN).await?;
+        ensure!(error["error"] == "AUTHORIZATION");
+    }
+    response(
+        member
+            .put(&frontier)
+            .bearer_auth(&token)
+            .json(&json!({"name": format!("Edited {}", Uuid::new_v4())})),
+        StatusCode::OK,
+    )
+    .await?;
+    let mut input = development();
+    input["name"] = json!("Edited count");
+    let updated = response(
+        member.put(&url).bearer_auth(&token).json(&input),
+        StatusCode::OK,
+    )
+    .await?;
+    ensure!(updated["name"] == "Edited count" && updated["closed_at"].is_null());
+    response(admin.post(format!("{url}/finalize")), StatusCode::OK).await?;
+    let baseline = response(
+        member
+            .post(format!("{url}/application"))
+            .bearer_auth(&token),
+        StatusCode::OK,
+    )
+    .await?;
+    ensure!(baseline["generated_application"] == true);
+    Ok(())
 }
 
 #[tokio::test]

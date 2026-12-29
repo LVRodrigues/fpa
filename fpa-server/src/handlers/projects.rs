@@ -19,14 +19,42 @@ use axum::{
 };
 use log::{debug, trace};
 use sea_orm::{
-    ActiveModelTrait, ColumnTrait, Condition, EntityTrait, ModelTrait, PaginatorTrait, QueryFilter,
-    QuerySelect, Set,
+    ActiveModelTrait, ColumnTrait, Condition, DatabaseTransaction, EntityTrait, ModelTrait,
+    PaginatorTrait, QueryFilter, QuerySelect, Set,
 };
-use serde_derive::Deserialize;
-use serde_json::json;
+use serde_derive::{Deserialize, Serialize};
 use time::OffsetDateTime;
 use utoipa::ToSchema;
 use uuid::Uuid;
+
+#[derive(Serialize, ToSchema)]
+pub struct ProjectListItem {
+    #[serde(flatten)]
+    project: Model,
+    /// Whether the authenticated user may perform administrative operations.
+    can_manage: bool,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct ProjectPage {
+    #[serde(flatten)]
+    page: Page<ProjectListItem>,
+    /// Administrative permissions are available even when no projects match.
+    can_manage: bool,
+}
+
+async fn project_for_write(
+    db: &DatabaseTransaction,
+    ctx: &Context,
+    project: Uuid,
+) -> Result<Model, Error> {
+    Projects::find_by_id(project)
+        .filter(projects::Column::Tenant.eq(*ctx.tenant()))
+        .lock_exclusive()
+        .one(db)
+        .await?
+        .ok_or(Error::NotFound)
+}
 
 /// Search for a set of Projects.
 #[utoipa::path(
@@ -35,7 +63,7 @@ use uuid::Uuid;
     path = "/api/projects",
     operation_id = "listProjects",
     responses(
-        (status = OK, description = "Success.", body = Page<projects::Model>),
+        (status = OK, description = "Success.", body = ProjectPage),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
@@ -47,7 +75,7 @@ pub async fn list(
     context: Option<Context>,
     state: State<Arc<AppState>>,
 ) -> Result<impl IntoResponse, Error> {
-    debug!("List all projects (params: {:?})", params);
+    debug!("List all projects");
 
     let mut conditions = Condition::all();
     if let Some(name) = params.name() {
@@ -61,15 +89,23 @@ pub async fn list(
         .paginate(&db, params.size());
 
     let items = paginator.fetch_page(params.page() - 1).await?;
-    let mut page: Page<Model> = Page::new();
+    let mut page: Page<ProjectListItem> = Page::new();
     page.pages = paginator.num_pages().await?;
     page.index = params.page();
     page.size = items.len() as u64;
     page.records = paginator.num_items().await?;
-    page.items = items;
+    page.items = items
+        .into_iter()
+        .map(|project| ProjectListItem {
+            can_manage: ctx.is_administrator(),
+            project,
+        })
+        .collect();
 
-    trace!("::: {:?}", json!(page));
-    Ok(Json(page))
+    Ok(Json(ProjectPage {
+        page,
+        can_manage: ctx.is_administrator(),
+    }))
 }
 
 /// Select a specific Project.
@@ -79,7 +115,7 @@ pub async fn list(
     path = "/api/projects/{project}",
     operation_id = "getProject",
     responses(
-        (status = OK, description = "Success.", body = projects::Model),
+        (status = OK, description = "Success.", body = ProjectListItem),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
@@ -104,8 +140,10 @@ pub async fn by_id(
         None => return Err(Error::NotFound),
     };
 
-    trace!("::: {:?}", json!(data));
-    Ok(Json(data))
+    Ok(Json(ProjectListItem {
+        project: data,
+        can_manage: ctx.is_administrator(),
+    }))
 }
 
 /// Project's properties.
@@ -128,6 +166,7 @@ pub struct ProjectParam {
     responses(
         (status = CREATED, description = "Success.", body = projects::Model, headers(("Location", description = "New project address."))),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = CONFLICT, description = "The project name must be unique.", body = ErrorResponse),
         (status = SERVICE_UNAVAILABLE, description = "FPA Management service unavailable.", body = ErrorResponse)
     ),
@@ -138,9 +177,10 @@ pub async fn create(
     state: State<Arc<AppState>>,
     Json(params): Json<ProjectParam>,
 ) -> Result<impl IntoResponse, Error> {
-    debug!("Create a new project ({:?})", params);
+    debug!("Create a new project");
 
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
     let config = state.configuration();
 
@@ -188,7 +228,6 @@ pub async fn create(
     let mut header = HeaderMap::new();
     header.insert("Location", location);
 
-    trace!("::: {:?}", json!(project));
     Ok((StatusCode::CREATED, header, Json(project)))
 }
 
@@ -216,22 +255,12 @@ pub async fn update(
     state: State<Arc<AppState>>,
     Json(params): Json<ProjectParam>,
 ) -> Result<impl IntoResponse, Error> {
-    debug!(
-        "Update a existing project (project: {:?} - params: {:?})",
-        project, params
-    );
+    debug!("Update a existing project (project: {:?})", project);
 
     let ctx = context.unwrap();
     let db = state.connection(ctx.tenant()).await?;
 
-    let data: Option<Model> = Projects::find_by_id(project)
-        .lock_exclusive()
-        .one(&db)
-        .await?;
-    let data = match data {
-        Some(v) => v,
-        None => return Err(Error::NotFound),
-    };
+    let data = project_for_write(&db, &ctx, project).await?;
     let count_type = params.count_type.unwrap_or(data.count_type);
     let mut data: ActiveModel = data.into();
     data.count_type = Set(count_type);
@@ -255,7 +284,6 @@ pub async fn update(
         Err(_) => return Err(Error::DatabaseTransaction),
     };
 
-    trace!("::: {:?}", json!(data));
     Ok((StatusCode::OK, Json(data)))
 }
 
@@ -268,6 +296,7 @@ pub async fn update(
     responses(
         (status = NO_CONTENT, description = "Success."),
         (status = UNAUTHORIZED, description = "User not authorized.", body = ErrorResponse),
+        (status = FORBIDDEN, description = "Only organization administrators may perform this action.", body = ErrorResponse),
         (status = NOT_FOUND, description = "Project not founded.", body = ErrorResponse),
         (status = PRECONDITION_FAILED, description = "Project has related records.", body = ErrorResponse),
         (status = CONFLICT, description = "An unexpected number of rows were affected.", body = ErrorResponse),
@@ -286,13 +315,10 @@ pub async fn remove(
     debug!("Remove a existing project (project: {:?})", project);
 
     let ctx = context.unwrap();
+    ctx.require_administrator()?;
     let db = state.connection(ctx.tenant()).await?;
 
-    let data: Option<Model> = Projects::find_by_id(project).one(&db).await?;
-    let data = match data {
-        Some(v) => v,
-        None => return Err(Error::NotFound),
-    };
+    let data = project_for_write(&db, &ctx, project).await?;
 
     match data.delete(&db).await {
         Ok(v) => {
@@ -309,4 +335,22 @@ pub async fn remove(
 
     trace!("::: Project {} removed.", project);
     Ok(StatusCode::NO_CONTENT)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_administrators_can_perform_administrative_operations() {
+        let user = Uuid::now_v7();
+        let tenant = Uuid::now_v7();
+        let member = Context::new(user, tenant, String::new(), false);
+        let admin = Context::new(user, tenant, String::new(), true);
+        assert!(matches!(
+            member.require_administrator(),
+            Err(Error::Forbidden)
+        ));
+        assert!(admin.require_administrator().is_ok());
+    }
 }

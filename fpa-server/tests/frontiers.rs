@@ -7,7 +7,7 @@ use serde_json::json;
 use shared::{
     selects,
     tokens::{self, Tenant},
-    PASSWORD, URL, USERNAME,
+    PASSWORD, URL,
 };
 use uuid::Uuid;
 
@@ -151,7 +151,7 @@ async fn remove(token: &String, project: &Uuid, frontier: &Uuid) -> Result<()> {
 
 #[tokio::test]
 async fn execute() -> Result<()> {
-    let token = tokens::request_token(USERNAME, PASSWORD, Tenant::TENANT_DEFAULT).await?;
+    let token = tokens::request_token("admin", PASSWORD, Tenant::TENANT_DEFAULT).await?;
     assert!(!token.is_empty());
 
     let project = selects::project(&token).await?;
