@@ -7,83 +7,77 @@ erDiagram
     direction LR
     versions
 
-    tenants                 ||..o{ users: "accounts"
+    tenants                          ||..o{ users: "accounts"
 
-    users                   ||--o| deletion_requests: "deletion request"
+    users                            ||..o| deletion_requests: "deletion request"
 
-    tenants                 ||--o{ service_terms_versions: "tenant"
+    "legal.service_terms_versions"   ||--o{ "legal.service_terms_texts": "translations"
+    "legal.service_terms_texts"      ||..o{ "public.service_terms_acceptances": "accepted text"
+    users                            ||--o{ "public.service_terms_acceptances": "tenant and user"
 
-    users                   ||--o{ service_terms_acceptances: "acceptances"
+    "legal.privacy_policy_versions"  ||--o{ "legal.privacy_policy_texts": "translations"
+    "legal.privacy_policy_texts"     ||..o{ "public.privacy_policy_acknowledgments": "acknowledged text"
+    users                            ||--o{ "public.privacy_policy_acknowledgments": "tenant and user"
 
-    service_terms_versions  ||..o{ service_terms_texts: "translations"
+    tenants                          ||..o{ projects: "tenant"
+    tenants                          ||..o{ frontiers: "tenant"
+    tenants                          ||..o{ frontier_counts: "tenant"
 
-    service_terms_texts     ||..o{ service_terms_acceptances: "acceptances"
+    users                            ||..o{ projects: "owner"
 
-    tenants                 ||--o{ privacy_policy_acknowledgments: "tenant"
+    projects                         ||..o{ frontiers: "frontiers"
 
-    users                   ||--o{ privacy_policy_acknowledgments: "acknowledgments"
+    frontiers                        ||..o{ frontier_counts: "counts"
 
-    privacy_policy_versions ||--o{ privacy_policy_texts: "translations"
+    frontier_counts                  |o..o{ frontier_counts: "source count"
 
-    privacy_policy_texts    ||..o{ privacy_policy_acknowledgments: "acknowledgments"
+    tenants                          ||..o{ factors: "tenant"
+    tenants                          ||..o{ empiricals: "tenant"
 
-    tenants                 ||..o{ projects: "tenant"
-    tenants                 ||..o{ frontiers: "tenant"
-    tenants                 ||..o{ frontier_counts: "tenant"
+    frontiers                        ||..o{ factors: "factors"
+    frontiers                        ||..o{ empiricals: "empiricals"
 
-    users                   ||..o{ projects: "owner"
+    frontier_counts                  ||--o{ factors: "factors"
+    frontier_counts                  ||--o{ empiricals: "empiricals"
 
-    projects                ||..o{ frontiers: "frontiers"
+    tenants                          ||..o{ functions: "tenant"
+    tenants                          ||..o{ functions_datas: "tenant"
+    tenants                          ||..o{ functions_transactions: "tenant"
+    tenants                          ||..o{ rlrs: "tenant"
+    tenants                          ||..o{ alrs: "tenant"
+    tenants                          ||..o{ ders: "tenant"
 
-    frontiers               ||..o{ frontier_counts: "counts"
+    frontiers                        ||..o{ functions: "functions"
+    frontiers                        ||..o{ functions_datas: "data functions"
+    frontiers                        ||..o{ functions_transactions: "transactions"
 
-    frontier_counts         |o..o{ frontier_counts: "source count"
+    frontier_counts                  ||..o{ functions: "functions"
+    frontier_counts                  ||..o{ functions_datas: "data functions"
+    frontier_counts                  ||..o{ functions_transactions: "transactions"
 
-    tenants                 ||..o{ factors: "tenant"
-    tenants                 ||..o{ empiricals: "tenant"
+    functions                        ||..o| functions_datas: "INHERITS"
+    functions                        ||..o| functions_transactions: "INHERITS"
 
-    frontiers               ||..o{ factors: "factors"
-    frontiers               ||..o{ empiricals: "empiricals"
+    functions_datas                  ||--o{ rlrs: "logical records"
+    functions_datas                  ||--o{ alrs: "references"
 
-    frontier_counts         ||--o{ factors: "factors"
-    frontier_counts         ||--o{ empiricals: "empiricals"
+    functions_transactions           ||--o{ alrs: "references"
 
-    tenants                 ||..o{ functions: "tenant"
-    tenants                 ||..o{ functions_datas: "tenant"
-    tenants                 ||..o{ functions_transactions: "tenant"
-    tenants                 ||..o{ rlrs: "tenant"
-    tenants                 ||..o{ alrs: "tenant"
-    tenants                 ||..o{ ders: "tenant"
-
-    frontiers               ||..o{ functions: "functions"
-    frontiers               ||..o{ functions_datas: "data functions"
-    frontiers               ||..o{ functions_transactions: "transactions"
-
-    frontier_counts         ||..o{ functions: "functions"
-    frontier_counts         ||..o{ functions_datas: "data functions"
-    frontier_counts         ||..o{ functions_transactions: "transactions"
-
-    functions               ||..o| functions_datas: "INHERITS"
-    functions               ||..o| functions_transactions: "INHERITS"
-
-    functions_datas         ||--o{ rlrs: "logical records"
-    functions_datas         ||--o{ alrs: "references"
-
-    functions_transactions  ||--o{ alrs: "references"
-
-    rlrs                    ||--o{ ders: "elementary data"
+    rlrs                             ||--o{ ders: "elementary data"
 ```
 
-The overview shows all tables and relationships. Each domain diagram below
-includes the columns for its tables and the keys needed to follow links to
-other domains.
+Code Solver publishes the terms of service and privacy policy in the shared
+`legal` schema. The `public` schema holds the tenant accounts and their
+individual decisions. Each decision links a user in one tenant to the exact
+translation displayed. The domain diagrams below show the columns and keys
+behind these relationships.
 
 ## Tenants, users and database versions
 
 ```mermaid
 erDiagram
     tenants                 ||..o{ users: fk_users_tenant
-    users                   ||--o| deletion_requests: fk_deletion_requests_user
+    users                   ||..o| deletion_requests: fk_deletion_requests_user
 
     tenants {
         id          tenant      PK
@@ -125,11 +119,11 @@ database and application updates.
 
 ```mermaid
 erDiagram
-    tenants                 ||..o{ users: fk_users_tenant
-    tenants                 ||--o{ service_terms_versions: service_terms_versions_tenant_fkey
-    users                   ||--o{ service_terms_acceptances: service_terms_acceptances_user_fkey
-    service_terms_versions  ||..o{ service_terms_texts: service_terms_texts_tenant_version_fkey
-    service_terms_texts     ||..o{ service_terms_acceptances: service_terms_acceptances_tenant_version_text_id_fkey
+    direction LR
+    tenants                         ||..o{ users: "tenant"
+    users                           ||--o{ "public.service_terms_acceptances": "tenant, user"
+    "legal.service_terms_versions"  ||--o{ "legal.service_terms_texts": "version"
+    "legal.service_terms_texts"     ||..o{ "public.service_terms_acceptances": "version, text_id"
 
     tenants {
         id          tenant      PK
@@ -140,62 +134,13 @@ erDiagram
         id          tenant      FK
     }
 
-    service_terms_versions {
-        uuid        tenant       PK, FK
+    "legal.service_terms_versions" {
         text        version      PK
-        timestamptz effective_at
+        timestamptz effective_at UK
         boolean     requires_acceptance
     }
 
-    service_terms_texts {
-        uuid        tenant       PK, FK
-        uuid        text_id      PK
-        text        version      FK
-        text        locale
-        text        body
-        text        sha256
-    }
-
-    service_terms_acceptances {
-        uuid        tenant       PK, FK
-        uuid        user         PK, FK
-        text        issuer       PK
-        text        version      PK, FK
-        uuid        text_id      FK
-        timestamptz accepted_at
-    }
-```
-
-Each tenant has at most one version per `effective_at` timestamp. Each
-`(tenant, version, locale)` identifies one text. An acceptance references the
-exact text through `(tenant, version, text_id)` and the user through `users.user`.
-Row-level security restricts all three tables to the current tenant.
-
-## Privacy policy
-
-```mermaid
-erDiagram
-    tenants                 ||..o{ users: fk_users_tenant
-    tenants                 ||--o{ privacy_policy_acknowledgments: privacy_policy_acknowledgments_tenant_fkey
-    users                   ||--o{ privacy_policy_acknowledgments: privacy_policy_acknowledgments_user_fkey
-    privacy_policy_versions ||--o{ privacy_policy_texts: privacy_policy_texts_version_fkey
-    privacy_policy_texts    ||..o{ privacy_policy_acknowledgments: privacy_policy_acknowledgments_version_text_id_fkey
-
-    tenants {
-        id          tenant      PK
-    }
-
-    users {
-        id          user        PK
-        id          tenant      FK
-    }
-
-    privacy_policy_versions {
-        text        version      PK
-        timestamptz effective_at UK
-    }
-
-    privacy_policy_texts {
+    "legal.service_terms_texts" {
         text        version      PK, FK
         uuid        text_id      PK, UK
         text        locale
@@ -203,7 +148,55 @@ erDiagram
         text        sha256
     }
 
-    privacy_policy_acknowledgments {
+    "public.service_terms_acceptances" {
+        uuid        tenant       PK, FK
+        uuid        user         PK, FK
+        text        issuer       PK
+        text        version      PK, FK
+        uuid        text_id      FK
+        uuid        original_text_id "Migrated records only"
+        timestamptz accepted_at
+    }
+```
+
+The `legal.current_service_terms` view selects the latest effective version
+for every organization. The `requires_acceptance` flag determines whether a
+revision requires a new acceptance. For migrated records, `original_text_id`
+preserves the identifier shown before the catalog was unified.
+
+## Privacy policy
+
+```mermaid
+erDiagram
+    direction LR
+    tenants                          ||..o{ users: "tenant"
+    users                            ||--o{ "public.privacy_policy_acknowledgments": "tenant, user"
+    "legal.privacy_policy_versions"  ||--o{ "legal.privacy_policy_texts": "version"
+    "legal.privacy_policy_texts"     ||..o{ "public.privacy_policy_acknowledgments": "version, text_id"
+
+    tenants {
+        id          tenant      PK
+    }
+
+    users {
+        id          user        PK
+        id          tenant      FK
+    }
+
+    "legal.privacy_policy_versions" {
+        text        version      PK
+        timestamptz effective_at UK
+    }
+
+    "legal.privacy_policy_texts" {
+        text        version      PK, FK
+        uuid        text_id      PK, UK
+        text        locale
+        text        body
+        text        sha256
+    }
+
+    "public.privacy_policy_acknowledgments" {
         uuid        tenant       PK, FK
         uuid        user         PK, FK
         text        issuer       PK
@@ -213,14 +206,14 @@ erDiagram
     }
 ```
 
-The policy is shared across tenants. The `current_privacy_policy` view returns
-the texts of the latest version effective at the start of the current statement.
-Each `(version, locale)` is unique. An acknowledgment references
-`(version, text_id)` and has separate foreign keys to the tenant and user.
-Row-level security restricts the acknowledgment history to the current tenant.
+The `legal.current_privacy_policy` view returns the latest effective policy.
+Each new version requires acknowledgment from every user.
 
-Both document histories allow one record per `(tenant, user, issuer, version)`.
-The text reference preserves the original language, content and SHA-256 digest.
+In both catalogs, `(version, locale)` identifies one translation. Each history
+uses `(tenant, user)` to identify the account and `(version, text_id)` to
+reference the original language, content and SHA-256 digest. Row-level
+security restricts both histories to the current tenant. Each history allows
+one decision per `(tenant, user, issuer, version)`.
 
 ## Projects, frontiers and counts
 

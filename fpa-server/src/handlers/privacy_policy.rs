@@ -56,7 +56,7 @@ pub async fn public(
     let policy = PrivacyPolicy::find_by_statement(Statement::from_sql_and_values(
         DbBackend::Postgres,
         "SELECT p.*, NULL::timestamptz AS acknowledged_at
-         FROM current_privacy_policy p WHERE p.locale = $1",
+         FROM legal.current_privacy_policy p WHERE p.locale = $1",
         [language.locale().into()],
     ))
     .one(state.public_connection())
@@ -81,7 +81,7 @@ pub async fn current(
     let policy = PrivacyPolicy::find_by_statement(statement(
         &ctx,
         "SELECT p.*, a.acknowledged_at
-         FROM current_privacy_policy p
+         FROM legal.current_privacy_policy p
          LEFT JOIN privacy_policy_acknowledgments a
            ON a.version = p.version AND a.tenant = $1 AND a.\"user\" = $2 AND a.issuer = $3
          WHERE p.locale = $4",
@@ -101,7 +101,7 @@ pub async fn history(
     Ok(Acknowledgment::find_by_statement(statement(
         ctx,
         "SELECT a.text_id, a.version, t.locale, t.body, t.sha256, a.issuer, a.acknowledged_at
-         FROM privacy_policy_acknowledgments a JOIN privacy_policy_texts t USING (version, text_id)
+         FROM privacy_policy_acknowledgments a JOIN legal.privacy_policy_texts t USING (version, text_id)
          WHERE a.tenant = $1 AND a.\"user\" = $2 AND a.issuer = $3
          ORDER BY a.acknowledged_at DESC",
         [],

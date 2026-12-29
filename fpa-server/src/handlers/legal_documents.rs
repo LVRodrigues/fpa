@@ -63,7 +63,7 @@ pub fn statement(ctx: &Context, sql: &str, extra: impl IntoIterator<Item = Value
 pub const REQUIRED_DECISIONS: &str = r#"
     service_terms_pending($1, $2, $3) AS acceptance_required,
     NOT EXISTS (
-        SELECT 1 FROM current_privacy_policy p
+        SELECT 1 FROM legal.current_privacy_policy p
         JOIN privacy_policy_acknowledgments a USING (version)
         WHERE a.tenant = $1 AND a."user" = $2 AND a.issuer = $3
     ) AS privacy_acknowledgment_required
@@ -106,18 +106,12 @@ pub async fn record(
 ) -> Result<StatusCode, Error> {
     let (lock, sql, conflict) = match decision.action {
         Action::Accept => (
-            Statement::from_sql_and_values(
+            Statement::from_string(
                 DbBackend::Postgres,
-                "SELECT pg_advisory_xact_lock_shared(hashtextextended('service_terms:' || $1::uuid, 0))",
-                [(*ctx.tenant()).into()],
+                "SELECT pg_advisory_xact_lock_shared(hashtextextended('service_terms', 0))",
             ),
-            r#"WITH current_version AS (
-                SELECT version FROM service_terms_versions
-                WHERE tenant = $1 AND effective_at <= statement_timestamp()
-                ORDER BY effective_at DESC LIMIT 1
-            ), selected AS (
-                SELECT t.version, t.text_id FROM service_terms_texts t JOIN current_version USING (version)
-                WHERE t.tenant = $1 AND t.text_id = $4
+            r#"WITH selected AS (
+                SELECT version, text_id FROM legal.current_service_terms WHERE text_id = $4
             ), inserted AS (
                 INSERT INTO service_terms_acceptances (tenant, "user", issuer, version, text_id)
                 SELECT $1, $2, $3, version, text_id FROM selected
@@ -132,7 +126,7 @@ pub async fn record(
                 "SELECT pg_advisory_xact_lock_shared(hashtextextended('privacy_policy', 0))",
             ),
             r#"WITH selected AS (
-                SELECT version, text_id FROM current_privacy_policy WHERE text_id = $4
+                SELECT version, text_id FROM legal.current_privacy_policy WHERE text_id = $4
             ), inserted AS (
                 INSERT INTO privacy_policy_acknowledgments (tenant, "user", issuer, version, text_id)
                 SELECT $1, $2, $3, version, text_id FROM selected

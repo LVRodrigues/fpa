@@ -120,54 +120,50 @@ ALTER TABLE deletion_requests ADD
     REFERENCES users (tenant, "user");
 
 --==============================================================================
--- Termos de serviço e política de privacidade
+-- Terms of service and privacy policy
 --==============================================================================
 
-BEGIN;
-
-CREATE TABLE service_terms_versions (
-    tenant uuid NOT NULL REFERENCES tenants (tenant),
-    version text NOT NULL CHECK (btrim(version) <> ''),
-    effective_at timestamptz NOT NULL,
-    requires_acceptance boolean NOT NULL,
-    PRIMARY KEY (tenant, version),
-    UNIQUE (tenant, effective_at)
+-- The legal catalog is global. Only the decisions belong to a tenant.
+CREATE TABLE legal.service_terms_versions (
+    version text PRIMARY KEY CHECK (btrim(version) <> ''),
+    effective_at timestamptz NOT NULL UNIQUE,
+    requires_acceptance boolean NOT NULL
 );
 
-CREATE TABLE service_terms_texts (
-    tenant uuid NOT NULL,
+CREATE TABLE legal.service_terms_texts (
+    version text NOT NULL REFERENCES legal.service_terms_versions (version),
     text_id uuid NOT NULL DEFAULT gen_random_uuid(),
-    version text NOT NULL,
     locale text NOT NULL CHECK (locale IN ('en', 'pt')),
     body text NOT NULL CHECK (btrim(body) <> ''),
     sha256 text NOT NULL CHECK (sha256 = encode(sha256(convert_to(body, 'UTF8')), 'hex')),
-    PRIMARY KEY (tenant, text_id),
-    UNIQUE (tenant, version, locale),
-    UNIQUE (tenant, version, text_id),
-    FOREIGN KEY (tenant, version) REFERENCES service_terms_versions (tenant, version)
+    PRIMARY KEY (version, text_id),
+    UNIQUE (version, locale),
+    UNIQUE (text_id)
 );
 
 CREATE TABLE service_terms_acceptances (
     tenant uuid NOT NULL,
-    "user" uuid NOT NULL REFERENCES users ("user"),
+    "user" uuid NOT NULL,
     issuer text NOT NULL,
     version text NOT NULL,
     text_id uuid NOT NULL,
+    -- Earlier installations issued a separate text ID to each organization.
+    original_text_id uuid,
     accepted_at timestamptz NOT NULL DEFAULT clock_timestamp(),
     PRIMARY KEY (tenant, "user", issuer, version),
-    FOREIGN KEY (tenant, version, text_id) REFERENCES service_terms_texts (tenant, version, text_id)
+    FOREIGN KEY (tenant, "user") REFERENCES users (tenant, "user"),
+    FOREIGN KEY (version, text_id) REFERENCES legal.service_terms_texts (version, text_id)
 );
 
 CREATE INDEX service_terms_acceptances_user ON service_terms_acceptances ("user");
 
--- The public notice is shared by all organizations. Only the history is private.
-CREATE TABLE privacy_policy_versions (
+CREATE TABLE legal.privacy_policy_versions (
     version text PRIMARY KEY CHECK (btrim(version) <> ''),
     effective_at timestamptz NOT NULL UNIQUE
 );
 
-CREATE TABLE privacy_policy_texts (
-    version text NOT NULL REFERENCES privacy_policy_versions (version),
+CREATE TABLE legal.privacy_policy_texts (
+    version text NOT NULL REFERENCES legal.privacy_policy_versions (version),
     text_id uuid NOT NULL DEFAULT gen_random_uuid(),
     locale text NOT NULL CHECK (locale IN ('en', 'pt')),
     body text NOT NULL CHECK (btrim(body) <> ''),
@@ -178,164 +174,21 @@ CREATE TABLE privacy_policy_texts (
 );
 
 CREATE TABLE privacy_policy_acknowledgments (
-    tenant uuid NOT NULL REFERENCES tenants (tenant),
-    "user" uuid NOT NULL REFERENCES users ("user"),
+    tenant uuid NOT NULL,
+    "user" uuid NOT NULL,
     issuer text NOT NULL,
     version text NOT NULL,
     text_id uuid NOT NULL,
     acknowledged_at timestamptz NOT NULL DEFAULT clock_timestamp(),
     PRIMARY KEY (tenant, "user", issuer, version),
-    FOREIGN KEY (version, text_id) REFERENCES privacy_policy_texts (version, text_id)
+    FOREIGN KEY (tenant, "user") REFERENCES users (tenant, "user"),
+    FOREIGN KEY (version, text_id) REFERENCES legal.privacy_policy_texts (version, text_id)
 );
 
 CREATE INDEX privacy_policy_acknowledgments_user ON privacy_policy_acknowledgments ("user");
 
--- An optional revision never clears an outstanding mandatory acceptance.
-CREATE FUNCTION service_terms_pending(p_tenant uuid, p_user uuid, p_issuer text)
-RETURNS boolean LANGUAGE sql STABLE AS $$
-    SELECT NOT EXISTS (
-        SELECT 1 FROM service_terms_acceptances a
-        JOIN service_terms_versions v USING (tenant, version)
-        WHERE a.tenant = p_tenant AND a."user" = p_user AND a.issuer = p_issuer
-          AND v.effective_at <= statement_timestamp()
-          AND v.effective_at >= (
-              SELECT max(effective_at) FROM service_terms_versions
-              WHERE tenant = p_tenant AND requires_acceptance AND effective_at <= statement_timestamp()
-          )
-    );
-$$;
-
--- Publish both translations atomically. The API takes the shared lock when accepting.
-CREATE FUNCTION publish_service_terms(
-    p_tenant uuid, p_version text, p_effective_at timestamptz,
-    p_requires_acceptance boolean, p_en text, p_pt text
-) RETURNS void LANGUAGE plpgsql AS $$
-BEGIN
-    PERFORM pg_advisory_xact_lock(hashtextextended('service_terms:' || p_tenant, 0));
-    IF EXISTS (SELECT 1 FROM service_terms_versions WHERE tenant = p_tenant) THEN
-        IF p_effective_at < statement_timestamp() OR EXISTS (
-            SELECT 1 FROM service_terms_versions
-            WHERE tenant = p_tenant AND effective_at >= p_effective_at
-        ) THEN
-            RAISE EXCEPTION 'New terms must take effect after all previous versions and no earlier than publication';
-        END IF;
-    ELSIF NOT p_requires_acceptance OR p_effective_at > statement_timestamp() THEN
-        RAISE EXCEPTION 'Initial terms must be effective immediately and require acceptance';
-    END IF;
-
-    INSERT INTO service_terms_versions (tenant, version, effective_at, requires_acceptance)
-    VALUES (p_tenant, p_version, p_effective_at, p_requires_acceptance);
-    INSERT INTO service_terms_texts (tenant, version, locale, body, sha256)
-    SELECT p_tenant, p_version, locale, body, encode(sha256(convert_to(body, 'UTF8')), 'hex')
-    FROM (VALUES ('en', p_en), ('pt', p_pt)) AS texts(locale, body);
-END;
-$$;
-
--- New organizations start with the same bilingual terms as existing organizations.
-CREATE FUNCTION seed_service_terms(p_tenant uuid) RETURNS void LANGUAGE sql AS $$
-    SELECT publish_service_terms(p_tenant, '1.0', statement_timestamp(), true,
-$en$1. Using FPA
-FPA helps your organization manage software projects, measure functional size in function points and keep a history of measurements. By accepting these terms, you agree to use FPA only for work authorized by your organization.
-
-2. Your account
-Use your own account and keep your credentials private. Sign out on shared devices. If you suspect unauthorized access, tell your organization’s administrator and contact fpa@codesolver.com.br.
-
-3. Project information
-Enter only information you are authorized to use. Members of your organization can view and edit project records according to their permissions. Check the recipients before sharing a report or export and protect any copies you keep.
-
-4. Measurements and estimates
-Results depend on the functions, counts and adjustment factors entered. Check the inputs and review the results before using them for planning, budgeting or contractual decisions.
-
-5. Responsible use
-Respect access restrictions and the rights of others. Do not attempt to access another organization’s records, interfere with the service or introduce harmful code.
-
-6. Personal data
-The privacy notice explains how FPA handles personal data and how to exercise your rights. You can review your acceptance history and download it under My data.
-
-7. Changes and access
-FPA displays the current terms and their effective date. Some changes require you to accept the new version before continuing to use projects. If you choose not to accept, you can still access My data and sign out. For questions about these terms, contact fpa@codesolver.com.br.$en$,
-$pt$1. Uso do FPA
-O FPA ajuda sua organização a gerenciar projetos de software, medir o tamanho funcional em pontos de função e manter o histórico das medições. Ao aceitar estes termos, você concorda em usar o FPA apenas para atividades autorizadas pela sua organização.
-
-2. Sua conta
-Use sua própria conta e mantenha suas credenciais em sigilo. Saia da conta em dispositivos compartilhados. Se suspeitar de acesso indevido, avise o administrador da sua organização e entre em contato pelo e-mail fpa@codesolver.com.br.
-
-3. Informações dos projetos
-Insira apenas informações que você tem autorização para usar. Os membros da sua organização podem consultar e editar os registros dos projetos de acordo com suas permissões. Confira os destinatários antes de compartilhar um relatório ou arquivo exportado e proteja as cópias que guardar.
-
-4. Medições e estimativas
-Os resultados dependem das funções, contagens e fatores de ajuste informados. Confira os dados e revise os resultados antes de usá-los em decisões de planejamento, orçamento ou contratação.
-
-5. Uso responsável
-Respeite as restrições de acesso e os direitos de terceiros. Não tente acessar registros de outra organização, interferir no serviço ou introduzir código malicioso.
-
-6. Dados pessoais
-O aviso de privacidade explica como o FPA trata seus dados pessoais e como exercer seus direitos. Em Meus dados, você pode consultar e baixar seu histórico de aceites.
-
-7. Alterações e acesso
-O FPA apresenta os termos vigentes e a data de início da vigência. Algumas alterações exigem que você aceite a nova versão antes de continuar a usar os projetos. Se optar por não aceitar, você ainda pode acessar Meus dados e sair da conta. Em caso de dúvidas sobre estes termos, escreva para fpa@codesolver.com.br.$pt$);
-$$;
-
-CREATE FUNCTION initialize_service_terms() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    PERFORM seed_service_terms(NEW.tenant);
-    RETURN NEW;
-END;
-$$;
-
-CREATE FUNCTION prevent_service_terms_changes() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    RAISE EXCEPTION 'Published service terms and acceptances are immutable';
-END;
-$$;
-
-CREATE TRIGGER immutable_service_terms_versions BEFORE UPDATE OR DELETE ON service_terms_versions
-    FOR EACH ROW EXECUTE FUNCTION prevent_service_terms_changes();
-CREATE TRIGGER immutable_service_terms_texts BEFORE UPDATE OR DELETE ON service_terms_texts
-    FOR EACH ROW EXECUTE FUNCTION prevent_service_terms_changes();
-
-CREATE VIEW current_privacy_policy AS
-    SELECT t.text_id, t.version, t.locale, t.body, t.sha256, v.effective_at
-    FROM privacy_policy_texts t JOIN privacy_policy_versions v USING (version)
-    WHERE v.effective_at = (
-        SELECT max(effective_at) FROM privacy_policy_versions
-        WHERE effective_at <= statement_timestamp()
-    );
-
-CREATE FUNCTION publish_privacy_policy(
-    p_version text, p_effective_at timestamptz, p_en text, p_pt text
-) RETURNS void LANGUAGE plpgsql AS $$
-BEGIN
-    PERFORM pg_advisory_xact_lock(hashtextextended('privacy_policy', 0));
-    IF p_effective_at < statement_timestamp() OR EXISTS (
-        SELECT 1 FROM privacy_policy_versions WHERE effective_at >= p_effective_at
-    ) THEN
-        RAISE EXCEPTION 'The new policy must take effect after all previous versions and no earlier than publication';
-    END IF;
-
-    INSERT INTO privacy_policy_versions (version, effective_at)
-    VALUES (p_version, p_effective_at);
-    INSERT INTO privacy_policy_texts (version, locale, body, sha256)
-    SELECT p_version, locale, body, encode(sha256(convert_to(body, 'UTF8')), 'hex')
-    FROM (VALUES ('en', p_en), ('pt', p_pt)) AS texts(locale, body);
-END;
-$$;
-
-CREATE FUNCTION prevent_privacy_policy_changes() RETURNS trigger LANGUAGE plpgsql AS $$
-BEGIN
-    RAISE EXCEPTION 'Published privacy policies are immutable';
-END;
-$$;
-
-CREATE TRIGGER immutable_privacy_policy_versions BEFORE UPDATE OR DELETE ON privacy_policy_versions
-    FOR EACH ROW EXECUTE FUNCTION prevent_privacy_policy_changes();
-CREATE TRIGGER immutable_privacy_policy_texts BEFORE UPDATE OR DELETE ON privacy_policy_texts
-    FOR EACH ROW EXECUTE FUNCTION prevent_privacy_policy_changes();
-
-COMMIT;
-
 --==============================================================================
--- Projetos de Análise por Pontos de Função (Multi Tenant)
+-- Function Point Analysis Projects (Multi-Tenant)
 --==============================================================================
 
 CREATE TABLE projects (

@@ -32,7 +32,16 @@ async fn acceptance_is_scoped_to_the_user_and_tenant_and_preserves_the_displayed
         .error_for_status()?
         .json()
         .await?;
-    assert_ne!(terms["text_id"], foreign["text_id"]);
+    for field in [
+        "version",
+        "text_id",
+        "locale",
+        "body",
+        "sha256",
+        "effective_at",
+    ] {
+        assert_eq!(terms[field], foreign[field]);
+    }
     let accept = |text_id: &Value| {
         client
             .post(format!("{ME}/legal-events"))
@@ -48,13 +57,13 @@ async fn acceptance_is_scoped_to_the_user_and_tenant_and_preserves_the_displayed
             "TERMS_ACCEPTANCE_REQUIRED"
         );
     }
-    assert_eq!(
-        accept(&foreign["text_id"]).await?.status(),
-        StatusCode::CONFLICT
-    );
+    let stale = accept(&json!(uuid::Uuid::new_v4())).await?;
+    assert_eq!(stale.status(), StatusCode::CONFLICT);
+    assert_eq!(stale.json::<Value>().await?["error"], "TERMS_CHANGED");
     let (first, retry) = tokio::try_join!(accept(&terms["text_id"]), accept(&terms["text_id"]))?;
     assert_eq!(first.status(), StatusCode::NO_CONTENT);
     assert_eq!(retry.status(), StatusCode::NO_CONTENT);
+    assert_eq!(current(&other, "pt").await?.json::<Value>().await?, foreign);
     let english: Value = current(&token, "en")
         .await?
         .error_for_status()?

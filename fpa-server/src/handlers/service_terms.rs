@@ -42,7 +42,7 @@ pub struct Acceptance {
     accepted_at: OffsetDateTime,
 }
 
-/// Get the current terms and the two decisions required to access the application.
+/// Get Code Solver's current terms and this user's pending decisions.
 #[utoipa::path(
     tag = "Service terms", get, path = "/api/me/legal-documents",
     params(("locale" = super::legal_documents::Locale, Query, description = "Language of the displayed text")),
@@ -59,11 +59,9 @@ pub async fn current(
     let document = ServiceTerms::find_by_statement(statement(
         &ctx,
         &format!(
-            "SELECT t.text_id, t.version, t.locale, t.body, t.sha256, v.effective_at,
+            "SELECT t.*,
                     {REQUIRED_DECISIONS}
-             FROM service_terms_versions v JOIN service_terms_texts t USING (tenant, version)
-             WHERE v.tenant = $1 AND t.locale = $4 AND v.effective_at <= statement_timestamp()
-             ORDER BY v.effective_at DESC LIMIT 1"
+             FROM legal.current_service_terms t WHERE t.locale = $4"
         ),
         [locale.into()],
     ))
@@ -78,8 +76,9 @@ pub async fn history(db: &DatabaseTransaction, ctx: &Context) -> Result<Vec<Acce
     Ok(Acceptance::find_by_statement(statement(
         ctx,
         "
-        SELECT a.text_id, a.version, t.locale, t.body, t.sha256, a.issuer, a.accepted_at
-        FROM service_terms_acceptances a JOIN service_terms_texts t USING (tenant, version, text_id)
+        SELECT coalesce(a.original_text_id, a.text_id) AS text_id,
+               a.version, t.locale, t.body, t.sha256, a.issuer, a.accepted_at
+        FROM service_terms_acceptances a JOIN legal.service_terms_texts t USING (version, text_id)
         WHERE a.tenant = $1 AND a.\"user\" = $2 AND a.issuer = $3
         ORDER BY a.accepted_at DESC",
         [],
