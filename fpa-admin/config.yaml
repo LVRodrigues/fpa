@@ -2,7 +2,7 @@ database:
   engine: postgres
   server: database
   port: 5432
-  username: fpa-user
+  username: fpa-admin
   password: fpa-pass
   name: fpa
   connections_max: 100
