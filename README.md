@@ -4,7 +4,7 @@ Project Management using Function Points Analysis.
 
 ![GitHub](https://img.shields.io/github/license/LVRodrigues/apf-calc?logo=readdotcv)
 
-![Static Badge](https://img.shields.io/badge/postgresql-18.6-blue?logo=postgresql)
+![Static Badge](https://img.shields.io/badge/postgresql-19.0-blue?logo=postgresql)
 ![Static Badge](https://img.shields.io/badge/RLS-yellow)
 ![Static Badge](https://img.shields.io/badge/Multi_Tennant-yellow)
 
