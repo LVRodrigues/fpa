@@ -1,4 +1,4 @@
-FROM postgres:18.6
+FROM postgres:19
 
 #ENV POSTGRES_PASSWORD='postgres'
 ENV POSTGRES_DB='fpa'
