@@ -1,0 +1,13 @@
+database:
+  engine: postgres
+  server: database
+  port: 5432
+  username: fpa-admin
+  password: fpa-pass
+  name: fpa
+  connections_max: 100
+  connections_min: 5
+  timeout_connect: 10
+  timeout_acquire: 10
+  timeout_idle: 10
+  lifetime: 30
