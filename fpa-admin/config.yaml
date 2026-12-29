@@ -1,6 +1,6 @@
 database:
   engine: postgres
-  server: localhost
+  server: database
   port: 5432
   username: fpa-user
   password: fpa-pass
